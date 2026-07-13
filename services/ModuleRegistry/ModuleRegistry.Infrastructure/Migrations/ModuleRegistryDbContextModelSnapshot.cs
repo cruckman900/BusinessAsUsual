@@ -60,6 +60,10 @@ namespace ModuleRegistry.Infrastructure.Migrations
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<DateTime>("LastHealthCheck")
                         .HasColumnType("datetime2");
 
@@ -102,6 +106,41 @@ namespace ModuleRegistry.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Modules");
+                });
+
+            modelBuilder.Entity("ModuleRegistry.Domain.Entities.ModuleMetadata", b =>
+                {
+                    b.OwnsMany("ModuleRegistry.Domain.Entities.NavigationItem", "NavigationItems", b1 =>
+                        {
+                            b1.Property<Guid>("ModuleMetadataId")
+                                .HasColumnType("uniqueidentifier");
+
+                            b1.Property<int>("__synthesizedOrdinal")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("int");
+
+                            b1.Property<string>("Icon")
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Label")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Route")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.HasKey("ModuleMetadataId", "__synthesizedOrdinal");
+
+                            b1.ToTable("Modules");
+
+                            b1.ToJson("NavigationItems");
+
+                            b1.WithOwner()
+                                .HasForeignKey("ModuleMetadataId");
+                        });
+
+                    b.Navigation("NavigationItems");
                 });
 #pragma warning restore 612, 618
         }
