@@ -1,7 +1,7 @@
 using CRM.Application.Services;
+using BusinessAsUsual.Core.Events;
 
 var builder = WebApplication.CreateBuilder(args);
-
 // Add services to the container
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -26,6 +26,11 @@ builder.Services.AddScoped<CRM.Application.Interfaces.IEmailTemplateService, Moc
 
 // Register HTTP client for module registration
 builder.Services.AddHttpClient<IModuleRegistrationService, ModuleRegistrationService>();
+
+// In-process event bus so CRM can publish integration events (e.g. OpportunityWon).
+// NOTE: this is in-process only; cross-service delivery to Finance requires a
+// real broker (see docs/FINANCE_MODULE_GUIDE.md).
+builder.Services.AddInProcessEventBus();
 
 // Keep the module registered (retry on startup + heartbeat to survive registry restarts)
 builder.Services.AddHostedService<CRM.API.Services.ModuleRegistrationHostedService>();
