@@ -24,6 +24,7 @@ public class RegisterModuleRequest
         public string Label { get; set; } = string.Empty;
         public string Route { get; set; } = string.Empty;
         public string Icon { get; set; } = string.Empty;
+        public bool Disabled { get; set; } = false;
         public List<NavigationItemDto>? Children { get; set; }
     }
 }
