@@ -1,32 +1,33 @@
 @page "/crm/customers"
-@using CRM.Web.Components.Shared
+@using BusinessAsUsual.Shared.UI.Components
 @using CRM.Application.DTOs
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Customers</PageTitle>
+<PageTitle>@Localizer["Customers_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Customers</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Customers_Breadcrumb_Customers"]</MudText>
     </div>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
-            Customers
+            @Localizer["Customers_Title"]
         </MudText>
         <MudButton Variant="Variant.Filled" 
                    Color="Color.Primary" 
                    StartIcon="@Icons.Material.Filled.Add"
                    OnClick="@(() => Navigation.NavigateTo("/crm/customers/new"))">
-            Add Customer
+            @Localizer["Customers_AddButton"]
         </MudButton>
     </MudStack>
 
@@ -41,7 +42,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Total Customers</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Customers_Summary_TotalCustomers"]</MudText>
                         <MudText Typo="Typo.h5">@_customers.Count</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -49,7 +50,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Active</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Customers_Summary_Active"]</MudText>
                         <MudText Typo="Typo.h5" Color="Color.Success">@_activeCount</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -57,7 +58,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Total Lifetime Value</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Customers_Summary_TotalLifetimeValue"]</MudText>
                         <MudText Typo="Typo.h5">@_totalLifetimeValue.ToString("C0")</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -65,7 +66,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Avg. Lifetime Value</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Customers_Summary_AvgLifetimeValue"]</MudText>
                         <MudText Typo="Typo.h5">@_avgLifetimeValue.ToString("C0")</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -75,8 +76,8 @@
         <!-- Customers Grid -->
         <CustomDataGrid TItem="CustomerDto"
                         Items="@FilteredCustomers"
-                        Title="Customer List"
-                        SearchPlaceholder="Search customers..."
+                        Title="@Localizer["Customers_Grid_Title"].Value"
+                        SearchPlaceholder="@Localizer["Customers_Grid_SearchPlaceholder"].Value"
                         QuickFilterFunc="@((CustomerDto c) => 
                             string.IsNullOrEmpty(_searchString) || 
                             (c.CompanyName?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false) ||
@@ -85,30 +86,30 @@
                             (c.Email?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false))"
                         Elevation="2">
             <ToolbarContent>
-                <MudSelect T="string" @bind-Value="_statusFilter" Label="Status" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
-                    <MudSelectItem Value="@("All")">All Statuses</MudSelectItem>
-                    <MudSelectItem Value="@("Active")">Active</MudSelectItem>
-                    <MudSelectItem Value="@("Inactive")">Inactive</MudSelectItem>
-                    <MudSelectItem Value="@("Prospect")">Prospect</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_statusFilter" Label="@Localizer["Customers_Filter_StatusLabel"]" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
+                    <MudSelectItem Value="@("All")">@Localizer["Customers_Filter_StatusAll"]</MudSelectItem>
+                    <MudSelectItem Value="@("Active")">@Localizer["Customers_Filter_StatusActive"]</MudSelectItem>
+                    <MudSelectItem Value="@("Inactive")">@Localizer["Customers_Filter_StatusInactive"]</MudSelectItem>
+                    <MudSelectItem Value="@("Prospect")">@Localizer["Customers_Filter_StatusProspect"]</MudSelectItem>
                 </MudSelect>
             </ToolbarContent>
             <ChildContent>
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CompanyName" Title="Company">
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CompanyName" Title="@Localizer["Customers_Column_Company"].Value">
                     <CellTemplate>
                         <MudText Typo="Typo.body2" Style="font-weight: 500;">@context.Item.CompanyName</MudText>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.PrimaryContactName" Title="Contact Person" />
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.Email" Title="Email" />
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.Phone" Title="Phone" />
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CustomerStatus" Title="Status">
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.PrimaryContactName" Title="@Localizer["Customers_Column_ContactPerson"].Value" />
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.Email" Title="@Localizer["Customers_Column_Email"].Value" />
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.Phone" Title="@Localizer["Customers_Column_Phone"].Value" />
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CustomerStatus" Title="@Localizer["Customers_Column_Status"].Value">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Item.CustomerStatus)">
                             @context.Item.CustomerStatus
                         </MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CustomerSegment" Title="Segment">
+                <PropertyColumn T="CustomerDto" TProperty="string" Property="c => c.CustomerSegment" Title="@Localizer["Customers_Column_Segment"].Value">
                     <CellTemplate>
                         @if (!string.IsNullOrEmpty(context.Item.CustomerSegment))
                         {
@@ -118,13 +119,13 @@
                         }
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="CustomerDto" TProperty="decimal" Property="c => c.LifetimeValue" Title="Lifetime Value">
+                <PropertyColumn T="CustomerDto" TProperty="decimal" Property="c => c.LifetimeValue" Title="@Localizer["Customers_Column_LifetimeValue"].Value">
                     <CellTemplate>
                         @context.Item.LifetimeValue.ToString("C0")
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="CustomerDto" TProperty="int" Property="c => c.OpportunityCount" Title="Opportunities" />
-                <TemplateColumn T="CustomerDto" Title="Actions" Sortable="false" Filterable="false">
+                <PropertyColumn T="CustomerDto" TProperty="int" Property="c => c.OpportunityCount" Title="@Localizer["Customers_Column_Opportunities"].Value" />
+                <TemplateColumn T="CustomerDto" Title="@Localizer["Customers_Column_Actions"].Value" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudStack Row="true" Spacing="1">
                             <MudIconButton Icon="@Icons.Material.Filled.Visibility" 
@@ -189,7 +190,7 @@
     {
         await CustomerService.DeleteCustomerAsync(id);
         _customers.RemoveAll(c => c.Id == id);
-        Snackbar.Add("Customer deleted successfully", Severity.Success);
+        Snackbar.Add(Localizer["Customers_Message_DeleteSuccess"].Value, Severity.Success);
         await LoadCustomers(); // Refresh metrics
     }
 

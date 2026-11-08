@@ -71,10 +71,7 @@ namespace BusinessAsUsual.Web.Components.Layout
 
         private List<Modules._Shared.ModuleDefinition> Modules = new();
 
-        private List<Modules._Shared.ModuleDefinition> OverflowModules = new()
-        {
-            new() { Name = "Contrast Audit", Description = "Validate color palette", Route = "/contrast-audit", Icon = Icons.Material.Filled.Abc },
-        };
+        private List<Modules._Shared.ModuleDefinition> OverflowModules = new();
 
         // ------------------------------------------------------------
         // Lifecycle

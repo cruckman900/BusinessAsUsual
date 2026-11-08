@@ -1,7 +1,10 @@
 ﻿@page "/404"
 @using MudBlazor
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>404 - Page Not Found</PageTitle>
+<PageTitle>@Localizer["NotFound_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="d-flex flex-column align-center justify-center" Style="min-height: 70vh; text-align: center;">
 
@@ -20,19 +23,18 @@
 
     <!-- Error Message -->
     <MudText Typo="Typo.h3" GutterBottom="true" Class="mb-2" Style="font-weight: 600;">
-        Oops! Page Not Found
+        @Localizer["NotFound_Heading"]
     </MudText>
 
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6" Style="max-width: 500px;">
-        The page you're looking for seems to have wandered off into the digital void. 
-        Don't worry though, we'll help you get back on track!
+        @Localizer["NotFound_Description"]
     </MudText>
 
     <!-- Quick Actions -->
     <MudPaper Elevation="0" Class="pa-4 mb-6" Style="background: transparent; border: 1px dashed var(--mud-palette-divider); border-radius: 8px; max-width: 600px; width: 100%;">
         <MudText Typo="Typo.subtitle2" Class="mb-3" Color="Color.Secondary">
             <MudIcon Icon="@Icons.Material.Filled.Lightbulb" Size="Size.Small" Class="mr-2" />
-            Here are some helpful suggestions:
+            @Localizer["NotFound_SuggestionsHeading"]
         </MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12" sm="6">
@@ -42,7 +44,7 @@
                            StartIcon="@Icons.Material.Filled.Home"
                            Href="/dashboard"
                            Size="Size.Large">
-                    Go to Dashboard
+                    @Localizer["NotFound_GoToDashboardButton"]
                 </MudButton>
             </MudItem>
             <MudItem xs="12" sm="6">
@@ -52,7 +54,7 @@
                            StartIcon="@Icons.Material.Filled.ArrowBack"
                            OnClick="GoBack"
                            Size="Size.Large">
-                    Go Back
+                    @Localizer["NotFound_GoBackButton"]
                 </MudButton>
             </MudItem>
         </MudGrid>
@@ -60,7 +62,7 @@
 
     <!-- Popular Modules -->
     <MudText Typo="Typo.subtitle2" Class="mb-3" Color="Color.Secondary">
-        Or explore our popular modules:
+        @Localizer["NotFound_ExploreModulesHeading"]
     </MudText>
 
     <MudGrid Spacing="2" Style="max-width: 800px;">
@@ -71,7 +73,7 @@
                        StartIcon="@Icons.Material.Filled.AdminPanelSettings"
                        Href="/platform"
                        Class="module-quick-link">
-                Platform
+                @Localizer["NotFound_PlatformModule"]
             </MudButton>
         </MudItem>
         <MudItem xs="6" sm="3">
@@ -81,7 +83,7 @@
                        StartIcon="@Icons.Material.Filled.People"
                        Href="/hr"
                        Class="module-quick-link">
-                HR
+                @Localizer["NotFound_HrModule"]
             </MudButton>
         </MudItem>
         <MudItem xs="6" sm="3">
@@ -91,7 +93,7 @@
                        StartIcon="@Icons.Material.Filled.AttachMoney"
                        Href="/finance"
                        Class="module-quick-link">
-                Finance
+                @Localizer["NotFound_FinanceModule"]
             </MudButton>
         </MudItem>
         <MudItem xs="6" sm="3">
@@ -101,7 +103,7 @@
                        StartIcon="@Icons.Material.Filled.Inventory"
                        Href="/inventory"
                        Class="module-quick-link">
-                Inventory
+                @Localizer["NotFound_InventoryModule"]
             </MudButton>
         </MudItem>
     </MudGrid>

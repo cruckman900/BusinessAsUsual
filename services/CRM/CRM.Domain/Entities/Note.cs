@@ -3,6 +3,7 @@ namespace CRM.Domain.Entities;
 public class Note
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public string Title { get; set; } = string.Empty;
     public string Content { get; set; } = string.Empty;
     public bool IsPinned { get; set; } = false;

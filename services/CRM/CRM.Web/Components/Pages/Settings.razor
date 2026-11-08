@@ -1,37 +1,38 @@
 @page "/crm/settings"
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>CRM Settings</PageTitle>
+<PageTitle>@Localizer["Settings_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Settings</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Settings_Breadcrumb_Settings"]</MudText>
     </div>
 
     <MudText Typo="Typo.h4" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
-        CRM Settings
+        @Localizer["Settings_Title"]
     </MudText>
 
     <MudGrid>
         <!-- General Settings -->
         <MudItem xs="12">
             <MudPaper Class="pa-4" Elevation="2">
-                <MudText Typo="Typo.h6" Class="mb-3">General Settings</MudText>
+                <MudText Typo="Typo.h6" Class="mb-3">@Localizer["Settings_General_Title"]</MudText>
                 <MudStack Spacing="3">
-                    <MudTextField Label="Company Name" Variant="Variant.Outlined" Value="@_companyName" Disabled="true" />
-                    <MudTextField Label="Default Currency" Variant="Variant.Outlined" Value="@_defaultCurrency" Disabled="true" />
-                    <MudSelect T="string" Label="Date Format" Variant="Variant.Outlined" Disabled="true">
+                    <MudTextField Label="@Localizer["Settings_General_CompanyName"]" Variant="Variant.Outlined" Value="@_companyName" Disabled="true" />
+                    <MudTextField Label="@Localizer["Settings_General_DefaultCurrency"]" Variant="Variant.Outlined" Value="@_defaultCurrency" Disabled="true" />
+                    <MudSelect T="string" Label="@Localizer["Settings_General_DateFormat"]" Variant="Variant.Outlined" Disabled="true">
                         <MudSelectItem Value="@("MM/dd/yyyy")">MM/dd/yyyy</MudSelectItem>
                         <MudSelectItem Value="@("dd/MM/yyyy")">dd/MM/yyyy</MudSelectItem>
                     </MudSelect>
                     <MudAlert Severity="Severity.Info" Icon="@Icons.Material.Filled.Info">
-                        Configuration options coming soon
+                        @Localizer["Settings_General_ComingSoon"]
                     </MudAlert>
                 </MudStack>
             </MudPaper>
@@ -42,18 +43,18 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Size="Size.Small" Class="mr-2" />
-                    Lead Settings
+                    @Localizer["Settings_Lead_Title"]
                 </MudText>
                 <MudStack Spacing="2">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Configure lead statuses, sources, and assignment rules</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Settings_Lead_Description"]</MudText>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Manage Lead Statuses
+                        @Localizer["Settings_Lead_ManageStatuses"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Manage Lead Sources
+                        @Localizer["Settings_Lead_ManageSources"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Auto-Assignment Rules
+                        @Localizer["Settings_Lead_AutoAssignmentRules"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -64,18 +65,18 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Size="Size.Small" Class="mr-2" />
-                    Opportunity Settings
+                    @Localizer["Settings_Opportunity_Title"]
                 </MudText>
                 <MudStack Spacing="2">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Configure sales stages, probabilities, and forecasting</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Settings_Opportunity_Description"]</MudText>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Manage Sales Stages
+                        @Localizer["Settings_Opportunity_ManageSalesStages"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Stage Probabilities
+                        @Localizer["Settings_Opportunity_StageProbabilities"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Forecast Settings
+                        @Localizer["Settings_Opportunity_ForecastSettings"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -86,18 +87,18 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Small" Class="mr-2" />
-                    Customer Settings
+                    @Localizer["Settings_Customer_Title"]
                 </MudText>
                 <MudStack Spacing="2">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Configure customer segments, categories, and fields</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Settings_Customer_Description"]</MudText>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Manage Segments
+                        @Localizer["Settings_Customer_ManageSegments"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Custom Fields
+                        @Localizer["Settings_Customer_CustomFields"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Account Managers
+                        @Localizer["Settings_Customer_AccountManagers"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -108,18 +109,18 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Notifications" Size="Size.Small" Class="mr-2" />
-                    Notifications & Alerts
+                    @Localizer["Settings_Notifications_Title"]
                 </MudText>
                 <MudStack Spacing="2">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">Configure email notifications and reminders</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Settings_Notifications_Description"]</MudText>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Email">
-                        Email Templates
+                        @Localizer["Settings_Notifications_EmailTemplates"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Notification Rules
+                        @Localizer["Settings_Notifications_NotificationRules"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Disabled="true" StartIcon="@Icons.Material.Filled.Edit">
-                        Reminder Settings
+                        @Localizer["Settings_Notifications_ReminderSettings"]
                     </MudButton>
                 </MudStack>
             </MudPaper>
@@ -130,7 +131,7 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Extension" Size="Size.Small" Class="mr-2" />
-                    Integrations
+                    @Localizer["Settings_Integrations_Title"]
                 </MudText>
                 <MudGrid>
                     <MudItem xs="12" sm="6" md="3">
@@ -138,8 +139,8 @@
                             <MudCardContent>
                                 <MudStack AlignItems="AlignItems.Center" Spacing="2">
                                     <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Large" Color="Color.Primary" />
-                                    <MudText Typo="Typo.body1">Email</MudText>
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">Coming Soon</MudChip>
+                                    <MudText Typo="Typo.body1">@Localizer["Settings_Integrations_Email"]</MudText>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">@Localizer["Settings_Integrations_ComingSoon"]</MudChip>
                                 </MudStack>
                             </MudCardContent>
                         </MudCard>
@@ -149,8 +150,8 @@
                             <MudCardContent>
                                 <MudStack AlignItems="AlignItems.Center" Spacing="2">
                                     <MudIcon Icon="@Icons.Material.Filled.CalendarMonth" Size="Size.Large" Color="Color.Success" />
-                                    <MudText Typo="Typo.body1">Calendar</MudText>
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">Coming Soon</MudChip>
+                                    <MudText Typo="Typo.body1">@Localizer["Settings_Integrations_Calendar"]</MudText>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">@Localizer["Settings_Integrations_ComingSoon"]</MudChip>
                                 </MudStack>
                             </MudCardContent>
                         </MudCard>
@@ -160,8 +161,8 @@
                             <MudCardContent>
                                 <MudStack AlignItems="AlignItems.Center" Spacing="2">
                                     <MudIcon Icon="@Icons.Material.Filled.Phone" Size="Size.Large" Color="Color.Info" />
-                                    <MudText Typo="Typo.body1">Phone</MudText>
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">Coming Soon</MudChip>
+                                    <MudText Typo="Typo.body1">@Localizer["Settings_Integrations_Phone"]</MudText>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">@Localizer["Settings_Integrations_ComingSoon"]</MudChip>
                                 </MudStack>
                             </MudCardContent>
                         </MudCard>
@@ -171,8 +172,8 @@
                             <MudCardContent>
                                 <MudStack AlignItems="AlignItems.Center" Spacing="2">
                                     <MudIcon Icon="@Icons.Material.Filled.Api" Size="Size.Large" Color="Color.Warning" />
-                                    <MudText Typo="Typo.body1">API</MudText>
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">Coming Soon</MudChip>
+                                    <MudText Typo="Typo.body1">@Localizer["Settings_Integrations_Api"]</MudText>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary">@Localizer["Settings_Integrations_ComingSoon"]</MudChip>
                                 </MudStack>
                             </MudCardContent>
                         </MudCard>

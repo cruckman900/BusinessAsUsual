@@ -12,20 +12,10 @@ using BusinessAsUsual.Infrastructure.Middleware;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// Use in-memory database for development
-var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase", true);
-
-if (useInMemory)
-{
-    Console.WriteLine("⚠️  Inventory.API using in-memory database");
-    builder.Services.AddDbContext<InventoryDbContext>(options =>
-        options.UseInMemoryDatabase("Inventory_API"));
-}
-else
-{
-    builder.Services.AddDbContext<InventoryDbContext>(options =>
-        options.UseSqlServer(builder.Configuration.GetConnectionString("InventoryConnection")));
-}
+// Database configuration - SQLite for demo persistence (default), SQL Server for production
+var inventorySqlServerConnectionString = Environment.GetEnvironmentVariable("INVENTORY_SQL_CONNECTION_STRING")
+    ?? builder.Configuration.GetConnectionString("InventoryConnection");
+builder.Services.AddInventoryDbContext(builder.Configuration, inventorySqlServerConnectionString);
 
 // Register repositories
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -82,14 +72,12 @@ builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
-// Seed in-memory database with test data
-if (useInMemory)
+// Ensure database schema is up to date (SQLite file-based persistence), then seed demo data
 {
-    using (var scope = app.Services.CreateScope())
-    {
-        var context = scope.ServiceProvider.GetRequiredService<InventoryDbContext>();
-        await new InventorySeeder(context).SeedAsync();
-    }
+    using var scope = app.Services.CreateScope();
+    var context = scope.ServiceProvider.GetRequiredService<InventoryDbContext>();
+    context.Database.Migrate();
+    await new InventorySeeder(context).SeedAsync();
 }
 
 // Configure the HTTP request pipeline.
@@ -113,11 +101,6 @@ app.MapHealthChecks("/health").AllowAnonymousTenant();
 // the admin/password demo credentials.
 app.MapPost("/api/inventory/tenant-reset", async (InventoryDbContext context) =>
 {
-    if (!useInMemory)
-    {
-        return Results.BadRequest("Tenant reset is only supported for the in-memory demo database.");
-    }
-
     context.PurchaseOrderLines.RemoveRange(context.PurchaseOrderLines);
     context.PurchaseOrders.RemoveRange(context.PurchaseOrders);
     context.CycleCounts.RemoveRange(context.CycleCounts);

@@ -1,26 +1,27 @@
 @page "/crm/opportunities-hub"
 @using MudBlazor
 @inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Opportunity Management</PageTitle>
+<PageTitle>@Localizer["OpportunitiesHub_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Opportunity Management</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["OpportunitiesHub_Breadcrumb_OpportunityManagement"]</MudText>
     </div>
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.Handshake" Class="mr-2" />
-                Opportunity Management
+                @Localizer["OpportunitiesHub_Title"]
             </MudText>
             <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Track qualified sales opportunities and manage deals through your sales pipeline
+                @Localizer["OpportunitiesHub_Subtitle"]
             </MudText>
         </div>
     </div>
@@ -31,13 +32,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.List" Size="Size.Large" Color="Color.Success" Class="mr-3" />
-                        <MudText Typo="Typo.h6">All Opportunities</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_AllOpportunities_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        View and manage all sales opportunities with detailed tracking and analytics
+                        @Localizer["OpportunitiesHub_AllOpportunities_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/opportunities">
-                        View Opportunities →
+                        @Localizer["OpportunitiesHub_AllOpportunities_Button"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -48,13 +49,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.AddCircle" Size="Size.Large" Color="Color.Primary" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Create Opportunity</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_Create_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Add a new sales opportunity from a qualified lead or customer request
+                        @Localizer["OpportunitiesHub_Create_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/opportunities/create">
-                        Create Opportunity →
+                        @Localizer["OpportunitiesHub_Create_Button"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -65,13 +66,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.ViewKanban" Size="Size.Large" Color="Color.Info" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Pipeline Board</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_Pipeline_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Visual Kanban board to drag and drop opportunities through sales stages
+                        @Localizer["OpportunitiesHub_Pipeline_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/pipeline">
-                        Open Pipeline →
+                        @Localizer["OpportunitiesHub_Pipeline_Button"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -82,12 +83,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.Timeline" Size="Size.Large" Color="Color.Warning" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Opportunity Stages</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_Stages_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Configure and manage sales pipeline stages, probabilities, and transitions
+                        @Localizer["OpportunitiesHub_Stages_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["OpportunitiesHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -97,12 +98,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.TrendingDown" Size="Size.Large" Color="Color.Error" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Win/Loss Analysis</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_WinLoss_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Analyze closed deals to understand win rates, loss reasons, and trends
+                        @Localizer["OpportunitiesHub_WinLoss_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["OpportunitiesHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -112,12 +113,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.ShowChart" Size="Size.Large" Color="Color.Tertiary" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Sales Forecasting</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["OpportunitiesHub_Forecasting_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Predict future revenue based on pipeline stages, probabilities, and close dates
+                        @Localizer["OpportunitiesHub_Forecasting_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["OpportunitiesHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -126,24 +127,24 @@
     <!-- Quick Stats & Actions Section -->
     <MudGrid Class="mt-6">
         <MudItem xs="12">
-            <MudText Typo="Typo.h6" Class="mb-3">Quick Actions</MudText>
+            <MudText Typo="Typo.h6" Class="mb-3">@Localizer["OpportunitiesHub_QuickActions_Title"]</MudText>
         </MudItem>
         <MudItem xs="12" md="6">
             <MudCard Elevation="2">
                 <MudCardContent>
-                    <MudText Typo="Typo.subtitle2" GutterBottom="true">Common Tasks</MudText>
+                    <MudText Typo="Typo.subtitle2" GutterBottom="true">@Localizer["OpportunitiesHub_CommonTasks_Title"]</MudText>
                     <MudList T="string" Dense="true">
                         <MudListItem Icon="@Icons.Material.Filled.AddCircle" Href="/crm/opportunities/create">
-                            Create New Opportunity
+                            @Localizer["OpportunitiesHub_Task_CreateNew"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.ViewKanban" Href="/crm/pipeline">
-                            Open Pipeline Board
+                            @Localizer["OpportunitiesHub_Task_OpenPipeline"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.List" Href="/crm/opportunities">
-                            View All Opportunities
+                            @Localizer["OpportunitiesHub_Task_ViewAll"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.BarChart" Href="/crm/reports">
-                            View Sales Reports
+                            @Localizer["OpportunitiesHub_Task_ViewReports"]
                         </MudListItem>
                     </MudList>
                 </MudCardContent>
@@ -153,15 +154,15 @@
         <MudItem xs="12" md="6">
             <MudCard Elevation="2">
                 <MudCardContent>
-                    <MudText Typo="Typo.subtitle2" GutterBottom="true">Pipeline Insights</MudText>
+                    <MudText Typo="Typo.subtitle2" GutterBottom="true">@Localizer["OpportunitiesHub_Insights_Title"]</MudText>
                     <MudAlert Severity="Severity.Success" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>Closing Soon:</strong> 3 opportunities in final stage
+                        <strong>@Localizer["OpportunitiesHub_Insights_ClosingSoonLabel"]</strong> @Localizer["OpportunitiesHub_Insights_ClosingSoonText", 3]
                     </MudAlert>
                     <MudAlert Severity="Severity.Info" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>This Quarter:</strong> $450K projected revenue
+                        <strong>@Localizer["OpportunitiesHub_Insights_ThisQuarterLabel"]</strong> @Localizer["OpportunitiesHub_Insights_ThisQuarterText", "$450K"]
                     </MudAlert>
                     <MudAlert Severity="Severity.Warning" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>Attention Needed:</strong> 5 stalled deals
+                        <strong>@Localizer["OpportunitiesHub_Insights_AttentionLabel"]</strong> @Localizer["OpportunitiesHub_Insights_AttentionText", 5]
                     </MudAlert>
                 </MudCardContent>
             </MudCard>

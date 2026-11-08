@@ -36,6 +36,7 @@ globalThis.resolveSidebarSection = function () {
 
     if (path.includes("/admin/company")) return "Companies";
     if (path.includes("/admin/user")) return "Users";
+    if (path.includes("/admin/localization")) return "Localization";
     //if (path.includes("/admin/settings")) return "Settings";
 
     // Health & Diagnostics category

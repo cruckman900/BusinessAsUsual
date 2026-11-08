@@ -1,49 +1,52 @@
 ﻿@page "/about"
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
 <HeadContent>
-    <title>About BusinessAsUsual</title>
-    <meta name="description" content="Learn about BusinessAsUsual, the end-to-end business management solution with a customer-facing API suite." />
+    <title>@Localizer["About_PageTitle"]</title>
+    <meta name="description" content="@Localizer["About_MetaDescription"]" />
 </HeadContent>
 
 <MudContainer MaxWidth="MaxWidth.Medium" Class="mt-1">
     <MudPaper Elevation="4" Class="p-6">
         <MudText Typo="Typo.h3" Color="Color.Primary" GutterBottom="true">
-            About BusinessAsUsual
+            @Localizer["About_Heading"]
         </MudText>
         <MudText Typo="Typo.subtitle1" Color="Color.Secondary">
-            BusinessAsUsual is your full-stack business management solution—modular, scalable, and contributor-friendly.
+            @Localizer["About_Subtitle"]
         </MudText>
 
         <MudDivider Class="my-4" />
 
-        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">🚀 What Makes It Different</MudText>
+        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">@Localizer["About_WhatMakesItDifferentHeading"]</MudText>
         <MudList T="string" Dense="true">
-            <MudListItem><MudText><strong>At-a-Glance Dashboard:</strong> Real-time insights into orders, employees, inventory, and services.</MudText></MudListItem>
-            <MudListItem><MudText><strong>Modular Management Suite:</strong> Employee onboarding, inventory tracking, product catalog, and order lifecycle control.</MudText></MudListItem>
-            <MudListItem><MudText><strong>Customer-Facing API Suite:</strong> Let your customers integrate directly with your backend—no need to build their own.</MudText></MudListItem>
+            <MudListItem><MudText><strong>@Localizer["About_DashboardFeatureTitle"]</strong> @Localizer["About_DashboardFeatureDescription"]</MudText></MudListItem>
+            <MudListItem><MudText><strong>@Localizer["About_ModularSuiteFeatureTitle"]</strong> @Localizer["About_ModularSuiteFeatureDescription"]</MudText></MudListItem>
+            <MudListItem><MudText><strong>@Localizer["About_ApiSuiteFeatureTitle"]</strong> @Localizer["About_ApiSuiteFeatureDescription"]</MudText></MudListItem>
         </MudList>
 
         <MudDivider Class="my-4" />
 
-        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">🧠 Built for Contributors</MudText>
+        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">@Localizer["About_BuiltForContributorsHeading"]</MudText>
         <MudText>
-            BusinessAsUsual is architected with onboarding clarity and legacy-grade documentation:
+            @Localizer["About_BuiltForContributorsIntro"]
         </MudText>
         <MudList T="string" Dense="true">
-            <MudListItem><MudText>XML-documented services and entities</MudText></MudListItem>
-            <MudListItem><MudText>Smart Commit tagging for workflow transparency</MudText></MudListItem>
-            <MudListItem><MudText>Modular architecture for future empowerment</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_XmlDocumentedServices"]</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_SmartCommitTagging"]</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_ModularArchitecture"]</MudText></MudListItem>
         </MudList>
 
         <MudDivider Class="my-4" />
 
-        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">🌐 Who It's For</MudText>
-        <MudText>This platform is built for:</MudText>
+        <MudText Typo="Typo.h5" Color="Color.Dark" GutterBottom="true">@Localizer["About_WhoItsForHeading"]</MudText>
+        <MudText>@Localizer["About_WhoItsForIntro"]</MudText>
         <MudList T="string" Dense="true">
-            <MudListItem><MudText>Small businesses scaling operations without scaling complexity</MudText></MudListItem>
-            <MudListItem><MudText>Enterprise teams seeking clarity and control</MudText></MudListItem>
-            <MudListItem><MudText>Developers who want to build without reinventing the backend</MudText></MudListItem>
-            <MudListItem><MudText>Visionaries who value expressive infrastructure and teachable wins</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_SmallBusinesses"]</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_EnterpriseTeams"]</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_Developers"]</MudText></MudListItem>
+            <MudListItem><MudText>@Localizer["About_Visionaries"]</MudText></MudListItem>
         </MudList>
     </MudPaper>
 </MudContainer>

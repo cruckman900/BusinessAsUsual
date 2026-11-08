@@ -1,3 +1,5 @@
+using Finance.Domain.Enums;
+
 namespace Finance.Application.DTOs;
 
 public class AccountDto
@@ -115,32 +117,4 @@ public class AccountHistoryLineDto
     public decimal DebitAmount { get; set; }
     public decimal CreditAmount { get; set; }
     public decimal RunningBalance { get; set; }
-}
-
-public enum AccountType
-{
-    Asset,
-    Liability,
-    Equity,
-    Revenue,
-    Expense
-}
-
-public enum JournalEntrySource
-{
-    Manual,
-    Invoice,
-    Bill,
-    Payment,
-    VendorPayment,
-    Payroll,
-    BankReconciliation,
-    Adjustment
-}
-
-public enum JournalEntryStatus
-{
-    Draft,
-    Posted,
-    Void
 }

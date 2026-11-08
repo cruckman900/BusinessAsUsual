@@ -10,5 +10,12 @@
     <!-- Pinned to the last free OSS 8.x line; MassTransit v9+ requires a commercial license. -->
     <PackageReference Include="MassTransit" Version="8.5.2" />
     <PackageReference Include="MassTransit.RabbitMQ" Version="8.5.2" />
+    <!-- Used only for its Icons.Material.* string constants in Modules/Registries, so module
+         registries can declare icons without hardcoding SVG path strings. No UI components used. -->
+    <PackageReference Include="MudBlazor" Version="9.9.0" />
+    <!-- Explicit pins to resolve NU1605 package downgrade errors: MudBlazor 9.9.0 requires these
+         at >= 9.0.1, but another dependency in the graph was otherwise resolving to 9.0.0. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="9.0.1" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.1" />
   </ItemGroup>
 </Project>

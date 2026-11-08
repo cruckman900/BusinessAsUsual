@@ -4,22 +4,23 @@
 @inject IOpportunityService OpportunityService
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> Localizer
 
 <PageTitle>CRM</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">CRM</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Dashboard_Breadcrumb_Crm"]</MudText>
     </div>
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.Handshake" Class="mr-2" />
-        Customer Relationship Management
+        @Localizer["Dashboard_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Manage leads, track opportunities, and nurture customer relationships
+        @Localizer["Dashboard_Subtitle"]
     </MudText>
 
     @if (_loading)
@@ -35,15 +36,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Leads</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Leads_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Capture and qualify potential customers, manage lead scoring and nurturing
+                            @Localizer["Dashboard_Leads_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@_totalLeads Active</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@Localizer["Dashboard_Leads_ActiveChip", _totalLeads]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/leads-hub">
-                            Manage Leads →
+                            @Localizer["Dashboard_Leads_ManageButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -54,15 +55,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.Handshake" Size="Size.Large" Color="Color.Success" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Opportunities</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Opportunities_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Track qualified deals through your sales pipeline and forecast revenue
+                            @Localizer["Dashboard_Opportunities_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@_activeOpportunities Active</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_Opportunities_ActiveChip", _activeOpportunities]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/opportunities-hub">
-                            Manage Opportunities →
+                            @Localizer["Dashboard_Opportunities_ManageButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -73,15 +74,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Large" Color="Color.Info" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Customers</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Customers_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Maintain customer profiles, contacts, and account history
+                            @Localizer["Dashboard_Customers_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@_totalCustomers Total</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["Dashboard_Customers_TotalChip", _totalCustomers]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/customers">
-                            View Customers
+                            @Localizer["Dashboard_Customers_ViewButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -92,15 +93,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.Event" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Activities</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Activities_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Log calls, meetings, emails, and other customer interactions
+                            @Localizer["Dashboard_Activities_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/activities">
-                            View Activities
+                            @Localizer["Dashboard_Activities_ViewButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -111,15 +112,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Email Templates</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_EmailTemplates_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Reusable messages with merge fields for fast, personalized outreach
+                            @Localizer["Dashboard_EmailTemplates_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/email-templates">
-                            Manage Templates
+                            @Localizer["Dashboard_EmailTemplates_ManageButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -130,15 +131,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Color="Color.Tertiary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Reports & Analytics</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Reports_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Sales forecasting, pipeline analytics, and performance metrics
+                            @Localizer["Dashboard_Reports_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/reports">
-                            View Reports
+                            @Localizer["Dashboard_Reports_ViewButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -149,15 +150,15 @@
                 <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                     <MudCardContent Class="text-center pa-6 flex-grow-1">
                         <MudIcon Icon="@Icons.Material.Filled.Settings" Size="Size.Large" Color="Color.Dark" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">Settings</MudText>
+                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Settings_Title"]</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            Configure stages, statuses, fields, and CRM preferences
+                            @Localizer["Dashboard_Settings_Description"]
                         </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">Coming Soon</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@Localizer["Dashboard_Settings_ComingSoonChip"]</MudChip>
                     </MudCardContent>
                     <MudCardActions>
                         <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/settings">
-                            Configure
+                            @Localizer["Dashboard_Settings_ConfigureButton"]
                         </MudButton>
                     </MudCardActions>
                 </MudCard>
@@ -168,31 +169,31 @@
         <MudPaper Class="pa-4 mb-4" Elevation="1">
             <MudText Typo="Typo.h6" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.QueryStats" Class="mr-2" />
-                Quick Stats
+                @Localizer["Dashboard_QuickStats_Title"]
             </MudText>
             <MudGrid Spacing="2">
                 <MudItem xs="6" sm="3">
                     <MudStack Spacing="0">
                         <MudText Typo="Typo.h4" Color="Color.Primary">@_totalLeads</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Total Leads</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_QuickStats_TotalLeads"]</MudText>
                     </MudStack>
                 </MudItem>
                 <MudItem xs="6" sm="3">
                     <MudStack Spacing="0">
                         <MudText Typo="Typo.h4" Color="Color.Success">@_activeOpportunities</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Active Opportunities</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_QuickStats_ActiveOpportunities"]</MudText>
                     </MudStack>
                 </MudItem>
                 <MudItem xs="6" sm="3">
                     <MudStack Spacing="0">
                         <MudText Typo="Typo.h4" Color="Color.Info">@_totalCustomers</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Total Customers</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_QuickStats_TotalCustomers"]</MudText>
                     </MudStack>
                 </MudItem>
                 <MudItem xs="6" sm="3">
                     <MudStack Spacing="0">
                         <MudText Typo="Typo.h4" Color="Color.Warning">@_pipelineValue.ToString("C0")</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Pipeline Value</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_QuickStats_PipelineValue"]</MudText>
                     </MudStack>
                 </MudItem>
             </MudGrid>
@@ -204,33 +205,33 @@
                 <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
                     <MudText Typo="Typo.h6" GutterBottom="true">
                         <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
-                        About CRM Module
+                        @Localizer["Dashboard_About_Title"]
                     </MudText>
                     <MudText Typo="Typo.body2" Class="mb-4">
-                        The Customer Relationship Management module provides comprehensive sales and customer management capabilities including:
+                        @Localizer["Dashboard_About_Intro"]
                     </MudText>
                     <MudList T="string" Dense="true">
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                            <strong>Lead Management</strong> - Capture leads from multiple sources and track qualification progress
+                            <strong>@Localizer["Dashboard_About_LeadManagement_Title"]</strong> - @Localizer["Dashboard_About_LeadManagement_Description"]
                         </MudListItem>
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                            <strong>Sales Pipeline</strong> - Manage opportunities through each stage with probability tracking
+                            <strong>@Localizer["Dashboard_About_SalesPipeline_Title"]</strong> - @Localizer["Dashboard_About_SalesPipeline_Description"]
                         </MudListItem>
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                            <strong>Customer Management</strong> - Maintain detailed customer profiles and interaction history
+                            <strong>@Localizer["Dashboard_About_CustomerManagement_Title"]</strong> - @Localizer["Dashboard_About_CustomerManagement_Description"]
                         </MudListItem>
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                            <strong>Reporting & Analytics</strong> - Interactive charts with sales pipeline, forecasts, and KPIs ✓
+                            <strong>@Localizer["Dashboard_About_Reporting_Title"]</strong> - @Localizer["Dashboard_About_Reporting_Description"]
                         </MudListItem>
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                            <strong>Activity Tracking</strong> - Timeline view with calls, meetings, emails, and tasks ✓
+                            <strong>@Localizer["Dashboard_About_ActivityTracking_Title"]</strong> - @Localizer["Dashboard_About_ActivityTracking_Description"]
                         </MudListItem>
                         <MudListItem T="string" Icon="@Icons.Material.Filled.Schedule">
-                            <strong>Email Templates</strong> - Marketing campaigns and automated follow-ups (Coming Soon)
+                            <strong>@Localizer["Dashboard_About_EmailTemplates_Title"]</strong> - @Localizer["Dashboard_About_EmailTemplates_Description"]
                         </MudListItem>
                     </MudList>
                     <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-auto pt-4">
-                        This module is dynamically loaded via the Module Registry Service and provides both web UI and mobile API contracts.
+                        @Localizer["Dashboard_About_Footer"]
                     </MudText>
                 </MudPaper>
             </MudItem>
@@ -239,36 +240,36 @@
                 <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
                     <MudText Typo="Typo.h6" GutterBottom="true">
                         <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
-                        Module Info
+                        @Localizer["Dashboard_ModuleInfo_Title"]
                     </MudText>
                     <MudStack Spacing="2" Class="flex-grow-1">
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Module ID</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_ModuleId"]</MudText>
                             <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">crm</MudChip>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Version</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_Version"]</MudText>
                             <MudText Typo="Typo.body2">1.0.0</MudText>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Total Pages</MudText>
-                            <MudText Typo="Typo.body2">10 pages</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_TotalPages"]</MudText>
+                            <MudText Typo="Typo.body2">@Localizer["Dashboard_ModuleInfo_TotalPagesValue"]</MudText>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">API Port</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_ApiPort"]</MudText>
                             <MudText Typo="Typo.body2">5004</MudText>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Web UI Port</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_WebUiPort"]</MudText>
                             <MudText Typo="Typo.body2">5003</MudText>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Mobile Support</MudText>
-                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Yes</MudChip>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_MobileSupport"]</MudText>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">@Localizer["Dashboard_ModuleInfo_MobileSupportYes"]</MudChip>
                         </div>
                         <div>
-                            <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
-                            <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Filled">In Development</MudChip>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_ModuleInfo_Status"]</MudText>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Filled">@Localizer["Dashboard_ModuleInfo_StatusInDevelopment"]</MudChip>
                         </div>
                     </MudStack>
                 </MudPaper>

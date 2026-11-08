@@ -1,5 +1,9 @@
 @page "/hr/orgchart"
 @using HR.Web.Components.Shared
+@using HR.Application.DTOs
+@using HR.Application.Services
+@inject IEmployeeService EmployeeService
+@inject IDepartmentService DepartmentService
 
 <PageTitle>Organization Chart</PageTitle>
 
@@ -264,85 +268,103 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        executiveLeadership = new List<Executive>
-        {
-            new() { Name = "John Smith", Initials = "JS", Title = "Chief Executive Officer", DirectReports = 6 },
-            new() { Name = "Maria Garcia", Initials = "MG", Title = "Chief Technology Officer", DirectReports = 8 },
-            new() { Name = "David Kim", Initials = "DK", Title = "Chief Financial Officer", DirectReports = 5 },
-            new() { Name = "Sarah Williams", Initials = "SW", Title = "Chief People Officer", DirectReports = 4 }
-        };
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToList();
+        var departments = (await DepartmentService.GetAllDepartmentsAsync()).ToList();
 
-        departmentStructures = new List<DepartmentStructure>
-        {
-            new()
-            {
-                Name = "Engineering",
-                EmployeeCount = 25,
-                Head = new Employee { Name = "Robert Taylor", Initials = "RT", Title = "VP of Engineering" },
-                Managers = new List<Manager>
-                {
-                    new() { Name = "Sarah Johnson", Initials = "SJ", Title = "Engineering Manager", DirectReports = 6 },
-                    new() { Name = "James Wilson", Initials = "JW", Title = "Engineering Manager", DirectReports = 5 },
-                    new() { Name = "Amanda Lee", Initials = "AL", Title = "Engineering Manager", DirectReports = 7 }
-                }
-            },
-            new()
-            {
-                Name = "Sales",
-                EmployeeCount = 15,
-                Head = new Employee { Name = "Emily Davis", Initials = "ED", Title = "VP of Sales" },
-                Managers = new List<Manager>
-                {
-                    new() { Name = "Michael Chen", Initials = "MC", Title = "Sales Manager", DirectReports = 4 },
-                    new() { Name = "Robert Taylor", Initials = "RT", Title = "Sales Manager", DirectReports = 5 }
-                }
-            },
-            new()
-            {
-                Name = "Marketing",
-                EmployeeCount = 10,
-                Head = new Employee { Name = "James Wilson", Initials = "JW", Title = "VP of Marketing" },
-                Managers = new List<Manager>
-                {
-                    new() { Name = "Lisa Anderson", Initials = "LA", Title = "Marketing Manager", DirectReports = 4 }
-                }
-            },
-            new()
-            {
-                Name = "HR",
-                EmployeeCount = 8,
-                Head = new Employee { Name = "Lisa Anderson", Initials = "LA", Title = "Director of HR" },
-                Managers = new List<Manager>()
-            },
-            new()
-            {
-                Name = "Finance",
-                EmployeeCount = 12,
-                Head = new Employee { Name = "David Martinez", Initials = "DM", Title = "Director of Finance" },
-                Managers = new List<Manager>
-                {
-                    new() { Name = "Amanda Lee", Initials = "AL", Title = "Finance Manager", DirectReports = 5 }
-                }
-            }
-        };
+        var employeesById = employees.ToDictionary(e => e.Id);
+        var directReportCounts = employees
+            .Where(e => e.ManagerId.HasValue)
+            .GroupBy(e => e.ManagerId!.Value)
+            .ToDictionary(g => g.Key, g => g.Count());
 
-        spanOfControlData = new List<ManagerSpanData>
+        totalEmployees = employees.Count;
+        totalDepartments = departments.Count(d => !d.IsSubDepartment);
+        totalManagers = directReportCounts.Count;
+        avgSpanOfControl = totalManagers > 0
+            ? Math.Round((decimal)directReportCounts.Values.Sum() / totalManagers, 1)
+            : 0;
+
+        // Executives: employees with no manager (top of hierarchy) who have direct reports.
+        executiveLeadership = employees
+            .Where(e => !e.ManagerId.HasValue && directReportCounts.ContainsKey(e.Id))
+            .Select(e => new Executive
+            {
+                Name = e.FullName,
+                Initials = GetInitials(e.FullName),
+                Title = e.JobTitle ?? "Executive",
+                DirectReports = directReportCounts.GetValueOrDefault(e.Id)
+            })
+            .ToList();
+
+        departmentStructures = departments
+            .Where(d => !d.IsSubDepartment)
+            .Select(d =>
+            {
+                var headManagerId = d.Managers.FirstOrDefault()?.ManagerId;
+                var head = headManagerId.HasValue && employeesById.TryGetValue(headManagerId.Value, out var headEmp)
+                    ? new Employee { Name = headEmp.FullName, Initials = GetInitials(headEmp.FullName), Title = headEmp.JobTitle ?? "Department Head" }
+                    : new Employee { Name = d.ManagerName ?? "Unassigned", Initials = GetInitials(d.ManagerName ?? "NA"), Title = "Department Head" };
+
+                var managers = d.Managers
+                    .Where(m => headManagerId == null || m.ManagerId != headManagerId)
+                    .Select(m => new Manager
+                    {
+                        Name = m.ManagerName,
+                        Initials = GetInitials(m.ManagerName),
+                        Title = m.ManagerRole ?? "Manager",
+                        DirectReports = directReportCounts.GetValueOrDefault(m.ManagerId)
+                    })
+                    .ToList();
+
+                return new DepartmentStructure
+                {
+                    Name = d.Name,
+                    EmployeeCount = d.EmployeeCount,
+                    Head = head,
+                    Managers = managers
+                };
+            })
+            .ToList();
+
+        spanOfControlData = employees
+            .Where(e => directReportCounts.ContainsKey(e.Id))
+            .Select(e => new ManagerSpanData
+            {
+                Name = e.FullName,
+                Initials = GetInitials(e.FullName),
+                Title = e.JobTitle ?? "Manager",
+                Department = e.Department ?? "Unassigned",
+                DirectReports = directReportCounts.GetValueOrDefault(e.Id),
+                TotalTeamSize = CountTeamSize(e.Id, employees)
+            })
+            .ToList();
+    }
+
+    private static int CountTeamSize(Guid managerId, List<EmployeeDto> employees)
+    {
+        var directReports = employees.Where(e => e.ManagerId == managerId).ToList();
+        var total = directReports.Count;
+        foreach (var report in directReports)
         {
-            new() { Name = "Robert Taylor", Initials = "RT", Title = "VP of Engineering", Department = "Engineering", DirectReports = 3, TotalTeamSize = 25 },
-            new() { Name = "Sarah Johnson", Initials = "SJ", Title = "Engineering Manager", Department = "Engineering", DirectReports = 6, TotalTeamSize = 6 },
-            new() { Name = "Emily Davis", Initials = "ED", Title = "VP of Sales", Department = "Sales", DirectReports = 2, TotalTeamSize = 15 },
-            new() { Name = "Michael Chen", Initials = "MC", Title = "Sales Manager", Department = "Sales", DirectReports = 4, TotalTeamSize = 4 },
-            new() { Name = "James Wilson", Initials = "JW", Title = "VP of Marketing", Department = "Marketing", DirectReports = 1, TotalTeamSize = 10 },
-            new() { Name = "Lisa Anderson", Initials = "LA", Title = "Marketing Manager", Department = "Marketing", DirectReports = 4, TotalTeamSize = 4 },
-            new() { Name = "David Martinez", Initials = "DM", Title = "Director of Finance", Department = "Finance", DirectReports = 1, TotalTeamSize = 12 },
-            new() { Name = "Amanda Lee", Initials = "AL", Title = "Finance Manager", Department = "Finance", DirectReports = 5, TotalTeamSize = 5 }
+            total += CountTeamSize(report.Id, employees);
+        }
+        return total;
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

@@ -1,19 +1,22 @@
 @page "/help"
 @using BusinessAsUsual.Web.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject AuthenticationService AuthService
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Help & Support - Business As Usual</PageTitle>
+<PageTitle>@Localizer["Help_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Help & Support</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Help_BreadcrumbCurrent"]</MudText>
     </div>
 
-    <MudText Typo="Typo.h4" GutterBottom="true">Help & Support</MudText>
+    <MudText Typo="Typo.h4" GutterBottom="true">@Localizer["Help_PageHeading"]</MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6">
-        Find answers, tutorials, and contact support
+        @Localizer["Help_PageSubtitle"]
     </MudText>
 
     <MudGrid Spacing="3">
@@ -23,13 +26,13 @@
             <MudPaper Class="pa-4" Elevation="2" Style="height: 100%;">
                 <div class="d-flex align-center mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Book" Color="Color.Primary" Size="Size.Large" Class="me-2" />
-                    <MudText Typo="Typo.h6">Documentation</MudText>
+                    <MudText Typo="Typo.h6">@Localizer["Help_DocumentationHeading"]</MudText>
                 </div>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                    Browse our comprehensive guides and tutorials
+                    @Localizer["Help_DocumentationDescription"]
                 </MudText>
                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" FullWidth="true">
-                    View Docs
+                    @Localizer["Help_ViewDocsButton"]
                 </MudButton>
             </MudPaper>
         </MudItem>
@@ -38,13 +41,13 @@
             <MudPaper Class="pa-4" Elevation="2" Style="height: 100%;">
                 <div class="d-flex align-center mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.VideoLibrary" Color="Color.Success" Size="Size.Large" Class="me-2" />
-                    <MudText Typo="Typo.h6">Video Tutorials</MudText>
+                    <MudText Typo="Typo.h6">@Localizer["Help_VideoTutorialsHeading"]</MudText>
                 </div>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                    Watch step-by-step video guides
+                    @Localizer["Help_VideoTutorialsDescription"]
                 </MudText>
                 <MudButton Variant="Variant.Outlined" Color="Color.Success" FullWidth="true">
-                    Watch Videos
+                    @Localizer["Help_WatchVideosButton"]
                 </MudButton>
             </MudPaper>
         </MudItem>
@@ -53,53 +56,48 @@
             <MudPaper Class="pa-4" Elevation="2" Style="height: 100%;">
                 <div class="d-flex align-center mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Forum" Color="Color.Warning" Size="Size.Large" Class="me-2" />
-                    <MudText Typo="Typo.h6">Community Forum</MudText>
+                    <MudText Typo="Typo.h6">@Localizer["Help_CommunityForumHeading"]</MudText>
                 </div>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                    Connect with other users and share tips
+                    @Localizer["Help_CommunityForumDescription"]
                 </MudText>
                 <MudButton Variant="Variant.Outlined" Color="Color.Warning" FullWidth="true">
-                    Join Forum
+                    @Localizer["Help_JoinForumButton"]
                 </MudButton>
             </MudPaper>
         </MudItem>
 
         <!-- FAQ Section -->
         <MudItem xs="12">
-            <MudText Typo="Typo.h5" Class="mb-3">Frequently Asked Questions</MudText>
+            <MudText Typo="Typo.h5" Class="mb-3">@Localizer["Help_FaqHeading"]</MudText>
             <MudExpansionPanels MultiExpansion="true">
-                <MudExpansionPanel Text="How do I create a new invoice?">
+                <MudExpansionPanel Text="@Localizer["Help_FaqCreateInvoiceQuestion"].Value">
                     <MudText Typo="Typo.body2">
-                        Navigate to Finance > Accounts Receivable > Invoices and click the "Create Invoice" button. 
-                        Fill in the customer details, line items, and payment terms, then save.
+                        @Localizer["Help_FaqCreateInvoiceAnswer"]
                     </MudText>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="How do I manage employee timesheets?">
+                <MudExpansionPanel Text="@Localizer["Help_FaqManageTimesheetsQuestion"].Value">
                     <MudText Typo="Typo.body2">
-                        Go to HR > Time Tracking to view and approve employee timesheets. You can also run payroll 
-                        from the Payroll section after timesheets are approved.
+                        @Localizer["Help_FaqManageTimesheetsAnswer"]
                     </MudText>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="How do I generate financial reports?">
+                <MudExpansionPanel Text="@Localizer["Help_FaqGenerateReportsQuestion"].Value">
                     <MudText Typo="Typo.body2">
-                        Access Finance > General Ledger > Trial Balance or Financial Statements. Select your date range 
-                        and click "Generate Report". You can export to Excel or PDF.
+                        @Localizer["Help_FaqGenerateReportsAnswer"]
                     </MudText>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="How do I add new users to the system?">
+                <MudExpansionPanel Text="@Localizer["Help_FaqAddUsersQuestion"].Value">
                     <MudText Typo="Typo.body2">
-                        Administrators can add users from Settings > User Management. Enter the user's details, 
-                        assign roles and permissions, then send them an invitation email.
+                        @Localizer["Help_FaqAddUsersAnswer"]
                     </MudText>
                 </MudExpansionPanel>
 
-                <MudExpansionPanel Text="How do I change my password?">
+                <MudExpansionPanel Text="@Localizer["Help_FaqChangePasswordQuestion"].Value">
                     <MudText Typo="Typo.body2">
-                        Click your profile icon in the top right, go to My Profile, then select the Security tab. 
-                        Enter your current password and new password, then click "Update Password".
+                        @Localizer["Help_FaqChangePasswordAnswer"]
                     </MudText>
                 </MudExpansionPanel>
             </MudExpansionPanels>
@@ -108,16 +106,16 @@
         <!-- Contact Support -->
         <MudItem xs="12">
             <MudPaper Class="pa-4" Elevation="2">
-                <MudText Typo="Typo.h6" Class="mb-3">Contact Support</MudText>
+                <MudText Typo="Typo.h6" Class="mb-3">@Localizer["Help_ContactSupportHeading"]</MudText>
                 <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-4">
-                    Can't find what you're looking for? Our support team is here to help.
+                    @Localizer["Help_ContactSupportSubtitle"]
                 </MudText>
                 <MudGrid Spacing="2">
                     <MudItem xs="12" md="6">
                         <div class="d-flex align-center pa-3" style="background-color: var(--mud-palette-background-grey); border-radius: 8px;">
                             <MudIcon Icon="@Icons.Material.Filled.Email" Color="Color.Primary" Class="me-3" />
                             <div>
-                                <MudText Typo="Typo.body2" Style="font-weight: 600;">Email Support</MudText>
+                                <MudText Typo="Typo.body2" Style="font-weight: 600;">@Localizer["Help_EmailSupportLabel"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">support@businessasusual.com</MudText>
                             </div>
                         </div>
@@ -126,7 +124,7 @@
                         <div class="d-flex align-center pa-3" style="background-color: var(--mud-palette-background-grey); border-radius: 8px;">
                             <MudIcon Icon="@Icons.Material.Filled.Phone" Color="Color.Success" Class="me-3" />
                             <div>
-                                <MudText Typo="Typo.body2" Style="font-weight: 600;">Phone Support</MudText>
+                                <MudText Typo="Typo.body2" Style="font-weight: 600;">@Localizer["Help_PhoneSupportLabel"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">1-800-BAU-HELP</MudText>
                             </div>
                         </div>
@@ -136,7 +134,7 @@
                            Color="Color.Primary" 
                            StartIcon="@Icons.Material.Filled.ChatBubble"
                            Class="mt-4">
-                    Start Live Chat
+                    @Localizer["Help_StartLiveChatButton"]
                 </MudButton>
             </MudPaper>
         </MudItem>
@@ -144,24 +142,24 @@
         <!-- System Information -->
         <MudItem xs="12" md="6">
             <MudPaper Class="pa-4" Elevation="2">
-                <MudText Typo="Typo.h6" Class="mb-3">System Status</MudText>
+                <MudText Typo="Typo.h6" Class="mb-3">@Localizer["Help_SystemStatusHeading"]</MudText>
                 <div class="d-flex align-center mb-2">
                     <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Small" Class="me-2" />
-                    <MudText Typo="Typo.body2">All Systems Operational</MudText>
+                    <MudText Typo="Typo.body2">@Localizer["Help_AllSystemsOperational"]</MudText>
                 </div>
                 <MudDivider Class="my-2" />
                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                    Last updated: @DateTime.Now.ToString("MMM dd, yyyy hh:mm tt")
+                    @string.Format(Localizer["Help_LastUpdatedLabel"], DateTime.Now.ToString("MMM dd, yyyy hh:mm tt"))
                 </MudText>
             </MudPaper>
         </MudItem>
 
         <MudItem xs="12" md="6">
             <MudPaper Class="pa-4" Elevation="2">
-                <MudText Typo="Typo.h6" Class="mb-3">Version Information</MudText>
-                <MudText Typo="Typo.body2" Class="mb-1">Version: 2024.1.0</MudText>
-                <MudText Typo="Typo.body2" Class="mb-1">Build: 20240115.1</MudText>
-                <MudText Typo="Typo.body2">Released: January 15, 2024</MudText>
+                <MudText Typo="Typo.h6" Class="mb-3">@Localizer["Help_VersionInformationHeading"]</MudText>
+                <MudText Typo="Typo.body2" Class="mb-1">@string.Format(Localizer["Help_VersionLabel"], "2024.1.0")</MudText>
+                <MudText Typo="Typo.body2" Class="mb-1">@string.Format(Localizer["Help_BuildLabel"], "20240115.1")</MudText>
+                <MudText Typo="Typo.body2">@string.Format(Localizer["Help_ReleasedLabel"], "January 15, 2024")</MudText>
             </MudPaper>
         </MudItem>
 

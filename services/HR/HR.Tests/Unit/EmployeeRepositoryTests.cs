@@ -15,7 +15,7 @@ public class EmployeeRepositoryTests
     private static readonly Guid TestCompanyId = Guid.Parse("11111111-1111-1111-1111-111111111111");
 
     private static HRDbContext CreateContext() =>
-        new(new DbContextOptionsBuilder<HRDbContext>()
+        new HRSqliteDbContext(new DbContextOptionsBuilder<HRSqliteDbContext>()
             .UseInMemoryDatabase($"HR_Repo_{Guid.NewGuid():N}")
             .Options);
 

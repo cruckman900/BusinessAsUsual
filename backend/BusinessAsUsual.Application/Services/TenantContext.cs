@@ -19,9 +19,29 @@ namespace BusinessAsUsual.Application.Services
         /// call mirrors the resolved tenant into it so code running outside this scope (e.g.
         /// <see cref="IHttpClientFactory"/> message handlers) can still see the current tenant.
         /// </summary>
-        public TenantContext(ITenantContextAccessor? accessor = null)
+        /// <param name="accessor">
+        /// Optional singleton <see cref="ITenantContextAccessor"/> to mirror resolved tenants into.
+        /// </param>
+        /// <param name="defaultTenant">
+        /// Optional tenant to resolve immediately upon construction. Blazor Server hosts
+        /// (e.g. the module shell) register this so that <c>@rendermode InteractiveServer</c>
+        /// pages, which prerender once before any SignalR circuit exists (and therefore before
+        /// <c>TenantContextCircuitHandler.OnCircuitOpenedAsync</c> runs), already have a
+        /// resolved tenant available for outgoing <see cref="IHttpClientFactory"/> calls made
+        /// during that prerender pass. Without this, the prerendered pass's API calls are sent
+        /// with no tenant headers and are rejected with 401 by <c>TenantResolutionMiddleware</c>,
+        /// only for the page to load correctly moments later once the circuit connects - the
+        /// "flash of dashboard then error page" symptom. Leave null for API hosts, where an
+        /// unresolved tenant must correctly cause the request to be rejected.
+        /// </param>
+        public TenantContext(ITenantContextAccessor? accessor = null, TenantSnapshot? defaultTenant = null)
         {
             _accessor = accessor;
+
+            if (defaultTenant is not null)
+            {
+                SetContext(defaultTenant.CompanyId, defaultTenant.TenantDbName, defaultTenant.UserId);
+            }
         }
 
         /// <inheritdoc/>

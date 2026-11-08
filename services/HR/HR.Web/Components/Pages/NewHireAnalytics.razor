@@ -1,5 +1,7 @@
 @page "/hr/newhires"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject IEmployeeService EmployeeService
 
 <PageTitle>New Hire Analytics</PageTitle>
 
@@ -383,13 +385,38 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToList();
+        var now = DateTime.Now;
+
+        var newHires = employees
+            .Where(e => e.Status == "Active" && (now - e.HireDate).TotalDays <= 365)
+            .OrderByDescending(e => e.HireDate)
+            .ToList();
+
+        newHires90Days = newHires.Count(e => (now - e.HireDate).TotalDays <= 90);
+
+        var withTraining = newHires.Where(e => e.TrainingCompletions.Any()).ToList();
+        onboardingCompletionRate = newHires.Any()
+            ? (int)Math.Round(withTraining.Count * 100.0 / newHires.Count)
+            : 0;
+
+        avgTimeToProductivity = newHires.Any()
+            ? (int)Math.Round(newHires.Average(e => (now - e.HireDate).TotalDays))
+            : 0;
+
+        var oneYearAgo = now.AddYears(-1);
+        var firstYearCohort = employees.Where(e => e.HireDate >= oneYearAgo.AddYears(-1) && e.HireDate <= oneYearAgo).ToList();
+        firstYearTurnover = firstYearCohort.Any()
+            ? Math.Round(firstYearCohort.Count(e => e.Status != "Active") * 100.0m / firstYearCohort.Count, 1)
+            : 0;
+
+        // Hiring source data is not tracked in the current data model (no source field on Employee/Applicant), so this section remains illustrative.
         hiringSources = new List<HiringSource>
         {
             new() { Name = "LinkedIn", HiresYTD = 18, Percentage = 36, AvgTimeToHire = 35, RetentionRate = 89, Effectiveness = "High" },
@@ -399,25 +426,52 @@
             new() { Name = "Recruiter", HiresYTD = 4, Percentage = 8, AvgTimeToHire = 45, RetentionRate = 100, Effectiveness = "High" }
         };
 
-        managerEffectiveness = new List<ManagerEffectiveness>
-        {
-            new() { Name = "Sarah Johnson", Initials = "SJ", Department = "Engineering", NewHiresYTD = 6, OnboardingScore = 92, RetentionRate = 100, Rating = 5 },
-            new() { Name = "Emily Davis", Initials = "ED", Department = "Sales", NewHiresYTD = 5, OnboardingScore = 88, RetentionRate = 100, Rating = 4 },
-            new() { Name = "Robert Taylor", Initials = "RT", Department = "Engineering", NewHiresYTD = 4, OnboardingScore = 85, RetentionRate = 75, Rating = 4 },
-            new() { Name = "James Wilson", Initials = "JW", Department = "Marketing", NewHiresYTD = 3, OnboardingScore = 90, RetentionRate = 100, Rating = 5 },
-            new() { Name = "David Martinez", Initials = "DM", Department = "Finance", NewHiresYTD = 2, OnboardingScore = 78, RetentionRate = 100, Rating = 3 }
-        };
+        managerEffectiveness = employees
+            .Where(e => !string.IsNullOrEmpty(e.ManagerName))
+            .GroupBy(e => e.ManagerName!)
+            .Select(g =>
+            {
+                var directReports = g.ToList();
+                var newHiresForManager = directReports.Count(e => (now - e.HireDate).TotalDays <= 365);
+                var activeCount = directReports.Count(e => e.Status == "Active");
+                var retentionRate = directReports.Any() ? (int)Math.Round(activeCount * 100.0 / directReports.Count) : 0;
+                var manager = employees.FirstOrDefault(e => e.FullName == g.Key);
+                return new ManagerEffectiveness
+                {
+                    Name = g.Key,
+                    Initials = GetInitials(g.Key),
+                    Department = manager?.Department ?? "Unassigned",
+                    NewHiresYTD = newHiresForManager,
+                    OnboardingScore = retentionRate,
+                    RetentionRate = retentionRate,
+                    Rating = Math.Clamp((int)Math.Round(retentionRate / 20.0), 1, 5)
+                };
+            })
+            .Where(m => m.NewHiresYTD > 0)
+            .OrderByDescending(m => m.NewHiresYTD)
+            .ToList();
 
-        recentNewHires = new List<NewHire>
+        recentNewHires = newHires.Select(e => new NewHire
         {
-            new() { Name = "Jennifer White", Initials = "JW", Position = "Software Engineer", Department = "Engineering", StartDate = DateTime.Now.AddDays(-15), TenureDays = 15, Source = "LinkedIn", OnboardingProgress = 75 },
-            new() { Name = "Kevin Brown", Initials = "KB", Position = "Sales Executive", Department = "Sales", StartDate = DateTime.Now.AddDays(-22), TenureDays = 22, Source = "Referral", OnboardingProgress = 85 },
-            new() { Name = "Michelle Garcia", Initials = "MG", Position = "Marketing Manager", Department = "Marketing", StartDate = DateTime.Now.AddDays(-45), TenureDays = 45, Source = "LinkedIn", OnboardingProgress = 100 },
-            new() { Name = "Brian Thompson", Initials = "BT", Position = "DevOps Engineer", Department = "Engineering", StartDate = DateTime.Now.AddDays(-8), TenureDays = 8, Source = "Indeed", OnboardingProgress = 60 },
-            new() { Name = "Rachel Kim", Initials = "RK", Position = "Finance Analyst", Department = "Finance", StartDate = DateTime.Now.AddDays(-68), TenureDays = 68, Source = "Website", OnboardingProgress = 100 },
-            new() { Name = "Steven White", Initials = "SW", Position = "Product Manager", Department = "Engineering", StartDate = DateTime.Now.AddDays(-30), TenureDays = 30, Source = "Recruiter", OnboardingProgress = 90 },
-            new() { Name = "Angela Martinez", Initials = "AM", Position = "Content Writer", Department = "Marketing", StartDate = DateTime.Now.AddDays(-12), TenureDays = 12, Source = "LinkedIn", OnboardingProgress = 70 },
-            new() { Name = "Daniel Foster", Initials = "DF", Position = "Customer Success", Department = "Sales", StartDate = DateTime.Now.AddDays(-52), TenureDays = 52, Source = "Referral", OnboardingProgress = 100 }
+            Name = e.FullName,
+            Initials = GetInitials(e.FullName),
+            Position = e.JobTitle ?? "Unassigned",
+            Department = e.Department ?? "Unassigned",
+            StartDate = e.HireDate,
+            TenureDays = (int)(now - e.HireDate).TotalDays,
+            Source = "Unknown",
+            OnboardingProgress = e.TrainingCompletions.Any() ? 100 : 0
+        }).ToList();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

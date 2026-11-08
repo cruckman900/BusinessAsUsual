@@ -1,5 +1,8 @@
 @page "/hr/compensation"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject ICompensationService CompensationService
+@inject IEmployeeService EmployeeService
 
 <PageTitle>Compensation Analysis</PageTitle>
 
@@ -294,32 +297,75 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        departmentStats = new List<DepartmentCompensation>
-        {
-            new() { Name = "Engineering", EmployeeCount = 25, MinSalary = 65000, AvgSalary = 95000, MaxSalary = 145000, TotalCost = 2375000 },
-            new() { Name = "Sales", EmployeeCount = 15, MinSalary = 55000, AvgSalary = 78000, MaxSalary = 120000, TotalCost = 1170000 },
-            new() { Name = "Marketing", EmployeeCount = 10, MinSalary = 60000, AvgSalary = 72000, MaxSalary = 95000, TotalCost = 720000 },
-            new() { Name = "HR", EmployeeCount = 8, MinSalary = 58000, AvgSalary = 68000, MaxSalary = 85000, TotalCost = 544000 },
-            new() { Name = "Finance", EmployeeCount = 12, MinSalary = 62000, AvgSalary = 82000, MaxSalary = 110000, TotalCost = 984000 }
-        };
+        var records = (await CompensationService.GetAllRecordsAsync()).Where(r => r.IsCurrent).ToList();
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToDictionary(e => e.Id);
 
-        compensationData = new List<CompensationRecord>
+        var joined = records
+            .Select(r =>
+            {
+                employees.TryGetValue(r.EmployeeId, out var employee);
+                return (Record: r, Employee: employee);
+            })
+            .Where(x => x.Employee != null)
+            .ToList();
+
+        totalPayroll = joined.Sum(x => x.Record.AnnualSalary) / 12m;
+        averageSalary = joined.Any() ? Math.Round(joined.Average(x => x.Record.AnnualSalary), 0) : 0;
+
+        var sortedSalaries = joined.Select(x => x.Record.AnnualSalary).OrderBy(s => s).ToList();
+        medianSalary = sortedSalaries.Any()
+            ? (sortedSalaries.Count % 2 == 0
+                ? (sortedSalaries[sortedSalaries.Count / 2 - 1] + sortedSalaries[sortedSalaries.Count / 2]) / 2m
+                : sortedSalaries[sortedSalaries.Count / 2])
+            : 0;
+
+        // Merit budget tracking is not part of the current data model, so these values remain illustrative.
+        meritBudgetRemaining = 48750;
+        meritBudgetPercent = 62;
+
+        departmentStats = joined
+            .Where(x => !string.IsNullOrEmpty(x.Employee!.Department))
+            .GroupBy(x => x.Employee!.Department!)
+            .Select(g => new DepartmentCompensation
+            {
+                Name = g.Key,
+                EmployeeCount = g.Count(),
+                MinSalary = g.Min(x => x.Record.AnnualSalary),
+                AvgSalary = Math.Round(g.Average(x => x.Record.AnnualSalary), 0),
+                MaxSalary = g.Max(x => x.Record.AnnualSalary),
+                TotalCost = g.Sum(x => x.Record.AnnualSalary)
+            })
+            .OrderByDescending(d => d.TotalCost)
+            .ToList();
+
+        // Market rate benchmarking is not part of the current data model, so variance is approximated as 0 until real market data is available.
+        compensationData = joined.Select(x => new CompensationRecord
         {
-            new() { Name = "Sarah Johnson", Initials = "SJ", Position = "Senior Engineer", Department = "Engineering", CurrentSalary = 125000, MarketRate = 130000, VariancePercent = -3.8m, LastReview = new DateTime(2024, 6, 1) },
-            new() { Name = "Michael Chen", Initials = "MC", Position = "Product Manager", Department = "Engineering", CurrentSalary = 110000, MarketRate = 105000, VariancePercent = 4.8m, LastReview = new DateTime(2024, 9, 1) },
-            new() { Name = "Emily Davis", Initials = "ED", Position = "Sales Director", Department = "Sales", CurrentSalary = 98000, MarketRate = 108000, VariancePercent = -9.3m, LastReview = new DateTime(2023, 12, 1) },
-            new() { Name = "James Wilson", Initials = "JW", Position = "Marketing Manager", Department = "Marketing", CurrentSalary = 85000, MarketRate = 82000, VariancePercent = 3.7m, LastReview = new DateTime(2024, 8, 1) },
-            new() { Name = "Lisa Anderson", Initials = "LA", Position = "HR Manager", Department = "HR", CurrentSalary = 78000, MarketRate = 75000, VariancePercent = 4.0m, LastReview = new DateTime(2024, 7, 1) },
-            new() { Name = "David Martinez", Initials = "DM", Position = "Finance Analyst", Department = "Finance", CurrentSalary = 72000, MarketRate = 80000, VariancePercent = -10.0m, LastReview = new DateTime(2024, 3, 1) },
-            new() { Name = "Amanda Lee", Initials = "AL", Position = "Software Engineer", Department = "Engineering", CurrentSalary = 95000, MarketRate = 92000, VariancePercent = 3.3m, LastReview = new DateTime(2024, 10, 1) },
-            new() { Name = "Robert Taylor", Initials = "RT", Position = "Account Executive", Department = "Sales", CurrentSalary = 68000, MarketRate = 75000, VariancePercent = -9.3m, LastReview = new DateTime(2024, 5, 1) }
+            Name = x.Employee!.FullName,
+            Initials = GetInitials(x.Employee.FullName),
+            Position = x.Employee.JobTitle ?? "Unassigned",
+            Department = x.Employee.Department ?? "Unassigned",
+            CurrentSalary = x.Record.AnnualSalary,
+            MarketRate = x.Record.AnnualSalary,
+            VariancePercent = 0,
+            LastReview = x.Record.EffectiveDate
+        }).ToList();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

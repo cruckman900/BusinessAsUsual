@@ -1,32 +1,33 @@
 @page "/crm/leads"
-@using CRM.Web.Components.Shared
+@using BusinessAsUsual.Shared.UI.Components
 @using CRM.Application.DTOs
 @inject ILeadService LeadService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Leads</PageTitle>
+<PageTitle>@Localizer["Leads_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Leads</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Leads_Breadcrumb_Leads"]</MudText>
     </div>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Class="mr-2" />
-            Leads
+            @Localizer["Leads_Title"]
         </MudText>
         <MudButton Variant="Variant.Filled" 
                    Color="Color.Primary" 
                    StartIcon="@Icons.Material.Filled.Add"
                    OnClick="@(() => Navigation.NavigateTo("/crm/leads/new"))">
-            Add Lead
+            @Localizer["Leads_AddButton"]
         </MudButton>
     </MudStack>
 
@@ -39,8 +40,8 @@
         <!-- Leads Grid -->
         <CustomDataGrid TItem="LeadDto"
                         Items="@FilteredLeads"
-                        Title="Lead List"
-                        SearchPlaceholder="Search leads..."
+                        Title="@Localizer["Leads_GridTitle"].Value"
+                        SearchPlaceholder="@Localizer["Leads_SearchPlaceholder"].Value"
                         QuickFilterFunc="@((LeadDto l) => 
                             string.IsNullOrEmpty(_searchString) || 
                             l.FullName.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ||
@@ -48,46 +49,46 @@
                             (l.Email?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false))"
                         Elevation="2">
             <ToolbarContent>
-                <MudSelect T="string" @bind-Value="_statusFilter" Label="Status" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
-                    <MudSelectItem Value="@("All")">All Statuses</MudSelectItem>
-                    <MudSelectItem Value="@("New")">New</MudSelectItem>
-                    <MudSelectItem Value="@("Contacted")">Contacted</MudSelectItem>
-                    <MudSelectItem Value="@("Qualified")">Qualified</MudSelectItem>
-                    <MudSelectItem Value="@("Unqualified")">Unqualified</MudSelectItem>
-                    <MudSelectItem Value="@("Converted")">Converted</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_statusFilter" Label="@Localizer["Leads_Filter_Status"]" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
+                    <MudSelectItem Value="@("All")">@Localizer["Leads_Filter_AllStatuses"]</MudSelectItem>
+                    <MudSelectItem Value="@("New")">@Localizer["LeadStatus_New"]</MudSelectItem>
+                    <MudSelectItem Value="@("Contacted")">@Localizer["LeadStatus_Contacted"]</MudSelectItem>
+                    <MudSelectItem Value="@("Qualified")">@Localizer["LeadStatus_Qualified"]</MudSelectItem>
+                    <MudSelectItem Value="@("Unqualified")">@Localizer["LeadStatus_Unqualified"]</MudSelectItem>
+                    <MudSelectItem Value="@("Converted")">@Localizer["LeadStatus_Converted"]</MudSelectItem>
                 </MudSelect>
-                <MudSelect T="string" @bind-Value="_sourceFilter" Label="Source" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
-                    <MudSelectItem Value="@("All")">All Sources</MudSelectItem>
-                    <MudSelectItem Value="@("Website")">Website</MudSelectItem>
-                    <MudSelectItem Value="@("Referral")">Referral</MudSelectItem>
-                    <MudSelectItem Value="@("Cold Call")">Cold Call</MudSelectItem>
-                    <MudSelectItem Value="@("Email Campaign")">Email Campaign</MudSelectItem>
-                    <MudSelectItem Value="@("Social Media")">Social Media</MudSelectItem>
-                    <MudSelectItem Value="@("Trade Show")">Trade Show</MudSelectItem>
-                    <MudSelectItem Value="@("Partner")">Partner</MudSelectItem>
-                    <MudSelectItem Value="@("Other")">Other</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_sourceFilter" Label="@Localizer["Leads_Filter_Source"]" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
+                    <MudSelectItem Value="@("All")">@Localizer["Leads_Filter_AllSources"]</MudSelectItem>
+                    <MudSelectItem Value="@("Website")">@Localizer["LeadSource_Website"]</MudSelectItem>
+                    <MudSelectItem Value="@("Referral")">@Localizer["LeadSource_Referral"]</MudSelectItem>
+                    <MudSelectItem Value="@("Cold Call")">@Localizer["Leads_Source_ColdCall"]</MudSelectItem>
+                    <MudSelectItem Value="@("Email Campaign")">@Localizer["LeadSource_EmailCampaign"]</MudSelectItem>
+                    <MudSelectItem Value="@("Social Media")">@Localizer["LeadSource_SocialMedia"]</MudSelectItem>
+                    <MudSelectItem Value="@("Trade Show")">@Localizer["Leads_Source_TradeShow"]</MudSelectItem>
+                    <MudSelectItem Value="@("Partner")">@Localizer["LeadSource_Partner"]</MudSelectItem>
+                    <MudSelectItem Value="@("Other")">@Localizer["LeadSource_Other"]</MudSelectItem>
                 </MudSelect>
             </ToolbarContent>
             <ChildContent>
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.FullName" Title="Name" />
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Company" Title="Company" />
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Email" Title="Email" />
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Phone" Title="Phone" />
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Status" Title="Status">
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.FullName" Title="@Localizer["Leads_Column_Name"].Value" />
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Company" Title="@Localizer["Leads_Column_Company"].Value" />
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Email" Title="@Localizer["Leads_Column_Email"].Value" />
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Phone" Title="@Localizer["Leads_Column_Phone"].Value" />
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Status" Title="@Localizer["Leads_Column_Status"].Value">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Item.Status)">
                             @context.Item.Status
                         </MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Source" Title="Source">
+                <PropertyColumn T="LeadDto" TProperty="string" Property="l => l.Source" Title="@Localizer["Leads_Column_Source"].Value">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Variant="Variant.Outlined">
                             @context.Item.Source
                         </MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <TemplateColumn T="LeadDto" Title="Value">
+                <TemplateColumn T="LeadDto" Title="@Localizer["Leads_Column_Value"].Value">
                     <CellTemplate>
                         @if (context.Item.EstimatedValue.HasValue)
                         {
@@ -95,12 +96,12 @@
                         }
                     </CellTemplate>
                 </TemplateColumn>
-                <PropertyColumn T="LeadDto" TProperty="DateTime" Property="l => l.CreatedDate" Title="Created">
+                <PropertyColumn T="LeadDto" TProperty="DateTime" Property="l => l.CreatedDate" Title="@Localizer["Leads_Column_Created"].Value">
                     <CellTemplate>
                         @context.Item.CreatedDate.ToString("MM/dd/yyyy")
                     </CellTemplate>
                 </PropertyColumn>
-                <TemplateColumn T="LeadDto" Title="Actions" Sortable="false" Filterable="false">
+                <TemplateColumn T="LeadDto" Title="@Localizer["Leads_Column_Actions"].Value" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudStack Row="true" Spacing="1">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit" 
@@ -117,7 +118,7 @@
                                                Size="Size.Small" 
                                                Color="Color.Success"
                                                OnClick="@(() => ConvertLead(context.Item.Id))"
-                                               title="Convert to Customer" />
+                                               title="@Localizer["Leads_ConvertTooltip"].Value" />
                             }
                         </MudStack>
                     </CellTemplate>
@@ -166,7 +167,7 @@
     {
         await LeadService.DeleteLeadAsync(id);
         _leads.RemoveAll(l => l.Id == id);
-        Snackbar.Add("Lead deleted successfully", Severity.Success);
+        Snackbar.Add(Localizer["Leads_Message_DeleteSuccess"].Value, Severity.Success);
     }
 
     private async Task ConvertLead(string id)
@@ -175,12 +176,12 @@
         if (customer != null)
         {
             _leads.RemoveAll(l => l.Id == id);
-            Snackbar.Add("Lead converted to customer successfully", Severity.Success);
+            Snackbar.Add(Localizer["Leads_Message_ConvertSuccess"].Value, Severity.Success);
             Navigation.NavigateTo($"/crm/customers/{customer.ConvertedToCustomerId}");
         }
         else
         {
-            Snackbar.Add("Failed to convert lead", Severity.Error);
+            Snackbar.Add(Localizer["Leads_Message_ConvertFailed"].Value, Severity.Error);
         }
     }
 

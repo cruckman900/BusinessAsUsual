@@ -1,0 +1,170 @@
+@page "/platform/reporting"
+@rendermode InteractiveServer
+@using MudBlazor
+@using BusinessAsUsual.Core.Modules.Registries
+@inject ISnackbar Snackbar
+
+<PageTitle>Reporting - Platform</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <!-- Breadcrumb with Actions -->
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Default"
+                       StartIcon="@Icons.Material.Filled.Refresh"
+                       Size="Size.Small"
+                       OnClick="RefreshReports">
+                Refresh
+            </MudButton>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Download"
+                       OnClick="ExportAllReports">
+                Export All
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            Reporting
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            System reports and analytics across the platform
+        </MudText>
+    </div>
+
+    <!-- Stats Cards -->
+    <MudGrid Spacing="3" Class="mb-4">
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Available Reports</MudText>
+                            <MudText Typo="Typo.h5">@_reports.Count</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Color="Color.Info" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Scheduled</MudText>
+                            <MudText Typo="Typo.h5">@_reports.Count(r => r.IsScheduled)</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.Schedule" Color="Color.Warning" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Generated Today</MudText>
+                            <MudText Typo="Typo.h5">@_reports.Count(r => r.LastGenerated.Date == DateTime.Today)</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.Today" Color="Color.Success" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <!-- Reports List -->
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h6" Class="mb-3">Available Reports</MudText>
+        <MudTable Items="_reports" Hover="true" Bordered="false" Dense="true">
+            <HeaderContent>
+                <MudTh>Report</MudTh>
+                <MudTh>Category</MudTh>
+                <MudTh>Last Generated</MudTh>
+                <MudTh>Scheduled</MudTh>
+                <MudTh Style="text-align:right;">Actions</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Report">
+                    <div class="d-flex align-center">
+                        <MudIcon Icon="@context.Icon" Class="mr-2" Color="Color.Primary" />
+                        <div>
+                            <MudText Typo="Typo.body1">@context.Name</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@context.Description</MudText>
+                        </div>
+                    </div>
+                </MudTd>
+                <MudTd DataLabel="Category">@context.Category</MudTd>
+                <MudTd DataLabel="Last Generated">@context.LastGenerated.ToString("g")</MudTd>
+                <MudTd DataLabel="Scheduled">
+                    @if (context.IsScheduled)
+                    {
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">Scheduled</MudChip>
+                    }
+                    else
+                    {
+                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Manual</MudChip>
+                    }
+                </MudTd>
+                <MudTd DataLabel="Actions" Style="text-align:right;">
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
+                               StartIcon="@Icons.Material.Filled.Download"
+                               OnClick="@(() => GenerateReport(context))">
+                        Generate
+                    </MudButton>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private class ReportDefinition
+    {
+        public string Name { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string Category { get; set; } = "";
+        public string Icon { get; set; } = Icons.Material.Filled.Description;
+        public bool IsScheduled { get; set; }
+        public DateTime LastGenerated { get; set; }
+    }
+
+    private List<ReportDefinition> _reports = new();
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(PlatformModuleRegistry.Definition);
+
+    protected override void OnInitialized()
+    {
+        _reports = new List<ReportDefinition>
+        {
+            new() { Name = "User Activity", Description = "Login and usage trends across all users", Category = "Users", Icon = Icons.Material.Filled.People, IsScheduled = true, LastGenerated = DateTime.Now.AddHours(-2) },
+            new() { Name = "Role Assignment Summary", Description = "Breakdown of users by role", Category = "Roles", Icon = Icons.Material.Filled.AdminPanelSettings, IsScheduled = false, LastGenerated = DateTime.Now.AddDays(-1) },
+            new() { Name = "Audit Trail", Description = "System and security events over time", Category = "Audit", Icon = Icons.Material.Filled.History, IsScheduled = true, LastGenerated = DateTime.Now.AddHours(-6) },
+            new() { Name = "Notification Delivery", Description = "Notification send/read rates", Category = "Notifications", Icon = Icons.Material.Filled.Notifications, IsScheduled = false, LastGenerated = DateTime.Now.AddDays(-3) },
+            new() { Name = "Import Summary", Description = "Batch import success/failure rates", Category = "Data Import", Icon = Icons.Material.Filled.Upload, IsScheduled = false, LastGenerated = DateTime.Now.AddDays(-5) },
+        };
+    }
+
+    private void RefreshReports()
+    {
+        Snackbar.Add("Reports refreshed", Severity.Info);
+    }
+
+    private void ExportAllReports()
+    {
+        Snackbar.Add("Exporting all reports...", Severity.Info);
+    }
+
+    private void GenerateReport(ReportDefinition report)
+    {
+        report.LastGenerated = DateTime.Now;
+        Snackbar.Add($"Generated \"{report.Name}\" report", Severity.Success);
+    }
+}

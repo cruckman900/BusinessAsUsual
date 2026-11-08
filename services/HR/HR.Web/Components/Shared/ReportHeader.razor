@@ -1,30 +1,20 @@
-@inject NavigationManager Navigation
+@using BusinessAsUsual.Core.Modules.Registries
 
-<div class="mb-3">
-    <MudLink Href="/dashboard">Dashboard</MudLink>
-    <span class="mx-2">/</span>
-    <MudLink Href="/hr">HR</MudLink>
-    <span class="mx-2">/</span>
-    <MudLink Href="/hr/reports">Reports</MudLink>
-    <span class="mx-2">/</span>
-    <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Title</MudText>
-</div>
-
-<div class="d-flex justify-space-between align-center mb-4">
-    <div>
-        <MudText Typo="Typo.h4" GutterBottom="true">
-            <MudIcon Icon="@Icon" Class="mr-2" />
-            @Title
-        </MudText>
-        <MudText Typo="Typo.body1" Color="Color.Secondary">@Subtitle</MudText>
-    </div>
-    @if (ShowActions)
-    {
-        <div>
-            @Actions
-        </div>
-    }
-</div>
+@*
+    HR-specific wrapper around the generic ModuleReportHeader (BusinessAsUsual.Shared.UI).
+    Keeps the existing HR.Web call sites (Title/Subtitle/Icon/ShowActions/Actions) unchanged
+    while delegating the breadcrumb rendering to the registry-driven shared component, so HR's
+    report pages stay in sync with HRModuleRegistry just like the sidebar and dashboard.
+*@
+<ModuleReportHeader Module="HRModuleRegistry.Definition"
+                     Title="@Title"
+                     Subtitle="@Subtitle"
+                     Icon="@Icon"
+                     ShowActions="@ShowActions">
+    <Actions>
+        @Actions
+    </Actions>
+</ModuleReportHeader>
 
 @code {
     [Parameter] public string Title { get; set; } = string.Empty;

@@ -2,77 +2,88 @@
 @using BusinessAsUsual.Web.Components.Layout
 @layout MainLayout
 @using MudBlazor
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IJSRuntime JS
+@inject IStringLocalizer<SharedResources> Localizer
 
 <MudContainer MaxWidth="MaxWidth.False" Class="pa-4">
 
-    <MudText Typo="Typo.h4">Contrast Audit Page</MudText>
+    <MudButton Variant="Variant.Text"
+               StartIcon="@Icons.Material.Filled.ArrowBack"
+               Class="mb-2"
+               OnClick="GoBack">
+        @Localizer["ContrastAudit_BackButton"]
+    </MudButton>
+
+    <MudText Typo="Typo.h4">@Localizer["ContrastAudit_PageHeading"]</MudText>
     <MudDivider Class="mb-4" />
 
     <!-- Appbar -->
     <MudAppBar Color="Color.Primary">
-        <MudText Typo="Typo.h6">Appbar Example</MudText>
+        <MudText Typo="Typo.h6">@Localizer["ContrastAudit_AppbarExampleHeading"]</MudText>
         <MudSpacer />
-        <MudButton Variant="Variant.Filled" Color="Color.Primary">Action</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary">@Localizer["ContrastAudit_ActionButton"]</MudButton>
     </MudAppBar>
 
     <!-- Drawer -->
     <MudDrawer Open="true" Anchor="Anchor.Left" Elevation="1">
         <MudList T="string" @bind-SelectedValue="_selectedChip">
-            <MudListItem>Drawer Item A</MudListItem>
-            <MudListItem>Drawer Item B</MudListItem>
+            <MudListItem>@Localizer["ContrastAudit_DrawerItemA"]</MudListItem>
+            <MudListItem>@Localizer["ContrastAudit_DrawerItemB"]</MudListItem>
         </MudList>
     </MudDrawer>
 
     <MudPaper Class="pa-4 mt-4">
 
         <!-- Buttons -->
-        <MudText Typo="Typo.h6">Buttons</MudText>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary">Primary</MudButton>
-        <MudButton Variant="Variant.Outlined" Color="Color.Primary">Outlined</MudButton>
-        <MudButton Variant="Variant.Text" Color="Color.Primary">Text</MudButton>
+        <MudText Typo="Typo.h6">@Localizer["ContrastAudit_ButtonsHeading"]</MudText>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary">@Localizer["ContrastAudit_PrimaryButton"]</MudButton>
+        <MudButton Variant="Variant.Outlined" Color="Color.Primary">@Localizer["ContrastAudit_OutlinedButton"]</MudButton>
+        <MudButton Variant="Variant.Text" Color="Color.Primary">@Localizer["ContrastAudit_TextButton"]</MudButton>
 
         <!-- Tabs -->
         <MudTabs Class="mt-4">
-            <MudTabPanel Text="Tab A">Content A</MudTabPanel>
-            <MudTabPanel Text="Tab B">Content B</MudTabPanel>
+            <MudTabPanel Text="@Localizer["ContrastAudit_TabA"].Value">@Localizer["ContrastAudit_ContentA"]</MudTabPanel>
+            <MudTabPanel Text="@Localizer["ContrastAudit_TabB"].Value">@Localizer["ContrastAudit_ContentB"]</MudTabPanel>
         </MudTabs>
 
         <!-- Select -->
-        <MudSelect T="string" Label="Tenant" Class="mt-4" @bind-Value="_selectedTenant">
-            <MudSelectItem Value="@("Tenant A")">Tenant A</MudSelectItem>
-            <MudSelectItem Value="@("Tenant B")">Tenant B</MudSelectItem>
+        <MudSelect T="string" Label="@Localizer["ContrastAudit_TenantLabel"]" Class="mt-4" @bind-Value="_selectedTenant">
+            <MudSelectItem Value="@("Tenant A")">@Localizer["ContrastAudit_TenantA"]</MudSelectItem>
+            <MudSelectItem Value="@("Tenant B")">@Localizer["ContrastAudit_TenantB"]</MudSelectItem>
         </MudSelect>
 
         <!-- Chips -->
         <MudChipSet T="string" @bind-SelectedValue="_selectedChip">
-            <MudChip Value="@ChipA">Chip A</MudChip>
-            <MudChip Value="@ChipB">Chip B</MudChip>
+            <MudChip Value="@ChipA">@Localizer["ContrastAudit_ChipA"]</MudChip>
+            <MudChip Value="@ChipB">@Localizer["ContrastAudit_ChipB"]</MudChip>
         </MudChipSet>
 
         <!-- Cards -->
         <MudCard Class="mt-4">
             <MudCardHeader>
-                <MudText Typo="Typo.h6">Card Header</MudText>
-                <MudText Typo="Typo.subtitle2">Subtitle</MudText>
+                <MudText Typo="Typo.h6">@Localizer["ContrastAudit_CardHeaderHeading"]</MudText>
+                <MudText Typo="Typo.subtitle2">@Localizer["ContrastAudit_CardSubtitle"]</MudText>
             </MudCardHeader>
             <MudCardContent>
-                <MudText Typo="Typo.body1">Card body text goes here.</MudText>
+                <MudText Typo="Typo.body1">@Localizer["ContrastAudit_CardBodyText"]</MudText>
             </MudCardContent>
         </MudCard>
 
         <!-- Typography -->
-        <MudText Typo="Typo.h5" Class="mt-4">Heading Example</MudText>
-        <MudText Typo="Typo.body1">Body text example</MudText>
-        <MudText Typo="Typo.caption">Caption example</MudText>
+        <MudText Typo="Typo.h5" Class="mt-4">@Localizer["ContrastAudit_HeadingExample"]</MudText>
+        <MudText Typo="Typo.body1">@Localizer["ContrastAudit_BodyTextExample"]</MudText>
+        <MudText Typo="Typo.caption">@Localizer["ContrastAudit_CaptionExample"]</MudText>
 
         <!-- Inputs -->
-        <MudTextField T="string" Label="Name" @bind-Value="_name" />
-        <MudTextField T="string" Label="Email" @bind-Value="_email" />
+        <MudTextField T="string" Label="@Localizer["ContrastAudit_NameLabel"]" @bind-Value="_name" />
+        <MudTextField T="string" Label="@Localizer["ContrastAudit_EmailLabel"]" @bind-Value="_email" />
 
         <!-- Lists -->
         <MudList T="string" @bind-SelectedValue="_selectedListItem">
-            <MudListItem Value=@("Item A")>Item A</MudListItem>
-            <MudListItem Value=@("Item B")>Item B</MudListItem>
+            <MudListItem Value=@("Item A")>@Localizer["ContrastAudit_ItemA"]</MudListItem>
+            <MudListItem Value=@("Item B")>@Localizer["ContrastAudit_ItemB"]</MudListItem>
         </MudList>
 
     </MudPaper>
@@ -88,5 +99,17 @@
     // Define constants or fields for values
     private const string ChipA = "Chip A";
     private const string ChipB = "Chip B";
+
+    private async Task GoBack()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("history.back");
+        }
+        catch (Exception)
+        {
+            // Fall back to a known safe page if history interop fails (e.g., prerender).
+        }
+    }
 
 }

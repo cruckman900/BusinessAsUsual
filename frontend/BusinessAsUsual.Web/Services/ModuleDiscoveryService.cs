@@ -1,4 +1,6 @@
 using MudBlazor;
+using BusinessAsUsual.Core.Modules;
+using BusinessAsUsual.Core.Modules.Registries;
 
 namespace BusinessAsUsual.Web.Services;
 
@@ -76,6 +78,7 @@ public class ModuleDiscoveryService : IModuleDiscoveryService
         // TEMPORARY: Force use of fallback data with correct routes
         // TODO: Fix Module Registry to have correct /modules/* routes
         _cachedModules = GetFallbackModules();
+        ApplyModuleRegistryOverrides(_cachedModules);
         _lastCacheUpdate = DateTime.UtcNow;
         _logger.LogInformation("Using fallback module data (registry temporarily disabled)");
         return Task.CompletedTask;
@@ -116,6 +119,100 @@ public class ModuleDiscoveryService : IModuleDiscoveryService
             }
         }
         */
+    }
+
+    /// <summary>
+    /// Modules migrated to the declarative <see cref="ModuleRegistryEntry"/> pattern (single source of truth
+    /// for sidebar nav, dashboard cards, and breadcrumb submodules). Any module whose Key appears here has its
+    /// ModuleDto.NavigationItems regenerated from the registry, overriding whatever GetFallbackModules() produced.
+    /// As each module migrates off its hand-maintained nav/dashboard definitions, add it to this list and delete
+    /// the corresponding hardcoded entry further down in GetFallbackModules().
+    /// </summary>
+    private static readonly IReadOnlyList<ModuleRegistryEntry> MigratedModuleRegistries = new[]
+    {
+        HRModuleRegistry.Definition,
+        PlatformModuleRegistry.Definition
+    };
+
+    /// <summary>
+    /// Overrides any module in <paramref name="modules"/> whose Key matches a migrated <see cref="ModuleRegistryEntry"/>,
+    /// regenerating its NavigationItems (and UiEntryPoint/Icon/DisplayName) from the registry so there is a single
+    /// source of truth instead of separately maintained nav trees, dashboard cards, and breadcrumb docs.
+    /// </summary>
+    private void ApplyModuleRegistryOverrides(List<ModuleDto> modules)
+    {
+        foreach (var registry in MigratedModuleRegistries)
+        {
+            var existing = modules.FirstOrDefault(m => m.Key == registry.Key);
+            var navItems = BuildNavigationItemsFromRegistry(registry);
+
+            if (existing != null)
+            {
+                existing.DisplayName = registry.Name;
+                existing.Icon = registry.Icon;
+                existing.NavigationItems = navItems;
+            }
+            else
+            {
+                modules.Add(new ModuleDto
+                {
+                    ModuleId = registry.Key,
+                    Key = registry.Key,
+                    DisplayName = registry.Name,
+                    Description = registry.Description ?? string.Empty,
+                    UiEntryPoint = registry.Route,
+                    Icon = registry.Icon,
+                    IsActive = true,
+                    NavigationItems = navItems
+                });
+            }
+        }
+    }
+
+    /// <summary>
+    /// Converts a <see cref="ModuleRegistryEntry"/>'s features/actions into the nested <see cref="NavigationItemDto"/>
+    /// tree consumed by the shell sidebar. A feature with a single action becomes a flat link; a feature with
+    /// multiple actions becomes a group with one child link per action.
+    /// </summary>
+    private static List<NavigationItemDto> BuildNavigationItemsFromRegistry(ModuleRegistryEntry registry)
+    {
+        var items = new List<NavigationItemDto>
+        {
+            new() { Label = "Home", Route = registry.Route, Icon = registry.Icon }
+        };
+
+        foreach (var feature in registry.Features.Where(f => f.ShowInNav))
+        {
+            if (feature.Actions.Count <= 1)
+            {
+                var action = feature.Actions.FirstOrDefault();
+                items.Add(new NavigationItemDto
+                {
+                    Label = feature.Title,
+                    Route = action?.Route ?? registry.Route,
+                    Icon = feature.Icon ?? action?.Icon ?? registry.Icon
+                });
+            }
+            else
+            {
+                items.Add(new NavigationItemDto
+                {
+                    Label = feature.Title,
+                    Route = feature.Actions[0].Route,
+                    Icon = feature.Icon,
+                    Children = feature.Actions.Select(a => new NavigationItemDto
+                    {
+                        Label = a.Label,
+                        Route = a.Route,
+                        // Fall back to the parent feature's icon (then the module's icon) so every
+                        // nav item renders with an icon even if the action itself doesn't define one.
+                        Icon = a.Icon ?? feature.Icon ?? registry.Icon
+                    }).ToList()
+                });
+            }
+        }
+
+        return items;
     }
 
     private List<ModuleDto> GetFallbackModules()

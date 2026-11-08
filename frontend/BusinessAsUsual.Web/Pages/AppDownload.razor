@@ -2,7 +2,10 @@
 @using BusinessAsUsual.Web.Components.Layout
 @using BusinessAsUsual.Web.Components.Shared
 @using BusinessAsUsual.Web.Configuration
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @layout SplashLayout
+@inject IStringLocalizer<SharedResources> Localizer
 
 <link href="css/organizational-background.css" rel="stylesheet" />
 
@@ -26,27 +29,26 @@
                 @AppLinks.AppName
             </MudText>
             <MudText Typo="Typo.subtitle1" Align="Align.Center" Class="app-download-subtitle">
-                @PlatformLabel App
+                @string.Format(Localizer["AppDownload_PlatformAppSuffix"], PlatformLabel)
             </MudText>
 
             <div class="app-meta">
                 <div class="app-meta-item">
-                    <MudText Typo="Typo.caption" Class="app-meta-label">Version</MudText>
+                    <MudText Typo="Typo.caption" Class="app-meta-label">@Localizer["AppDownload_VersionLabel"]</MudText>
                     <MudText Typo="Typo.body2" Class="app-meta-value">@AppLinks.AppVersion</MudText>
                 </div>
                 <div class="app-meta-item">
-                    <MudText Typo="Typo.caption" Class="app-meta-label">Requires</MudText>
+                    <MudText Typo="Typo.caption" Class="app-meta-label">@Localizer["AppDownload_RequiresLabel"]</MudText>
                     <MudText Typo="Typo.body2" Class="app-meta-value">@MinOs</MudText>
                 </div>
                 <div class="app-meta-item">
-                    <MudText Typo="Typo.caption" Class="app-meta-label">Size</MudText>
+                    <MudText Typo="Typo.caption" Class="app-meta-label">@Localizer["AppDownload_SizeLabel"]</MudText>
                     <MudText Typo="Typo.body2" Class="app-meta-value">@AppSize</MudText>
                 </div>
             </div>
 
             <MudText Typo="Typo.body2" Align="Align.Center" Class="app-download-description">
-                Take Business As Usual with you. Manage HR, CRM, and more from your
-                @PlatformLabel device with the same real-time modules you use on the web.
+                @string.Format(Localizer["AppDownload_DescriptionText"], PlatformLabel)
             </MudText>
 
             @if (IsAvailable)
@@ -59,22 +61,22 @@
                            Href="@InstallUrl"
                            Target="_blank"
                            Class="install-button mt-4">
-                    Download &amp; Install
+                    @Localizer["AppDownload_DownloadAndInstallButton"]
                 </MudButton>
 
                 <div class="qr-section">
                     <MudText Typo="Typo.body2" Align="Align.Center" Class="qr-caption">
-                        Or scan to install on your device
+                        @Localizer["AppDownload_QrCaption"]
                     </MudText>
                     <div class="qr-frame">
-                        <img src="@QrImageUrl" alt="QR code to install the app" width="220" height="220" />
+                        <img src="@QrImageUrl" alt="@Localizer["AppDownload_QrAltText"].Value" width="220" height="220" />
                     </div>
                 </div>
             }
             else
             {
                 <MudAlert Severity="Severity.Info" Class="mt-4">
-                    The @PlatformLabel app is coming soon. Check back shortly!
+                    @string.Format(Localizer["AppDownload_ComingSoonMessage"], PlatformLabel)
                 </MudAlert>
             }
         </MudPaper>

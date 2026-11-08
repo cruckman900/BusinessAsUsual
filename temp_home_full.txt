@@ -1,0 +1,383 @@
+@page "/hr"
+@page "/hr/home"
+@using Platform.Web.Components.Shared
+@using Platform.Web.Services
+@using HR.Application.Services
+@using BusinessAsUsual.Core.Modules
+@using BusinessAsUsual.Core.Modules.Registries
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject IDialogService DialogService
+@inject ToastService Toast
+@inject IEmployeeService EmployeeService
+@inject IDepartmentService DepartmentService
+@inject IApplicantService ApplicantService
+@inject IPerformanceReviewService ReviewService
+@inject ICourseService CourseServiceClient
+@inject ITimeOffService TimeOffService
+@inject ICompensationService CompensationService
+
+<PageTitle>HR Dashboard</PageTitle>
+<KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.People" Class="mr-2" />
+            Human Resources
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Manage your organization's most valuable asset - your people
+        </MudText>
+    </div>
+
+    <!-- Main Module Cards Grid -->
+    <MudGrid Spacing="3" Class="mb-6">
+        @foreach (var feature in HRModuleRegistry.Definition.Features.Where(f => f.ShowOnDashboard))
+        {
+            var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+                ?? feature.Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View)
+                ?? feature.Actions.FirstOrDefault();
+
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                    <MudCardContent Class="text-center pa-6 flex-grow-1">
+                        <MudIcon Icon="@feature.Icon" Size="Size.Large" Color="@feature.CardColor" Class="mb-4" />
+                        <MudText Typo="Typo.h6" GutterBottom="true">@feature.Title</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                            @feature.Description
+                        </MudText>
+                        @if (feature.StatKey != null && _statValues.TryGetValue(feature.StatKey, out var statValue))
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@statValue @(feature.StatSuffix ?? feature.Title)</MudChip>
+                        }
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="@(primaryAction?.Route ?? HRModuleRegistry.Definition.Route)">
+                            @(feature.CardButtonLabel ?? $"View {feature.Title}")
+                        </MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <!-- Timekeeping -->
+        <MudItem xs="12" sm="6" md="4" lg="3">
+            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                <MudCardContent Class="text-center pa-6 flex-grow-1">
+                    <MudIcon Icon="@Icons.Material.Filled.AccessTime" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
+                    <MudText Typo="Typo.h6" GutterBottom="true">Time & Attendance</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                        Track employee time, manage schedules, and handle time-off requests
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Text">@_pendingTimeOffRequests Pending</MudChip>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/hr/time">
+                        Manage Time →
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <!-- Onboarding & Benefits -->
+        <MudItem xs="12" sm="6" md="4" lg="3">
+            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                <MudCardContent Class="text-center pa-6 flex-grow-1">
+                    <MudIcon Icon="@Icons.Material.Filled.CardGiftcard" Size="Size.Large" Color="Color.Info" Class="mb-4" />
+                    <MudText Typo="Typo.h6" GutterBottom="true">HR Administration</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                        Onboarding workflows and benefits administration
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@_newHiresLast30Days New Hires</MudChip>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/hr/hr-admin-hub">
+                        Manage HR Admin →
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <!-- Compensation -->
+        <MudItem xs="12" sm="6" md="4" lg="3">
+            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                <MudCardContent Class="text-center pa-6 flex-grow-1">
+                    <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Size="Size.Large" Color="Color.Success" Class="mb-4" />
+                    <MudText Typo="Typo.h6" GutterBottom="true">Compensation</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                        Manage salary history, raises, and compensation records
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@_totalCompensationRecords Records</MudChip>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/hr/compensation">
+                        Manage Compensation →
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <!-- Workforce Analytics -->
+        <MudItem xs="12" sm="6" md="4" lg="3">
+            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                <MudCardContent Class="text-center pa-6 flex-grow-1">
+                    <MudIcon Icon="@Icons.Material.Filled.Analytics" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
+                    <MudText Typo="Typo.h6" GutterBottom="true">Workforce Analytics</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                        Headcount, turnover, diversity, and new-hire analytics
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@_totalEmployees Headcount</MudChip>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/hr/headcount">
+                        View Analytics →
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+
+        <!-- Reports -->
+        <MudItem xs="12" sm="6" md="4" lg="3">
+            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                <MudCardContent Class="text-center pa-6 flex-grow-1">
+                    <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Color="Color.Dark" Class="mb-4" />
+                    <MudText Typo="Typo.h6" GutterBottom="true">Reports & Analytics</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                        Comprehensive HR analytics, reports, and dashboards
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Dark" Variant="Variant.Text">@_totalReports Reports</MudChip>
+                </MudCardContent>
+                <MudCardActions>
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/hr/reports">
+                        View Reports
+                    </MudButton>
+                </MudCardActions>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <!-- Quick Stats Row -->
+    <MudPaper Class="pa-4 mb-4" Elevation="1">
+        <MudText Typo="Typo.h6" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.QueryStats" Class="mr-2" />
+            Quick Stats
+        </MudText>
+        <MudGrid Spacing="2">
+            <MudItem xs="6" sm="3">
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.h4" Color="Color.Primary">@_totalEmployees</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">Total Employees</MudText>
+                </MudStack>
+            </MudItem>
+            <MudItem xs="6" sm="3">
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.h4" Color="Color.Info">@_activeApplicants</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">Active Applicants</MudText>
+                </MudStack>
+            </MudItem>
+            <MudItem xs="6" sm="3">
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.h4" Color="Color.Warning">@_overdueReviews</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">Overdue Reviews</MudText>
+                </MudStack>
+            </MudItem>
+            <MudItem xs="6" sm="3">
+                <MudStack Spacing="0">
+                    <MudText Typo="Typo.h4" Color="Color.Error">@_pendingTimeOffRequests</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">Pending Approvals</MudText>
+                </MudStack>
+            </MudItem>
+        </MudGrid>
+    </MudPaper>
+
+    <!-- About & Module Info Grid -->
+    <MudGrid>
+        <MudItem xs="12" md="8">
+            <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                <MudText Typo="Typo.h6" GutterBottom="true">
+                    <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
+                    About HR Module
+                </MudText>
+                <MudText Typo="Typo.body2" Class="mb-4">
+                    The Human Resources module provides comprehensive workforce management capabilities including:
+                </MudText>
+                <MudList T="string" Dense="true">
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Employee Management</strong> - Track employee information, contact details, and employment history
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Department Organization</strong> - Structure your organization with departments and hierarchies
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Recruiting</strong> - Manage candidate pipeline from application to hire
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Performance Management</strong> - Track reviews, goals, and employee development
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Training & Development</strong> - Course catalog, certifications, and learning management
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Timekeeping</strong> - Time tracking, timesheets, and approval workflows
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Onboarding & Benefits</strong> - Streamline new hire processes and benefits administration
+                    </MudListItem>
+                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                        <strong>Analytics & Reporting</strong> - Comprehensive HR reports and dashboards
+                    </MudListItem>
+                </MudList>
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-auto pt-4">
+                    This module is dynamically loaded via the Module Registry Service and provides both web UI and mobile API contracts.
+                </MudText>
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="4">
+            <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                <MudText Typo="Typo.h6" GutterBottom="true">
+                    <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
+                    Module Info
+                </MudText>
+                <MudStack Spacing="2" Class="flex-grow-1">
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Module ID</MudText>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">hr</MudChip>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Version</MudText>
+                        <MudText Typo="Typo.body2">2.0.0</MudText>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Total Pages</MudText>
+                        <MudText Typo="Typo.body2">32 pages</MudText>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">API Port</MudText>
+                        <MudText Typo="Typo.body2">5041</MudText>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Web UI Port</MudText>
+                        <MudText Typo="Typo.body2">5002</MudText>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Mobile Support</MudText>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Yes</MudChip>
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Complete</MudChip>
+                    </div>
+                </MudStack>
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+</MudContainer>
+
+<style>
+    .mud-card-hover {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mud-card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+    }
+</style>
+
+@code {
+    private int _totalEmployees;
+    private int _totalDepartments;
+    private int _activeApplicants;
+    private int _overdueReviews;
+    private int _totalCourses;
+    private int _pendingTimeOffRequests;
+    private int _newHiresLast30Days;
+    private int _totalCompensationRecords;
+    private const int _totalReports = 11;
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
+    {
+        new() { Text = "Dashboard", Href = "/dashboard" },
+        new() 
+        { 
+            Text = "HR", 
+            Href = "/hr",
+            Icon = Icons.Material.Filled.People,
+            SubModules = new List<PageBreadcrumb.SubModuleItem>
+            {
+                new() { Text = "HR Dashboard", Href = "/hr", Icon = Icons.Material.Filled.Dashboard, Color = Color.Default },
+                new() { Text = "Employees", Href = "/hr/employees", Icon = Icons.Material.Filled.People, Color = Color.Primary },
+                new() { Text = "Departments", Href = "/hr/departments", Icon = Icons.Material.Filled.AccountTree, Color = Color.Success },
+                new() { Text = "Recruiting", Href = "/hr/recruiting-hub", Icon = Icons.Material.Filled.PersonSearch, Color = Color.Info },
+                new() { Text = "Performance", Href = "/hr/performance-hub", Icon = Icons.Material.Filled.TrendingUp, Color = Color.Warning },
+                new() { Text = "Training", Href = "/hr/training-hub", Icon = Icons.Material.Filled.School, Color = Color.Secondary },
+                new() { Text = "Administration", Href = "/hr/hr-admin-hub", Icon = Icons.Material.Filled.AdminPanelSettings, Color = Color.Default },
+                new() { Text = "Timesheets", Href = "/hr/timesheets", Icon = Icons.Material.Filled.AccessTime, Color = Color.Primary },
+                new() { Text = "Approvals", Href = "/hr/approvals", Icon = Icons.Material.Filled.CheckCircle, Color = Color.Success },
+                new() { Text = "Reports", Href = "/hr/reports", Icon = Icons.Material.Filled.Assessment, Color = Color.Info },
+                new() { Text = "Settings", Href = "/hr/settings", Icon = Icons.Material.Filled.Settings, Color = Color.Secondary }
+            }
+        }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var employees = await EmployeeService.GetAllEmployeesAsync();
+        _totalEmployees = employees.Count();
+
+        var departments = await DepartmentService.GetAllDepartmentsAsync();
+        _totalDepartments = departments.Count();
+
+        var applicants = await ApplicantService.GetAllApplicantsAsync();
+        _activeApplicants = applicants.Count(a => a.Status != "Hired" && a.Status != "Rejected");
+
+        var reviews = await ReviewService.GetAllReviewsAsync();
+        _overdueReviews = reviews.Count(r => r.Status == "Overdue");
+
+        var courses = await CourseServiceClient.GetAllCoursesAsync();
+        _totalCourses = courses.Count();
+
+        var timeOffRequests = await TimeOffService.GetAllRequestsAsync();
+        _pendingTimeOffRequests = timeOffRequests.Count(r => r.Status == "Pending");
+
+        var cutoff = DateTime.UtcNow.AddDays(-30);
+        _newHiresLast30Days = employees.Count(e => e.HireDate >= cutoff);
+
+        var compensationRecords = await CompensationService.GetAllRecordsAsync();
+        _totalCompensationRecords = compensationRecords.Count();
+    }
+
+    private async Task HandleKeyboardShortcut(string shortcut)
+    {
+        switch (shortcut)
+        {
+            case "g-d":
+                Navigation.NavigateTo("/dashboard");
+                break;
+            case "g-e":
+                Navigation.NavigateTo("/hr/employees");
+                break;
+            case "g-r":
+                Navigation.NavigateTo("/hr/recruiting-hub");
+                break;
+            case "g-p":
+                Navigation.NavigateTo("/hr/performance-hub");
+                break;
+            case "g-t":
+                Navigation.NavigateTo("/hr/training-hub");
+                break;
+            case "question":
+                await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts");
+                break;
+        }
+    }
+}
+

@@ -1,41 +1,42 @@
 @page "/crm/lead-scoring"
 @using CRM.Application.DTOs
 @using CRM.Application.Services
-@using CRM.Web.Components.Shared
+@using BusinessAsUsual.Shared.UI.Components
 @inject ILeadScoringService LeadScoringService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Lead Scoring - CRM</PageTitle>
+<PageTitle>@Localizer["LeadScoring_Title"] - CRM</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Lead Scoring</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["LeadScoring_Breadcrumb_LeadScoring"]</MudText>
     </div>
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
-                Lead Scoring
+                @Localizer["LeadScoring_Title"]
             </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Prioritize leads based on engagement and fit</MudText>
+            <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["LeadScoring_Subtitle"]</MudText>
         </div>
         <MudButton Variant="Variant.Outlined"
                    Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.Settings"
                    OnClick="@(() => _configDialogVisible = true)">
-            Scoring Config
+            @Localizer["LeadScoring_ConfigButton"]
         </MudButton>
     </div>
 
     <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" Class="pa-4">
         <!-- Hot Leads Tab -->
-        <MudTabPanel Text="Hot Leads" Icon="@Icons.Material.Filled.Whatshot" BadgeData="_hotLeads.Count" BadgeColor="Color.Error">
+        <MudTabPanel Text="@Localizer["LeadScoring_Tab_HotLeads"].Value" Icon="@Icons.Material.Filled.Whatshot" BadgeData="_hotLeads.Count" BadgeColor="Color.Error">
             @if (_loadingHot)
             {
                 <MudProgressCircular Indeterminate="true" />
@@ -50,22 +51,22 @@
                                 ShowToolbar="false"
                                 ShowSearch="false">
                     <ChildContent>
-                        <TemplateColumn Title="Name" Sortable="false" Filterable="false" T="LeadDto">
+                        <TemplateColumn Title="@Localizer["LeadScoring_Column_Name"].Value" Sortable="false" Filterable="false" T="LeadDto">
                             <CellTemplate>
                                 <MudText Typo="Typo.body2" Style="font-weight: bold">@context.Item.FullName</MudText>
                                 <MudText Typo="Typo.caption">@context.Item.JobTitle</MudText>
                             </CellTemplate>
                         </TemplateColumn>
-                        <PropertyColumn Property="x => x.Company" Title="Company" T="LeadDto" TProperty="string" />
-                        <PropertyColumn Property="x => x.Email" Title="Email" T="LeadDto" TProperty="string" />
-                        <PropertyColumn Property="x => x.Status" Title="Status" T="LeadDto" TProperty="string">
+                        <PropertyColumn Property="x => x.Company" Title="@Localizer["LeadScoring_Column_Company"].Value" T="LeadDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Email" Title="@Localizer["LeadScoring_Column_Email"].Value" T="LeadDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Status" Title="@Localizer["LeadScoring_Column_Status"].Value" T="LeadDto" TProperty="string">
                             <CellTemplate>
                                 <MudChip T="string" Size="Size.Small" Color="Color.Info">@context.Item.Status</MudChip>
                             </CellTemplate>
                         </PropertyColumn>
-                        <PropertyColumn Property="x => x.EstimatedValue" Title="Estimated Value" Format="C0" T="LeadDto" TProperty="decimal?" />
-                        <PropertyColumn Property="x => x.Source" Title="Source" T="LeadDto" TProperty="string" />
-                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="LeadDto">
+                        <PropertyColumn Property="x => x.EstimatedValue" Title="@Localizer["LeadScoring_Column_EstimatedValue"].Value" Format="C0" T="LeadDto" TProperty="decimal?" />
+                        <PropertyColumn Property="x => x.Source" Title="@Localizer["LeadScoring_Column_Source"].Value" T="LeadDto" TProperty="string" />
+                        <TemplateColumn Title="@Localizer["LeadScoring_Column_Actions"].Value" Sortable="false" Filterable="false" T="LeadDto">
                             <CellTemplate>
                                 <MudIconButton Icon="@Icons.Material.Filled.RemoveRedEye"
                                                Color="Color.Primary"
@@ -78,12 +79,12 @@
             }
             else
             {
-                <MudAlert Severity="Severity.Info">No hot leads at this time.</MudAlert>
+                <MudAlert Severity="Severity.Info">@Localizer["LeadScoring_NoHotLeads"]</MudAlert>
             }
         </MudTabPanel>
 
         <!-- All Scores Tab -->
-        <MudTabPanel Text="All Lead Scores" Icon="@Icons.Material.Filled.List">
+        <MudTabPanel Text="@Localizer["LeadScoring_Tab_AllScores"].Value" Icon="@Icons.Material.Filled.List">
             @if (_loadingScores)
             {
                 <MudProgressCircular Indeterminate="true" />
@@ -98,57 +99,57 @@
                                 ShowToolbar="false"
                                 ShowSearch="false">
                     <ChildContent>
-                        <PropertyColumn Property="x => x.LeadId" Title="Lead ID" T="LeadScoreDto" TProperty="string" />
-                        <PropertyColumn Property="x => x.TotalScore" Title="Score" T="LeadScoreDto" TProperty="int">
+                        <PropertyColumn Property="x => x.LeadId" Title="@Localizer["LeadScoring_Column_LeadId"].Value" T="LeadScoreDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.TotalScore" Title="@Localizer["LeadScoring_Column_Score"].Value" T="LeadScoreDto" TProperty="int">
                             <CellTemplate>
                                 <MudChip T="string" Size="Size.Medium" Style="@GetScoreChipStyle(context.Item.TotalScore)">
-                                    @context.Item.TotalScore pts
+                                    @context.Item.TotalScore @Localizer["LeadScoring_Points"]
                                 </MudChip>
                             </CellTemplate>
                         </PropertyColumn>
-                        <PropertyColumn Property="x => x.ScoreLevel" Title="Level" T="LeadScoreDto" TProperty="string">
+                        <PropertyColumn Property="x => x.ScoreLevel" Title="@Localizer["LeadScoring_Column_Level"].Value" T="LeadScoreDto" TProperty="string">
                             <CellTemplate>
                                 <MudChip T="string" Size="Size.Small" Color="@GetLevelColor(context.Item.ScoreLevel)">
                                     @context.Item.ScoreLevel
                                 </MudChip>
                             </CellTemplate>
                         </PropertyColumn>
-                        <TemplateColumn Title="Top Reasons" Sortable="false" Filterable="false" T="LeadScoreDto">
+                        <TemplateColumn Title="@Localizer["LeadScoring_Column_TopReasons"].Value" Sortable="false" Filterable="false" T="LeadScoreDto">
                             <CellTemplate>
                                 <MudText Typo="Typo.caption">
                                     @string.Join(", ", context.Item.ScoringReasons.Take(2))
                                 </MudText>
                             </CellTemplate>
                         </TemplateColumn>
-                        <PropertyColumn Property="x => x.LastCalculated" Title="Calculated" Format="MMM dd, HH:mm" T="LeadScoreDto" TProperty="DateTime" />
+                        <PropertyColumn Property="x => x.LastCalculated" Title="@Localizer["LeadScoring_Column_Calculated"].Value" Format="MMM dd, HH:mm" T="LeadScoreDto" TProperty="DateTime" />
                     </ChildContent>
                 </CustomDataGrid>
             }
         </MudTabPanel>
 
         <!-- Scoring Rules Tab -->
-        <MudTabPanel Text="Scoring Rules" Icon="@Icons.Material.Filled.Rule">
+        <MudTabPanel Text="@Localizer["LeadScoring_Tab_ScoringRules"].Value" Icon="@Icons.Material.Filled.Rule">
             @if (_config != null)
             {
                 <MudPaper Class="pa-4 mb-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Thresholds</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadScoring_Thresholds"]</MudText>
                     <MudGrid>
                         <MudItem xs="4">
-                            <MudText Typo="Typo.body2">Hot Lead Threshold:</MudText>
-                            <MudText Typo="Typo.h6" Color="Color.Error">@_config.HotThreshold+ points</MudText>
+                            <MudText Typo="Typo.body2">@Localizer["LeadScoring_HotThresholdLabel"]</MudText>
+                            <MudText Typo="Typo.h6" Color="Color.Error">@_config.HotThreshold@Localizer["LeadScoring_PointsSuffix"]</MudText>
                         </MudItem>
                         <MudItem xs="4">
-                            <MudText Typo="Typo.body2">Warm Lead Threshold:</MudText>
-                            <MudText Typo="Typo.h6" Color="Color.Warning">@_config.WarmThreshold+ points</MudText>
+                            <MudText Typo="Typo.body2">@Localizer["LeadScoring_WarmThresholdLabel"]</MudText>
+                            <MudText Typo="Typo.h6" Color="Color.Warning">@_config.WarmThreshold@Localizer["LeadScoring_PointsSuffix"]</MudText>
                         </MudItem>
                         <MudItem xs="4">
-                            <MudText Typo="Typo.body2">Score Decay:</MudText>
-                            <MudText Typo="Typo.h6">@_config.DecayPercentPerMonth% per month after @_config.ScoreDecayDays days</MudText>
+                            <MudText Typo="Typo.body2">@Localizer["LeadScoring_ScoreDecayLabel"]</MudText>
+                            <MudText Typo="Typo.h6">@Localizer["LeadScoring_ScoreDecayValue", _config.DecayPercentPerMonth, _config.ScoreDecayDays]</MudText>
                         </MudItem>
                     </MudGrid>
                 </MudPaper>
 
-                <MudText Typo="Typo.h6" Class="mb-2">Active Scoring Rules</MudText>
+                <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadScoring_ActiveRules"]</MudText>
                 <CustomDataGrid TItem="ScoringRule"
                                 Items="@_config.Rules.Where(r => r.IsActive)"
                                 Hover="true"
@@ -157,18 +158,18 @@
                                 ShowToolbar="false"
                                 ShowSearch="false">
                     <ChildContent>
-                        <PropertyColumn Property="x => x.RuleName" Title="Rule Name" T="ScoringRule" TProperty="string" />
-                        <PropertyColumn Property="x => x.Category" Title="Category" T="ScoringRule" TProperty="string">
+                        <PropertyColumn Property="x => x.RuleName" Title="@Localizer["LeadScoring_Column_RuleName"].Value" T="ScoringRule" TProperty="string" />
+                        <PropertyColumn Property="x => x.Category" Title="@Localizer["LeadScoring_Column_Category"].Value" T="ScoringRule" TProperty="string">
                             <CellTemplate>
                                 <MudChip T="string" Size="Size.Small">@context.Item.Category</MudChip>
                             </CellTemplate>
                         </PropertyColumn>
-                        <PropertyColumn Property="x => x.Points" Title="Points" T="ScoringRule" TProperty="int">
+                        <PropertyColumn Property="x => x.Points" Title="@Localizer["LeadScoring_Column_Points"].Value" T="ScoringRule" TProperty="int">
                             <CellTemplate>
                                 <MudText Color="Color.Success">+@context.Item.Points</MudText>
                             </CellTemplate>
                         </PropertyColumn>
-                        <PropertyColumn Property="x => x.Description" Title="Description" T="ScoringRule" TProperty="string" />
+                        <PropertyColumn Property="x => x.Description" Title="@Localizer["LeadScoring_Column_Description"].Value" T="ScoringRule" TProperty="string" />
                     </ChildContent>
                 </CustomDataGrid>
             }
@@ -179,28 +180,28 @@
 <!-- Config Dialog -->
 <MudDialog @bind-Visible="_configDialogVisible" Options="new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true }">
     <DialogContent>
-        <MudText Typo="Typo.h6" Class="mb-4">Scoring Configuration</MudText>
+        <MudText Typo="Typo.h6" Class="mb-4">@Localizer["LeadScoring_Dialog_Title"]</MudText>
         @if (_config != null)
         {
             <MudGrid Spacing="2">
                 <MudItem xs="12">
-                    <MudNumericField @bind-Value="_config.HotThreshold" Label="Hot Lead Threshold" Min="1" Variant="Variant.Outlined" />
+                    <MudNumericField @bind-Value="_config.HotThreshold" Label="@Localizer["LeadScoring_Dialog_HotThreshold"]" Min="1" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudNumericField @bind-Value="_config.WarmThreshold" Label="Warm Lead Threshold" Min="1" Variant="Variant.Outlined" />
+                    <MudNumericField @bind-Value="_config.WarmThreshold" Label="@Localizer["LeadScoring_Dialog_WarmThreshold"]" Min="1" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudNumericField @bind-Value="_config.ScoreDecayDays" Label="Score Decay Starts After (Days)" Min="1" Variant="Variant.Outlined" />
+                    <MudNumericField @bind-Value="_config.ScoreDecayDays" Label="@Localizer["LeadScoring_Dialog_DecayDays"]" Min="1" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudNumericField @bind-Value="_config.DecayPercentPerMonth" Label="Decay Percent Per Month" Min="1" Max="100" Variant="Variant.Outlined" />
+                    <MudNumericField @bind-Value="_config.DecayPercentPerMonth" Label="@Localizer["LeadScoring_Dialog_DecayPercent"]" Min="1" Max="100" Variant="Variant.Outlined" />
                 </MudItem>
             </MudGrid>
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _configDialogVisible = false)">Cancel</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveConfigAsync">Save Config</MudButton>
+        <MudButton OnClick="@(() => _configDialogVisible = false)">@Localizer["LeadScoring_Button_Cancel"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveConfigAsync">@Localizer["LeadScoring_Button_SaveConfig"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -227,7 +228,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load hot leads: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["LeadScoring_Message_HotLeadsFailed", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -245,7 +246,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load lead scores: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["LeadScoring_Message_ScoresFailed", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -261,7 +262,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load config: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["LeadScoring_Message_ConfigLoadFailed", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -272,14 +273,14 @@
             if (_config != null)
             {
                 await LeadScoringService.UpdateScoringConfigAsync(_config);
-                Snackbar.Add("Configuration saved", Severity.Success);
+                Snackbar.Add(Localizer["LeadScoring_Message_ConfigSaved"].Value, Severity.Success);
                 _configDialogVisible = false;
                 await LoadAllScoresAsync(); // Recalculate with new config
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to save config: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["LeadScoring_Message_ConfigSaveFailed", ex.Message].Value, Severity.Error);
         }
     }
 

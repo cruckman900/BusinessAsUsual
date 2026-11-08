@@ -1,5 +1,6 @@
 ﻿@inherits LayoutComponentBase
 @using BusinessAsUsual.Web.Themes
+@using BusinessAsUsual.Web.Components
 
 <ThemeProviderWrapper />
 <MudPopoverProvider />
@@ -7,5 +8,17 @@
 <MudSnackbarProvider />
 
 <div class="splash-layout">
+    <div class="splash-language-selector">
+        <LanguageSelector />
+    </div>
     @Body
 </div>
+
+<style>
+    .splash-language-selector {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        z-index: 1300;
+    }
+</style>

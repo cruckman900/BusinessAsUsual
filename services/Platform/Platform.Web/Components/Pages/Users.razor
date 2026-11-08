@@ -3,6 +3,11 @@
 @using MudBlazor
 @using Microsoft.JSInterop
 @using System.Text
+@using Platform.Application.DTOs
+@using Platform.Application.Interfaces
+@using HR.Application.DTOs
+@inject IUserService UserService
+@inject IRoleService RoleService
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
@@ -120,7 +125,7 @@
                         <div class="d-flex align-center justify-space-between">
                             <div>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">Administrators</MudText>
-                                <MudText Typo="Typo.h5">@_users.Count(u => u.Role == "Administrator")</MudText>
+                                <MudText Typo="Typo.h5">@_users.Count(u => u.Roles.Any(r => r.Name == "Administrator"))</MudText>
                             </div>
                             <MudIcon Icon="@Icons.Material.Filled.AdminPanelSettings" Color="Color.Warning" Size="Size.Large" />
                         </div>
@@ -159,7 +164,7 @@
         }
         else
         {
-            <MudDataGrid T="UserModel" Items="@_users" Filterable="true" QuickFilter="@_quickFilter" 
+            <MudDataGrid T="UserDto" Items="@_users" Filterable="true" QuickFilter="@_quickFilter" 
                          Hover="true" ReadOnly="false" EditMode="DataGridEditMode.Form" MultiSelection="true" @bind-SelectedItems="_selectedUsers">
                 <ToolBarContent>
                     <MudText Typo="Typo.h6">Users</MudText>
@@ -188,7 +193,7 @@
                                   Class="mt-0" Clearable="true"></MudTextField>
                 </ToolBarContent>
                 <Columns>
-                    <SelectColumn T="UserModel" />
+                    <SelectColumn T="UserDto" />
                     <PropertyColumn Property="x => x.FullName" Title="Name">
                         <CellTemplate>
                             <div class="d-flex align-center">
@@ -202,15 +207,17 @@
                             </div>
                         </CellTemplate>
                     </PropertyColumn>
-                    <PropertyColumn Property="x => x.Role" Title="Role">
+                    <TemplateColumn Title="Roles" Sortable="false">
                         <CellTemplate>
-                            <MudChip T="string" Size="Size.Small" Color="@GetRoleColor(context.Item.Role)">
-                                @context.Item.Role
-                            </MudChip>
+                            @foreach (var role in context.Item.Roles)
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="@GetRoleColor(role.Name)" Class="mr-1">
+                                    @role.Name
+                                </MudChip>
+                            }
                         </CellTemplate>
-                    </PropertyColumn>
-                    <PropertyColumn Property="x => x.Department" Title="Department" />
-                    <PropertyColumn Property="x => x.LastLogin" Title="Last Login" Format="MM/dd/yyyy HH:mm" />
+                    </TemplateColumn>
+                    <PropertyColumn Property="x => x.LastLoginAt" Title="Last Login" Format="MM/dd/yyyy HH:mm" />
                     <PropertyColumn Property="x => x.IsActive" Title="Status">
                         <CellTemplate>
                             <MudChip T="string" Size="Size.Small" Color="@(context.Item.IsActive ? Color.Success : Color.Default)">
@@ -220,13 +227,21 @@
                     </PropertyColumn>
                     <TemplateColumn CellClass="d-flex justify-end" Sortable="false">
                         <CellTemplate>
+                            <MudIconButton Size="@Size.Small" Icon="@Icons.Material.Outlined.Security" Title="Manage Permissions" OnClick="@(() => OpenPermissionsDialog(context.Item))" />
+                            @if (!context.Item.IsSystemUser)
+                            {
+                                <MudIconButton Size="@Size.Small" Icon="@Icons.Material.Outlined.LockReset" Title="Reset Password" OnClick="@(() => ResetPassword(context.Item))" />
+                            }
                             <MudIconButton Size="@Size.Small" Icon="@Icons.Material.Outlined.Edit" OnClick="@(() => OpenEditDialog(context.Item))" />
-                            <MudIconButton Size="@Size.Small" Icon="@Icons.Material.Outlined.Delete" OnClick="@(() => DeleteUser(context.Item))" />
+                            @if (!context.Item.IsSystemUser)
+                            {
+                                <MudIconButton Size="@Size.Small" Icon="@Icons.Material.Outlined.Delete" OnClick="@(() => DeleteUser(context.Item))" />
+                            }
                         </CellTemplate>
                     </TemplateColumn>
                 </Columns>
                 <PagerContent>
-                    <MudDataGridPager T="UserModel" />
+                    <MudDataGridPager T="UserDto" />
                 </PagerContent>
             </MudDataGrid>
         }
@@ -242,28 +257,49 @@
         </MudText>
     </TitleContent>
     <DialogContent>
-        <HelpTooltip HelpText="Enter the user's full legal name as it appears on official documents">
-            <MudTextField @bind-Value="_currentUser.FullName" Label="Full Name" Variant="Variant.Outlined" Required="true" Class="mb-3" />
+        @if (!_isEditing)
+        {
+            <HelpTooltip HelpText="Select the employee this login belongs to; name and email are filled in automatically">
+                <div class="mb-3">
+                    <EmployeePicker SelectedEmployee="_selectedEmployee" SelectedEmployeeChanged="OnEmployeeSelected" Required="true" />
+                </div>
+            </HelpTooltip>
+        }
+
+        <HelpTooltip HelpText="Used for login; cannot be changed once created">
+            <MudTextField @bind-Value="_formModel.Username" Label="Username" Variant="Variant.Outlined" Required="true" ReadOnly="_isEditing" Class="mb-3" />
+        </HelpTooltip>
+
+        <HelpTooltip HelpText="The user's first name">
+            <MudTextField @bind-Value="_formModel.FirstName" Label="First Name" Variant="Variant.Outlined" Required="true" ReadOnly="!_isEditing" Class="mb-3" />
+        </HelpTooltip>
+
+        <HelpTooltip HelpText="The user's last name">
+            <MudTextField @bind-Value="_formModel.LastName" Label="Last Name" Variant="Variant.Outlined" Required="true" ReadOnly="!_isEditing" Class="mb-3" />
         </HelpTooltip>
 
         <HelpTooltip HelpText="Primary email for system notifications and login">
-            <MudTextField @bind-Value="_currentUser.Email" Label="Email" Variant="Variant.Outlined" Required="true" InputType="InputType.Email" Class="mb-3" />
+            <MudTextField @bind-Value="_formModel.Email" Label="Email" Variant="Variant.Outlined" Required="true" InputType="InputType.Email" ReadOnly="!_isEditing" Class="mb-3" />
         </HelpTooltip>
 
-        <HelpTooltip HelpText="Determines user permissions and access levels">
-            <MudSelect @bind-Value="_currentUser.Role" Label="Role" Variant="Variant.Outlined" Required="true" Class="mb-3">
-                <MudSelectItem Value="@("Administrator")">Administrator</MudSelectItem>
-                <MudSelectItem Value="@("Manager")">Manager</MudSelectItem>
-                <MudSelectItem Value="@("User")">User</MudSelectItem>
+        @if (!_isEditing)
+        {
+            <MudAlert Severity="Severity.Info" Class="mb-3" Dense="true">
+                A one-time password will be generated automatically and shown once after creation.
+            </MudAlert>
+        }
+
+        <HelpTooltip HelpText="Determines the user's roles and derived permissions">
+            <MudSelect T="Guid" MultiSelection="true" @bind-SelectedValues="_selectedRoleIds" Label="Roles" Variant="Variant.Outlined" Required="true" Class="mb-3">
+                @foreach (var role in _roles)
+                {
+                    <MudSelectItem T="Guid" Value="@role.Id">@role.Name</MudSelectItem>
+                }
             </MudSelect>
         </HelpTooltip>
 
-        <HelpTooltip HelpText="Organizational department for reporting and access control">
-            <MudTextField @bind-Value="_currentUser.Department" Label="Department" Variant="Variant.Outlined" Class="mb-3" />
-        </HelpTooltip>
-
-        <HelpTooltip HelpText="Inactive users cannot login but their data is preserved">
-            <MudSwitch @bind-Value="_currentUser.IsActive" Label="Active" Color="Color.Success" />
+        <HelpTooltip HelpText="@(_editingUserIsSystemUser ? "Built-in system users must always remain active" : "Inactive users cannot login but their data is preserved")">
+            <MudSwitch @bind-Value="_formModel.IsActive" Label="Active" Color="Color.Success" Disabled="@_editingUserIsSystemUser" />
         </HelpTooltip>
     </DialogContent>
     <DialogActions>
@@ -274,14 +310,46 @@
     </DialogActions>
 </MudDialog>
 
+<!-- One-Time Password Display Dialog -->
+<MudDialog @bind-Visible="_oneTimePasswordDialogVisible" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Key" Class="mr-2" />
+            One-Time Password
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudAlert Severity="Severity.Warning" Class="mb-3" Dense="true">
+            This password is shown only once. Copy it now and share it securely with the user.
+        </MudAlert>
+        <MudTextField T="string" Value="@_lastOneTimePassword" ReadOnly="true" Variant="Variant.Outlined" Adornment="Adornment.End"
+                      AdornmentIcon="@Icons.Material.Filled.ContentCopy" OnAdornmentClick="CopyOneTimePassword" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="@(() => _oneTimePasswordDialogVisible = false)">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
 @code {
-    private List<UserModel> _users = new();
-    private HashSet<UserModel> _selectedUsers = new();
+    private List<UserDto> _users = new();
+    private List<RoleDto> _roles = new();
+    private HashSet<UserDto> _selectedUsers = new();
     private string _searchString = "";
     private bool _dialogVisible = false;
     private bool _isEditing = false;
-    private UserModel _currentUser = new();
+    private UserFormModel _formModel = new();
+    private Guid _editingUserId;
+    private bool _editingUserIsSystemUser;
     private bool _isLoading = false;
+    private EmployeeDto? _selectedEmployee;
+    private bool _oneTimePasswordDialogVisible = false;
+    private string _lastOneTimePassword = "";
+
+    private IReadOnlyCollection<Guid> _selectedRoleIds
+    {
+        get => _formModel.RoleIds;
+        set => _formModel.RoleIds = value.ToHashSet();
+    }
 
     private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
     {
@@ -305,9 +373,10 @@
     };
 
     private DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Small, FullWidth = true };
+    private DialogOptions _permissionsDialogOptions = new() { MaxWidth = MaxWidth.ExtraLarge, FullWidth = true };
 
     // Quick filter for DataGrid
-    private Func<UserModel, bool> _quickFilter => x =>
+    private Func<UserDto, bool> _quickFilter => x =>
     {
         if (string.IsNullOrWhiteSpace(_searchString))
             return true;
@@ -318,9 +387,6 @@
         if (x.Email.Contains(_searchString, StringComparison.OrdinalIgnoreCase))
             return true;
 
-        if (x.Department?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) == true)
-            return true;
-
         return false;
     };
 
@@ -329,18 +395,19 @@
         _isLoading = true;
         StateHasChanged();
 
-        // Simulate API call delay
-        await Task.Delay(800);
-
-        // Seed mock data
-        _users = new List<UserModel>
+        try
         {
-            new UserModel { Id = 1, FullName = "John Doe", Email = "john.doe@businessasusual.com", Role = "Administrator", Department = "IT", IsActive = true, LastLogin = DateTime.Now.AddHours(-2) },
-            new UserModel { Id = 2, FullName = "Jane Smith", Email = "jane.smith@businessasusual.com", Role = "Manager", Department = "Finance", IsActive = true, LastLogin = DateTime.Now.AddDays(-1) },
-            new UserModel { Id = 3, FullName = "Bob Johnson", Email = "bob.johnson@businessasusual.com", Role = "User", Department = "Sales", IsActive = true, LastLogin = DateTime.Now.AddDays(-3) },
-            new UserModel { Id = 4, FullName = "Alice Williams", Email = "alice.williams@businessasusual.com", Role = "Manager", Department = "HR", IsActive = true, LastLogin = DateTime.Now.AddHours(-5) },
-            new UserModel { Id = 5, FullName = "Charlie Brown", Email = "charlie.brown@businessasusual.com", Role = "User", Department = "Operations", IsActive = false, LastLogin = DateTime.Now.AddDays(-30) },
-        };
+            var usersTask = UserService.GetAllUsersAsync();
+            var rolesTask = RoleService.GetAllRolesAsync();
+            await Task.WhenAll(usersTask, rolesTask);
+
+            _users = usersTask.Result.ToList();
+            _roles = rolesTask.Result.ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load users: {ex.Message}", Severity.Error);
+        }
 
         _isLoading = false;
     }
@@ -348,31 +415,51 @@
     private void OpenCreateDialog()
     {
         _isEditing = false;
+        _editingUserId = Guid.Empty;
+        _selectedEmployee = null;
 
         // Apply smart defaults
         var defaults = Defaults.GetUserDefaults();
-        _currentUser = new UserModel 
-        { 
+        var defaultRole = _roles.FirstOrDefault(r => r.Name == defaults.DefaultRole);
+        _formModel = new UserFormModel
+        {
             IsActive = defaults.DefaultActive,
-            Role = defaults.DefaultRole,
-            Department = defaults.DefaultDepartment
+            RoleIds = defaultRole != null ? new HashSet<Guid> { defaultRole.Id } : new HashSet<Guid>()
         };
 
         _dialogVisible = true;
     }
 
-    private void OpenEditDialog(UserModel user)
+    private Task OnEmployeeSelected(EmployeeDto? employee)
+    {
+        _selectedEmployee = employee;
+        if (employee != null)
+        {
+            _formModel.FirstName = employee.FirstName;
+            _formModel.LastName = employee.LastName;
+            _formModel.Email = employee.Email;
+            _formModel.EmployeeId = employee.Id;
+            if (string.IsNullOrWhiteSpace(_formModel.Username))
+            {
+                _formModel.Username = $"{employee.FirstName}.{employee.LastName}".ToLowerInvariant().Replace(" ", "");
+            }
+        }
+        return Task.CompletedTask;
+    }
+
+    private void OpenEditDialog(UserDto user)
     {
         _isEditing = true;
-        _currentUser = new UserModel
+        _editingUserId = user.Id;
+        _editingUserIsSystemUser = user.IsSystemUser;
+        _formModel = new UserFormModel
         {
-            Id = user.Id,
-            FullName = user.FullName,
+            Username = user.Username,
+            FirstName = user.FirstName,
+            LastName = user.LastName,
             Email = user.Email,
-            Role = user.Role,
-            Department = user.Department,
             IsActive = user.IsActive,
-            LastLogin = user.LastLogin
+            RoleIds = user.Roles.Select(r => r.Id).ToHashSet()
         };
         _dialogVisible = true;
     }
@@ -380,55 +467,87 @@
     private void CloseDialog()
     {
         _dialogVisible = false;
-        _currentUser = new();
+        _formModel = new();
+        _selectedEmployee = null;
+        _editingUserIsSystemUser = false;
     }
 
-    private void SaveUser()
+    private async Task SaveUser()
     {
-        if (_isEditing)
+        try
         {
-            var existing = _users.FirstOrDefault(u => u.Id == _currentUser.Id);
-            if (existing != null)
+            if (_isEditing)
             {
-                existing.FullName = _currentUser.FullName;
-                existing.Email = _currentUser.Email;
-                existing.Role = _currentUser.Role;
-                existing.Department = _currentUser.Department;
-                existing.IsActive = _currentUser.IsActive;
-                Toast.Saved(_currentUser.FullName);
+                var updateDto = new UpdateUserDto
+                {
+                    Email = _formModel.Email,
+                    FirstName = _formModel.FirstName,
+                    LastName = _formModel.LastName,
+                    IsActive = _formModel.IsActive,
+                    RoleIds = _formModel.RoleIds.ToList()
+                };
+                var updated = await UserService.UpdateUserAsync(_editingUserId, updateDto);
+                var index = _users.FindIndex(u => u.Id == _editingUserId);
+                if (index >= 0)
+                {
+                    _users[index] = updated;
+                }
+                Toast.Saved(updated.FullName);
             }
+            else
+            {
+                var createDto = new CreateUserDto
+                {
+                    Username = _formModel.Username,
+                    Email = _formModel.Email,
+                    FirstName = _formModel.FirstName,
+                    LastName = _formModel.LastName,
+                    EmployeeId = _formModel.EmployeeId,
+                    RoleIds = _formModel.RoleIds.ToList()
+                };
+                var result = await UserService.CreateUserAsync(createDto);
+                _users.Add(result.User);
+                Toast.Created(result.User.FullName);
+
+                _lastOneTimePassword = result.OneTimePassword;
+                _oneTimePasswordDialogVisible = true;
+
+                // Remember user preferences for smart defaults
+                var roleName = _roles.FirstOrDefault(r => _formModel.RoleIds.Contains(r.Id))?.Name ?? "User";
+                Defaults.RememberUserFormData(roleName, null, _formModel.IsActive);
+            }
+
+            CloseDialog();
         }
-        else
+        catch (Exception ex)
         {
-            _currentUser.Id = _users.Max(u => u.Id) + 1;
-            _currentUser.LastLogin = DateTime.Now;
-            _users.Add(_currentUser);
-            Toast.Created(_currentUser.FullName);
-
-            // Remember user preferences for smart defaults
-            Defaults.RememberUserFormData(
-                _currentUser.Role, 
-                _currentUser.Department, 
-                _currentUser.IsActive
-            );
+            Snackbar.Add($"Failed to save user: {ex.Message}", Severity.Error);
         }
-
-        CloseDialog();
     }
 
-    private async Task DeleteUser(UserModel user)
+    private async Task DeleteUser(UserDto user)
     {
-        var deletedUser = user;
-        _users.Remove(user);
-
-        Toast.Deleted(user.FullName, () =>
+        try
         {
-            // Undo delete
-            _users.Add(deletedUser);
-            StateHasChanged();
-        });
+            await UserService.DeleteUserAsync(user.Id);
+            _users.Remove(user);
+            Toast.Deleted(user.FullName, null);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to delete user: {ex.Message}", Severity.Error);
+        }
 
-        await Task.CompletedTask;
+    }
+
+    private async Task OpenPermissionsDialog(UserDto user)
+    {
+        var parameters = new DialogParameters<UserPermissionsDialog>
+        {
+            { x => x.UserId, user.Id },
+            { x => x.UserDisplayName, user.FullName }
+        };
+        await DialogService.ShowAsync<UserPermissionsDialog>("Manage Permissions", parameters, _permissionsDialogOptions);
     }
 
     private Color GetRoleColor(string role) => role switch
@@ -456,9 +575,9 @@
                 Snackbar.Add("Opening export menu...", Severity.Info);
                 break;
             case "alt-s":
-                if (_dialogVisible && _currentUser != null)
+                if (_dialogVisible)
                 {
-                    SaveUser();
+                    await SaveUser();
                 }
                 break;
             case "escape":
@@ -490,43 +609,98 @@
     }
 
     // Bulk Actions
-    private void BulkActivate()
+    private async Task BulkActivate()
     {
-        foreach (var user in _selectedUsers)
+        var users = _selectedUsers.ToList();
+        foreach (var user in users)
         {
-            user.IsActive = true;
+            var updated = await UserService.UpdateUserAsync(user.Id, new UpdateUserDto
+            {
+                Email = user.Email,
+                FirstName = user.FirstName,
+                LastName = user.LastName,
+                IsActive = true,
+                RoleIds = user.Roles.Select(r => r.Id).ToList()
+            });
+            var index = _users.FindIndex(u => u.Id == user.Id);
+            if (index >= 0) _users[index] = updated;
         }
-        Toast.Success($"Activated {_selectedUsers.Count} user(s)");
+        Toast.Success($"Activated {users.Count} user(s)");
         _selectedUsers.Clear();
     }
 
-    private void BulkDeactivate()
+    private async Task BulkDeactivate()
     {
-        foreach (var user in _selectedUsers)
+        var users = _selectedUsers.ToList();
+        var deactivatedCount = 0;
+        var skippedCount = 0;
+
+        foreach (var user in users)
         {
-            user.IsActive = false;
+            if (user.IsSystemUser)
+            {
+                skippedCount++;
+                continue;
+            }
+
+            try
+            {
+                var updated = await UserService.UpdateUserAsync(user.Id, new UpdateUserDto
+                {
+                    Email = user.Email,
+                    FirstName = user.FirstName,
+                    LastName = user.LastName,
+                    IsActive = false,
+                    RoleIds = user.Roles.Select(r => r.Id).ToList()
+                });
+                var index = _users.FindIndex(u => u.Id == user.Id);
+                if (index >= 0) _users[index] = updated;
+                deactivatedCount++;
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Failed to deactivate {user.FullName}: {ex.Message}", Severity.Error);
+            }
         }
-        Toast.Success($"Deactivated {_selectedUsers.Count} user(s)");
+
         _selectedUsers.Clear();
+
+        if (deactivatedCount > 0)
+        {
+            Toast.Success($"Deactivated {deactivatedCount} user(s)");
+        }
+
+        if (skippedCount > 0)
+        {
+            Snackbar.Add($"Skipped {skippedCount} built-in system user(s), which cannot be deactivated", Severity.Warning);
+        }
     }
 
     private async Task BulkDelete()
     {
-        var count = _selectedUsers.Count;
         var usersToDelete = _selectedUsers.ToList();
+        var deletedCount = 0;
 
         foreach (var user in usersToDelete)
         {
-            _users.Remove(user);
+            try
+            {
+                await UserService.DeleteUserAsync(user.Id);
+                _users.Remove(user);
+                deletedCount++;
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Failed to delete {user.FullName}: {ex.Message}", Severity.Error);
+            }
         }
 
         _selectedUsers.Clear();
-        Toast.Deleted($"{count} user(s)", async () =>
+
+        if (deletedCount > 0)
         {
-            // Undo: restore deleted users
-            _users.AddRange(usersToDelete);
-            await Task.CompletedTask;
-        });
+            Toast.Success($"Deleted {deletedCount} user(s)");
+        }
     }
 
     // Export Functions
@@ -535,11 +709,12 @@
         var usersToExport = _selectedUsers.Any() ? _selectedUsers.ToList() : _users;
 
         var csv = new StringBuilder();
-        csv.AppendLine("Full Name,Email,Role,Department,Status,Last Login");
+        csv.AppendLine("Full Name,Email,Roles,Status,Last Login");
 
         foreach (var user in usersToExport)
         {
-            csv.AppendLine($"\"{user.FullName}\",\"{user.Email}\",\"{user.Role}\",\"{user.Department}\",\"{(user.IsActive ? "Active" : "Inactive")}\",\"{user.LastLogin:yyyy-MM-dd HH:mm}\"");
+            var roles = string.Join("; ", user.Roles.Select(r => r.Name));
+            csv.AppendLine($"\"{user.FullName}\",\"{user.Email}\",\"{roles}\",\"{(user.IsActive ? "Active" : "Inactive")}\",\"{user.LastLoginAt:yyyy-MM-dd HH:mm}\"");
         }
 
         var bytes = Encoding.UTF8.GetBytes(csv.ToString());
@@ -565,15 +740,36 @@
         Toast.Info("Print view coming soon");
     }
 
-    // Model class
-    public class UserModel
+    private async Task ResetPassword(UserDto user)
     {
-        public int Id { get; set; }
-        public string FullName { get; set; } = "";
+        try
+        {
+            var result = await UserService.ResetPasswordAsync(user.Id);
+            _lastOneTimePassword = result.OneTimePassword;
+            _oneTimePasswordDialogVisible = true;
+            Toast.Success($"Password reset for {user.FullName}");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to reset password: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task CopyOneTimePassword()
+    {
+        await JS.InvokeVoidAsync("navigator.clipboard.writeText", _lastOneTimePassword);
+        Snackbar.Add("Copied to clipboard", Severity.Success);
+    }
+
+    // Form model backing the create/edit dialog
+    public class UserFormModel
+    {
+        public string Username { get; set; } = "";
+        public string FirstName { get; set; } = "";
+        public string LastName { get; set; } = "";
         public string Email { get; set; } = "";
-        public string Role { get; set; } = "User";
-        public string? Department { get; set; }
-        public bool IsActive { get; set; }
-        public DateTime LastLogin { get; set; }
+        public Guid? EmployeeId { get; set; }
+        public bool IsActive { get; set; } = true;
+        public HashSet<Guid> RoleIds { get; set; } = new();
     }
 }

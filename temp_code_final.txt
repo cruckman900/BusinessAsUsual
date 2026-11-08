@@ -1,0 +1,106 @@
+@code {
+    private int _totalEmployees;
+    private int _totalDepartments;
+    private int _activeApplicants;
+    private int _overdueReviews;
+    private int _totalCourses;
+    private int _pendingTimeOffRequests;
+    private int _newHiresLast30Days;
+    private int _totalCompensationRecords;
+    private const int _totalReports = 11;
+
+    /// <summary>
+    /// Maps each HRModuleRegistry feature's StatKey to its live value, resolved once in
+    /// OnInitializedAsync. The dashboard card loop looks up this dictionary by StatKey so new
+    /// registry features automatically get a stat chip without any card markup changes.
+    /// </summary>
+    private readonly Dictionary<string, int> _statValues = new();
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
+    {
+        new() { Text = "Dashboard", Href = "/dashboard" },
+        new() 
+        { 
+            Text = "HR", 
+            Href = "/hr",
+            Icon = Icons.Material.Filled.People,
+            SubModules = new List<PageBreadcrumb.SubModuleItem>
+            {
+                new() { Text = "HR Dashboard", Href = "/hr", Icon = Icons.Material.Filled.Dashboard, Color = Color.Default },
+                new() { Text = "Employees", Href = "/hr/employees", Icon = Icons.Material.Filled.People, Color = Color.Primary },
+                new() { Text = "Departments", Href = "/hr/departments", Icon = Icons.Material.Filled.AccountTree, Color = Color.Success },
+                new() { Text = "Recruiting", Href = "/hr/recruiting-hub", Icon = Icons.Material.Filled.PersonSearch, Color = Color.Info },
+                new() { Text = "Performance", Href = "/hr/performance-hub", Icon = Icons.Material.Filled.TrendingUp, Color = Color.Warning },
+                new() { Text = "Training", Href = "/hr/training-hub", Icon = Icons.Material.Filled.School, Color = Color.Secondary },
+                new() { Text = "Administration", Href = "/hr/hr-admin-hub", Icon = Icons.Material.Filled.AdminPanelSettings, Color = Color.Default },
+                new() { Text = "Timesheets", Href = "/hr/timesheets", Icon = Icons.Material.Filled.AccessTime, Color = Color.Primary },
+                new() { Text = "Approvals", Href = "/hr/approvals", Icon = Icons.Material.Filled.CheckCircle, Color = Color.Success },
+                new() { Text = "Reports", Href = "/hr/reports", Icon = Icons.Material.Filled.Assessment, Color = Color.Info },
+                new() { Text = "Settings", Href = "/hr/settings", Icon = Icons.Material.Filled.Settings, Color = Color.Secondary }
+            }
+        }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var employees = await EmployeeService.GetAllEmployeesAsync();
+        _totalEmployees = employees.Count();
+
+        var departments = await DepartmentService.GetAllDepartmentsAsync();
+        _totalDepartments = departments.Count();
+
+        var applicants = await ApplicantService.GetAllApplicantsAsync();
+        _activeApplicants = applicants.Count(a => a.Status != "Hired" && a.Status != "Rejected");
+
+        var reviews = await ReviewService.GetAllReviewsAsync();
+        _overdueReviews = reviews.Count(r => r.Status == "Overdue");
+
+        var courses = await CourseServiceClient.GetAllCoursesAsync();
+        _totalCourses = courses.Count();
+
+        var timeOffRequests = await TimeOffService.GetAllRequestsAsync();
+        _pendingTimeOffRequests = timeOffRequests.Count(r => r.Status == "Pending");
+
+        var cutoff = DateTime.UtcNow.AddDays(-30);
+        _newHiresLast30Days = employees.Count(e => e.HireDate >= cutoff);
+
+        var compensationRecords = await CompensationService.GetAllRecordsAsync();
+        _totalCompensationRecords = compensationRecords.Count();
+
+        _statValues["TotalEmployees"] = _totalEmployees;
+        _statValues["TotalDepartments"] = _totalDepartments;
+        _statValues["ActiveApplicants"] = _activeApplicants;
+        _statValues["OverdueReviews"] = _overdueReviews;
+        _statValues["TotalCourses"] = _totalCourses;
+        _statValues["PendingTimeOffRequests"] = _pendingTimeOffRequests;
+        _statValues["NewHiresLast30Days"] = _newHiresLast30Days;
+        _statValues["TotalCompensationRecords"] = _totalCompensationRecords;
+        _statValues["TotalReports"] = _totalReports;
+    }
+
+    private async Task HandleKeyboardShortcut(string shortcut)
+    {
+        switch (shortcut)
+        {
+            case "g-d":
+                Navigation.NavigateTo("/dashboard");
+                break;
+            case "g-e":
+                Navigation.NavigateTo("/hr/employees");
+                break;
+            case "g-r":
+                Navigation.NavigateTo("/hr/recruiting-hub");
+                break;
+            case "g-p":
+                Navigation.NavigateTo("/hr/performance-hub");
+                break;
+            case "g-t":
+                Navigation.NavigateTo("/hr/training-hub");
+                break;
+            case "question":
+                await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts");
+                break;
+        }
+    }
+}
+

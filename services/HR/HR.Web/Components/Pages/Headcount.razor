@@ -1,5 +1,10 @@
 @page "/hr/headcount"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@using HR.Domain.Entities
+@inject IEmployeeService EmployeeService
+@inject IDepartmentService DepartmentService
+@inject IApplicantService ApplicantService
 
 <PageTitle>Headcount Planning</PageTitle>
 
@@ -277,42 +282,71 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        departmentHeadcount = new List<DepartmentHeadcount>
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToList();
+        var departments = (await DepartmentService.GetAllDepartmentsAsync()).ToList();
+        var applicants = (await ApplicantService.GetAllApplicantsAsync()).ToList();
+
+        var activeEmployees = employees.Where(e => e.Status == nameof(EmploymentStatus.Active)).ToList();
+
+        currentHeadcount = activeEmployees.Count;
+        // No formal headcount budget entity exists yet; approximate approved budget
+        // as current headcount plus open positions derived from active recruiting pipeline.
+        candidatesInPipeline = applicants.Count(a => a.Status is "Applied" or "Screening" or "Interview" or "Offer");
+        openPositions = applicants.Select(a => a.Position).Distinct().Count();
+        approvedHeadcount = currentHeadcount + openPositions;
+        remainingBudget = approvedHeadcount - currentHeadcount;
+        utilizationPercent = approvedHeadcount > 0 ? (int)Math.Round(currentHeadcount * 100.0 / approvedHeadcount) : 100;
+        pendingApprovals = applicants.Count(a => a.Status == "Offer");
+        avgTimeToFill = applicants.Any()
+            ? (int)Math.Round(applicants.Average(a => (DateTime.Now - a.AppliedDate).TotalDays))
+            : 0;
+
+        departmentHeadcount = departments.Select(d =>
         {
-            new() { Name = "Engineering", Current = 25, Approved = 30, OpenReqs = 5, Utilization = 83 },
-            new() { Name = "Sales", Current = 15, Approved = 18, OpenReqs = 3, Utilization = 83 },
-            new() { Name = "Marketing", Current = 10, Approved = 12, OpenReqs = 2, Utilization = 83 },
-            new() { Name = "HR", Current = 8, Approved = 8, OpenReqs = 0, Utilization = 100 },
-            new() { Name = "Finance", Current = 12, Approved = 12, OpenReqs = 0, Utilization = 100 },
-            new() { Name = "Operations", Current = 5, Approved = 5, OpenReqs = 0, Utilization = 100 }
-        };
+            var deptEmployeeCount = d.EmployeeCount;
+            var deptOpenReqs = applicants.Count(a => a.Position.Contains(d.Name, StringComparison.OrdinalIgnoreCase));
+            var deptApproved = deptEmployeeCount + deptOpenReqs;
+            return new DepartmentHeadcount
+            {
+                Name = d.Name,
+                Current = deptEmployeeCount,
+                Approved = deptApproved,
+                OpenReqs = deptOpenReqs,
+                Utilization = deptApproved > 0 ? (int)Math.Round(deptEmployeeCount * 100.0 / deptApproved) : 100
+            };
+        }).ToList();
 
         pipelineStages = new List<PipelineStage>
         {
-            new() { Name = "Sourcing", Count = 8, Description = "New requisitions", Color = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
-            new() { Name = "Screening", Count = 12, Description = "Initial review", Color = "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
-            new() { Name = "Interviewing", Count = 6, Description = "In process", Color = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
-            new() { Name = "Offer Stage", Count = 2, Description = "Pending acceptance", Color = "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)" }
+            new() { Name = "Sourcing", Count = applicants.Count(a => a.Status == "Applied"), Description = "New requisitions", Color = "linear-gradient(135deg, #667eea 0%, #764ba2 100%)" },
+            new() { Name = "Screening", Count = applicants.Count(a => a.Status == "Screening"), Description = "Initial review", Color = "linear-gradient(135deg, #f093fb 0%, #f5576c 100%)" },
+            new() { Name = "Interviewing", Count = applicants.Count(a => a.Status == "Interview"), Description = "In process", Color = "linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)" },
+            new() { Name = "Offer Stage", Count = applicants.Count(a => a.Status == "Offer"), Description = "Pending acceptance", Color = "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)" }
         };
 
-        headcountRequests = new List<HeadcountRequest>
+        headcountRequests = applicants.Select(a => new HeadcountRequest
         {
-            new() { Position = "Senior Software Engineer", Level = "L5", Department = "Engineering", Type = "Backfill", Priority = "High", RequestedBy = "Robert Taylor", Status = "Approved", RequestDate = new DateTime(2024, 11, 1) },
-            new() { Position = "Product Manager", Level = "L4", Department = "Engineering", Type = "New", Priority = "High", RequestedBy = "Sarah Johnson", Status = "Approved", RequestDate = new DateTime(2024, 11, 5) },
-            new() { Position = "Sales Executive", Level = "L3", Department = "Sales", Type = "Backfill", Priority = "Critical", RequestedBy = "Emily Davis", Status = "Approved", RequestDate = new DateTime(2024, 11, 8) },
-            new() { Position = "Marketing Analyst", Level = "L2", Department = "Marketing", Type = "New", Priority = "Medium", RequestedBy = "James Wilson", Status = "Pending", RequestDate = new DateTime(2024, 11, 12) },
-            new() { Position = "DevOps Engineer", Level = "L4", Department = "Engineering", Type = "New", Priority = "High", RequestedBy = "Robert Taylor", Status = "Approved", RequestDate = new DateTime(2024, 11, 15) },
-            new() { Position = "Content Writer", Level = "L2", Department = "Marketing", Type = "New", Priority = "Low", RequestedBy = "James Wilson", Status = "Pending", RequestDate = new DateTime(2024, 11, 18) },
-            new() { Position = "Finance Analyst", Level = "L3", Department = "Finance", Type = "Backfill", Priority = "Medium", RequestedBy = "David Martinez", Status = "Filled", RequestDate = new DateTime(2024, 10, 1) },
-            new() { Position = "Customer Success Manager", Level = "L3", Department = "Sales", Type = "New", Priority = "High", RequestedBy = "Emily Davis", Status = "Approved", RequestDate = new DateTime(2024, 11, 20) }
-        };
+            Position = a.Position,
+            Level = "N/A",
+            Department = departments.FirstOrDefault(d => a.Position.Contains(d.Name, StringComparison.OrdinalIgnoreCase))?.Name ?? "Unassigned",
+            Type = "New",
+            Priority = a.Status == "Offer" ? "High" : "Medium",
+            RequestedBy = "Recruiting",
+            Status = a.Status switch
+            {
+                "Hired" => "Filled",
+                "Rejected" => "Denied",
+                "Offer" => "Approved",
+                _ => "Pending"
+            },
+            RequestDate = a.AppliedDate
+        }).ToList();
     }
 
     private Color GetUtilizationColor(int utilization)

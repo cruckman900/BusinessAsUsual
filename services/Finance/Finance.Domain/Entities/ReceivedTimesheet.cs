@@ -8,6 +8,7 @@ namespace Finance.Domain.Entities;
 public class ReceivedTimesheet
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
 
     /// <summary>The HR timesheet id this record originated from (idempotency key).</summary>
     public string SourceTimesheetId { get; set; } = string.Empty;

@@ -297,6 +297,73 @@ public class HRSeeder : IModuleSeeder<HRDbContext>
         );
 
         await context.SaveChangesAsync();
-        Console.WriteLine("✅ HR demo data seeded: 5 departments, 9 employees.");
+
+        // === COMPENSATION RECORDS ===
+        context.CompensationRecords.AddRange(
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = ceoId, AnnualSalary = 220000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = ceo.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = engManagerId, AnnualSalary = 165000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = engManager.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = dev1Id, AnnualSalary = 135000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = dev1.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = dev2Id, AnnualSalary = 105000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = dev2.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = salesManagerId, AnnualSalary = 145000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = salesManager.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = salesRepId, AnnualSalary = 78000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = salesRep.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = hrManagerId, AnnualSalary = 130000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = hrManager.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = financeManagerId, AnnualSalary = 140000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = financeManager.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow },
+            new CompensationRecord { CompanyId = demoCompanyId, EmployeeId = supportRepId, AnnualSalary = 62000m, ChangeType = CompensationChangeType.Hire, EffectiveDate = supportRep.HireDate, IsCurrent = true, CreatedAt = DateTime.UtcNow }
+        );
+
+        // === PERFORMANCE REVIEWS ===
+        context.PerformanceReviews.AddRange(
+            new PerformanceReview { CompanyId = demoCompanyId, EmployeeId = dev1Id, ReviewerName = "Marcus Chen", ReviewCycle = "2025 Annual", DueDate = DateTime.UtcNow.AddMonths(-1), CompletedDate = DateTime.UtcNow.AddMonths(-1), Status = PerformanceReviewStatus.Completed, OverallRating = 4, Notes = "Strong technical contributor, exceeded goals." },
+            new PerformanceReview { CompanyId = demoCompanyId, EmployeeId = dev2Id, ReviewerName = "Marcus Chen", ReviewCycle = "2025 Annual", DueDate = DateTime.UtcNow.AddDays(-10), Status = PerformanceReviewStatus.InProgress, Notes = "Review in progress." },
+            new PerformanceReview { CompanyId = demoCompanyId, EmployeeId = salesRepId, ReviewerName = "Diana Okafor", ReviewCycle = "2025 Annual", DueDate = DateTime.UtcNow.AddDays(15), Status = PerformanceReviewStatus.NotStarted },
+            new PerformanceReview { CompanyId = demoCompanyId, EmployeeId = supportRepId, ReviewerName = "Marcus Chen", ReviewCycle = "2025 Mid-Year", DueDate = DateTime.UtcNow.AddDays(-30), Status = PerformanceReviewStatus.Overdue },
+            new PerformanceReview { CompanyId = demoCompanyId, EmployeeId = financeManagerId, ReviewerName = "Alexandra Reyes", ReviewCycle = "2025 Annual", DueDate = DateTime.UtcNow.AddMonths(-2), CompletedDate = DateTime.UtcNow.AddMonths(-2), Status = PerformanceReviewStatus.Completed, OverallRating = 5, Notes = "Outstanding leadership." }
+        );
+
+        // === COURSES ===
+        var courseLeadership = new Course { CompanyId = demoCompanyId, Title = "Leadership Fundamentals", Category = "Leadership", Instructor = "Alexandra Reyes", Duration = "4 weeks", Format = "Online", EnrolledCount = 12, Capacity = 20, CompletionRate = 75, Status = CourseStatus.Active, Description = "Core leadership skills for new and aspiring managers." };
+        var courseSecurity = new Course { CompanyId = demoCompanyId, Title = "Secure Coding Practices", Category = "Engineering", Instructor = "Marcus Chen", Duration = "2 weeks", Format = "Online", EnrolledCount = 8, Capacity = 15, CompletionRate = 90, Status = CourseStatus.Active, Description = "Best practices for writing secure, maintainable code." };
+        var courseSales = new Course { CompanyId = demoCompanyId, Title = "Consultative Selling", Category = "Sales", Instructor = "Diana Okafor", Duration = "3 weeks", Format = "In-Person", EnrolledCount = 6, Capacity = 10, CompletionRate = 60, Status = CourseStatus.Upcoming, Description = "Techniques for building long-term customer relationships." };
+        var courseCompliance = new Course { CompanyId = demoCompanyId, Title = "Workplace Compliance Training", Category = "Compliance", Instructor = "Samuel Ibrahim", Duration = "1 week", Format = "Online", EnrolledCount = 20, Capacity = 25, CompletionRate = 100, Status = CourseStatus.Completed, Description = "Mandatory annual compliance and ethics training." };
+        context.Courses.AddRange(courseLeadership, courseSecurity, courseSales, courseCompliance);
+        await context.SaveChangesAsync();
+
+        context.TrainingCompletions.AddRange(
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev1Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-2) },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev2Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-1) },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = engManagerId, CourseId = courseLeadership.Id, CourseName = courseLeadership.Title, CompletionDate = DateTime.UtcNow.AddMonths(-3) },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = salesManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20) },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = hrManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20) }
+        );
+
+        // === TIME-OFF REQUESTS ===
+        context.TimeOffRequests.AddRange(
+            new TimeOffRequest { CompanyId = demoCompanyId, EmployeeId = dev1Id, Type = TimeOffType.Vacation, StartDate = DateTime.UtcNow.AddDays(10), EndDate = DateTime.UtcNow.AddDays(15), Hours = 40, Status = TimeOffStatus.Pending, RequestedDate = DateTime.UtcNow.AddDays(-3), AnnualBalanceHours = 120 },
+            new TimeOffRequest { CompanyId = demoCompanyId, EmployeeId = dev2Id, Type = TimeOffType.Sick, StartDate = DateTime.UtcNow.AddDays(-5), EndDate = DateTime.UtcNow.AddDays(-4), Hours = 16, Status = TimeOffStatus.Approved, RequestedDate = DateTime.UtcNow.AddDays(-6), DecisionDate = DateTime.UtcNow.AddDays(-5), AnnualBalanceHours = 80 },
+            new TimeOffRequest { CompanyId = demoCompanyId, EmployeeId = salesRepId, Type = TimeOffType.Personal, StartDate = DateTime.UtcNow.AddDays(3), EndDate = DateTime.UtcNow.AddDays(3), Hours = 8, Status = TimeOffStatus.Approved, RequestedDate = DateTime.UtcNow.AddDays(-10), DecisionDate = DateTime.UtcNow.AddDays(-9), AnnualBalanceHours = 96 },
+            new TimeOffRequest { CompanyId = demoCompanyId, EmployeeId = supportRepId, Type = TimeOffType.Vacation, StartDate = DateTime.UtcNow.AddDays(20), EndDate = DateTime.UtcNow.AddDays(25), Hours = 40, Status = TimeOffStatus.Pending, RequestedDate = DateTime.UtcNow.AddDays(-1), AnnualBalanceHours = 60 },
+            new TimeOffRequest { CompanyId = demoCompanyId, EmployeeId = financeManagerId, Type = TimeOffType.Unpaid, StartDate = DateTime.UtcNow.AddDays(-30), EndDate = DateTime.UtcNow.AddDays(-25), Hours = 40, Status = TimeOffStatus.Denied, RequestedDate = DateTime.UtcNow.AddDays(-35), DecisionDate = DateTime.UtcNow.AddDays(-32), AnnualBalanceHours = 100 }
+        );
+
+        // === EMPLOYEE DEMOGRAPHICS ===
+        context.EmployeeDemographics.AddRange(
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = ceoId, Gender = "Female", AgeRangeMin = 45, AgeRangeMax = 54, IsVeteran = false, HasDisability = false, CreatedAt = DateTime.UtcNow },
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = engManagerId, Gender = "Male", AgeRangeMin = 35, AgeRangeMax = 44, IsVeteran = false, HasDisability = false, CreatedAt = DateTime.UtcNow },
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = dev1Id, Gender = "Female", AgeRangeMin = 25, AgeRangeMax = 34, IsVeteran = false, HasDisability = false, CreatedAt = DateTime.UtcNow },
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = dev2Id, Gender = "Male", AgeRangeMin = 25, AgeRangeMax = 34, IsVeteran = true, HasDisability = false, CreatedAt = DateTime.UtcNow },
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = salesManagerId, Gender = "Female", AgeRangeMin = 35, AgeRangeMax = 44, IsVeteran = false, HasDisability = false, CreatedAt = DateTime.UtcNow },
+            new EmployeeDemographics { CompanyId = demoCompanyId, EmployeeId = supportRepId, Gender = "Male", AgeRangeMin = 18, AgeRangeMax = 24, IsVeteran = false, HasDisability = true, CreatedAt = DateTime.UtcNow }
+        );
+
+        // === APPLICANTS ===
+        context.Applicants.AddRange(
+            new Applicant { CompanyId = demoCompanyId, Name = "Emma Thompson", Email = "emma.thompson@example.com", Position = "Software Engineer", Status = ApplicantStatus.Interview, AppliedDate = DateTime.UtcNow.AddDays(-14), Experience = "5 years", Phone = "555-0110" },
+            new Applicant { CompanyId = demoCompanyId, Name = "Liam Garcia", Email = "liam.garcia@example.com", Position = "Account Executive", Status = ApplicantStatus.Screening, AppliedDate = DateTime.UtcNow.AddDays(-7), Experience = "3 years", Phone = "555-0111" },
+            new Applicant { CompanyId = demoCompanyId, Name = "Olivia Nguyen", Email = "olivia.nguyen@example.com", Position = "HR Coordinator", Status = ApplicantStatus.Applied, AppliedDate = DateTime.UtcNow.AddDays(-2), Experience = "2 years", Phone = "555-0112" },
+            new Applicant { CompanyId = demoCompanyId, Name = "Ethan Brown", Email = "ethan.brown@example.com", Position = "Support Engineer", Status = ApplicantStatus.Offer, AppliedDate = DateTime.UtcNow.AddDays(-21), Experience = "4 years", Phone = "555-0113" }
+        );
+
+        await context.SaveChangesAsync();
+        Console.WriteLine("✅ HR demo data seeded: 5 departments, 9 employees, compensation, reviews, courses, time-off, demographics, applicants.");
     }
 }

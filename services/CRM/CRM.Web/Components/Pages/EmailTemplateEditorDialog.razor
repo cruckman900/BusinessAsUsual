@@ -3,29 +3,30 @@
 @using MudBlazor
 @inject IEmailTemplateService EmailTemplateService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
 <MudDialog>
     <DialogContent>
         <MudForm @ref="_form">
             <MudGrid>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_name" Label="Template Name" Required="true"
-                                  RequiredError="Name is required" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="_name" Label="@Localizer["EmailTemplateEditorDialog_Field_Name"]" Required="true"
+                                  RequiredError="@Localizer["EmailTemplateEditorDialog_Field_NameRequired"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12" sm="6">
-                    <MudTextField @bind-Value="_category" Label="Category" Required="true"
-                                  RequiredError="Category is required" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="_category" Label="@Localizer["EmailTemplateEditorDialog_Field_Category"]" Required="true"
+                                  RequiredError="@Localizer["EmailTemplateEditorDialog_Field_CategoryRequired"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_subject" Label="Subject" Required="true"
-                                  RequiredError="Subject is required" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="_subject" Label="@Localizer["EmailTemplateEditorDialog_Field_Subject"]" Required="true"
+                                  RequiredError="@Localizer["EmailTemplateEditorDialog_Field_SubjectRequired"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudTextField @bind-Value="_body" Label="Body" Lines="10" Required="true"
-                                  RequiredError="Body is required" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    <MudTextField @bind-Value="_body" Label="@Localizer["EmailTemplateEditorDialog_Field_Body"]" Lines="10" Required="true"
+                                  RequiredError="@Localizer["EmailTemplateEditorDialog_Field_BodyRequired"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
                 </MudItem>
                 <MudItem xs="12">
-                    <MudText Typo="Typo.caption" Color="Color.Secondary">Insert merge field:</MudText>
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmailTemplateEditorDialog_MergeFieldLabel"]</MudText>
                     <MudStack Row="true" Wrap="Wrap.Wrap" Spacing="1" Class="mt-1">
                         @foreach (var field in EmailMergeFields.All)
                         {
@@ -35,14 +36,14 @@
                     </MudStack>
                 </MudItem>
                 <MudItem xs="12">
-                    <MudSwitch @bind-Value="_isActive" Label="Active" Color="Color.Primary" />
+                    <MudSwitch @bind-Value="_isActive" Label="@Localizer["EmailTemplateEditorDialog_Field_Active"]" Color="Color.Primary" />
                 </MudItem>
             </MudGrid>
         </MudForm>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Save">Save</MudButton>
+        <MudButton OnClick="Cancel">@Localizer["EmailTemplateEditorDialog_Button_Cancel"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Save">@Localizer["EmailTemplateEditorDialog_Button_Save"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -105,7 +106,7 @@
             });
         }
 
-        Snackbar.Add("Template saved", Severity.Success);
+        Snackbar.Add(Localizer["EmailTemplateEditorDialog_Message_Saved"].Value, Severity.Success);
         MudDialog.Close(DialogResult.Ok(true));
     }
 

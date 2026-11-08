@@ -2,9 +2,12 @@
 @using BusinessAsUsual.Web.Components.Layout
 @using BusinessAsUsual.Web.Components.Shared
 @using BusinessAsUsual.Web.Modules._Shared
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @layout SplashLayout
 @inject NavigationManager NavigationManager
 @inject IModuleDiscoveryService ModuleDiscovery
+@inject IStringLocalizer<SharedResources> Localizer
 
 <link href="css/organizational-background.css" rel="stylesheet" />
 
@@ -18,9 +21,9 @@
                            Href="/"
                            Class="back-button" />
             <img src="images/logo.png" class="signup-logo" alt="BAU Logo" />
-            <MudText Typo="Typo.h4" Class="signup-title">Create Your Account</MudText>
+            <MudText Typo="Typo.h4" Class="signup-title">@Localizer["Signup_PageTitle"]</MudText>
             <MudText Typo="Typo.body1" Class="signup-subtitle">
-                Get started with Business As Usual in just a few steps
+                @Localizer["Signup_PageSubtitle"]
             </MudText>
         </div>
 
@@ -29,14 +32,14 @@
                     Class="signup-stepper">
 
             <!-- Step 1: Company Information -->
-            <MudStep Title="Company Info">
+            <MudStep Title="@Localizer["Signup_Step1Title"].Value">
                 <ChildContent>
                 <MudPaper Class="step-content pa-4" Elevation="0">
-                    <MudText Typo="Typo.h6" Class="step-title">Tell us about your company</MudText>
+                    <MudText Typo="Typo.h6" Class="step-title">@Localizer["Signup_Step1Heading"]</MudText>
 
                     <MudGrid Spacing="3">
                         <MudItem xs="12">
-                            <MudTextField Label="Company Name"
+                            <MudTextField Label="@Localizer["Signup_CompanyNameLabel"]"
                                           @bind-Value="companyName"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -45,7 +48,7 @@
                         </MudItem>
 
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="Industry"
+                            <MudTextField Label="@Localizer["Signup_IndustryLabel"]"
                                           @bind-Value="industry"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -54,21 +57,21 @@
                         </MudItem>
 
                         <MudItem xs="12" sm="6">
-                            <MudSelect Label="Company Size"
+                            <MudSelect Label="@Localizer["Signup_CompanySizeLabel"]"
                                        @bind-Value="companySize"
                                        Variant="Variant.Outlined"
                                        Required="true"
                                        FullWidth="true">
-                                <MudSelectItem Value="@("1-10")">1-10 employees</MudSelectItem>
-                                <MudSelectItem Value="@("11-50")">11-50 employees</MudSelectItem>
-                                <MudSelectItem Value="@("51-200")">51-200 employees</MudSelectItem>
-                                <MudSelectItem Value="@("201-500")">201-500 employees</MudSelectItem>
-                                <MudSelectItem Value="@("500+")">500+ employees</MudSelectItem>
+                                <MudSelectItem Value="@("1-10")">@Localizer["Signup_CompanySize1To10"]</MudSelectItem>
+                                <MudSelectItem Value="@("11-50")">@Localizer["Signup_CompanySize11To50"]</MudSelectItem>
+                                <MudSelectItem Value="@("51-200")">@Localizer["Signup_CompanySize51To200"]</MudSelectItem>
+                                <MudSelectItem Value="@("201-500")">@Localizer["Signup_CompanySize201To500"]</MudSelectItem>
+                                <MudSelectItem Value="@("500+")">@Localizer["Signup_CompanySize500Plus"]</MudSelectItem>
                             </MudSelect>
                         </MudItem>
 
                         <MudItem xs="12">
-                            <MudTextField Label="Website (optional)"
+                            <MudTextField Label="@Localizer["Signup_WebsiteOptionalLabel"]"
                                           @bind-Value="website"
                                           Variant="Variant.Outlined"
                                           FullWidth="true"
@@ -80,14 +83,14 @@
             </MudStep>
 
             <!-- Step 2: Admin Account -->
-            <MudStep Title="Admin Account">
+            <MudStep Title="@Localizer["Signup_Step2Title"].Value">
                 <ChildContent>
                 <MudPaper Class="step-content pa-4" Elevation="0">
-                    <MudText Typo="Typo.h6" Class="step-title">Create your admin account</MudText>
+                    <MudText Typo="Typo.h6" Class="step-title">@Localizer["Signup_Step2Heading"]</MudText>
 
                     <MudGrid Spacing="3">
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="First Name"
+                            <MudTextField Label="@Localizer["Signup_FirstNameLabel"]"
                                           @bind-Value="firstName"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -96,7 +99,7 @@
                         </MudItem>
 
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="Last Name"
+                            <MudTextField Label="@Localizer["Signup_LastNameLabel"]"
                                           @bind-Value="lastName"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -105,7 +108,7 @@
                         </MudItem>
 
                         <MudItem xs="12">
-                            <MudTextField Label="Email"
+                            <MudTextField Label="@Localizer["Signup_EmailLabel"]"
                                           @bind-Value="email"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -115,7 +118,7 @@
                         </MudItem>
 
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="Password"
+                            <MudTextField Label="@Localizer["Signup_PasswordLabel"]"
                                           @bind-Value="password"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -125,7 +128,7 @@
                         </MudItem>
 
                         <MudItem xs="12" sm="6">
-                            <MudTextField Label="Confirm Password"
+                            <MudTextField Label="@Localizer["Signup_ConfirmPasswordLabel"]"
                                           @bind-Value="confirmPassword"
                                           Variant="Variant.Outlined"
                                           Required="true"
@@ -138,7 +141,7 @@
                     @if (passwordMismatch)
                     {
                         <MudAlert Severity="Severity.Error" Class="mt-3" Dense="true">
-                            Passwords do not match
+                            @Localizer["Signup_PasswordMismatch"]
                         </MudAlert>
                     }
                 </MudPaper>
@@ -146,12 +149,12 @@
             </MudStep>
 
             <!-- Step 3: Module Selection -->
-            <MudStep Title="Choose Modules">
+            <MudStep Title="@Localizer["Signup_Step3Title"].Value">
                 <ChildContent>
                 <MudPaper Class="step-content pa-4" Elevation="0">
-                    <MudText Typo="Typo.h6" Class="step-title">Select the modules you need</MudText>
+                    <MudText Typo="Typo.h6" Class="step-title">@Localizer["Signup_Step3Heading"]</MudText>
                     <MudText Typo="Typo.body2" Class="step-subtitle mb-4">
-                        Choose the features that best fit your business needs. You can always add more later.
+                        @Localizer["Signup_Step3Subtitle"]
                     </MudText>
 
                     <MudGrid Spacing="3">
@@ -184,7 +187,7 @@
                     @if (!selectedModules.Any())
                     {
                         <MudAlert Severity="Severity.Info" Class="mt-3" Dense="true">
-                            Please select at least one module to continue
+                            @Localizer["Signup_SelectAtLeastOneModule"]
                         </MudAlert>
                     }
                 </MudPaper>
@@ -192,34 +195,34 @@
             </MudStep>
 
             <!-- Step 4: Review & Confirm -->
-            <MudStep Title="Review & Confirm">
+            <MudStep Title="@Localizer["Signup_Step4Title"].Value">
                 <ChildContent>
                 <MudPaper Class="step-content pa-4" Elevation="0">
-                    <MudText Typo="Typo.h6" Class="step-title">Review your information</MudText>
+                    <MudText Typo="Typo.h6" Class="step-title">@Localizer["Signup_Step4Heading"]</MudText>
 
                     <div class="review-section">
                         <MudText Typo="Typo.subtitle1" Class="review-section-title">
                             <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
-                            Company Information
+                            @Localizer["Signup_CompanyInformationHeading"]
                         </MudText>
                         <MudSimpleTable Dense="true" Class="review-table">
                             <tbody>
                                 <tr>
-                                    <td><strong>Company Name:</strong></td>
+                                    <td><strong>@Localizer["Signup_CompanyNameRowLabel"]</strong></td>
                                     <td>@companyName</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Industry:</strong></td>
+                                    <td><strong>@Localizer["Signup_IndustryRowLabel"]</strong></td>
                                     <td>@industry</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Company Size:</strong></td>
+                                    <td><strong>@Localizer["Signup_CompanySizeRowLabel"]</strong></td>
                                     <td>@companySize</td>
                                 </tr>
                                 @if (!string.IsNullOrEmpty(website))
                                 {
                                     <tr>
-                                        <td><strong>Website:</strong></td>
+                                        <td><strong>@Localizer["Signup_WebsiteRowLabel"]</strong></td>
                                         <td>@website</td>
                                     </tr>
                                 }
@@ -230,16 +233,16 @@
                     <div class="review-section">
                         <MudText Typo="Typo.subtitle1" Class="review-section-title">
                             <MudIcon Icon="@Icons.Material.Filled.Person" Class="mr-2" />
-                            Admin Account
+                            @Localizer["Signup_AdminAccountHeading"]
                         </MudText>
                         <MudSimpleTable Dense="true" Class="review-table">
                             <tbody>
                                 <tr>
-                                    <td><strong>Name:</strong></td>
+                                    <td><strong>@Localizer["Signup_NameRowLabel"]</strong></td>
                                     <td>@firstName @lastName</td>
                                 </tr>
                                 <tr>
-                                    <td><strong>Email:</strong></td>
+                                    <td><strong>@Localizer["Signup_EmailRowLabel"]</strong></td>
                                     <td>@email</td>
                                 </tr>
                             </tbody>
@@ -249,7 +252,7 @@
                     <div class="review-section">
                         <MudText Typo="Typo.subtitle1" Class="review-section-title">
                             <MudIcon Icon="@Icons.Material.Filled.Apps" Class="mr-2" />
-                            Selected Modules (@selectedModules.Count)
+                            @string.Format(Localizer["Signup_SelectedModulesHeading"], selectedModules.Count)
                         </MudText>
                         <div class="selected-modules-review">
                             @foreach (var module in selectedModules)
@@ -261,7 +264,7 @@
                         </div>
                     </div>
 
-                    <MudCheckBox @bind-Value="agreedToTerms" Label="I agree to the Terms of Service and Privacy Policy" Color="Color.Primary" Class="mt-4" />
+                    <MudCheckBox @bind-Value="agreedToTerms" Label="@Localizer["Signup_AgreeToTermsLabel"]" Color="Color.Primary" Class="mt-4" />
 
                     <MudButton Variant="Variant.Filled"
                                Color="Color.Success"
@@ -271,7 +274,7 @@
                                Disabled="!agreedToTerms"
                                OnClick="CompleteSignup"
                                Class="mt-4 complete-button">
-                        Create My Account
+                        @Localizer["Signup_CreateMyAccountButton"]
                     </MudButton>
                 </MudPaper>
                 </ChildContent>
@@ -327,12 +330,12 @@
             // Fallback modules
             availableModules = new List<ModuleDto>
             {
-                new() { Key = "hr", DisplayName = "HR", Description = "Manage employees, onboarding, and benefits", Icon = Icons.Material.Filled.People },
-                new() { Key = "finance", DisplayName = "Finance", Description = "Track expenses and manage invoices", Icon = Icons.Material.Filled.AttachMoney },
-                new() { Key = "crm", DisplayName = "CRM", Description = "Build customer relationships", Icon = Icons.Material.Filled.Contacts },
-                new() { Key = "operations", DisplayName = "Operations", Description = "Streamline workflows and projects", Icon = Icons.Material.Filled.Business },
-                new() { Key = "analytics", DisplayName = "Analytics", Description = "Data-driven insights", Icon = Icons.Material.Filled.Assessment },
-                new() { Key = "security", DisplayName = "Security", Description = "Enterprise-grade security", Icon = Icons.Material.Filled.Security }
+                new() { Key = "hr", DisplayName = Localizer["Signup_FallbackModuleHrName"], Description = Localizer["Signup_FallbackModuleHrDescription"], Icon = Icons.Material.Filled.People },
+                new() { Key = "finance", DisplayName = Localizer["Signup_FallbackModuleFinanceName"], Description = Localizer["Signup_FallbackModuleFinanceDescription"], Icon = Icons.Material.Filled.AttachMoney },
+                new() { Key = "crm", DisplayName = Localizer["Signup_FallbackModuleCrmName"], Description = Localizer["Signup_FallbackModuleCrmDescription"], Icon = Icons.Material.Filled.Contacts },
+                new() { Key = "operations", DisplayName = Localizer["Signup_FallbackModuleOperationsName"], Description = Localizer["Signup_FallbackModuleOperationsDescription"], Icon = Icons.Material.Filled.Business },
+                new() { Key = "analytics", DisplayName = Localizer["Signup_FallbackModuleAnalyticsName"], Description = Localizer["Signup_FallbackModuleAnalyticsDescription"], Icon = Icons.Material.Filled.Assessment },
+                new() { Key = "security", DisplayName = Localizer["Signup_FallbackModuleSecurityName"], Description = Localizer["Signup_FallbackModuleSecurityDescription"], Icon = Icons.Material.Filled.Security }
             };
         }
     }

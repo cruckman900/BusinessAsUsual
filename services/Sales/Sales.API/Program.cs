@@ -12,20 +12,10 @@ using BusinessAsUsual.Infrastructure.Http;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// Use in-memory database for development
-var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase", true);
-
-if (useInMemory)
-{
-    Console.WriteLine("⚠️  Sales.API using in-memory database");
-    builder.Services.AddDbContext<SalesDbContext>(options =>
-        options.UseInMemoryDatabase("Sales_API"));
-}
-else
-{
-    builder.Services.AddDbContext<SalesDbContext>(options =>
-        options.UseSqlServer(builder.Configuration.GetConnectionString("SalesConnection")));
-}
+// Database configuration - SQLite for demo persistence (default), SQL Server for production
+var salesSqlServerConnectionString = Environment.GetEnvironmentVariable("SALES_SQL_CONNECTION_STRING")
+    ?? builder.Configuration.GetConnectionString("SalesConnection");
+builder.Services.AddSalesDbContext(builder.Configuration, salesSqlServerConnectionString);
 
 // Register repositories
 builder.Services.AddScoped<IQuoteRepository, QuoteRepository>();
@@ -83,8 +73,14 @@ builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
-// Seed in-memory database with test data
-if (useInMemory)
+// Ensure database schema is up to date (SQLite file-based persistence)
+{
+    using var migrationScope = app.Services.CreateScope();
+    var migrationContext = migrationScope.ServiceProvider.GetRequiredService<SalesDbContext>();
+    migrationContext.Database.Migrate();
+}
+
+// Seed database with demo data (idempotent based on seeder implementation)
 {
     using (var scope = app.Services.CreateScope())
     {
@@ -116,11 +112,6 @@ app.MapHealthChecks("/health").AllowAnonymousTenant();
 // the admin/password demo credentials.
 app.MapPost("/api/sales/tenant-reset", async (SalesDbContext context, IHttpClientFactory httpClientFactory) =>
 {
-    if (!useInMemory)
-    {
-        return Results.BadRequest("Tenant reset is only supported for the in-memory demo database.");
-    }
-
     context.OrderPayments.RemoveRange(context.OrderPayments);
     context.OrderLineItems.RemoveRange(context.OrderLineItems);
     context.Orders.RemoveRange(context.Orders);

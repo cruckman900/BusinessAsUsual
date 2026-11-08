@@ -4,11 +4,14 @@ using Microsoft.EntityFrameworkCore;
 namespace HR.Infrastructure.Persistence;
 
 /// <summary>
-/// HR Database Context
+/// HR Database Context (provider-agnostic base). Concrete provider-specific subclasses
+/// (<see cref="HRSqliteDbContext"/> for demo persistence, <see cref="HRSqlServerDbContext"/>
+/// for production) each carry their own EF Core migrations, since migrations are tied to a
+/// specific provider and cannot be shared between SQLite and SQL Server.
 /// </summary>
-public class HRDbContext : DbContext
+public abstract class HRDbContext : DbContext
 {
-    public HRDbContext(DbContextOptions<HRDbContext> options) : base(options)
+    protected HRDbContext(DbContextOptions options) : base(options)
     {
     }
 
@@ -17,6 +20,12 @@ public class HRDbContext : DbContext
     public DbSet<EmployeeDepartment> EmployeeDepartments => Set<EmployeeDepartment>();
     public DbSet<DepartmentManager> DepartmentManagers => Set<DepartmentManager>();
     public DbSet<TrainingCompletion> TrainingCompletions => Set<TrainingCompletion>();
+    public DbSet<Applicant> Applicants => Set<Applicant>();
+    public DbSet<PerformanceReview> PerformanceReviews => Set<PerformanceReview>();
+    public DbSet<Course> Courses => Set<Course>();
+    public DbSet<CompensationRecord> CompensationRecords => Set<CompensationRecord>();
+    public DbSet<TimeOffRequest> TimeOffRequests => Set<TimeOffRequest>();
+    public DbSet<EmployeeDemographics> EmployeeDemographics => Set<EmployeeDemographics>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -155,6 +164,113 @@ public class HRDbContext : DbContext
 
             // Index for querying recent completions
             entity.HasIndex(tc => tc.CompletionDate);
+        });
+
+        // Applicant Configuration
+        modelBuilder.Entity<Applicant>(entity =>
+        {
+            entity.HasKey(a => a.Id);
+            entity.Property(a => a.Name).IsRequired().HasMaxLength(200);
+            entity.Property(a => a.Email).IsRequired().HasMaxLength(255);
+            entity.Property(a => a.Position).HasMaxLength(200);
+            entity.Property(a => a.Experience).HasMaxLength(100);
+            entity.Property(a => a.Phone).HasMaxLength(20);
+            entity.Property(a => a.Resume).HasMaxLength(500);
+            entity.Property(a => a.Status).IsRequired().HasConversion<string>();
+
+            entity.HasIndex(a => a.CompanyId);
+            entity.HasIndex(a => a.Status);
+        });
+
+        // PerformanceReview Configuration
+        modelBuilder.Entity<PerformanceReview>(entity =>
+        {
+            entity.HasKey(r => r.Id);
+            entity.Property(r => r.ReviewerName).HasMaxLength(200);
+            entity.Property(r => r.ReviewCycle).HasMaxLength(100);
+            entity.Property(r => r.Notes).HasMaxLength(2000);
+            entity.Property(r => r.Status).IsRequired().HasConversion<string>();
+
+            entity.HasOne(r => r.Employee)
+                  .WithMany()
+                  .HasForeignKey(r => r.EmployeeId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(r => r.CompanyId);
+            entity.HasIndex(r => r.DueDate);
+            entity.HasIndex(r => r.Status);
+        });
+
+        // Course Configuration
+        modelBuilder.Entity<Course>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Title).IsRequired().HasMaxLength(200);
+            entity.Property(c => c.Category).HasMaxLength(100);
+            entity.Property(c => c.Instructor).HasMaxLength(200);
+            entity.Property(c => c.Duration).HasMaxLength(50);
+            entity.Property(c => c.Format).HasMaxLength(50);
+            entity.Property(c => c.Description).HasMaxLength(1000);
+            entity.Property(c => c.Status).IsRequired().HasConversion<string>();
+
+            entity.HasIndex(c => c.CompanyId);
+            entity.HasIndex(c => c.Status);
+        });
+
+        // CompensationRecord Configuration
+        modelBuilder.Entity<CompensationRecord>(entity =>
+        {
+            entity.HasKey(c => c.Id);
+            entity.Property(c => c.Currency).IsRequired().HasMaxLength(10);
+            entity.Property(c => c.Reason).HasMaxLength(500);
+            entity.Property(c => c.AnnualSalary).HasColumnType("decimal(18,2)");
+            entity.Property(c => c.ChangeType).IsRequired().HasConversion<string>();
+
+            entity.HasOne(c => c.Employee)
+                  .WithMany()
+                  .HasForeignKey(c => c.EmployeeId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(c => c.CompanyId);
+            entity.HasIndex(c => c.EmployeeId);
+            entity.HasIndex(c => c.IsCurrent);
+        });
+
+        // TimeOffRequest Configuration
+        modelBuilder.Entity<TimeOffRequest>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+            entity.Property(t => t.Notes).HasMaxLength(500);
+            entity.Property(t => t.Hours).HasColumnType("decimal(10,2)");
+            entity.Property(t => t.AnnualBalanceHours).HasColumnType("decimal(10,2)");
+            entity.Property(t => t.Type).IsRequired().HasConversion<string>();
+            entity.Property(t => t.Status).IsRequired().HasConversion<string>();
+
+            entity.HasOne(t => t.Employee)
+                  .WithMany()
+                  .HasForeignKey(t => t.EmployeeId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(t => t.CompanyId);
+            entity.HasIndex(t => t.EmployeeId);
+            entity.HasIndex(t => t.Status);
+            entity.HasIndex(t => t.StartDate);
+        });
+
+        // EmployeeDemographics Configuration
+        modelBuilder.Entity<EmployeeDemographics>(entity =>
+        {
+            entity.HasKey(d => d.Id);
+            entity.Property(d => d.Gender).HasMaxLength(50);
+            entity.Property(d => d.EthnicityGroup).HasMaxLength(100);
+
+            entity.HasOne(d => d.Employee)
+                  .WithMany()
+                  .HasForeignKey(d => d.EmployeeId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasIndex(d => d.CompanyId);
+            entity.HasIndex(d => d.EmployeeId).IsUnique();
         });
     }
 }

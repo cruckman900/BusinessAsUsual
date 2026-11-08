@@ -5,24 +5,25 @@
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>@(IsEditMode ? "Edit Opportunity" : "New Opportunity")</PageTitle>
+<PageTitle>@(IsEditMode ? Localizer["OpportunityForm_Title_Edit"] : Localizer["OpportunityForm_Title_New"])</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm/opportunities">Opportunities</MudLink>
+        <MudLink Href="/crm/opportunities">@Localizer["OpportunityForm_Breadcrumb_Opportunities"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? "Edit" : "New")</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? Localizer["OpportunityForm_Breadcrumb_Edit"] : Localizer["OpportunityForm_Breadcrumb_New"])</MudText>
     </div>
 
     <!-- Header -->
     <MudText Typo="Typo.h4" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
-        @(IsEditMode ? "Edit Opportunity" : "New Opportunity")
+        @(IsEditMode ? Localizer["OpportunityForm_Title_Edit"] : Localizer["OpportunityForm_Title_New"])
     </MudText>
 
     @if (_loading)
@@ -31,7 +32,7 @@
     }
     else if (_notFound)
     {
-        <MudAlert Severity="Severity.Error">Opportunity not found.</MudAlert>
+        <MudAlert Severity="Severity.Error">@Localizer["OpportunityForm_NotFound"]</MudAlert>
     }
     else
     {
@@ -42,19 +43,19 @@
                 <MudGrid>
                     <!-- Basic Information -->
                     <MudItem xs="12">
-                        <MudText Typo="Typo.h6" Class="mb-2">Basic Information</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["OpportunityForm_BasicInformation"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12">
                         <MudTextField @bind-Value="_model.Name" 
-                                      Label="Opportunity Name" 
+                                      Label="@Localizer["OpportunityForm_Field_Name"]" 
                                       Required="true"
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12">
-                        <MudSelect T="string" @bind-Value="_model.CustomerId" Label="Customer" Variant="Variant.Outlined">
-                            <MudSelectItem Value="@((string?)null)">Select Customer...</MudSelectItem>
+                        <MudSelect T="string" @bind-Value="_model.CustomerId" Label="@Localizer["OpportunityForm_Field_Customer"]" Variant="Variant.Outlined">
+                            <MudSelectItem Value="@((string?)null)">@Localizer["OpportunityForm_SelectCustomer"]</MudSelectItem>
                             @foreach (var customer in _customers)
                             {
                                 <MudSelectItem Value="@customer.Id">@customer.CompanyName</MudSelectItem>
@@ -64,12 +65,12 @@
 
                     <!-- Financial Details -->
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" Class="mb-2">Financial Details</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["OpportunityForm_FinancialDetails"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudNumericField @bind-Value="_model.Amount" 
-                                         Label="Amount" 
+                                         Label="@Localizer["OpportunityForm_Field_Amount"]" 
                                          Required="true"
                                          Variant="Variant.Outlined"
                                          Format="C2" />
@@ -77,7 +78,7 @@
 
                     <MudItem xs="12" md="6">
                         <MudNumericField @bind-Value="_model.Probability" 
-                                         Label="Probability (%)" 
+                                         Label="@Localizer["OpportunityForm_Field_Probability"]" 
                                          Required="true"
                                          Variant="Variant.Outlined"
                                          Min="0"
@@ -86,28 +87,28 @@
 
                     <!-- Stage & Dates -->
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" Class="mb-2">Stage & Timeline</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["OpportunityForm_StageTimeline"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12" md="6">
-                        <MudSelect T="OpportunityStage" @bind-Value="_model.Stage" Label="Stage" Variant="Variant.Outlined">
+                        <MudSelect T="OpportunityStage" @bind-Value="_model.Stage" Label="@Localizer["OpportunityForm_Field_Stage"]" Variant="Variant.Outlined">
                             @foreach (OpportunityStage stage in Enum.GetValues(typeof(OpportunityStage)))
                             {
-                                <MudSelectItem Value="@stage">@stage.ToString()</MudSelectItem>
+                                <MudSelectItem Value="@stage">@Localizer[$"OpportunityStage_{stage}"]</MudSelectItem>
                             }
                         </MudSelect>
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudDatePicker @bind-Date="_model.ExpectedCloseDate" 
-                                       Label="Expected Close Date"
+                                       Label="@Localizer["OpportunityForm_Field_ExpectedCloseDate"]"
                                        Variant="Variant.Outlined" />
                     </MudItem>
 
                     <!-- Description -->
                     <MudItem xs="12" Class="mt-4">
                         <MudTextField @bind-Value="_model.Description" 
-                                      Label="Description" 
+                                      Label="@Localizer["OpportunityForm_Field_Description"]" 
                                       Lines="4"
                                       Variant="Variant.Outlined" />
                     </MudItem>
@@ -119,12 +120,12 @@
                                        Variant="Variant.Filled" 
                                        Color="Color.Primary"
                                        StartIcon="@Icons.Material.Filled.Save">
-                                @(IsEditMode ? "Update" : "Create")
+                                @(IsEditMode ? Localizer["OpportunityForm_Button_Update"] : Localizer["OpportunityForm_Button_Create"])
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" 
                                        Color="Color.Default"
                                        OnClick="Cancel">
-                                Cancel
+                                @Localizer["OpportunityForm_Button_Cancel"]
                             </MudButton>
                         </MudStack>
                     </MudItem>
@@ -196,12 +197,12 @@
                 var updated = await OpportunityService.UpdateOpportunityAsync(Id!, request);
                 if (updated != null)
                 {
-                    Snackbar.Add("Opportunity updated successfully", Severity.Success);
+                    Snackbar.Add(Localizer["OpportunityForm_Message_UpdateSuccess"].Value, Severity.Success);
                     Navigation.NavigateTo("/crm/opportunities");
                 }
                 else
                 {
-                    Snackbar.Add("Failed to update opportunity", Severity.Error);
+                    Snackbar.Add(Localizer["OpportunityForm_Message_UpdateFailed"].Value, Severity.Error);
                 }
             }
             else
@@ -220,18 +221,18 @@
                 var created = await OpportunityService.CreateOpportunityAsync(request);
                 if (created != null)
                 {
-                    Snackbar.Add("Opportunity created successfully", Severity.Success);
+                    Snackbar.Add(Localizer["OpportunityForm_Message_CreateSuccess"].Value, Severity.Success);
                     Navigation.NavigateTo("/crm/opportunities");
                 }
                 else
                 {
-                    Snackbar.Add("Failed to create opportunity", Severity.Error);
+                    Snackbar.Add(Localizer["OpportunityForm_Message_CreateFailed"].Value, Severity.Error);
                 }
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["OpportunityForm_Message_Error", ex.Message].Value, Severity.Error);
         }
     }
 

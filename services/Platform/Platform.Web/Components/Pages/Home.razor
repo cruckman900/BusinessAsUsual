@@ -1,7 +1,8 @@
 @page "/platform"
 @rendermode InteractiveServer
 @using MudBlazor
-@inject NavigationManager NavigationManager
+@using BusinessAsUsual.Core.Modules
+@using BusinessAsUsual.Core.Modules.Registries
 
 <PageTitle>Platform - BusinessAsUsual</PageTitle>
 
@@ -80,178 +81,35 @@
     <!-- Platform Modules Section -->
     <MudText Typo="Typo.h5" Class="mb-4">Platform Modules</MudText>
 
-    <!-- Main Module Cards Grid -->
+    <!-- Main Module Cards Grid (registry-driven) -->
     <MudGrid Spacing="3" Class="mb-6">
-        <!-- User Management -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.ManageAccounts" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">User Management</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Manage users, roles, and permissions
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@TotalUsers Users</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/platform/users">
-                        Manage Users →
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
+        @foreach (var feature in PlatformModuleRegistry.Definition.Features.Where(f => f.ShowOnDashboard))
+        {
+            var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+                ?? feature.Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View)
+                ?? feature.Actions.FirstOrDefault();
 
-        <!-- Roles & Permissions -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.AdminPanelSettings" Size="Size.Large" Color="Color.Info" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Roles & Permissions</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Configure access control and permissions
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@TotalRoles Roles</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/platform/roles">
-                        Manage Roles →
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Audit Logs -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="d-flex flex-column" Style="height: 100%;" Elevation="1">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Large" Color="Color.Default" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">Audit Logs</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Track system activities and changes
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Coming Soon</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Default" FullWidth="true" Disabled="true">
-                        Coming Soon
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Notifications -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.Notifications" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Notifications</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        System alerts and user notifications
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Text">7 Unread</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/platform/notifications">
-                        View Notifications →
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Settings -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.Settings" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Settings</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        System configuration and preferences
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">Configure</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/platform/settings">
-                        Manage Settings →
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Import Data -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.Upload" Size="Size.Large" Color="Color.Success" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Import Data</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Import CSV/Excel files with intelligent mapping
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">Migration Tool</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/platform/import">
-                        Start Import →
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Reporting -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="d-flex flex-column" Style="height: 100%;" Elevation="1">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Color="Color.Default" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">Reporting</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        System reports and analytics
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Coming Soon</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Default" FullWidth="true" Disabled="true">
-                        Coming Soon
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Integrations -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="d-flex flex-column" Style="height: 100%;" Elevation="1">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.Extension" Size="Size.Large" Color="Color.Default" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">Integrations</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Third-party integrations and APIs
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Coming Soon</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Default" FullWidth="true" Disabled="true">
-                        Coming Soon
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
-
-        <!-- Localization -->
-        <MudItem xs="12" sm="6" md="4" lg="3">
-            <MudCard Class="d-flex flex-column" Style="height: 100%;" Elevation="1">
-                <MudCardContent Class="text-center pa-6 flex-grow-1">
-                    <MudIcon Icon="@Icons.Material.Filled.Language" Size="Size.Large" Color="Color.Default" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">Localization</MudText>
-                    <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Multi-language and regional settings
-                    </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">Coming Soon</MudChip>
-                </MudCardContent>
-                <MudCardActions>
-                    <MudButton Variant="Variant.Text" Color="Color.Default" FullWidth="true" Disabled="true">
-                        Coming Soon
-                    </MudButton>
-                </MudCardActions>
-            </MudCard>
-        </MudItem>
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                    <MudCardContent Class="text-center pa-6 flex-grow-1">
+                        <MudIcon Icon="@feature.Icon" Size="Size.Large" Color="@feature.CardColor" Class="mb-4" />
+                        <MudText Typo="Typo.h6" GutterBottom="true">@feature.Title</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                            @feature.Description
+                        </MudText>
+                        @if (feature.StatKey != null && _statValues.TryGetValue(feature.StatKey, out var statValue))
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@statValue @(feature.StatSuffix ?? feature.Title)</MudChip>
+                        }
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="@(primaryAction?.Route ?? PlatformModuleRegistry.Definition.Route)">
+                            @(feature.CardButtonLabel ?? $"View {feature.Title}")
+                        </MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
     </MudGrid>
 
     <!-- Quick Actions Section -->
@@ -371,64 +229,3 @@
     }
 </style>
 
-@code {
-    private int TotalUsers = 0;
-    private int ActiveUsers = 0;
-    private int TotalRoles = 3;
-    private int TotalPermissions = 8;
-
-    private List<RecentActivityWidget.ActivityItem> _recentActivities = new();
-
-    protected override async Task OnInitializedAsync()
-    {
-        // Mock data - will be replaced with actual API calls
-        TotalUsers = 0;
-        ActiveUsers = 0;
-        TotalRoles = 3; // System roles seeded
-        TotalPermissions = 8; // System permissions seeded
-
-        // Seed recent activity
-        _recentActivities = new List<RecentActivityWidget.ActivityItem>
-        {
-            new() { Type = RecentActivityWidget.ActivityType.Created, User = "John Doe", Action = "created user", Target = "Jane Smith", Timestamp = DateTime.Now.AddMinutes(-5) },
-            new() { Type = RecentActivityWidget.ActivityType.Updated, User = "Admin", Action = "updated role", Target = "Manager", Timestamp = DateTime.Now.AddMinutes(-12), Metadata = "High" },
-            new() { Type = RecentActivityWidget.ActivityType.Login, User = "Alice Williams", Action = "logged in", Timestamp = DateTime.Now.AddMinutes(-25) },
-            new() { Type = RecentActivityWidget.ActivityType.Deleted, User = "Bob Johnson", Action = "deleted user", Target = "Old Account", Timestamp = DateTime.Now.AddHours(-1) },
-            new() { Type = RecentActivityWidget.ActivityType.Created, User = "System", Action = "created role", Target = "Auditor", Timestamp = DateTime.Now.AddHours(-2), Metadata = "Medium" },
-            new() { Type = RecentActivityWidget.ActivityType.Export, User = "Charlie Brown", Action = "exported", Target = "User List", Timestamp = DateTime.Now.AddHours(-3) },
-            new() { Type = RecentActivityWidget.ActivityType.Updated, User = "Admin", Action = "updated settings", Target = "Email Configuration", Timestamp = DateTime.Now.AddHours(-5) },
-            new() { Type = RecentActivityWidget.ActivityType.Login, User = "Jane Smith", Action = "logged in", Timestamp = DateTime.Now.AddHours(-6) },
-            new() { Type = RecentActivityWidget.ActivityType.Approved, User = "Manager", Action = "approved", Target = "Access Request", Timestamp = DateTime.Now.AddHours(-8), Metadata = "Approved" },
-            new() { Type = RecentActivityWidget.ActivityType.Comment, User = "Developer", Action = "commented on", Target = "Feature Request #123", Timestamp = DateTime.Now.AddDays(-1) }
-        };
-
-        await Task.CompletedTask;
-    }
-
-    private void NavigateToAuditLog()
-    {
-        NavigationManager.NavigateTo("/platform/audit");
-    }
-
-
-
-    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
-    {
-        new() { Text = "Dashboard", Href = "/dashboard" },
-        new()
-        {
-            Text = "Platform",
-            Href = "/platform",
-            SubModules = new List<PageBreadcrumb.SubModuleItem>
-            {
-                new() { Text = "Platform Home", Href = "/platform", Icon = Icons.Material.Filled.Dashboard, Color = Color.Default },
-                new() { Text = "User Management", Href = "/platform/users", Icon = Icons.Material.Filled.ManageAccounts, Color = Color.Primary },
-                new() { Text = "Roles & Permissions", Href = "/platform/roles", Icon = Icons.Material.Filled.AdminPanelSettings, Color = Color.Info },
-                new() { Text = "Notifications", Href = "/platform/notifications", Icon = Icons.Material.Filled.Notifications, Color = Color.Warning },
-                new() { Text = "Settings", Href = "/platform/settings", Icon = Icons.Material.Filled.Settings, Color = Color.Secondary },
-                new() { Text = "Import Data", Href = "/platform/import", Icon = Icons.Material.Filled.Upload, Color = Color.Success },
-                new() { Text = "Audit Logs", Href = "/platform/audit", Icon = Icons.Material.Filled.History, Color = Color.Default }
-            }
-        }
-    };
-}

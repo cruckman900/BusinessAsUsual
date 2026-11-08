@@ -3,11 +3,15 @@
 @using System.Text
 @using Platform.Web.Components.Shared
 @using Platform.Web.Services
+@using HR.Application.Services
+@using HR.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 @inject IJSRuntime JS
 @inject ToastService Toast
+@inject IPerformanceReviewService ReviewService
 
 <PageTitle>Performance Reviews - HR</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
@@ -211,24 +215,34 @@
     private async Task LoadReviewsAsync()
     {
         isLoading = true;
-        await Task.Delay(500); // Simulate API call
 
-        allReviews = new List<PerformanceReview>
+        var dtos = await ReviewService.GetAllReviewsAsync();
+        allReviews = dtos.Select(d => new PerformanceReview
         {
-            new PerformanceReview { EmployeeName = "Sarah Johnson", Department = "Engineering", ReviewPeriod = "Q4 2024", ReviewType = "Quarterly", Reviewer = "John Smith", DueDate = DateTime.Now.AddDays(10), Status = "Pending" },
-            new PerformanceReview { EmployeeName = "Michael Chen", Department = "Product", ReviewPeriod = "Q4 2024", ReviewType = "Quarterly", Reviewer = "Lisa Brown", DueDate = DateTime.Now.AddDays(5), Status = "In Progress", OverallRating = null },
-            new PerformanceReview { EmployeeName = "Emily Rodriguez", Department = "Design", ReviewPeriod = "Q3 2024", ReviewType = "Quarterly", Reviewer = "David Wilson", DueDate = DateTime.Now.AddDays(-15), Status = "Completed", OverallRating = 4 },
-            new PerformanceReview { EmployeeName = "David Kim", Department = "Operations", ReviewPeriod = "Annual 2024", ReviewType = "Annual", Reviewer = "Sarah Chen", DueDate = DateTime.Now.AddDays(-5), Status = "Overdue" },
-            new PerformanceReview { EmployeeName = "Jessica Martinez", Department = "Analytics", ReviewPeriod = "Q3 2024", ReviewType = "Quarterly", Reviewer = "Mark Taylor", DueDate = DateTime.Now.AddDays(-30), Status = "Completed", OverallRating = 5 },
-            new PerformanceReview { EmployeeName = "Robert Taylor", Department = "Engineering", ReviewPeriod = "Annual 2024", ReviewType = "Annual", Reviewer = "Emily Davis", DueDate = DateTime.Now.AddDays(-60), Status = "Completed", OverallRating = 5 },
-            new PerformanceReview { EmployeeName = "Amanda White", Department = "Marketing", ReviewPeriod = "Q4 2024", ReviewType = "Quarterly", Reviewer = "Jennifer Lee", DueDate = DateTime.Now.AddDays(15), Status = "Pending" },
-            new PerformanceReview { EmployeeName = "Christopher Lee", Department = "Quality Assurance", ReviewPeriod = "Q4 2024", ReviewType = "Quarterly", Reviewer = "Ryan Johnson", DueDate = DateTime.Now.AddDays(3), Status = "In Progress", OverallRating = null },
-            new PerformanceReview { EmployeeName = "Nicole Anderson", Department = "Business Analysis", ReviewPeriod = "Probation", ReviewType = "Probationary", Reviewer = "Michelle Garcia", DueDate = DateTime.Now.AddDays(20), Status = "Pending" }
-        };
+            Id = d.Id.ToString(),
+            EmployeeName = d.EmployeeName,
+            Department = "",
+            ReviewPeriod = d.ReviewCycle,
+            ReviewType = d.ReviewCycle,
+            Reviewer = d.ReviewerName,
+            DueDate = d.DueDate,
+            Status = MapStatus(d.Status),
+            OverallRating = d.OverallRating,
+            Comments = d.Notes
+        }).ToList();
 
         FilterReviews();
         isLoading = false;
     }
+
+    private static string MapStatus(string status) => status switch
+    {
+        "NotStarted" => "Pending",
+        "InProgress" => "In Progress",
+        "Completed" => "Completed",
+        "Overdue" => "Overdue",
+        _ => status
+    };
 
     private void FilterReviews()
     {
@@ -298,10 +312,14 @@
             yesText: "Delete", cancelText: "Cancel");
         if (confirmed != true) return;
 
+        if (Guid.TryParse(id, out var reviewId))
+        {
+            await ReviewService.DeleteReviewAsync(reviewId);
+        }
+
         allReviews.RemoveAll(r => r.Id == id);
         Toast.Deleted("Review", null);
         FilterReviews();
-        await Task.CompletedTask;
     }
 
     private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
@@ -312,20 +330,7 @@
             Text = "HR", 
             Href = "/hr",
             Icon = Icons.Material.Filled.People,
-            SubModules = new List<PageBreadcrumb.SubModuleItem>
-            {
-                new() { Text = "HR Dashboard", Href = "/hr", Icon = Icons.Material.Filled.Dashboard, Color = Color.Default },
-                new() { Text = "Employees", Href = "/hr/employees", Icon = Icons.Material.Filled.People, Color = Color.Primary },
-                new() { Text = "Departments", Href = "/hr/departments", Icon = Icons.Material.Filled.AccountTree, Color = Color.Success },
-                new() { Text = "Recruiting", Href = "/hr/recruiting-hub", Icon = Icons.Material.Filled.PersonSearch, Color = Color.Info },
-                new() { Text = "Performance", Href = "/hr/performance-hub", Icon = Icons.Material.Filled.TrendingUp, Color = Color.Warning },
-                new() { Text = "Training", Href = "/hr/training-hub", Icon = Icons.Material.Filled.School, Color = Color.Secondary },
-                new() { Text = "Administration", Href = "/hr/hr-admin-hub", Icon = Icons.Material.Filled.AdminPanelSettings, Color = Color.Default },
-                new() { Text = "Timesheets", Href = "/hr/timesheets", Icon = Icons.Material.Filled.AccessTime, Color = Color.Primary },
-                new() { Text = "Approvals", Href = "/hr/approvals", Icon = Icons.Material.Filled.CheckCircle, Color = Color.Success },
-                new() { Text = "Reports", Href = "/hr/reports", Icon = Icons.Material.Filled.Assessment, Color = Color.Info },
-                new() { Text = "Settings", Href = "/hr/settings", Icon = Icons.Material.Filled.Settings, Color = Color.Secondary }
-            }
+            SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
         },
         new() { Text = "Performance", Href = "/hr/performance-hub", Icon = Icons.Material.Filled.Assessment },
         new() { Text = "Reviews", Href = "/hr/reviews" }

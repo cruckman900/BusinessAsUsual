@@ -71,12 +71,12 @@ public class UsersController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<UserDto>> Create([FromBody] CreateUserDto createUserDto)
+    public async Task<ActionResult<CreateUserResultDto>> Create([FromBody] CreateUserDto createUserDto)
     {
         try
         {
-            var user = await _userService.CreateUserAsync(createUserDto);
-            return CreatedAtAction(nameof(GetById), new { id = user.Id }, user);
+            var result = await _userService.CreateUserAsync(createUserDto);
+            return CreatedAtAction(nameof(GetById), new { id = result.User.Id }, result);
         }
         catch (InvalidOperationException ex)
         {
@@ -142,6 +142,25 @@ public class UsersController : ControllerBase
         catch (Exception ex)
         {
             _logger.LogError(ex, "Error retrieving users by role {RoleId}", roleId);
+            return StatusCode(500, "Internal server error");
+        }
+    }
+
+    [HttpPost("{id}/reset-password")]
+    public async Task<ActionResult<ResetPasswordResultDto>> ResetPassword(Guid id)
+    {
+        try
+        {
+            var result = await _userService.ResetPasswordAsync(id);
+            return Ok(result);
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(ex.Message);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, "Error resetting password for user {UserId}", id);
             return StatusCode(500, "Internal server error");
         }
     }

@@ -1,5 +1,8 @@
 @page "/hr/timeoff"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject ITimeOffService TimeOffService
+@inject IEmployeeService EmployeeService
 
 <PageTitle>Time Off & Attendance</PageTitle>
 
@@ -305,39 +308,94 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        upcomingTimeOff = new List<UpcomingTimeOff>
-        {
-            new() { EmployeeName = "Sarah Johnson", Initials = "SJ", Department = "Engineering", Type = "Vacation", StartDate = DateTime.Now.AddDays(3), EndDate = DateTime.Now.AddDays(7), Days = 5, Status = "Approved" },
-            new() { EmployeeName = "Michael Chen", Initials = "MC", Department = "Sales", Type = "PTO", StartDate = DateTime.Now.AddDays(5), EndDate = DateTime.Now.AddDays(5), Days = 1, Status = "Approved" },
-            new() { EmployeeName = "Emily Davis", Initials = "ED", Department = "Marketing", Type = "Sick", StartDate = DateTime.Now, EndDate = DateTime.Now.AddDays(2), Days = 3, Status = "Approved" },
-            new() { EmployeeName = "James Wilson", Initials = "JW", Department = "Engineering", Type = "Vacation", StartDate = DateTime.Now.AddDays(14), EndDate = DateTime.Now.AddDays(21), Days = 8, Status = "Approved" },
-            new() { EmployeeName = "Lisa Anderson", Initials = "LA", Department = "HR", Type = "PTO", StartDate = DateTime.Now.AddDays(10), EndDate = DateTime.Now.AddDays(12), Days = 3, Status = "Pending" }
-        };
+        var requests = (await TimeOffService.GetAllRequestsAsync()).ToList();
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToDictionary(e => e.Id);
+        var now = DateTime.Now;
+        var yearStart = new DateTime(now.Year, 1, 1);
 
-        pendingApprovals = new List<PendingApproval>
-        {
-            new() { EmployeeName = "David Martinez", Initials = "DM", Type = "Vacation", StartDate = DateTime.Now.AddDays(20), EndDate = DateTime.Now.AddDays(27), Days = 8, RequestedDate = DateTime.Now.AddDays(-2), Manager = "Robert Taylor" },
-            new() { EmployeeName = "Amanda Lee", Initials = "AL", Type = "PTO", StartDate = DateTime.Now.AddDays(7), EndDate = DateTime.Now.AddDays(9), Days = 3, RequestedDate = DateTime.Now.AddDays(-1), Manager = "Sarah Johnson" },
-            new() { EmployeeName = "Robert Taylor", Initials = "RT", Type = "Sick", StartDate = DateTime.Now.AddDays(1), EndDate = DateTime.Now.AddDays(1), Days = 1, RequestedDate = DateTime.Now, Manager = "Emily Davis" }
-        };
+        string GetDepartment(Guid employeeId) => employees.TryGetValue(employeeId, out var e) ? e.Department ?? "Unassigned" : "Unassigned";
+        string GetManager(Guid employeeId) => employees.TryGetValue(employeeId, out var e) ? e.ManagerName ?? "Unassigned" : "Unassigned";
 
-        ptoBalances = new List<PtoBalance>
+        employeesOutToday = requests.Count(r => r.Status == "Approved" && r.StartDate.Date <= now.Date && r.EndDate.Date >= now.Date);
+        pendingRequests = requests.Count(r => r.Status == "Pending");
+
+        var approvedYTD = requests.Where(r => r.Status == "Approved" && r.StartDate >= yearStart).ToList();
+        ptoUsedYTD = (int)Math.Round(approvedYTD.Sum(r => r.Hours) / 8m);
+
+        var balancesByEmployee = requests
+            .GroupBy(r => r.EmployeeId)
+            .Select(g => g.OrderByDescending(r => r.RequestedDate).First().AnnualBalanceHours)
+            .ToList();
+        avgPtoBalance = balancesByEmployee.Any() ? Math.Round(balancesByEmployee.Average() / 8m, 1) : 0;
+
+        upcomingTimeOff = requests
+            .Where(r => r.StartDate >= now && r.StartDate <= now.AddDays(30))
+            .OrderBy(r => r.StartDate)
+            .Select(r => new UpcomingTimeOff
+            {
+                EmployeeName = r.EmployeeName,
+                Initials = GetInitials(r.EmployeeName),
+                Department = GetDepartment(r.EmployeeId),
+                Type = r.Type,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate,
+                Days = (int)Math.Round(r.Hours / 8m),
+                Status = r.Status
+            }).ToList();
+
+        pendingApprovals = requests
+            .Where(r => r.Status == "Pending")
+            .OrderBy(r => r.RequestedDate)
+            .Select(r => new PendingApproval
+            {
+                EmployeeName = r.EmployeeName,
+                Initials = GetInitials(r.EmployeeName),
+                Type = r.Type,
+                StartDate = r.StartDate,
+                EndDate = r.EndDate,
+                Days = (int)Math.Round(r.Hours / 8m),
+                RequestedDate = r.RequestedDate,
+                Manager = GetManager(r.EmployeeId)
+            }).ToList();
+
+        ptoBalances = requests
+            .GroupBy(r => r.EmployeeId)
+            .Select(g =>
+            {
+                var latest = g.OrderByDescending(r => r.RequestedDate).First();
+                var used = g.Where(r => r.Status == "Approved").Sum(r => r.Hours) / 8m;
+                var balance = latest.AnnualBalanceHours / 8m;
+                var accrued = used + balance;
+                return new PtoBalance
+                {
+                    EmployeeName = latest.EmployeeName,
+                    Initials = GetInitials(latest.EmployeeName),
+                    Department = GetDepartment(latest.EmployeeId),
+                    Accrued = Math.Round(accrued, 1),
+                    Used = Math.Round(used, 1),
+                    Balance = Math.Round(balance, 1),
+                    AccrualRate = Math.Round(accrued / 12m, 2),
+                    RolloverDays = 0
+                };
+            })
+            .OrderBy(b => b.EmployeeName)
+            .ToList();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
         {
-            new() { EmployeeName = "Sarah Johnson", Initials = "SJ", Department = "Engineering", Accrued = 20, Used = 8, Balance = 12, AccrualRate = 1.67m, RolloverDays = 0 },
-            new() { EmployeeName = "Michael Chen", Initials = "MC", Department = "Sales", Accrued = 18, Used = 12, Balance = 6, AccrualRate = 1.5m, RolloverDays = 5 },
-            new() { EmployeeName = "Emily Davis", Initials = "ED", Department = "Marketing", Accrued = 22, Used = 5, Balance = 17, AccrualRate = 1.83m, RolloverDays = 0 },
-            new() { EmployeeName = "James Wilson", Initials = "JW", Department = "Engineering", Accrued = 25, Used = 18, Balance = 7, AccrualRate = 2.08m, RolloverDays = 3 },
-            new() { EmployeeName = "Lisa Anderson", Initials = "LA", Department = "HR", Accrued = 20, Used = 10, Balance = 10, AccrualRate = 1.67m, RolloverDays = 0 },
-            new() { EmployeeName = "David Martinez", Initials = "DM", Department = "Finance", Accrued = 15, Used = 18, Balance = -3, AccrualRate = 1.25m, RolloverDays = 0 },
-            new() { EmployeeName = "Amanda Lee", Initials = "AL", Department = "Engineering", Accrued = 18, Used = 7, Balance = 11, AccrualRate = 1.5m, RolloverDays = 2 },
-            new() { EmployeeName = "Robert Taylor", Initials = "RT", Department = "Sales", Accrued = 20, Used = 3, Balance = 17, AccrualRate = 1.67m, RolloverDays = 0 }
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

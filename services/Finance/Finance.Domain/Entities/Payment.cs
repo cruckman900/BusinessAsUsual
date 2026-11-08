@@ -5,6 +5,7 @@ namespace Finance.Domain.Entities;
 public class Payment
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public string? InvoiceId { get; set; }
     public string? CustomerId { get; set; }
 

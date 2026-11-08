@@ -1,5 +1,8 @@
 @page "/hr/performance"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject IPerformanceReviewService ReviewService
+@inject IEmployeeService EmployeeService
 
 <PageTitle>Performance Reviews</PageTitle>
 
@@ -339,23 +342,67 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        performanceReviews = new List<PerformanceReview>
+        var reviews = (await ReviewService.GetAllReviewsAsync()).ToList();
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToDictionary(e => e.Id);
+
+        totalReviews = reviews.Count;
+        completedReviews = reviews.Count(r => r.Status == "Completed");
+        pendingReviews = reviews.Count(r => r.Status is "NotStarted" or "InProgress");
+        cycleProgress = totalReviews > 0 ? (int)Math.Round(completedReviews * 100.0 / totalReviews) : 0;
+
+        var ratedReviews = reviews.Where(r => r.OverallRating.HasValue).ToList();
+        avgRating = ratedReviews.Any() ? Math.Round((decimal)ratedReviews.Average(r => r.OverallRating!.Value), 1) : 0;
+        topPerformers = ratedReviews.Count(r => r.OverallRating!.Value >= 5);
+
+        exceedsCount = ratedReviews.Count(r => r.OverallRating!.Value >= 5);
+        meetsCount = ratedReviews.Count(r => r.OverallRating!.Value is 4);
+        needsImprovementCount = ratedReviews.Count(r => r.OverallRating!.Value is 3);
+        belowCount = ratedReviews.Count(r => r.OverallRating!.Value <= 2);
+
+        var ratedTotal = ratedReviews.Count;
+        exceedsPercent = ratedTotal > 0 ? (int)Math.Round(exceedsCount * 100.0 / ratedTotal) : 0;
+        meetsPercent = ratedTotal > 0 ? (int)Math.Round(meetsCount * 100.0 / ratedTotal) : 0;
+        needsImprovementPercent = ratedTotal > 0 ? (int)Math.Round(needsImprovementCount * 100.0 / ratedTotal) : 0;
+        belowPercent = ratedTotal > 0 ? (int)Math.Round(belowCount * 100.0 / ratedTotal) : 0;
+
+        performanceReviews = reviews.Select(r =>
         {
-            new() { EmployeeName = "Sarah Johnson", Initials = "SJ", Department = "Engineering", Manager = "Robert Taylor", SelfAssessment = "Complete", Rating = 4.5m, Status = "Completed", DueDate = new DateTime(2024, 12, 31) },
-            new() { EmployeeName = "Michael Chen", Initials = "MC", Department = "Sales", Manager = "Emily Davis", SelfAssessment = "Complete", Rating = 4.2m, Status = "Completed", DueDate = new DateTime(2024, 12, 31) },
-            new() { EmployeeName = "Emily Davis", Initials = "ED", Department = "Marketing", Manager = "James Wilson", SelfAssessment = "Complete", Rating = null, Status = "Pending", DueDate = new DateTime(2024, 12, 15) },
-            new() { EmployeeName = "James Wilson", Initials = "JW", Department = "Engineering", Manager = "Robert Taylor", SelfAssessment = "Pending", Rating = null, Status = "Pending", DueDate = new DateTime(2024, 12, 20) },
-            new() { EmployeeName = "Lisa Anderson", Initials = "LA", Department = "HR", Manager = "David Martinez", SelfAssessment = "Complete", Rating = 4.8m, Status = "Completed", DueDate = new DateTime(2024, 12, 31) },
-            new() { EmployeeName = "David Martinez", Initials = "DM", Department = "Finance", Manager = "Amanda Lee", SelfAssessment = "Complete", Rating = 3.5m, Status = "Completed", DueDate = new DateTime(2024, 12, 31) },
-            new() { EmployeeName = "Amanda Lee", Initials = "AL", Department = "Engineering", Manager = "Robert Taylor", SelfAssessment = "Complete", Rating = null, Status = "Overdue", DueDate = new DateTime(2024, 11, 30) },
-            new() { EmployeeName = "Robert Taylor", Initials = "RT", Department = "Sales", Manager = "Emily Davis", SelfAssessment = "Pending", Rating = null, Status = "Pending", DueDate = new DateTime(2024, 12, 25) }
+            employees.TryGetValue(r.EmployeeId, out var employee);
+            return new PerformanceReview
+            {
+                EmployeeName = r.EmployeeName,
+                Initials = GetInitials(r.EmployeeName),
+                Department = employee?.Department ?? "Unassigned",
+                Manager = r.ReviewerName,
+                SelfAssessment = r.Status == "NotStarted" ? "Pending" : "Complete",
+                Rating = r.OverallRating.HasValue ? (decimal?)r.OverallRating.Value : null,
+                Status = MapStatus(r.Status),
+                DueDate = r.DueDate
+            };
+        }).ToList();
+    }
+
+    private static string MapStatus(string status) => status switch
+    {
+        "Completed" => "Completed",
+        "Overdue" => "Overdue",
+        _ => "Pending"
+    };
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

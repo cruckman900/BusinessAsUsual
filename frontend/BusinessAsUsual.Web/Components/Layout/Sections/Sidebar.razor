@@ -1,7 +1,10 @@
 ﻿@using BusinessAsUsual.Web.Modules._Shared
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @using Microsoft.JSInterop
 @inject IJSRuntime JS
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> Localizer
 @implements IDisposable
 
 <MudNavMenu Class="sidebar-nav-menu">
@@ -57,7 +60,7 @@
         else
         {
             <MudText Typo="Typo.caption" Class="ps-4 text-muted">
-                No navigation items available
+                @Localizer["Sidebar_NoNavigationItems"]
             </MudText>
         }
     }

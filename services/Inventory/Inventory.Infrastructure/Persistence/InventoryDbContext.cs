@@ -3,9 +3,15 @@ using Inventory.Domain.Entities;
 
 namespace Inventory.Infrastructure.Persistence;
 
-public class InventoryDbContext : DbContext
+/// <summary>
+/// Inventory Database Context (provider-agnostic base). Concrete provider-specific
+/// subclasses (<see cref="InventorySqliteDbContext"/> for demo persistence,
+/// <see cref="InventorySqlServerDbContext"/> for production) each carry their own EF Core
+/// migrations, since migrations are tied to a specific provider.
+/// </summary>
+public abstract class InventoryDbContext : DbContext
 {
-    public InventoryDbContext(DbContextOptions<InventoryDbContext> options)
+    protected InventoryDbContext(DbContextOptions options)
         : base(options)
     {
     }

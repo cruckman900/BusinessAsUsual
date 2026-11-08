@@ -1,5 +1,7 @@
 @page "/hr/diversity"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject IEmployeeDemographicsService DemographicsService
 
 <PageTitle>Diversity & Inclusion</PageTitle>
 
@@ -364,13 +366,51 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
+        var aggregate = await DemographicsService.GetAggregateAsync();
+        var total = aggregate.TotalEmployeesReporting;
+
+        int GetGenderCount(string key) => aggregate.GenderBreakdown.TryGetValue(key, out var c) ? c : 0;
+        int GetPercent(int count) => total > 0 ? (int)Math.Round(count * 100.0 / total) : 0;
+
+        femaleCount = GetGenderCount("Female");
+        maleCount = GetGenderCount("Male");
+        nonBinaryCount = total - femaleCount - maleCount;
+        if (nonBinaryCount < 0) nonBinaryCount = 0;
+
+        femalePercent = GetPercent(femaleCount);
+        malePercent = GetPercent(maleCount);
+        nonBinaryPercent = GetPercent(nonBinaryCount);
+
+        under30Count = 0;
+        age30to40Count = 0;
+        age41to50Count = 0;
+        over50Count = 0;
+        foreach (var (range, count) in aggregate.AgeRangeBreakdown)
+        {
+            var minAge = int.TryParse(range.Split('-')[0], out var parsed) ? parsed : 0;
+            if (minAge < 30) under30Count += count;
+            else if (minAge < 41) age30to40Count += count;
+            else if (minAge <= 50) age41to50Count += count;
+            else over50Count += count;
+        }
+
+        under30Percent = GetPercent(under30Count);
+        age30to40Percent = GetPercent(age30to40Count);
+        age41to50Percent = GetPercent(age41to50Count);
+        over50Percent = GetPercent(over50Count);
+
+        leadershipDiversityPercent = total > 0 ? (int)Math.Round((femaleCount + nonBinaryCount) * 100.0 / total) : 0;
+
+        // Pay equity, ERGs, and level-based representation are not tracked in the current data model, so these remain illustrative.
+        payEquityScore = 95;
+        activeERGs = 6;
+
         representationByLevel = new List<RepresentationLevel>
         {
             new() { Level = "Executive", Total = 8, Female = 3, FemalePercent = 38, URM = 2, URMPercent = 25, Veterans = 1, VeteranPercent = 13 },

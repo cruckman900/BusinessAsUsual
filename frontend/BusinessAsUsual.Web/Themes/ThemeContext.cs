@@ -28,9 +28,16 @@ public class ThemeContext
     /// theme name does not correspond to a registered theme, the property falls back to the default "light" theme to
     /// ensure consistent appearance.</remarks>
     public MudTheme CurrentTheme =>
-        ThemeRegistry.Themes.TryGetValue(ThemeName, out var theme)
+        CustomTheme ?? (ThemeRegistry.Themes.TryGetValue(ThemeName, out var theme)
             ? theme
-            : ThemeRegistry.Themes.Values.First();
+            : ThemeRegistry.Themes.Values.First());
+
+    /// <summary>
+    /// Gets or sets a user-defined custom theme (built from the Custom Themes editor). When set,
+    /// this takes precedence over the named registry theme so the user's personalized palette is
+    /// applied immediately without requiring a new registry entry.
+    /// </summary>
+    public MudTheme? CustomTheme { get; set; }
 
     /// <summary>
     /// Represents a callback that is invoked when the application's theme changes.
@@ -51,6 +58,17 @@ public class ThemeContext
     public void SetTheme(string name, bool darkMode)
     {
         ThemeName = name;
+        IsDarkMode = darkMode;
+        CustomTheme = null;
+        OnThemeChanged?.Invoke();
+    }
+
+    /// <summary>
+    /// Applies a user-built custom theme directly (bypassing the named registry lookup).
+    /// </summary>
+    public void SetCustomTheme(MudTheme theme, bool darkMode)
+    {
+        CustomTheme = theme;
         IsDarkMode = darkMode;
         OnThemeChanged?.Invoke();
     }

@@ -1,4 +1,5 @@
 using Finance.Application.DTOs;
+using Finance.Domain.Enums;
 
 namespace Finance.Application.Services;
 

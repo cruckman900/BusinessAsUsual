@@ -1,8 +1,11 @@
 @implements IDisposable
 @using System.Net.Http.Json
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IJSRuntime JS
 @inject IHttpClientFactory HttpClientFactory
 @inject ILogger<TimeClock> Logger
+@inject IStringLocalizer<SharedResources> Localizer
 
 <style>
     /* Footer sits at the bottom of the viewport, so its tooltips must open
@@ -14,13 +17,13 @@
 
 <div class="footer-section footer-timeclock">
     <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
-        <MudTooltip Text="@(_clockedIn ? "Clock out" : "Clock in")" Placement="Placement.Top" Class="footer-timeclock-tooltip">
+        <MudTooltip Text="@(_clockedIn ? Localizer["TimeClock_TooltipClockOut"].Value : Localizer["TimeClock_TooltipClockIn"].Value)" Placement="Placement.Top" Class="footer-timeclock-tooltip">
             <MudButton Variant="Variant.Filled"
                        Size="Size.Small"
                        Color="@(_clockedIn ? Color.Error : Color.Success)"
                        StartIcon="@(_clockedIn ? Icons.Material.Filled.StopCircle : Icons.Material.Filled.PlayCircle)"
                        OnClick="OpenDialog">
-                @(_clockedIn ? "Clock Out" : "Clock In")
+                @(_clockedIn ? Localizer["TimeClock_ButtonClockOut"] : Localizer["TimeClock_ButtonClockIn"])
             </MudButton>
         </MudTooltip>
 
@@ -48,7 +51,7 @@
             <MudIcon Icon="@(_clockedIn ? Icons.Material.Filled.StopCircle : Icons.Material.Filled.PlayCircle)"
                      Color="@(_clockedIn ? Color.Error : Color.Success)"
                      Class="mr-2" />
-            @(_clockedIn ? "Clock Out" : "Clock In")
+            @(_clockedIn ? Localizer["TimeClock_ButtonClockOut"] : Localizer["TimeClock_ButtonClockIn"])
         </MudText>
     </TitleContent>
     <DialogContent>
@@ -63,13 +66,13 @@
                            FullWidth="true"
                            StartIcon="@action.Icon"
                            OnClick="@(() => SelectAction(action))">
-                    @action.Label
+                    @Localizer[action.LabelKey]
                 </MudButton>
             }
         </MudStack>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _dialogOpen = false)">Cancel</MudButton>
+        <MudButton OnClick="@(() => _dialogOpen = false)">@Localizer["TimeClock_CancelButton"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -103,39 +106,39 @@
 
     private string StatusText => _phase switch
     {
-        ClockPhase.NotStarted => "Not started",
-        ClockPhase.Working => "Clocked in",
-        ClockPhase.OnBreak => "On break",
-        ClockPhase.OnLunch => "At lunch",
-        ClockPhase.DayEnded => "Day ended",
-        ClockPhase.WorkingExtra => "Extra hours",
-        _ => _clockedIn ? "Clocked in" : "Clocked out"
+        ClockPhase.NotStarted => Localizer["TimeClock_StatusNotStarted"],
+        ClockPhase.Working => Localizer["TimeClock_StatusClockedIn"],
+        ClockPhase.OnBreak => Localizer["TimeClock_StatusOnBreak"],
+        ClockPhase.OnLunch => Localizer["TimeClock_StatusAtLunch"],
+        ClockPhase.DayEnded => Localizer["TimeClock_StatusDayEnded"],
+        ClockPhase.WorkingExtra => Localizer["TimeClock_StatusExtraHours"],
+        _ => _clockedIn ? Localizer["TimeClock_StatusClockedIn"] : Localizer["TimeClock_StatusClockedOut"]
     };
 
     private string DialogPrompt =>
-        _clockedIn ? "What are you clocking out for?" : "What are you clocking in for?";
+        _clockedIn ? Localizer["TimeClock_DialogPromptClockOut"] : Localizer["TimeClock_DialogPromptClockIn"];
 
     private string LimitTooltip =>
         Elapsed >= DailyLimit
-            ? "You have reached 8 hours for today"
-            : $"Approaching 8 hours ({FormatElapsed(DailyLimit - Elapsed)} remaining)";
+            ? Localizer["TimeClock_LimitReachedTooltip"]
+            : Localizer["TimeClock_LimitApproachingTooltip", FormatElapsed(DailyLimit - Elapsed)];
 
     // Direction-driven choices: when clocked out, every clock-in reason is
     // available; when clocked in, every clock-out reason is available. The user
     // picks the reason, not just the next stage of a phase.
     private static readonly ClockAction[] ClockInActions =
     {
-        new ClockAction("Start of day", Icons.Material.Filled.WbSunny, Color.Success, ClockPhase.Working, "start-day", true),
-        new ClockAction("Back from break", Icons.Material.Filled.DirectionsRun, Color.Success, ClockPhase.Working, "return", true),
-        new ClockAction("Back from lunch", Icons.Material.Filled.Restaurant, Color.Success, ClockPhase.Working, "return", true),
-        new ClockAction("Start extra hours", Icons.Material.Filled.MoreTime, Color.Warning, ClockPhase.WorkingExtra, "extra", true)
+        new ClockAction("TimeClock_Action_StartOfDay", Icons.Material.Filled.WbSunny, Color.Success, ClockPhase.Working, "start-day", true),
+        new ClockAction("TimeClock_Action_BackFromBreak", Icons.Material.Filled.DirectionsRun, Color.Success, ClockPhase.Working, "return", true),
+        new ClockAction("TimeClock_Action_BackFromLunch", Icons.Material.Filled.Restaurant, Color.Success, ClockPhase.Working, "return", true),
+        new ClockAction("TimeClock_Action_StartExtraHours", Icons.Material.Filled.MoreTime, Color.Warning, ClockPhase.WorkingExtra, "extra", true)
     };
 
     private static readonly ClockAction[] ClockOutActions =
     {
-        new ClockAction("Take a break", Icons.Material.Filled.Coffee, Color.Info, ClockPhase.OnBreak, "break", false),
-        new ClockAction("Go to lunch", Icons.Material.Filled.LunchDining, Color.Info, ClockPhase.OnLunch, "lunch", false),
-        new ClockAction("Clock out for the day", Icons.Material.Filled.NightsStay, Color.Error, ClockPhase.DayEnded, "end-day", false)
+        new ClockAction("TimeClock_Action_TakeABreak", Icons.Material.Filled.Coffee, Color.Info, ClockPhase.OnBreak, "break", false),
+        new ClockAction("TimeClock_Action_GoToLunch", Icons.Material.Filled.LunchDining, Color.Info, ClockPhase.OnLunch, "lunch", false),
+        new ClockAction("TimeClock_Action_ClockOutForDay", Icons.Material.Filled.NightsStay, Color.Error, ClockPhase.DayEnded, "end-day", false)
     };
 
     private IEnumerable<ClockAction> CurrentActions =>
@@ -326,7 +329,7 @@
         WorkingExtra
     }
 
-    private sealed record ClockAction(string Label, string Icon, Color Color, ClockPhase ResultPhase, string PunchAction, bool IsClockIn);
+    private sealed record ClockAction(string LabelKey, string Icon, Color Color, ClockPhase ResultPhase, string PunchAction, bool IsClockIn);
 
     public void Dispose() => StopTimer();
 }

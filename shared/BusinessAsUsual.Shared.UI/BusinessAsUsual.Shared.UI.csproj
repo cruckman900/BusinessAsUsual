@@ -14,12 +14,14 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="9.0.19" />
     <PackageReference Include="MudBlazor" Version="9.9.0" />
+    <PackageReference Include="Microsoft.Extensions.Localization" Version="9.0.9" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\services\CRM\CRM.Application\CRM.Application.csproj" />
     <ProjectReference Include="..\..\services\HR\HR.Application\HR.Application.csproj" />
     <ProjectReference Include="..\..\services\Inventory\Inventory.Application\Inventory.Application.csproj" />
+    <ProjectReference Include="..\..\BusinessAsUsual.Core\BusinessAsUsual.Core.csproj" />
   </ItemGroup>
 
 </Project>

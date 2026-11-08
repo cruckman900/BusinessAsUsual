@@ -1,0 +1,271 @@
+# Module Registry & Navigation/Breadcrumb Skill
+
+> **Purpose:** This is the playbook for extending the declarative module-registry architecture
+> (built for HR) to other modules (Sales, Finance, CRM, Inventory, Services, LearningManagement).
+> Read this before touching sidebar nav, dashboard cards, or breadcrumbs for any module.
+
+## 1. The Core Idea
+
+Each module has **one** declarative `ModuleRegistryEntry` that is the single source of truth for:
+
+- Sidebar navigation tree (shell nav)
+- Dashboard card grid (module Home page)
+- Breadcrumb trail + submodule dropdown menu (every page, including report/analytics pages)
+
+Instead of maintaining three separate hand-written lists (sidebar nav, dashboard cards,
+breadcrumb `SubModules`), you maintain **one** registry object and three thin consumers render
+from it. This eliminates drift between "what shows in the sidebar" vs. "what shows on the
+dashboard" vs. "what shows in the breadcrumb dropdown."
+
+HR is the first (and so far only) fully-migrated module. Use `HRModuleRegistry` as the reference
+implementation for every step below.
+
+## 2. Key Types & Files
+
+| Concern | Type / File |
+|---|---|
+| Registry model | `BusinessAsUsual.Core/Modules/ModuleRegistryEntry.cs` — `ModuleRegistryEntry`, `ModuleFeature`, `ModuleAction`, `ModuleActionKind` |
+| Per-module registry | `BusinessAsUsual.Core/Modules/Registries/{Module}ModuleRegistry.cs` (e.g. `HRModuleRegistry.cs`) |
+| Sidebar nav builder | `frontend/BusinessAsUsual.Web/Services/ModuleDiscoveryService.cs` — `BuildNavigationItemsFromRegistry` |
+| Breadcrumb model + UI | `shared/BusinessAsUsual.Shared.UI/Components/PageBreadcrumb.razor` (namespace: `Platform.Web.Components.Shared`, kept for compatibility) |
+| Breadcrumb builder | `shared/BusinessAsUsual.Shared.UI/Components/ModuleBreadcrumbBuilder.cs` (same namespace) |
+| Generic report header | `shared/BusinessAsUsual.Shared.UI/Components/ModuleReportHeader.razor` |
+| Module-specific report header wrapper | e.g. `services/HR/HR.Web/Components/Shared/ReportHeader.razor` |
+
+**Important:** `PageBreadcrumb` and `ModuleBreadcrumbBuilder` live in `BusinessAsUsual.Shared.UI`
+(not `Platform.Web`) specifically so that shared, generic components like `ModuleReportHeader`
+(also in `Shared.UI`) can depend on them without a circular project reference (`Platform.Web`
+already references `Shared.UI`). Their namespace was deliberately kept as
+`Platform.Web.Components.Shared` so none of the dozens of existing `@using Platform.Web.Components.Shared`
+statements across HR.Web/Platform.Web needed to change when they moved.
+
+## 3. The `ModuleRegistryEntry` Model
+
+```csharp
+public class ModuleRegistryEntry
+{
+	public string Key { get; init; }          // e.g. "hr"
+	public string Name { get; init; }         // e.g. "HR"
+	public string Icon { get; init; }         // MudBlazor Icons.Material.Filled.X
+	public string Route { get; init; }        // e.g. "/hr"
+	public string? Description { get; init; }
+	public List<ModuleFeature> Features { get; init; } = new();
+}
+
+public class ModuleFeature
+{
+	public string Key { get; init; }
+	public string Title { get; init; }
+	public string? Description { get; init; }
+	public string? Icon { get; init; }
+	public bool ShowOnDashboard { get; init; } = true;  // renders a dashboard card
+	public bool ShowInNav { get; init; } = true;         // renders in sidebar nav tree
+	public string? StatKey { get; init; }                // resolved by the module's own stat-provider dictionary
+	public string? StatSuffix { get; init; }
+	public Color CardColor { get; init; } = Color.Primary;
+	public string? CardButtonLabel { get; init; }
+	public bool ExpandedByDefault { get; init; }
+	public List<ModuleAction> Actions { get; init; } = new();
+}
+
+public enum ModuleActionKind { View, Create, Edit, Report, Settings }
+
+public class ModuleAction
+{
+	public string Label { get; init; }
+	public string Route { get; init; }
+	public string? Icon { get; init; }
+	public ModuleActionKind Kind { get; init; } = ModuleActionKind.View;
+	public bool Disabled { get; init; }
+	public bool PrimaryCardAction { get; init; }   // marks the action used as the dashboard card's primary button + breadcrumb submodule link
+}
+```
+
+Rules of thumb:
+- One `ModuleFeature` per conceptual submodule (e.g. "Employees", "Departments", "Recruiting").
+- A feature with 2+ actions becomes a `MudNavGroup` in the sidebar; with 1 action it becomes a
+  flat `MudNavLink`.
+- `ShowOnDashboard = false` hides a feature from the dashboard card grid (and from the breadcrumb
+  submodule dropdown) while still allowing `ShowInNav = true` to keep it in the sidebar (used for
+  "Settings"-type features in HR).
+- The "primary" action/route for a feature (used by the dashboard card button and breadcrumb
+  submodule link) is resolved as:
+  `Actions.FirstOrDefault(a => a.PrimaryCardAction) ?? Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View) ?? Actions.FirstOrDefault()`.
+- Icon fallback chain used throughout (nav, cards, breadcrumbs): `action.Icon ?? feature.Icon ?? registry.Icon`.
+
+## 4. Step-by-Step: Migrating a New Module (e.g. Sales)
+
+### Step 1 — Create the registry
+Add `BusinessAsUsual.Core/Modules/Registries/SalesModuleRegistry.cs` modeled on
+`HRModuleRegistry.cs`:
+
+```csharp
+public static class SalesModuleRegistry
+{
+	public static ModuleRegistryEntry Definition => new()
+	{
+		Key = "sales",
+		Name = "Sales",
+		Icon = Icons.Material.Filled.PointOfSale,
+		Route = "/sales",
+		Description = "...",
+		Features = new List<ModuleFeature>
+		{
+			new()
+			{
+				Key = "quotes",
+				Title = "Quotes",
+				Icon = Icons.Material.Filled.RequestQuote,
+				StatKey = "TotalQuotes",
+				CardColor = Color.Primary,
+				Actions = new()
+				{
+					new() { Label = "All Quotes", Route = "/sales/quotes", Kind = ModuleActionKind.View, PrimaryCardAction = true },
+					new() { Label = "New Quote", Route = "/sales/quotes/new", Kind = ModuleActionKind.Create }
+				}
+			},
+			// ...one ModuleFeature per submodule
+		}
+	};
+}
+```
+
+### Step 2 — Wire the module's dashboard Home page
+Replace the hardcoded card grid with a loop over the registry (see HR's `Home.razor`):
+
+```razor
+@foreach (var feature in SalesModuleRegistry.Definition.Features.Where(f => f.ShowOnDashboard))
+{
+	var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+		?? feature.Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View)
+		?? feature.Actions.FirstOrDefault();
+	// render MudCard using feature.Title/Description/Icon/CardColor/CardButtonLabel
+	// and the live stat via feature.StatKey -> your own _statValues dictionary
+}
+```
+
+### Step 3 — Wire sidebar navigation
+`ModuleDiscoveryService.BuildNavigationItemsFromRegistry` (in `BusinessAsUsual.Web`) already
+generically converts **any** `ModuleRegistryEntry` into nav tree items — it is not HR-specific.
+Find where it's invoked for HR (`ApplyModuleRegistryOverrides` / the module dispatch list) and add
+the equivalent call for `SalesModuleRegistry.Definition`. No new nav-rendering code should be
+required — only registering the new registry instance alongside HR's.
+
+### Step 4 — Wire breadcrumbs on every page
+For dashboard/hub pages, replace hand-rolled `_breadcrumbItems` with:
+
+```csharp
+private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+	ModuleBreadcrumbBuilder.Build(SalesModuleRegistry.Definition);
+```
+
+Add `@using BusinessAsUsual.Core.Modules.Registries` and `@using Platform.Web.Components.Shared`
+to the page (or rely on `_Imports.razor` if already present).
+
+If a page needs inline action buttons (Export, Add, etc.), put them in `PageBreadcrumb`'s own
+`Actions` slot so they render **in the same row** as the breadcrumb — do not render a separate
+action row elsewhere on the page:
+
+```razor
+<PageBreadcrumb Items="_breadcrumbItems">
+	<Actions>
+		<MudButton ...>Add Quote</MudButton>
+	</Actions>
+</PageBreadcrumb>
+```
+
+### Step 5 — Wire report/analytics pages
+For report-style pages (the ones with summary cards + charts/tables, not CRUD grids), create a
+thin module-specific `ReportHeader.razor` wrapper (mirrors HR's), e.g.
+`services/Sales/Sales.Web/Components/Shared/ReportHeader.razor`:
+
+```razor
+@using BusinessAsUsual.Core.Modules.Registries
+
+<ModuleReportHeader Module="SalesModuleRegistry.Definition"
+					 Title="@Title"
+					 Subtitle="@Subtitle"
+					 Icon="@Icon"
+					 ShowActions="@ShowActions">
+	<Actions>
+		@Actions
+	</Actions>
+</ModuleReportHeader>
+
+@code {
+	[Parameter] public string Title { get; set; } = string.Empty;
+	[Parameter] public string Subtitle { get; set; } = string.Empty;
+	[Parameter] public string Icon { get; set; } = Icons.Material.Filled.Assessment;
+	[Parameter] public bool ShowActions { get; set; } = true;
+	[Parameter] public RenderFragment? Actions { get; set; }
+}
+```
+
+Then use it in report pages exactly like a CRUD page would use `ReportHeader`:
+
+```razor
+<ReportHeader Title="Sales Performance" Subtitle="..." Icon="@Icons.Material.Filled.TrendingUp">
+	<Actions>
+		<MudButton ...>Export</MudButton>
+	</Actions>
+</ReportHeader>
+```
+
+`ModuleReportHeader` (generic, in `Shared.UI`) internally renders
+`PageBreadcrumb` via `ModuleBreadcrumbBuilder.BuildForReport(Module, Title, DashboardHref)` and puts
+`Actions` into `PageBreadcrumb`'s `Actions` slot — so report pages automatically get the same
+breadcrumb dropdown + inline action-button placement as every other page. **Do not** re-implement a
+static `Dashboard / Module / Reports / Title` text trail per module — always go through
+`ModuleReportHeader`.
+
+Requires the module's web project (`Sales.Web.csproj` etc.) to reference:
+- `BusinessAsUsual.Core` (for the registry types)
+- `BusinessAsUsual.Shared.UI` (for `ModuleReportHeader`, `PageBreadcrumb`, `ModuleBreadcrumbBuilder`)
+
+### Step 6 — Build & verify
+- Build the solution.
+- Spot-check: dashboard cards match sidebar nav match breadcrumb submodule dropdown (all three
+  should show/hide the same set of features, since they all read `ShowOnDashboard`/`ShowInNav`
+  from the same registry).
+- Spot-check report pages: breadcrumb dropdown present, action buttons appear inline with the
+  breadcrumb (not in a separate row near the title).
+
+## 5. Common Pitfalls (lessons learned from the HR migration)
+
+1. **Don't hardcode module identity in a "shared" component.** The first draft of
+   `ModuleReportHeader` lived in HR.Web and hardcoded `"HR"` / `/hr`. It was moved to
+   `BusinessAsUsual.Shared.UI` and parameterized with `ModuleRegistryEntry Module` so any module
+   can use it.
+2. **Watch for circular project references** when deciding where a "generic" component should
+   live. `Platform.Web` → `Shared.UI` already existed, so anything meant to be used *by*
+   `Platform.Web`-adjacent generic components (like `ModuleReportHeader`) had to live in
+   `Shared.UI`, not `Platform.Web`.
+3. **Action-button placement must go through `PageBreadcrumb.Actions`, not a separate row.**
+   `PageBreadcrumb` renders `Items` and `Actions` in the same flex row. If a component (like the
+   first draft of `ModuleReportHeader`) renders its own actions row elsewhere, buttons end up in a
+   different position than on CRUD pages (e.g. `EmployeeList.razor`), which is visually
+   inconsistent.
+4. **Hub pages vs. report pages are different patterns.** Hub pages (`RecruitingHub.razor`,
+   `TrainingHub.razor`, `HRAdministrationHub.razor`) use `PageBreadcrumb` directly with
+   `ModuleBreadcrumbBuilder.Build(...)`. Report/analytics pages (`Compensation.razor`,
+   `Headcount.razor`, etc.) use the module's `ReportHeader` wrapper, which internally uses
+   `ModuleReportHeader` → `PageBreadcrumb` + `ModuleBreadcrumbBuilder.BuildForReport(...)`. Make
+   sure you pick the right one per page type.
+5. **Keep the namespace `Platform.Web.Components.Shared` for `PageBreadcrumb`/`ModuleBreadcrumbBuilder`**
+   even though the files physically live in `Shared.UI` now — changing the namespace would require
+   touching every page that already does `@using Platform.Web.Components.Shared`.
+6. **Don't duplicate `STANDARDIZED_BREADCRUMB_SUBMODULES.md`-style docs per module.** That
+   hand-maintained breadcrumb doc pattern is exactly what this registry architecture replaces. If
+   you find yourself writing a new one for Sales/Finance/etc., stop — wire the registry instead.
+
+## 6. Checklist for Each New Module
+
+- [ ] `{Module}ModuleRegistry.cs` created in `BusinessAsUsual.Core/Modules/Registries/`
+- [ ] Module's `Home.razor` (or dashboard page) renders cards from `Features.Where(f => f.ShowOnDashboard)`
+- [ ] Sidebar nav wired via `ModuleDiscoveryService.BuildNavigationItemsFromRegistry` for this registry
+- [ ] All hub/list/CRUD pages use `PageBreadcrumb` + `ModuleBreadcrumbBuilder.Build(...)` (no hand-written `_breadcrumbItems`)
+- [ ] Pages with action buttons put them in `PageBreadcrumb`'s `Actions` slot
+- [ ] Module has its own thin `ReportHeader.razor` wrapper delegating to `ModuleReportHeader`
+- [ ] All report/analytics pages use the module's `ReportHeader` (not a hand-rolled static trail)
+- [ ] Module's `.csproj` references `BusinessAsUsual.Core` and `BusinessAsUsual.Shared.UI`
+- [ ] Build passes; dashboard/nav/breadcrumb feature sets match; report page breadcrumbs show the dropdown and inline action buttons

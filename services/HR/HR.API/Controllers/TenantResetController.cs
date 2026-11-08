@@ -37,6 +37,12 @@ public class TenantResetController : ControllerBase
         _context.TrainingCompletions.RemoveRange(_context.TrainingCompletions);
         _context.EmployeeDepartments.RemoveRange(_context.EmployeeDepartments);
         _context.DepartmentManagers.RemoveRange(_context.DepartmentManagers);
+        _context.Applicants.RemoveRange(_context.Applicants);
+        _context.PerformanceReviews.RemoveRange(_context.PerformanceReviews);
+        _context.Courses.RemoveRange(_context.Courses);
+        _context.CompensationRecords.RemoveRange(_context.CompensationRecords);
+        _context.TimeOffRequests.RemoveRange(_context.TimeOffRequests);
+        _context.EmployeeDemographics.RemoveRange(_context.EmployeeDemographics);
         _context.Employees.RemoveRange(_context.Employees);
         _context.Departments.RemoveRange(_context.Departments);
         await _context.SaveChangesAsync();

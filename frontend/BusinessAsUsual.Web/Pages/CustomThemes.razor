@@ -1,0 +1,276 @@
+@page "/profile/themes"
+@using BusinessAsUsual.Web.Components.Layout
+@using BusinessAsUsual.Web.Themes
+@using MudBlazor.Utilities
+@using System.Text.Json
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@layout MainLayout
+@inject ThemeContext ThemeContext
+@inject NavigationManager NavigationManager
+@inject IJSRuntime JS
+@inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="pa-4">
+
+    <MudText Typo="Typo.h4" Class="mb-2">@Localizer["CustomThemes_PageHeading"]</MudText>
+    <MudText Typo="Typo.body2" Class="mb-4">
+        @Localizer["CustomThemes_PageSubtitle"]
+    </MudText>
+    <MudDivider Class="mb-4" />
+
+    <MudPaper Class="pa-4 mb-4">
+        <MudText Typo="Typo.h6" Class="mb-3">@Localizer["CustomThemes_StartingPointHeading"]</MudText>
+        <div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+            <MudSelect T="string" Label="@Localizer["CustomThemes_BaseThemeLabel"]" Value="@_baseTheme" ValueChanged="OnBaseThemeChanged" Style="min-width:220px;">
+                @foreach (var theme in ThemeRegistry.Themes.Keys)
+                {
+                    <MudSelectItem Value="@theme">@theme</MudSelectItem>
+                }
+            </MudSelect>
+
+            <MudSwitch T="bool" Value="@_isDarkMode" ValueChanged="OnDarkModeChanged" Color="Color.Primary" Label="@Localizer["CustomThemes_PreviewDarkModeLabel"]" />
+
+            <MudTextField T="string" Label="@Localizer["CustomThemes_ThemeNameLabel"]" @bind-Value="_definition.Name" Style="min-width:220px;" />
+        </div>
+    </MudPaper>
+
+    <MudPaper Class="pa-4 mb-4">
+        <MudText Typo="Typo.h6" Class="mb-3">@Localizer["CustomThemes_PaletteColorsHeading"]</MudText>
+        <MudGrid>
+            @foreach (var key in CustomThemeDefinition.PaletteKeys)
+            {
+                <MudItem xs="12" sm="6" md="4">
+                    <MudPaper Outlined="true" Class="pa-3">
+                        <MudText Typo="Typo.subtitle2" Class="mb-2">@key</MudText>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <div class="color-swatch" style="background-color:@GetValue(key);"></div>
+
+                            <MudTextField @key="@($"{key}-{_inputMode}")" T="string" Value="@GetValue(key)" ValueChanged="@(v => OnColorTextChanged(key, v))"
+                                          Label="@_inputMode.ToString()" Style="flex:1;" />
+
+                            <MudColorPicker Value="@GetMudColor(key)" ValueChanged="@(c => OnColorPickerChanged(key, c))"
+                                            PickerVariant="PickerVariant.Inline"
+                                            ColorPickerView="ColorPickerView.Spectrum"
+                                            DisablePreview="false"
+                                            Class="palette-color-picker" />
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+
+        <div class="d-flex mt-3" style="gap:12px; align-items:center;">
+            <MudText Typo="Typo.caption">@Localizer["CustomThemes_TextInputFormatLabel"]</MudText>
+            <MudButtonGroup Color="Color.Primary" Variant="Variant.Outlined">
+                <MudButton OnClick="@(() => SetInputMode(ColorInputMode.Hex))" Color="@(_inputMode == ColorInputMode.Hex ? Color.Primary : Color.Default)">@Localizer["CustomThemes_HexButton"]</MudButton>
+                <MudButton OnClick="@(() => SetInputMode(ColorInputMode.Rgb))" Color="@(_inputMode == ColorInputMode.Rgb ? Color.Primary : Color.Default)">@Localizer["CustomThemes_RgbButton"]</MudButton>
+                <MudButton OnClick="@(() => SetInputMode(ColorInputMode.Hsl))" Color="@(_inputMode == ColorInputMode.Hsl ? Color.Primary : Color.Default)">@Localizer["CustomThemes_HslButton"]</MudButton>
+            </MudButtonGroup>
+        </div>
+    </MudPaper>
+
+    <MudPaper Class="pa-4 mb-4">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+            <div>
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save" OnClick="SaveTheme">
+                    @Localizer["CustomThemes_SaveThemeButton"]
+                </MudButton>
+                <MudButton Variant="Variant.Text" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Preview" OnClick="ApplyPreview" Class="ml-2">
+                    @Localizer["CustomThemes_PreviewButton"]
+                </MudButton>
+            </div>
+            <MudButton Variant="Variant.Filled" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Contrast"
+                       OnClick="@(() => NavigationManager.NavigateTo("/contrast-audit"))">
+                @Localizer["CustomThemes_OpenContrastAuditButton"]
+            </MudButton>
+        </div>
+    </MudPaper>
+
+</MudContainer>
+
+@code {
+    private enum ColorInputMode { Hex, Rgb, Hsl }
+
+    private ColorInputMode _inputMode = ColorInputMode.Hex;
+    private string _baseTheme = "light";
+    private bool _isDarkMode;
+    private CustomThemeDefinition _definition = new();
+
+    private const string StorageKey = "bau-custom-theme";
+
+    protected override async Task OnInitializedAsync()
+    {
+        _baseTheme = ThemeContext.ThemeName;
+        _isDarkMode = ThemeContext.IsDarkMode;
+
+        var seedTheme = ThemeRegistry.Themes.TryGetValue(_baseTheme, out var t) ? t : ThemeRegistry.Themes.Values.First();
+
+        // Try to restore a previously saved custom theme from local storage; otherwise seed
+        // the editor from the currently selected registry theme's colors.
+        try
+        {
+            var stored = await JS.InvokeAsync<string?>("localStorage.getItem", StorageKey);
+            if (!string.IsNullOrWhiteSpace(stored))
+            {
+                var restored = JsonSerializer.Deserialize<CustomThemeDefinition>(stored!);
+                if (restored is not null)
+                {
+                    _definition = restored;
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // JS interop can fail during prerender; fall back to seeding from the base theme.
+        }
+
+        _definition = CustomThemeDefinition.CreateDefault(seedTheme);
+    }
+
+    private void OnBaseThemeChanged(string theme)
+    {
+        _baseTheme = theme;
+        if (ThemeRegistry.Themes.TryGetValue(theme, out var seedTheme))
+        {
+            _definition = CustomThemeDefinition.CreateDefault(seedTheme);
+        }
+    }
+
+    private void OnDarkModeChanged(bool darkMode)
+    {
+        _isDarkMode = darkMode;
+    }
+
+    private void SetInputMode(ColorInputMode mode)
+    {
+        if (_inputMode == mode)
+        {
+            return;
+        }
+
+        _inputMode = mode;
+        StateHasChanged();
+    }
+
+    private string GetValue(string key)
+    {
+        var dict = _isDarkMode ? _definition.Dark : _definition.Light;
+        var hex = dict.TryGetValue(key, out var v) ? v : "#000000";
+
+        // The dictionary always stores normalized Hex internally; convert to whichever format
+        // is currently toggled so the text field reflects Hex/RGB/HSL values for the same color.
+        try
+        {
+            var color = new MudColor(hex);
+            return _inputMode switch
+            {
+                ColorInputMode.Rgb => color.ToString(MudColorOutputFormats.RGB),
+                // MudColorOutputFormats has no HSL member; MudColor exposes H/S/L as numeric
+                // properties directly, so format the CSS hsl() string manually from those.
+                ColorInputMode.Hsl => $"hsl({color.H:0}, {color.S * 100:0}%, {color.L * 100:0}%)",
+                _ => color.ToString(MudColorOutputFormats.Hex),
+            };
+        }
+        catch
+        {
+            return hex;
+        }
+    }
+
+    private MudColor GetMudColor(string key)
+    {
+        try
+        {
+            return new MudColor(GetValue(key));
+        }
+        catch
+        {
+            return new MudColor("#000000");
+        }
+    }
+
+    private void SetValue(string key, string value)
+    {
+        var dict = _isDarkMode ? _definition.Dark : _definition.Light;
+        dict[key] = value;
+    }
+
+    private void OnColorTextChanged(string key, string value)
+    {
+        if (string.IsNullOrWhiteSpace(value)) return;
+        try
+        {
+            MudColor parsed;
+            if (_inputMode == ColorInputMode.Hsl)
+            {
+                // MudColor's string constructor is built around Hex/RGB(A) forms, so parse the
+                // CSS hsl(h, s%, l%) string ourselves and build the color from H/S/L directly.
+                parsed = ParseHsl(value);
+            }
+            else
+            {
+                // MudColor's parser accepts Hex ("#RRGGBB") and RGB ("rgb(r,g,b)") strings alike.
+                parsed = new MudColor(value);
+            }
+
+            SetValue(key, parsed.ToString(MudColorOutputFormats.Hex));
+        }
+        catch
+        {
+            Snackbar.Add(string.Format(Localizer["CustomThemes_InvalidColorValueMessage"], _inputMode, key), Severity.Warning);
+        }
+    }
+
+    private static MudColor ParseHsl(string value)
+    {
+        // Accepts "hsl(h, s%, l%)" (commas or spaces), case-insensitive.
+        var trimmed = value.Trim();
+        var inner = trimmed.StartsWith("hsl", StringComparison.OrdinalIgnoreCase)
+            ? trimmed[(trimmed.IndexOf('(') + 1)..trimmed.IndexOf(')')]
+            : trimmed;
+
+        var parts = inner.Split(new[] { ',', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length < 3)
+        {
+            throw new FormatException($"Unable to parse HSL value '{value}'.");
+        }
+
+        var h = double.Parse(parts[0].TrimEnd('d', 'e', 'g'));
+        var s = double.Parse(parts[1].TrimEnd('%')) / 100.0;
+        var l = double.Parse(parts[2].TrimEnd('%')) / 100.0;
+
+        return new MudColor(h, s, l, 1.0);
+    }
+
+    private void OnColorPickerChanged(string key, MudColor color)
+    {
+        SetValue(key, color.ToString(MudColorOutputFormats.Hex));
+    }
+
+    private void ApplyPreview()
+    {
+        ThemeContext.SetCustomTheme(_definition.ToMudTheme(), _isDarkMode);
+        Snackbar.Add(Localizer["CustomThemes_PreviewAppliedMessage"], Severity.Info);
+    }
+
+    private async Task SaveTheme()
+    {
+        // Persist to local storage now; swap for a real per-user DB-backed save (e.g. a
+        // Platform.Infrastructure UserPreferences table) once that endpoint exists.
+        try
+        {
+            var json = JsonSerializer.Serialize(_definition);
+            await JS.InvokeVoidAsync("localStorage.setItem", StorageKey, json);
+            ThemeContext.SetCustomTheme(_definition.ToMudTheme(), _isDarkMode);
+            Snackbar.Add(Localizer["CustomThemes_ThemeSavedMessage"], Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add(string.Format(Localizer["CustomThemes_FailedToSaveThemeMessage"], ex.Message), Severity.Error);
+        }
+    }
+}
+

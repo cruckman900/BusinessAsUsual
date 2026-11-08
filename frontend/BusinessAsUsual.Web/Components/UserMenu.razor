@@ -1,15 +1,18 @@
 @using BusinessAsUsual.Web.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @implements IDisposable
 @inject AuthenticationService AuthService
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
 <div style="position: relative; display: inline-block;">
     <MudIconButton Icon="@Icons.Material.Filled.AccountCircle" 
                    Color="Color.Inherit"
                    Size="Size.Large"
                    OnClick="@(() => _menuOpen = !_menuOpen)"
-                   title="User Menu" />
+                   title="@Localizer["UserMenu_UserMenuTitle"]" />
 
     @if (_menuOpen)
     {
@@ -36,14 +39,21 @@
                                Color="Color.Default"
                                Style="justify-content: flex-start; padding: 12px 16px;"
                                OnClick="@(() => { NavigationManager.NavigateTo("/profile"); _menuOpen = false; })">
-                        My Profile
+                        @Localizer["UserMenu_MyProfile"]
                     </MudButton>
                     <MudButton FullWidth="true" 
                                StartIcon="@Icons.Material.Filled.Settings"
                                Color="Color.Default"
                                Style="justify-content: flex-start; padding: 12px 16px;"
                                OnClick="@(() => { NavigationManager.NavigateTo("/profile"); _menuOpen = false; })">
-                        Settings
+                        @Localizer["UserMenu_Settings"]
+                    </MudButton>
+                    <MudButton FullWidth="true" 
+                               StartIcon="@Icons.Material.Filled.Palette"
+                               Color="Color.Default"
+                               Style="justify-content: flex-start; padding: 12px 16px;"
+                               OnClick="@(() => { NavigationManager.NavigateTo("/profile/themes"); _menuOpen = false; })">
+                        @Localizer["UserMenu_CustomThemes"]
                     </MudButton>
                     <MudDivider Style="margin: 8px 0;" />
                     <MudButton FullWidth="true" 
@@ -51,14 +61,14 @@
                                Color="Color.Default"
                                Style="justify-content: flex-start; padding: 12px 16px;"
                                OnClick="@(() => { NavigationManager.NavigateTo("/notifications"); _menuOpen = false; })">
-                        Notifications (3)
+                        @string.Format(Localizer["UserMenu_Notifications"], 3)
                     </MudButton>
                     <MudButton FullWidth="true" 
                                StartIcon="@Icons.Material.Filled.Help"
                                Color="Color.Default"
                                Style="justify-content: flex-start; padding: 12px 16px;"
                                OnClick="@(() => { NavigationManager.NavigateTo("/help"); _menuOpen = false; })">
-                        Help & Support
+                        @Localizer["UserMenu_HelpAndSupport"]
                     </MudButton>
                     <MudDivider Style="margin: 8px 0;" />
                     <MudButton FullWidth="true" 
@@ -66,7 +76,7 @@
                                Color="Color.Error"
                                Style="justify-content: flex-start; padding: 12px 16px;"
                                OnClick="HandleLogout">
-                        Logout
+                        @Localizer["UserMenu_Logout"]
                     </MudButton>
                 </div>
             }
@@ -77,8 +87,8 @@
                                StartIcon="@Icons.Material.Filled.Login"
                                Color="Color.Primary"
                                Style="justify-content: flex-start; padding: 12px 16px;"
-                               OnClick="@(() => { NavigationManager.NavigateTo("/login"); _menuOpen = false; })">
-                        Login
+                               OnClick="@(() => { NavigationManager.NavigateTo("/"); _menuOpen = false; })">
+                        @Localizer["UserMenu_Login"]
                     </MudButton>
                 </div>
             }
@@ -124,8 +134,9 @@
     private void HandleLogout()
     {
         _menuOpen = false;
-        AuthService.Logout();
-        Snackbar.Add("You have been logged out successfully", Severity.Info);
-        NavigationManager.NavigateTo("/");
+        // Clearing the auth cookie requires a real HTTP request (not a SignalR circuit call),
+        // so navigate to the /account/logout endpoint, which calls SignOutAsync and redirects
+        // back to /login.
+        NavigationManager.NavigateTo("/account/logout", forceLoad: true);
     }
 }

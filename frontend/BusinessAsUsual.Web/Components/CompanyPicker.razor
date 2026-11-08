@@ -5,11 +5,14 @@
     unreachable or no companies have been provisioned yet.
 *@
 @using BusinessAsUsual.Web.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
+@inject IStringLocalizer<SharedResources> Localizer
 
 <MudAutocomplete T="CompanyOption"
-                 Label="Company"
-                 Placeholder="Search for your company..."
+                 Label="@Localizer["CompanyPicker_CompanyLabel"]"
+                 Placeholder="@Localizer["CompanyPicker_SearchPlaceholder"]"
                  @bind-Value="SelectedCompanyInternal"
                  SearchFunc="SearchCompanies"
                  ToStringFunc="@(c => c?.Name ?? string.Empty)"
@@ -26,7 +29,7 @@
         <MudText>@company.Name</MudText>
     </ItemTemplate>
     <NoItemsTemplate>
-        <MudText Class="pa-2">No matching companies found.</MudText>
+        <MudText Class="pa-2">@Localizer["CompanyPicker_NoMatchingCompanies"]</MudText>
     </NoItemsTemplate>
 </MudAutocomplete>
 

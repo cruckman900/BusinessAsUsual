@@ -1,0 +1,188 @@
+@using MudBlazor
+@using Platform.Application.DTOs
+@using Platform.Application.Interfaces
+@inject IPermissionService PermissionService
+@inject IUserPermissionService UserPermissionService
+@inject IPermissionResolutionService PermissionResolutionService
+@inject ISnackbar Snackbar
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Security" Class="mr-2" />
+            Permissions for @UserDisplayName
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        @if (_isLoading)
+        {
+            <MudProgressCircular Indeterminate="true" Color="Color.Primary" Class="my-4" />
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+                Overrides layer on top of role-derived permissions. <b>Grant</b> forces access even if no role provides it;
+                <b>Deny</b> always wins, even if a role grants it; <b>Inherit</b> removes any override and falls back to roles.
+            </MudText>
+
+            @foreach (var moduleGroup in _permissions.GroupBy(p => p.Module).OrderBy(g => g.Key))
+            {
+                <MudText Typo="Typo.subtitle2" Class="mt-4 mb-2">@moduleGroup.Key</MudText>
+                <MudTable Items="@moduleGroup" Dense="true" Hover="true" Elevation="0" Bordered="true">
+                    <HeaderContent>
+                        <MudTh>Permission</MudTh>
+                        <MudTh>Inherited from Roles</MudTh>
+                        <MudTh>Override</MudTh>
+                        <MudTh>Reason</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="Permission">
+                            <MudText Typo="Typo.body2">@context.Name</MudText>
+                            <MudText Typo="Typo.caption" Color="Color.Secondary">@context.Resource / @context.Action</MudText>
+                        </MudTd>
+                        <MudTd DataLabel="Inherited">
+                            @if (_effectiveFromRole.Contains(context.Name))
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="Color.Success">Granted</MudChip>
+                            }
+                            else
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="Color.Default">None</MudChip>
+                            }
+                        </MudTd>
+                        <MudTd DataLabel="Override">
+                            <MudSelect T="string" Value="@GetSelection(context.Id)" ValueChanged="@(v => SetSelection(context.Id, v))" Dense="true" Margin="Margin.Dense">
+                                <MudSelectItem T="string" Value="@("Inherit")">Inherit</MudSelectItem>
+                                <MudSelectItem T="string" Value="@("Grant")">Grant</MudSelectItem>
+                                <MudSelectItem T="string" Value="@("Deny")">Deny</MudSelectItem>
+                            </MudSelect>
+                        </MudTd>
+                        <MudTd DataLabel="Reason">
+                            <MudTextField T="string" Value="@GetReason(context.Id)" ValueChanged="@(v => SetReason(context.Id, v))"
+                                          Disabled="@(GetSelection(context.Id) == "Inherit")" Placeholder="Optional reason" Dense="true" Margin="Margin.Dense" />
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Close</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveChanges" Disabled="@_isSaving">
+            Save Changes
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; } = default!;
+
+    [Parameter]
+    public Guid UserId { get; set; }
+
+    [Parameter]
+    public string UserDisplayName { get; set; } = string.Empty;
+
+    private bool _isLoading = true;
+    private bool _isSaving = false;
+    private List<PermissionDto> _permissions = new();
+    private HashSet<string> _effectiveFromRole = new();
+    private Dictionary<Guid, UserPermissionDto> _existingOverrides = new();
+    private Dictionary<Guid, string> _selections = new();
+    private Dictionary<Guid, string?> _reasons = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var permissionsTask = PermissionService.GetAllPermissionsAsync();
+            var overridesTask = UserPermissionService.GetOverridesForUserAsync(UserId);
+            var effectiveTask = PermissionResolutionService.GetEffectivePermissionsAsync(UserId);
+            await Task.WhenAll(permissionsTask, overridesTask, effectiveTask);
+
+            _permissions = permissionsTask.Result.ToList();
+            _existingOverrides = overridesTask.Result.ToDictionary(o => o.PermissionId);
+
+            var effectiveNames = effectiveTask.Result.Select(e => e.Name).ToHashSet();
+            var deniedIds = _existingOverrides.Values.Where(o => o.Effect == "Deny").Select(o => o.PermissionId).ToHashSet();
+            var grantedIds = _existingOverrides.Values.Where(o => o.Effect == "Grant").Select(o => o.PermissionId).ToHashSet();
+
+            // "Inherited from roles" = effective set minus anything only present because of a per-user Grant override
+            _effectiveFromRole = _permissions
+                .Where(p => effectiveNames.Contains(p.Name) && !grantedIds.Contains(p.Id))
+                .Select(p => p.Name)
+                .ToHashSet();
+
+            foreach (var permission in _permissions)
+            {
+                if (_existingOverrides.TryGetValue(permission.Id, out var ov))
+                {
+                    _selections[permission.Id] = ov.Effect;
+                    _reasons[permission.Id] = ov.Reason;
+                }
+                else
+                {
+                    _selections[permission.Id] = "Inherit";
+                    _reasons[permission.Id] = null;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load permissions: {ex.Message}", Severity.Error);
+        }
+
+        _isLoading = false;
+    }
+
+    private string GetSelection(Guid permissionId) => _selections.TryGetValue(permissionId, out var v) ? v : "Inherit";
+
+    private void SetSelection(Guid permissionId, string value) => _selections[permissionId] = value;
+
+    private string GetReason(Guid permissionId) => _reasons.TryGetValue(permissionId, out var v) ? v ?? "" : "";
+
+    private void SetReason(Guid permissionId, string value) => _reasons[permissionId] = string.IsNullOrWhiteSpace(value) ? null : value;
+
+    private async Task SaveChanges()
+    {
+        _isSaving = true;
+        try
+        {
+            foreach (var permission in _permissions)
+            {
+                var selection = GetSelection(permission.Id);
+                var hadOverride = _existingOverrides.ContainsKey(permission.Id);
+
+                if (selection == "Inherit")
+                {
+                    if (hadOverride)
+                    {
+                        await UserPermissionService.RemoveOverrideAsync(UserId, permission.Id);
+                    }
+                }
+                else
+                {
+                    await UserPermissionService.SetOverrideAsync(new CreateUserPermissionOverrideDto
+                    {
+                        UserId = UserId,
+                        PermissionId = permission.Id,
+                        Effect = selection,
+                        Reason = GetReason(permission.Id)
+                    });
+                }
+            }
+
+            Snackbar.Add("Permission overrides saved", Severity.Success);
+            MudDialog.Close(DialogResult.Ok(true));
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to save permission overrides: {ex.Message}", Severity.Error);
+        }
+
+        _isSaving = false;
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

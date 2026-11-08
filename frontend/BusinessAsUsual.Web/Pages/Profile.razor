@@ -1,29 +1,32 @@
 @page "/profile"
 @using BusinessAsUsual.Web.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject AuthenticationService AuthService
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>User Profile - Business As Usual</PageTitle>
+<PageTitle>@Localizer["Profile_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">User Profile</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Profile_BreadcrumbCurrent"]</MudText>
     </div>
 
     @if (AuthService.CurrentUser != null)
     {
-        <MudText Typo="Typo.h4" GutterBottom="true">User Profile</MudText>
+        <MudText Typo="Typo.h4" GutterBottom="true">@Localizer["Profile_PageHeading"]</MudText>
         <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-6">
-            Manage your account settings and preferences
+            @Localizer["Profile_PageSubtitle"]
         </MudText>
 
         <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" Class="pa-6">
 
             <!-- Personal Information Tab -->
-            <MudTabPanel Text="Personal Information" Icon="@Icons.Material.Filled.Person">
+            <MudTabPanel Text="@Localizer["Profile_TabPersonalInformation"].Value" Icon="@Icons.Material.Filled.Person">
                 <MudGrid Spacing="3">
                     <MudItem xs="12" md="4" Class="text-center">
                         <MudAvatar Size="Size.Large" Class="mb-3" Style="width: 120px; height: 120px; font-size: 3rem;">
@@ -31,48 +34,48 @@
                         </MudAvatar>
                         <MudText Typo="Typo.h6">@AuthService.CurrentUser.FullName</MudText>
                         <MudText Typo="Typo.body2" Color="Color.Secondary">@AuthService.CurrentUser.Role</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Success" Class="mt-2">● Active</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Success" Class="mt-2">@Localizer["Profile_ActiveStatus"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12" md="8">
                         <MudPaper Class="pa-4">
-                            <MudText Typo="Typo.h6" Class="mb-4">Personal Details</MudText>
+                            <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Profile_PersonalDetailsHeading"]</MudText>
                             <MudGrid Spacing="2">
                                 <MudItem xs="12">
                                     <MudTextField @bind-Value="_fullName" 
-                                                  Label="Full Name" 
+                                                  Label="@Localizer["Profile_FullNameLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true" />
                                 </MudItem>
                                 <MudItem xs="12">
                                     <MudTextField @bind-Value="_email" 
-                                                  Label="Email Address" 
+                                                  Label="@Localizer["Profile_EmailAddressLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true"
                                                   InputType="InputType.Email" />
                                 </MudItem>
                                 <MudItem xs="12" md="6">
                                     <MudTextField @bind-Value="_phoneNumber" 
-                                                  Label="Phone Number" 
+                                                  Label="@Localizer["Profile_PhoneNumberLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true" />
                                 </MudItem>
                                 <MudItem xs="12" md="6">
                                     <MudTextField Value="@AuthService.CurrentUser.Username" 
-                                                  Label="Username" 
+                                                  Label="@Localizer["Profile_UsernameLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true"
                                                   Disabled="true" />
                                 </MudItem>
                                 <MudItem xs="12" md="6">
                                     <MudTextField @bind-Value="_jobTitle" 
-                                                  Label="Job Title" 
+                                                  Label="@Localizer["Profile_JobTitleLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true" />
                                 </MudItem>
                                 <MudItem xs="12" md="6">
                                     <MudTextField @bind-Value="_department" 
-                                                  Label="Department" 
+                                                  Label="@Localizer["Profile_DepartmentLabel"]" 
                                                   Variant="Variant.Outlined" 
                                                   FullWidth="true" />
                                 </MudItem>
@@ -81,7 +84,7 @@
                                                Color="Color.Primary" 
                                                OnClick="SavePersonalInfo"
                                                StartIcon="@Icons.Material.Filled.Save">
-                                        Save Changes
+                                        @Localizer["Profile_SaveChangesButton"]
                                     </MudButton>
                                 </MudItem>
                             </MudGrid>
@@ -91,12 +94,12 @@
             </MudTabPanel>
 
             <!-- Preferences Tab -->
-            <MudTabPanel Text="Preferences" Icon="@Icons.Material.Filled.Settings">
+            <MudTabPanel Text="@Localizer["Profile_TabPreferences"].Value" Icon="@Icons.Material.Filled.Settings">
                 <MudPaper Class="pa-4">
-                    <MudText Typo="Typo.h6" Class="mb-4">User Preferences</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Profile_UserPreferencesHeading"]</MudText>
                     <MudGrid Spacing="3">
                         <MudItem xs="12" md="6">
-                            <MudSelect @bind-Value="_language" Label="Language" Variant="Variant.Outlined">
+                            <MudSelect @bind-Value="_language" Label="@Localizer["Profile_LanguageLabel"]" Variant="Variant.Outlined">
                                 <MudSelectItem Value="@("en-US")">English (US)</MudSelectItem>
                                 <MudSelectItem Value="@("en-GB")">English (UK)</MudSelectItem>
                                 <MudSelectItem Value="@("es-ES")">Spanish</MudSelectItem>
@@ -105,33 +108,33 @@
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12" md="6">
-                            <MudSelect @bind-Value="_timeZone" Label="Time Zone" Variant="Variant.Outlined">
-                                <MudSelectItem Value="@("UTC")">UTC</MudSelectItem>
-                                <MudSelectItem Value="@("America/New_York")">Eastern Time</MudSelectItem>
-                                <MudSelectItem Value="@("America/Chicago")">Central Time</MudSelectItem>
-                                <MudSelectItem Value="@("America/Denver")">Mountain Time</MudSelectItem>
-                                <MudSelectItem Value="@("America/Los_Angeles")">Pacific Time</MudSelectItem>
-                                <MudSelectItem Value="@("Europe/London")">London</MudSelectItem>
-                                <MudSelectItem Value="@("Europe/Paris")">Paris</MudSelectItem>
-                                <MudSelectItem Value="@("Asia/Tokyo")">Tokyo</MudSelectItem>
+                            <MudSelect @bind-Value="_timeZone" Label="@Localizer["Profile_TimeZoneLabel"]" Variant="Variant.Outlined">
+                                <MudSelectItem Value="@("UTC")">@Localizer["Profile_TimeZoneUtc"]</MudSelectItem>
+                                <MudSelectItem Value="@("America/New_York")">@Localizer["Profile_TimeZoneEastern"]</MudSelectItem>
+                                <MudSelectItem Value="@("America/Chicago")">@Localizer["Profile_TimeZoneCentral"]</MudSelectItem>
+                                <MudSelectItem Value="@("America/Denver")">@Localizer["Profile_TimeZoneMountain"]</MudSelectItem>
+                                <MudSelectItem Value="@("America/Los_Angeles")">@Localizer["Profile_TimeZonePacific"]</MudSelectItem>
+                                <MudSelectItem Value="@("Europe/London")">@Localizer["Profile_TimeZoneLondon"]</MudSelectItem>
+                                <MudSelectItem Value="@("Europe/Paris")">@Localizer["Profile_TimeZoneParis"]</MudSelectItem>
+                                <MudSelectItem Value="@("Asia/Tokyo")">@Localizer["Profile_TimeZoneTokyo"]</MudSelectItem>
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12" md="6">
-                            <MudSelect @bind-Value="_dateFormat" Label="Date Format" Variant="Variant.Outlined">
+                            <MudSelect @bind-Value="_dateFormat" Label="@Localizer["Profile_DateFormatLabel"]" Variant="Variant.Outlined">
                                 <MudSelectItem Value="@("MM/dd/yyyy")">MM/dd/yyyy</MudSelectItem>
                                 <MudSelectItem Value="@("dd/MM/yyyy")">dd/MM/yyyy</MudSelectItem>
                                 <MudSelectItem Value="@("yyyy-MM-dd")">yyyy-MM-dd</MudSelectItem>
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12" md="6">
-                            <MudSelect @bind-Value="_timeFormat" Label="Time Format" Variant="Variant.Outlined">
-                                <MudSelectItem Value="@("12h")">12 Hour (AM/PM)</MudSelectItem>
-                                <MudSelectItem Value="@("24h")">24 Hour</MudSelectItem>
+                            <MudSelect @bind-Value="_timeFormat" Label="@Localizer["Profile_TimeFormatLabel"]" Variant="Variant.Outlined">
+                                <MudSelectItem Value="@("12h")">@Localizer["Profile_TimeFormat12Hour"]</MudSelectItem>
+                                <MudSelectItem Value="@("24h")">@Localizer["Profile_TimeFormat24Hour"]</MudSelectItem>
                             </MudSelect>
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudNumericField @bind-Value="_itemsPerPage" 
-                                             Label="Items Per Page" 
+                                             Label="@Localizer["Profile_ItemsPerPageLabel"]" 
                                              Variant="Variant.Outlined"
                                              Min="10"
                                              Max="100"
@@ -139,16 +142,16 @@
                         </MudItem>
                         <MudItem xs="12">
                             <MudDivider Class="my-3" />
-                            <MudText Typo="Typo.subtitle1" Class="mb-3">Notification Settings</MudText>
+                            <MudText Typo="Typo.subtitle1" Class="mb-3">@Localizer["Profile_NotificationSettingsHeading"]</MudText>
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudSwitch @bind-Value="_emailNotifications" 
-                                       Label="Email Notifications" 
+                                       Label="@Localizer["Profile_EmailNotificationsLabel"]" 
                                        Color="Color.Primary" />
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudSwitch @bind-Value="_pushNotifications" 
-                                       Label="Push Notifications" 
+                                       Label="@Localizer["Profile_PushNotificationsLabel"]" 
                                        Color="Color.Primary" />
                         </MudItem>
                         <MudItem xs="12">
@@ -156,7 +159,7 @@
                                        Color="Color.Primary" 
                                        OnClick="SavePreferences"
                                        StartIcon="@Icons.Material.Filled.Save">
-                                Save Preferences
+                                @Localizer["Profile_SavePreferencesButton"]
                             </MudButton>
                         </MudItem>
                     </MudGrid>
@@ -164,33 +167,33 @@
             </MudTabPanel>
 
             <!-- Security Tab -->
-            <MudTabPanel Text="Security" Icon="@Icons.Material.Filled.Security">
+            <MudTabPanel Text="@Localizer["Profile_TabSecurity"].Value" Icon="@Icons.Material.Filled.Security">
                 <MudPaper Class="pa-4">
-                    <MudText Typo="Typo.h6" Class="mb-4">Security Settings</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Profile_SecuritySettingsHeading"]</MudText>
                     <MudGrid Spacing="3">
                         <MudItem xs="12">
-                            <MudText Typo="Typo.subtitle1" Class="mb-2">Change Password</MudText>
+                            <MudText Typo="Typo.subtitle1" Class="mb-2">@Localizer["Profile_ChangePasswordHeading"]</MudText>
                             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                                Update your password to keep your account secure
+                                @Localizer["Profile_ChangePasswordSubtitle"]
                             </MudText>
                         </MudItem>
                         <MudItem xs="12">
                             <MudTextField @bind-Value="_currentPassword" 
-                                          Label="Current Password" 
+                                          Label="@Localizer["Profile_CurrentPasswordLabel"]" 
                                           Variant="Variant.Outlined" 
                                           InputType="InputType.Password"
                                           FullWidth="true" />
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudTextField @bind-Value="_newPassword" 
-                                          Label="New Password" 
+                                          Label="@Localizer["Profile_NewPasswordLabel"]" 
                                           Variant="Variant.Outlined" 
                                           InputType="InputType.Password"
                                           FullWidth="true" />
                         </MudItem>
                         <MudItem xs="12" md="6">
                             <MudTextField @bind-Value="_confirmPassword" 
-                                          Label="Confirm New Password" 
+                                          Label="@Localizer["Profile_ConfirmNewPasswordLabel"]" 
                                           Variant="Variant.Outlined" 
                                           InputType="InputType.Password"
                                           FullWidth="true" />
@@ -200,7 +203,7 @@
                                        Color="Color.Primary" 
                                        OnClick="ChangePassword"
                                        StartIcon="@Icons.Material.Filled.Lock">
-                                Update Password
+                                @Localizer["Profile_UpdatePasswordButton"]
                             </MudButton>
                         </MudItem>
 
@@ -209,12 +212,12 @@
                         </MudItem>
 
                         <MudItem xs="12">
-                            <MudText Typo="Typo.subtitle1" Class="mb-2">Two-Factor Authentication</MudText>
+                            <MudText Typo="Typo.subtitle1" Class="mb-2">@Localizer["Profile_TwoFactorAuthHeading"]</MudText>
                             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                                Add an extra layer of security to your account
+                                @Localizer["Profile_TwoFactorAuthSubtitle"]
                             </MudText>
                             <MudSwitch @bind-Value="_twoFactorEnabled" 
-                                       Label="Enable Two-Factor Authentication" 
+                                       Label="@Localizer["Profile_EnableTwoFactorAuthLabel"]" 
                                        Color="Color.Primary" />
                         </MudItem>
 
@@ -223,15 +226,15 @@
                         </MudItem>
 
                         <MudItem xs="12">
-                            <MudText Typo="Typo.subtitle1" Class="mb-2">Active Sessions</MudText>
+                            <MudText Typo="Typo.subtitle1" Class="mb-2">@Localizer["Profile_ActiveSessionsHeading"]</MudText>
                             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                                Logged in since: @AuthService.CurrentUser.LoginTime.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt")
+                                @string.Format(Localizer["Profile_LoggedInSinceLabel"], AuthService.CurrentUser.LoginTime.ToLocalTime().ToString("MMM dd, yyyy hh:mm tt"))
                             </MudText>
                             <MudButton Variant="Variant.Outlined" 
                                        Color="Color.Error" 
                                        OnClick="LogoutAllSessions"
                                        StartIcon="@Icons.Material.Filled.Logout">
-                                Logout All Other Sessions
+                                @Localizer["Profile_LogoutAllOtherSessionsButton"]
                             </MudButton>
                         </MudItem>
                     </MudGrid>
@@ -239,42 +242,42 @@
             </MudTabPanel>
 
             <!-- Activity Tab -->
-            <MudTabPanel Text="Activity" Icon="@Icons.Material.Filled.History">
+            <MudTabPanel Text="@Localizer["Profile_TabActivity"].Value" Icon="@Icons.Material.Filled.History">
                 <MudPaper Class="pa-4">
-                    <MudText Typo="Typo.h6" Class="mb-4">Recent Activity</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Profile_RecentActivityHeading"]</MudText>
                     <MudTimeline TimelineOrientation="TimelineOrientation.Vertical">
                         <MudTimelineItem Color="Color.Success" Size="Size.Small">
                             <ItemOpposite>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">2 hours ago</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Profile_TimeHoursAgo"], 2)</MudText>
                             </ItemOpposite>
                             <ItemContent>
-                                <MudText Typo="Typo.body1">Logged in from Chrome on Windows</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">IP: 192.168.1.100</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Profile_ActivityLoggedInChrome"]</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Profile_ActivityIpAddressLabel"], "192.168.1.100")</MudText>
                             </ItemContent>
                         </MudTimelineItem>
                         <MudTimelineItem Color="Color.Info" Size="Size.Small">
                             <ItemOpposite>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">1 day ago</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Profile_TimeDayAgo"]</MudText>
                             </ItemOpposite>
                             <ItemContent>
-                                <MudText Typo="Typo.body1">Updated profile information</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Profile_ActivityUpdatedProfile"]</MudText>
                             </ItemContent>
                         </MudTimelineItem>
                         <MudTimelineItem Color="Color.Warning" Size="Size.Small">
                             <ItemOpposite>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">3 days ago</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Profile_TimeDaysAgo"], 3)</MudText>
                             </ItemOpposite>
                             <ItemContent>
-                                <MudText Typo="Typo.body1">Password changed successfully</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Profile_ActivityPasswordChanged"]</MudText>
                             </ItemContent>
                         </MudTimelineItem>
                         <MudTimelineItem Color="Color.Success" Size="Size.Small">
                             <ItemOpposite>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">5 days ago</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Profile_TimeDaysAgo"], 5)</MudText>
                             </ItemOpposite>
                             <ItemContent>
-                                <MudText Typo="Typo.body1">Logged in from Mobile App</MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">IP: 192.168.1.50</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Profile_ActivityLoggedInMobile"]</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Profile_ActivityIpAddressLabel"], "192.168.1.50")</MudText>
                             </ItemContent>
                         </MudTimelineItem>
                     </MudTimeline>
@@ -286,8 +289,8 @@
     else
     {
         <MudAlert Severity="Severity.Warning">
-            You need to be logged in to view this page.
-            <MudButton Color="Color.Primary" Href="/login" Class="ml-3">Go to Login</MudButton>
+            @Localizer["Profile_NotLoggedInWarning"]
+            <MudButton Color="Color.Primary" Href="/" Class="ml-3">@Localizer["Profile_GoToLoginButton"]</MudButton>
         </MudAlert>
     }
 </MudContainer>
@@ -319,7 +322,7 @@
     {
         if (AuthService.CurrentUser == null)
         {
-            NavigationManager.NavigateTo("/login");
+            NavigationManager.NavigateTo("/");
             return;
         }
 
@@ -361,7 +364,7 @@
     private void SavePersonalInfo()
     {
         AuthService.UpdateProfile(_fullName, _email, _phoneNumber, _jobTitle, _department);
-        Snackbar.Add("Personal information updated successfully", Severity.Success);
+        Snackbar.Add(Localizer["Profile_PersonalInfoUpdatedMessage"], Severity.Success);
     }
 
     private void SavePreferences()
@@ -378,7 +381,7 @@
         };
 
         AuthService.UpdatePreferences(preferences);
-        Snackbar.Add("Preferences saved successfully", Severity.Success);
+        Snackbar.Add(Localizer["Profile_PreferencesSavedMessage"], Severity.Success);
     }
 
     private void ChangePassword()
@@ -387,24 +390,24 @@
             string.IsNullOrWhiteSpace(_newPassword) || 
             string.IsNullOrWhiteSpace(_confirmPassword))
         {
-            Snackbar.Add("Please fill in all password fields", Severity.Warning);
+            Snackbar.Add(Localizer["Profile_FillAllPasswordFieldsMessage"], Severity.Warning);
             return;
         }
 
         if (_newPassword != _confirmPassword)
         {
-            Snackbar.Add("New passwords do not match", Severity.Error);
+            Snackbar.Add(Localizer["Profile_PasswordsDoNotMatchMessage"], Severity.Error);
             return;
         }
 
         if (_newPassword.Length < 8)
         {
-            Snackbar.Add("Password must be at least 8 characters long", Severity.Warning);
+            Snackbar.Add(Localizer["Profile_PasswordTooShortMessage"], Severity.Warning);
             return;
         }
 
         // In a real app, this would call an API to change the password
-        Snackbar.Add("Password changed successfully", Severity.Success);
+        Snackbar.Add(Localizer["Profile_PasswordChangedMessage"], Severity.Success);
         _currentPassword = "";
         _newPassword = "";
         _confirmPassword = "";
@@ -412,6 +415,6 @@
 
     private void LogoutAllSessions()
     {
-        Snackbar.Add("All other sessions have been logged out", Severity.Success);
+        Snackbar.Add(Localizer["Profile_AllOtherSessionsLoggedOutMessage"], Severity.Success);
     }
 }

@@ -2,9 +2,12 @@
 @using global::LMS.Application.Features.Notifications.Queries
 @using global::LMS.Domain.Entities
 @using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject global::LMS.Application.Common.IQueryHandler<global::LMS.Application.Features.Notifications.Queries.GetMyNotificationsQuery, List<global::LMS.Domain.Entities.Notification>> NotificationQueryHandler
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResources> Localizer
 @implements IDisposable
 
 <MudBadge Content="@_unreadCount" Color="Color.Error" Overlap="true" Visible="@(_unreadCount > 0)">
@@ -16,7 +19,7 @@
 <MudPopover Open="@_isOpen" AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight" Class="notification-popover">
     <MudPaper Elevation="8" Class="pa-0" Style="width: 400px; max-height: 600px;">
         <MudToolBar Dense="true">
-            <MudText Typo="Typo.h6">Notifications</MudText>
+            <MudText Typo="Typo.h6">@Localizer["NotificationBell_Title"]</MudText>
             <MudSpacer />
             @if (_notifications.Any(n => !n.IsRead))
             {
@@ -24,7 +27,7 @@
                            Color="Color.Primary" 
                            Variant="Variant.Text" 
                            OnClick="@MarkAllAsRead">
-                    Mark All Read
+                    @Localizer["NotificationBell_MarkAllReadButton"]
                 </MudButton>
             }
             <MudIconButton Icon="@Icons.Material.Filled.Close" 
@@ -45,7 +48,7 @@
             {
                 <div class="pa-6 text-center">
                     <MudIcon Icon="@Icons.Material.Filled.Notifications" Size="Size.Large" Color="Color.Secondary" Class="mb-2" />
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">No notifications yet</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["NotificationBell_NoNotifications"]</MudText>
                 </div>
             }
             else
@@ -119,8 +122,13 @@
 
         if (user.Identity?.IsAuthenticated == true)
         {
-            _employeeId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value 
-                ?? user.Identity.Name ?? string.Empty;
+            // LMS notifications are seeded with mock employee identifiers that match the
+            // login username (e.g. "admin", "EMP001"), not the Platform user's GUID primary
+            // key. ClaimTypes.Name carries that username, so it must be preferred here;
+            // ClaimTypes.NameIdentifier (the GUID) is kept only as a last-resort fallback.
+            _employeeId = user.Identity.Name
+                ?? user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+                ?? string.Empty;
 
             await LoadNotifications();
 
@@ -214,11 +222,11 @@
     {
         var timeSpan = DateTime.UtcNow - dateTime;
 
-        if (timeSpan.TotalMinutes < 1) return "Just now";
-        if (timeSpan.TotalMinutes < 60) return $"{(int)timeSpan.TotalMinutes}m ago";
-        if (timeSpan.TotalHours < 24) return $"{(int)timeSpan.TotalHours}h ago";
-        if (timeSpan.TotalDays < 7) return $"{(int)timeSpan.TotalDays}d ago";
-        return dateTime.ToString("MMM dd");
+        if (timeSpan.TotalMinutes < 1) return Localizer["NotificationBell_TimeAgoJustNow"];
+        if (timeSpan.TotalMinutes < 60) return Localizer["NotificationBell_TimeAgoMinutes", (int)timeSpan.TotalMinutes];
+        if (timeSpan.TotalHours < 24) return Localizer["NotificationBell_TimeAgoHours", (int)timeSpan.TotalHours];
+        if (timeSpan.TotalDays < 7) return Localizer["NotificationBell_TimeAgoDays", (int)timeSpan.TotalDays];
+        return dateTime.ToString("MMM dd", System.Globalization.CultureInfo.CurrentUICulture);
     }
 
     public void Dispose()

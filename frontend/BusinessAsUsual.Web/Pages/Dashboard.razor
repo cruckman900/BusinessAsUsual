@@ -1,10 +1,13 @@
 ﻿@page "/dashboard"
 @using BusinessAsUsual.Web.Modules._Shared
 @using BusinessAsUsual.Web.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject NavigationManager NavigationManager
 @inject IModuleDiscoveryService ModuleDiscovery
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Dashboard - BusinessAsUsual</PageTitle>
+<PageTitle>@Localizer["Dashboard_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="dashboard-container pa-4">
 
@@ -14,10 +17,10 @@
             <MudItem xs="12" md="8">
                 <MudText Typo="Typo.h3" Class="mb-2">
                     <MudIcon Icon="@Icons.Material.Filled.WavingHand" Size="Size.Large" Class="mr-2" />
-                    Welcome to Business As Usual
+                    @Localizer["Dashboard_WelcomeHeading"]
                 </MudText>
                 <MudText Typo="Typo.h6" Style="opacity: 0.9;">
-                    Your enterprise management platform
+                    @Localizer["Dashboard_WelcomeSubheading"]
                 </MudText>
                 <MudText Typo="Typo.body1" Class="mt-2" Style="opacity: 0.8;">
                     @GetGreetingMessage()
@@ -35,10 +38,10 @@
             <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 8px;">
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                     <div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Active Modules</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Dashboard_ActiveModulesLabel"]</MudText>
                         <MudText Typo="Typo.h4">@Modules.Count</MudText>
                         <MudText Typo="Typo.caption" Color="Color.Success">
-                            <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Size="Size.Small" /> All systems operational
+                            <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Size="Size.Small" /> @Localizer["Dashboard_AllSystemsOperational"]
                         </MudText>
                     </div>
                     <MudIcon Icon="@Icons.Material.Filled.Apps" Size="Size.Large" Color="Color.Primary" Style="font-size: 48px; opacity: 0.3;" />
@@ -50,10 +53,10 @@
             <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 8px;">
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                     <div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Recent Activity</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Dashboard_RecentActivityLabel"]</MudText>
                         <MudText Typo="Typo.h4">@_recentActivityCount</MudText>
                         <MudText Typo="Typo.caption" Color="Color.Info">
-                            <MudIcon Icon="@Icons.Material.Filled.Update" Size="Size.Small" /> Last 24 hours
+                            <MudIcon Icon="@Icons.Material.Filled.Update" Size="Size.Small" /> @Localizer["Dashboard_Last24Hours"]
                         </MudText>
                     </div>
                     <MudIcon Icon="@Icons.Material.Filled.Timeline" Size="Size.Large" Color="Color.Info" Style="font-size: 48px; opacity: 0.3;" />
@@ -65,10 +68,10 @@
             <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 8px;">
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                     <div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">System Health</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Dashboard_SystemHealthLabel"]</MudText>
                         <MudText Typo="Typo.h4">98.5%</MudText>
                         <MudText Typo="Typo.caption" Color="Color.Success">
-                            <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> Excellent
+                            <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" /> @Localizer["Dashboard_Excellent"]
                         </MudText>
                     </div>
                     <MudIcon Icon="@Icons.Material.Filled.Speed" Size="Size.Large" Color="Color.Success" Style="font-size: 48px; opacity: 0.3;" />
@@ -80,10 +83,10 @@
             <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 8px;">
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
                     <div>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Quick Actions</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Dashboard_QuickActionsLabel"]</MudText>
                         <MudText Typo="Typo.h4">@_quickActionsCount</MudText>
                         <MudText Typo="Typo.caption" Color="Color.Primary">
-                            <MudIcon Icon="@Icons.Material.Filled.Bolt" Size="Size.Small" /> Available
+                            <MudIcon Icon="@Icons.Material.Filled.Bolt" Size="Size.Small" /> @Localizer["Dashboard_Available"]
                         </MudText>
                     </div>
                     <MudIcon Icon="@Icons.Material.Filled.FlashOn" Size="Size.Large" Color="Color.Warning" Style="font-size: 48px; opacity: 0.3;" />
@@ -96,7 +99,7 @@
     {
         <div class="d-flex justify-center align-center" style="height: 400px;">
             <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Large" />
-            <MudText Class="ml-3" Typo="Typo.h6">Loading modules...</MudText>
+            <MudText Class="ml-3" Typo="Typo.h6">@Localizer["Dashboard_LoadingModules"]</MudText>
         </div>
     }
     else
@@ -109,7 +112,7 @@
                 {
                     <MudText Typo="Typo.h5" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.ViewModule" Class="mr-2" />
-                        Available Modules
+                        @Localizer["Dashboard_AvailableModulesHeading"]
                     </MudText>
 
                     <MudGrid Class="mb-4">
@@ -130,7 +133,7 @@
                                                        EndIcon="@Icons.Material.Filled.ArrowForward" 
                                                        Class="mt-2"
                                                        OnClick="@(() => OpenModule(module.Route))">
-                                                Open Module
+                                                @Localizer["Dashboard_OpenModuleButton"]
                                             </MudButton>
                                         </div>
                                     </MudStack>
@@ -142,15 +145,15 @@
                 else
                 {
                     <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Class="mb-4">
-                        <MudText Typo="Typo.body1">No modules are currently available.</MudText>
-                        <MudText Typo="Typo.body2">Please ensure the Module Registry Service is running or check your configuration.</MudText>
+                        <MudText Typo="Typo.body1">@Localizer["Dashboard_NoModulesAvailable"]</MudText>
+                        <MudText Typo="Typo.body2">@Localizer["Dashboard_NoModulesHint"]</MudText>
                     </MudAlert>
                 }
 
                 <!-- Quick Actions -->
                 <MudText Typo="Typo.h5" Class="mb-3 mt-4">
                     <MudIcon Icon="@Icons.Material.Filled.Bolt" Class="mr-2" />
-                    Quick Actions
+                    @Localizer["Dashboard_QuickActionsLabel"]
                 </MudText>
                 <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 12px;">
                     <MudGrid>
@@ -181,7 +184,7 @@
                 <!-- Recent Activity -->
                 <MudText Typo="Typo.h5" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Notifications" Class="mr-2" />
-                    Recent Activity
+                    @Localizer["Dashboard_RecentActivityLabel"]
                 </MudText>
                 <MudPaper Elevation="2" Class="pa-4 mb-4" Style="border-radius: 12px; max-height: 400px; overflow-y: auto;">
                     <MudTimeline TimelineOrientation="TimelineOrientation.Vertical" TimelinePosition="TimelinePosition.Start">
@@ -203,7 +206,7 @@
                 <!-- System Status -->
                 <MudText Typo="Typo.h5" Class="mb-3">
                     <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
-                    System Status
+                    @Localizer["Dashboard_SystemStatusHeading"]
                 </MudText>
                 <MudPaper Elevation="2" Class="pa-4" Style="border-radius: 12px;">
                     <MudStack Spacing="3">
@@ -230,24 +233,24 @@
                     <MudStack Spacing="2">
                         <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="2">
                             <MudIcon Icon="@Icons.Material.Filled.Info" Color="Color.Info" />
-                            <MudText Typo="Typo.h6">Platform Info</MudText>
+                            <MudText Typo="Typo.h6">@Localizer["Dashboard_PlatformInfoHeading"]</MudText>
                         </MudStack>
                         <MudDivider />
                         <MudStack Spacing="1">
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Version</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_VersionLabel"]</MudText>
                                 <MudText Typo="Typo.caption">v1.0.0</MudText>
                             </MudStack>
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Environment</MudText>
-                                <MudText Typo="Typo.caption">Development</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_EnvironmentLabel"]</MudText>
+                                <MudText Typo="Typo.caption">@Localizer["Dashboard_EnvironmentDevelopment"]</MudText>
                             </MudStack>
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Framework</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_FrameworkLabel"]</MudText>
                                 <MudText Typo="Typo.caption">.NET 9</MudText>
                             </MudStack>
                             <MudStack Row="true" Justify="Justify.SpaceBetween">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Last Updated</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Dashboard_LastUpdatedLabel"]</MudText>
                                 <MudText Typo="Typo.caption">@DateTime.Now.ToString("MMM dd, yyyy")</MudText>
                             </MudStack>
                         </MudStack>
@@ -277,41 +280,41 @@
     private int _recentActivityCount = 47;
     private int _quickActionsCount = 12;
 
-    private List<QuickAction> _quickActions = new()
+    private List<QuickAction> _quickActions => new()
     {
-        new("Platform SQL Import", "Import data via SQL script", Icons.Material.Filled.CloudUpload, Color.Primary, "/platform/import", true),
-        new("Add Employee", "Quickly add a new employee", Icons.Material.Filled.PersonAdd, Color.Secondary, "/hr/employees/new", true),
-        new("New Sales Order", "Create a new customer order", Icons.Material.Filled.ShoppingCart, Color.Success, "/sales/orders", true),
-        new("Stock Management", "View and adjust inventory stock", Icons.Material.Filled.Inventory2, Color.Warning, "/inventory/stock", true),
-        new("Sales Quotes", "Create and manage quotes", Icons.Material.Filled.RequestQuote, Color.Info, "/sales/quotes", true),
-        new("CRM Pipeline", "Track sales opportunities", Icons.Material.Filled.Contacts, Color.Tertiary, "/crm/pipeline", true),
-        new("Departments", "Manage departments", Icons.Material.Filled.Business, Color.Secondary, "/hr/departments", true),
-        new("Learning Courses", "Browse training courses", Icons.Material.Filled.School, Color.Primary, "/lms/courses", true),
-        new("Purchase Orders", "Manage supplier purchase orders", Icons.Material.Filled.LocalShipping, Color.Warning, "/inventory/purchase-orders", true),
-        new("Receivables", "View accounts receivable", Icons.Material.Filled.AttachMoney, Color.Success, "/finance/receivables", true),
-        new("Manage Users", "Platform user administration", Icons.Material.Filled.ManageAccounts, Color.Default, "/platform/users", true),
-        new("Import History", "Review past data imports", Icons.Material.Filled.History, Color.Default, "/platform/import/history", true)
+        new(Localizer["Dashboard_QuickActionPlatformSqlImportTitle"], Localizer["Dashboard_QuickActionPlatformSqlImportDescription"], Icons.Material.Filled.CloudUpload, Color.Primary, "/platform/import", true),
+        new(Localizer["Dashboard_QuickActionAddEmployeeTitle"], Localizer["Dashboard_QuickActionAddEmployeeDescription"], Icons.Material.Filled.PersonAdd, Color.Secondary, "/hr/employees/new", true),
+        new(Localizer["Dashboard_QuickActionNewSalesOrderTitle"], Localizer["Dashboard_QuickActionNewSalesOrderDescription"], Icons.Material.Filled.ShoppingCart, Color.Success, "/sales/orders", true),
+        new(Localizer["Dashboard_QuickActionStockManagementTitle"], Localizer["Dashboard_QuickActionStockManagementDescription"], Icons.Material.Filled.Inventory2, Color.Warning, "/inventory/stock", true),
+        new(Localizer["Dashboard_QuickActionSalesQuotesTitle"], Localizer["Dashboard_QuickActionSalesQuotesDescription"], Icons.Material.Filled.RequestQuote, Color.Info, "/sales/quotes", true),
+        new(Localizer["Dashboard_QuickActionCrmPipelineTitle"], Localizer["Dashboard_QuickActionCrmPipelineDescription"], Icons.Material.Filled.Contacts, Color.Tertiary, "/crm/pipeline", true),
+        new(Localizer["Dashboard_QuickActionDepartmentsTitle"], Localizer["Dashboard_QuickActionDepartmentsDescription"], Icons.Material.Filled.Business, Color.Secondary, "/hr/departments", true),
+        new(Localizer["Dashboard_QuickActionLearningCoursesTitle"], Localizer["Dashboard_QuickActionLearningCoursesDescription"], Icons.Material.Filled.School, Color.Primary, "/lms/courses", true),
+        new(Localizer["Dashboard_QuickActionPurchaseOrdersTitle"], Localizer["Dashboard_QuickActionPurchaseOrdersDescription"], Icons.Material.Filled.LocalShipping, Color.Warning, "/inventory/purchase-orders", true),
+        new(Localizer["Dashboard_QuickActionReceivablesTitle"], Localizer["Dashboard_QuickActionReceivablesDescription"], Icons.Material.Filled.AttachMoney, Color.Success, "/finance/receivables", true),
+        new(Localizer["Dashboard_QuickActionManageUsersTitle"], Localizer["Dashboard_QuickActionManageUsersDescription"], Icons.Material.Filled.ManageAccounts, Color.Default, "/platform/users", true),
+        new(Localizer["Dashboard_QuickActionImportHistoryTitle"], Localizer["Dashboard_QuickActionImportHistoryDescription"], Icons.Material.Filled.History, Color.Default, "/platform/import/history", true)
     };
 
-    private List<ActivityItem> _recentActivities = new()
+    private List<ActivityItem> _recentActivities => new()
     {
-        new("Employee Added", "John Smith joined Engineering", "5 min ago", Color.Success),
-        new("Report Generated", "Monthly HR analytics completed", "15 min ago", Color.Info),
-        new("System Update", "Platform updated to v1.0.0", "1 hour ago", Color.Primary),
-        new("Department Created", "New Marketing department", "2 hours ago", Color.Secondary),
-        new("Benefits Enrolled", "3 employees enrolled in health plan", "3 hours ago", Color.Success),
-        new("Review Completed", "Q4 performance reviews finalized", "5 hours ago", Color.Info),
-        new("Training Scheduled", "Leadership workshop scheduled", "Yesterday", Color.Warning),
-        new("Module Deployed", "HR module v2.0 deployed", "Yesterday", Color.Primary)
+        new(Localizer["Dashboard_ActivityEmployeeAddedTitle"], Localizer["Dashboard_ActivityEmployeeAddedDescription"], string.Format(Localizer["Dashboard_TimeMinutesAgo"], 5), Color.Success),
+        new(Localizer["Dashboard_ActivityReportGeneratedTitle"], Localizer["Dashboard_ActivityReportGeneratedDescription"], string.Format(Localizer["Dashboard_TimeMinutesAgo"], 15), Color.Info),
+        new(Localizer["Dashboard_ActivitySystemUpdateTitle"], Localizer["Dashboard_ActivitySystemUpdateDescription"], Localizer["Dashboard_TimeHourAgo"], Color.Primary),
+        new(Localizer["Dashboard_ActivityDepartmentCreatedTitle"], Localizer["Dashboard_ActivityDepartmentCreatedDescription"], string.Format(Localizer["Dashboard_TimeHoursAgo"], 2), Color.Secondary),
+        new(Localizer["Dashboard_ActivityBenefitsEnrolledTitle"], Localizer["Dashboard_ActivityBenefitsEnrolledDescription"], string.Format(Localizer["Dashboard_TimeHoursAgo"], 3), Color.Success),
+        new(Localizer["Dashboard_ActivityReviewCompletedTitle"], Localizer["Dashboard_ActivityReviewCompletedDescription"], string.Format(Localizer["Dashboard_TimeHoursAgo"], 5), Color.Info),
+        new(Localizer["Dashboard_ActivityTrainingScheduledTitle"], Localizer["Dashboard_ActivityTrainingScheduledDescription"], Localizer["Dashboard_TimeYesterday"], Color.Warning),
+        new(Localizer["Dashboard_ActivityModuleDeployedTitle"], Localizer["Dashboard_ActivityModuleDeployedDescription"], Localizer["Dashboard_TimeYesterday"], Color.Primary)
     };
 
-    private List<SystemService> _systemServices = new()
+    private List<SystemService> _systemServices => new()
     {
-        new("HR Service", Icons.Material.Filled.People, "Online", Color.Success, 98.5),
-        new("Module Registry", Icons.Material.Filled.AppRegistration, "Online", Color.Success, 100),
-        new("Authentication", Icons.Material.Filled.Security, "Online", Color.Success, 99.2),
-        new("Database", Icons.Material.Filled.Storage, "Online", Color.Success, 97.8),
-        new("API Gateway", Icons.Material.Filled.Api, "Online", Color.Success, 99.5)
+        new(Localizer["Dashboard_ServiceHrName"], Icons.Material.Filled.People, Localizer["Dashboard_ServiceStatusOnline"], Color.Success, 98.5),
+        new(Localizer["Dashboard_ServiceModuleRegistryName"], Icons.Material.Filled.AppRegistration, Localizer["Dashboard_ServiceStatusOnline"], Color.Success, 100),
+        new(Localizer["Dashboard_ServiceAuthenticationName"], Icons.Material.Filled.Security, Localizer["Dashboard_ServiceStatusOnline"], Color.Success, 99.2),
+        new(Localizer["Dashboard_ServiceDatabaseName"], Icons.Material.Filled.Storage, Localizer["Dashboard_ServiceStatusOnline"], Color.Success, 97.8),
+        new(Localizer["Dashboard_ServiceApiGatewayName"], Icons.Material.Filled.Api, Localizer["Dashboard_ServiceStatusOnline"], Color.Success, 99.5)
     };
 
     protected override async Task OnInitializedAsync()
@@ -369,13 +372,13 @@
         var hour = DateTime.Now.Hour;
         var greeting = hour switch
         {
-            >= 5 and < 12 => "Good morning",
-            >= 12 and < 17 => "Good afternoon",
-            >= 17 and < 22 => "Good evening",
-            _ => "Welcome"
+            >= 5 and < 12 => Localizer["Dashboard_GreetingMorning"].Value,
+            >= 12 and < 17 => Localizer["Dashboard_GreetingAfternoon"].Value,
+            >= 17 and < 22 => Localizer["Dashboard_GreetingEvening"].Value,
+            _ => Localizer["Dashboard_GreetingWelcome"].Value
         };
 
-        return $"{greeting}! Ready to get things done?";
+        return string.Format(Localizer["Dashboard_GreetingSuffix"], greeting);
     }
 
     void OpenModule(string route)

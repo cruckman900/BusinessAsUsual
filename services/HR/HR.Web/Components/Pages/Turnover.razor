@@ -1,5 +1,7 @@
 @page "/hr/turnover"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject IEmployeeService EmployeeService
 
 <PageTitle>Turnover & Retention</PageTitle>
 
@@ -323,22 +325,55 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        departmentTurnover = new List<DepartmentTurnover>
-        {
-            new() { Name = "Sales", Departures = 6, TurnoverRate = 22.5m },
-            new() { Name = "Engineering", Departures = 5, TurnoverRate = 15.2m },
-            new() { Name = "Marketing", Departures = 3, TurnoverRate = 18.8m },
-            new() { Name = "HR", Departures = 2, TurnoverRate = 12.5m },
-            new() { Name = "Finance", Departures = 2, TurnoverRate = 10.0m }
-        };
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToList();
+        var now = DateTime.Now;
+        var yearStart = new DateTime(now.Year, 1, 1);
 
+        var departedYTD = employees
+            .Where(e => e.Status != "Active" && e.TerminationDate.HasValue && e.TerminationDate.Value >= yearStart)
+            .ToList();
+
+        var activeCount = employees.Count(e => e.Status == "Active");
+        var totalRelevant = activeCount + departedYTD.Count;
+        departuresYTD = departedYTD.Count;
+        turnoverRateYTD = totalRelevant > 0 ? Math.Round(departedYTD.Count * 100.0m / totalRelevant, 1) : 0;
+
+        avgTenure = departedYTD.Any()
+            ? Math.Round((decimal)departedYTD.Average(e => (e.TerminationDate!.Value - e.HireDate).TotalDays / 365.25), 1)
+            : 0;
+
+        turnoverCost = departedYTD.Count * 30000m;
+
+        voluntaryCount = departedYTD.Count(e => e.Status == "Terminated" && (e.TerminationReason ?? "").Contains("resign", StringComparison.OrdinalIgnoreCase));
+        retirementCount = departedYTD.Count(e => e.Status == "Retired");
+        involuntaryCount = departedYTD.Count - voluntaryCount - retirementCount;
+        if (involuntaryCount < 0) involuntaryCount = 0;
+
+        var departedTotal = departedYTD.Count;
+        voluntaryPercent = departedTotal > 0 ? (int)Math.Round(voluntaryCount * 100.0 / departedTotal) : 0;
+        involuntaryPercent = departedTotal > 0 ? (int)Math.Round(involuntaryCount * 100.0 / departedTotal) : 0;
+        retirementPercent = departedTotal > 0 ? (int)Math.Round(retirementCount * 100.0 / departedTotal) : 0;
+
+        departmentTurnover = employees
+            .Where(e => !string.IsNullOrEmpty(e.Department))
+            .GroupBy(e => e.Department!)
+            .Select(g =>
+            {
+                var deptDepartures = g.Count(e => departedYTD.Contains(e));
+                var deptTotal = g.Count();
+                var rate = deptTotal > 0 ? Math.Round(deptDepartures * 100.0m / deptTotal, 1) : 0;
+                return new DepartmentTurnover { Name = g.Key, Departures = deptDepartures, TurnoverRate = rate };
+            })
+            .OrderByDescending(d => d.Departures)
+            .ToList();
+
+        // Flight-risk scoring is not tracked in the current data model (no engagement/compensation-variance signals), so this section remains illustrative.
         flightRiskEmployees = new List<FlightRiskEmployee>
         {
             new() { Name = "Jennifer White", Initials = "JW", Department = "Engineering", Tenure = "4 months", RiskLevel = "High", RiskFactors = "Low tenure, below market comp", LastPromotion = "N/A" },
@@ -348,16 +383,29 @@
             new() { Name = "Rachel Kim", Initials = "RK", Department = "Finance", Tenure = "3.2 years", RiskLevel = "Medium", RiskFactors = "Manager turnover, workload increase", LastPromotion = "Mar 2023" }
         };
 
-        recentDepartures = new List<Departure>
+        recentDepartures = departedYTD
+            .OrderByDescending(e => e.TerminationDate)
+            .Select(e => new Departure
+            {
+                Name = e.FullName,
+                Initials = GetInitials(e.FullName),
+                Position = e.JobTitle ?? "Unassigned",
+                Department = e.Department ?? "Unassigned",
+                Tenure = $"{Math.Round((decimal)((e.TerminationDate!.Value - e.HireDate).TotalDays / 365.25), 1)} years",
+                DepartureType = e.Status == "Retired" ? "Retirement" : "Voluntary",
+                ExitDate = e.TerminationDate!.Value,
+                Reason = e.TerminationReason ?? "Not specified"
+            }).ToList();
+    }
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
         {
-            new() { Name = "Alex Rodriguez", Initials = "AR", Position = "Senior Developer", Department = "Engineering", Tenure = "2.3 years", DepartureType = "Voluntary", ExitDate = DateTime.Now.AddDays(-5), Reason = "Better opportunity" },
-            new() { Name = "Christina Moore", Initials = "CM", Position = "Account Manager", Department = "Sales", Tenure = "1.5 years", DepartureType = "Voluntary", ExitDate = DateTime.Now.AddDays(-12), Reason = "Relocation" },
-            new() { Name = "Daniel Foster", Initials = "DF", Position = "Marketing Coordinator", Department = "Marketing", Tenure = "0.8 years", DepartureType = "Involuntary", ExitDate = DateTime.Now.AddDays(-18), Reason = "Performance issues" },
-            new() { Name = "Patricia Hill", Initials = "PH", Position = "Finance Director", Department = "Finance", Tenure = "12.5 years", DepartureType = "Retirement", ExitDate = DateTime.Now.AddDays(-25), Reason = "Planned retirement" },
-            new() { Name = "Steven Wright", Initials = "SW", Position = "Software Engineer", Department = "Engineering", Tenure = "3.2 years", DepartureType = "Voluntary", ExitDate = DateTime.Now.AddDays(-32), Reason = "Career change" },
-            new() { Name = "Nancy Lopez", Initials = "NL", Position = "HR Specialist", Department = "HR", Tenure = "4.1 years", DepartureType = "Voluntary", ExitDate = DateTime.Now.AddDays(-45), Reason = "Compensation" },
-            new() { Name = "Thomas Green", Initials = "TG", Position = "Sales Rep", Department = "Sales", Tenure = "0.6 years", DepartureType = "Involuntary", ExitDate = DateTime.Now.AddDays(-52), Reason = "Conduct violation" },
-            new() { Name = "Karen Scott", Initials = "KS", Position = "Project Manager", Department = "Engineering", Tenure = "5.8 years", DepartureType = "Voluntary", ExitDate = DateTime.Now.AddDays(-67), Reason = "Work-life balance" }
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

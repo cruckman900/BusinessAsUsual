@@ -3,6 +3,7 @@ namespace CRM.Domain.Entities;
 public class Customer
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? CompanyName { get; set; }
     public string Email { get; set; } = string.Empty;

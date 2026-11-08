@@ -1,6 +1,7 @@
 using System.Text.RegularExpressions;
 using BusinessAsUsual.Application.Database;
 using BusinessAsUsual.Domain.Entities;
+using BusinessAsUsual.Infrastructure.SeedData;
 using Microsoft.Data.Sqlite;
 
 namespace BusinessAsUsual.Infrastructure.Database
@@ -61,6 +62,43 @@ namespace BusinessAsUsual.Infrastructure.Database
             await cmd.ExecuteNonQueryAsync();
 
             Console.WriteLine("🟢 (SQLite) Verified master database Companies table");
+
+            await EnsureDemoCompanySeededAsync(conn);
+        }
+
+        /// <summary>
+        /// Seeds the built-in "admin/password" demo tenant into the Companies directory if it isn't
+        /// already present, so the login portal's <c>CompanyPicker</c> has a real, persisted entry to
+        /// display instead of silently relying on its own hardcoded client-side fallback.
+        /// </summary>
+        private static async Task EnsureDemoCompanySeededAsync(SqliteConnection conn)
+        {
+            var existsCmd = conn.CreateCommand();
+            existsCmd.CommandText = "SELECT COUNT(*) FROM Companies WHERE Id = @Id";
+            existsCmd.Parameters.AddWithValue("@Id", DemoTenant.CompanyId.ToString());
+            var exists = Convert.ToInt64(await existsCmd.ExecuteScalarAsync()) > 0;
+
+            if (exists)
+                return;
+
+            var insertCmd = conn.CreateCommand();
+            insertCmd.CommandText = @"
+                INSERT INTO Companies
+                (Id, Name, DbName, Description, AdminEmail, BillingPlan, IsActive, CreatedAt)
+                VALUES
+                (@Id, @Name, @DbName, @Description, @AdminEmail, @BillingPlan, 1, @CreatedAt)";
+
+            insertCmd.Parameters.AddWithValue("@Id", DemoTenant.CompanyId.ToString());
+            insertCmd.Parameters.AddWithValue("@Name", "Demo Tenant");
+            insertCmd.Parameters.AddWithValue("@DbName", "TestTenant");
+            insertCmd.Parameters.AddWithValue("@Description", "Built-in demo tenant (admin/password)");
+            insertCmd.Parameters.AddWithValue("@AdminEmail", "admin@businessasusual.com");
+            insertCmd.Parameters.AddWithValue("@BillingPlan", "Demo");
+            insertCmd.Parameters.AddWithValue("@CreatedAt", DateTime.UtcNow.ToString("o"));
+
+            await insertCmd.ExecuteNonQueryAsync();
+
+            Console.WriteLine("🟢 (SQLite) Seeded built-in demo tenant into Companies directory");
         }
 
         public async Task SaveCompanyInfoAsync(Company company)
@@ -187,6 +225,12 @@ namespace BusinessAsUsual.Infrastructure.Database
 
         public async Task<List<Company>> GetAllCompaniesAsync()
         {
+            // Ensure the Companies table exists before querying it. Without this, a fresh demo
+            // environment where no tenant has ever been provisioned yet (so Master.db exists as
+            // an empty file, or doesn't exist) throws "no such table: Companies" and the login
+            // portal's CompanyPicker silently falls back to just the built-in demo tenant.
+            await EnsureMasterDatabaseExistsAsync();
+
             await using var conn = new SqliteConnection(BuildConnectionString(_masterDbPath));
             await conn.OpenAsync();
 

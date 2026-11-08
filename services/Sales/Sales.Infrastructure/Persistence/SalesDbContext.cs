@@ -3,9 +3,14 @@ using Sales.Domain.Entities;
 
 namespace Sales.Infrastructure.Persistence;
 
-public class SalesDbContext : DbContext
+/// <summary>
+/// Sales Database Context (provider-agnostic base). Concrete provider-specific subclasses
+/// (<see cref="SalesSqliteDbContext"/> for demo persistence, <see cref="SalesSqlServerDbContext"/>
+/// for production) each carry their own EF Core migrations.
+/// </summary>
+public abstract class SalesDbContext : DbContext
 {
-    public SalesDbContext(DbContextOptions<SalesDbContext> options)
+    protected SalesDbContext(DbContextOptions options)
         : base(options)
     {
     }
@@ -35,7 +40,6 @@ public class SalesDbContext : DbContext
 
             // Configure CustomFields as JSON column
             entity.Property(e => e.CustomFields)
-                .HasColumnType("nvarchar(max)")
                 .HasConversion(
                     v => v == null ? null : System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
                     v => v == null ? null : System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(v, (System.Text.Json.JsonSerializerOptions?)null)
@@ -81,7 +85,6 @@ public class SalesDbContext : DbContext
 
             // Configure CustomFields as JSON column
             entity.Property(e => e.CustomFields)
-                .HasColumnType("nvarchar(max)")
                 .HasConversion(
                     v => v == null ? null : System.Text.Json.JsonSerializer.Serialize(v, (System.Text.Json.JsonSerializerOptions?)null),
                     v => v == null ? null : System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(v, (System.Text.Json.JsonSerializerOptions?)null)

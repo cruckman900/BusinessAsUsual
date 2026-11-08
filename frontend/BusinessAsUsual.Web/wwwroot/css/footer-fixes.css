@@ -1,0 +1,144 @@
+/* ============================================================
+   FOOTER LAYOUT FIXES
+   - Separates Language selector and Theme chooser horizontally
+     (they were stacking vertically due to both being MudSelect
+     block-level elements competing for the same flex row space).
+   - Un-floats the AI assistant icon so it sits inline to the
+     right of the Theme block instead of overlaying the footer.
+   ============================================================ */
+
+.app-bottom-bar-inner .right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: nowrap;
+}
+
+.app-bottom-bar-inner .right .language-selector,
+.app-bottom-bar-inner .right .footer-section {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    min-width: 160px;
+    flex: 0 0 auto;
+}
+
+.app-bottom-bar-inner .right .language-selector .mud-input-control,
+.app-bottom-bar-inner .right .footer-section .mud-input-control {
+    min-width: 160px;
+}
+
+/* The footer-section div (ThemeChooser) renders a MudSelect + MudSwitch stacked
+   vertically by default; keep them horizontal and compact in the footer context. */
+.app-bottom-bar-inner .right .footer-section {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Un-float the AI assistant when hosted inline in the footer.
+   NOTE: the footer, bottom-bar and any ancestor containers often
+   establish their own stacking context / overflow clipping, so the
+   chat panel is rendered fixed to the viewport (not relative to the
+   inline icon) to guarantee it always appears above all page content
+   regardless of footer layout constraints. */
+.ai-assistant-inline.ai-assistant-host {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    overflow: visible;
+}
+
+.app-bottom-bar-inner,
+.app-bottom-bar-inner .right {
+    overflow: visible;
+}
+
+.ai-assistant-inline .ai-assistant {
+    position: relative !important;
+    right: auto !important;
+    bottom: auto !important;
+    display: inline-flex;
+    z-index: 2000;
+}
+
+.ai-assistant-inline .ai-assistant .ai-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+/* The chat panel floats fixed to the viewport corner when opened so it is
+   never clipped by the footer's bounding box or any overflow ancestor. */
+.ai-assistant-inline .ai-assistant .ai-panel {
+    position: fixed !important;
+    right: 16px;
+    bottom: 70px;
+    left: auto;
+    z-index: 2001;
+}
+
+/* ============================================================
+   LANGUAGE SELECTOR
+   ============================================================ */
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fi {
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
+}
+
+.language-flag-footer {
+    font-size: 1.4em;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.language-flag {
+    margin-right: 8px;
+    font-size: 1.1em;
+}
+
+.language-native {
+    font-weight: 500;
+    margin-right: 4px;
+}
+
+.language-english {
+    color: var(--mud-palette-text-secondary, #666);
+    font-size: 0.85em;
+}
+
+/* ============================================================
+   CUSTOM THEMES EDITOR
+   ============================================================ */
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    border: 1px solid var(--mud-palette-lines-default, rgba(0,0,0,0.2));
+    flex-shrink: 0;
+}
+
+/* The MudColorPicker trigger button should stay compact, but its inline
+   popover/spectrum surface must render at full natural width instead of
+   being squeezed to the trigger's own width. */
+.palette-color-picker {
+    flex-shrink: 0;
+}
+
+.palette-color-picker .mud-picker-inline,
+.palette-color-picker .mud-popover-paper,
+.palette-color-picker .mud-picker-content {
+    width: 320px !important;
+    max-width: 90vw;
+}
+
+

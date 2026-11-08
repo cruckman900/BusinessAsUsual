@@ -8,6 +8,7 @@ using LMS.Domain.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using BusinessAsUsual.Application.Services;
 
 namespace LMS.Infrastructure;
@@ -16,9 +17,12 @@ public static class DependencyInjection
 {
     public static IServiceCollection AddLMSInfrastructure(this IServiceCollection services, IConfiguration configuration)
     {
-        // Add tenant context
-        services.AddScoped<ITenantContext, TenantContext>();
-        services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
+        // Add tenant context. Uses TryAdd so a host that already registered its own
+        // ITenantContext/ITenantContextAccessor (e.g. the Blazor shell, which pre-seeds a default
+        // tenant so prerendered pages have a resolved tenant before any circuit exists) is not
+        // silently clobbered by this module's own unconfigured registration.
+        services.TryAddScoped<ITenantContext, TenantContext>();
+        services.TryAddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 
         // Add DbContext
         var connectionString = configuration.GetConnectionString("LMSDatabase") ?? "Data Source=lms.db";

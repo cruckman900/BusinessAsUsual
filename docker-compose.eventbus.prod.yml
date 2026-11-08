@@ -4,6 +4,12 @@ version: "3.8"
 # PRODUCTION event-bus stack — Amazon MQ for RabbitMQ (managed, replicated, TLS)
 # ============================================================================
 #
+# LEGACY / OPTIONAL: superseded by docker-compose.eventbus.selfhosted.yml,
+# which runs RabbitMQ on a small self-managed EC2 instance for a fraction of
+# the cost of a managed Amazon MQ broker (Amazon MQ bills per broker-hour
+# regardless of usage). Keep this file only if you need a managed broker
+# again in the future (e.g. for HA requirements beyond a single instance).
+#
 # Unlike docker-compose.eventbus.yml (which bundles a self-hosted RabbitMQ for
 # local/fallback use), this file DOES NOT run a broker. It expects a managed
 # Amazon MQ for RabbitMQ broker to already exist, and points the HR and Finance

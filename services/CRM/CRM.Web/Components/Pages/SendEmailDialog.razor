@@ -4,12 +4,13 @@
 @inject IEmailTemplateService EmailTemplateService
 @inject IActivityService ActivityService
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
 <MudDialog>
     <DialogContent>
         <MudGrid>
             <MudItem xs="12">
-                <MudSelect T="string" Label="Start from template" Value="_selectedTemplateId"
+                <MudSelect T="string" Label="@Localizer["SendEmailDialog_StartFromTemplate"]" Value="_selectedTemplateId"
                            ValueChanged="OnTemplateSelected" Dense="true"
                            Variant="Variant.Outlined" Margin="Margin.Dense" Clearable="true">
                     @foreach (var t in _templates)
@@ -19,25 +20,25 @@
                 </MudSelect>
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_to" Label="To" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <MudTextField @bind-Value="_to" Label="@Localizer["SendEmailDialog_To"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_subject" Label="Subject" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <MudTextField @bind-Value="_subject" Label="@Localizer["SendEmailDialog_Subject"]" Variant="Variant.Outlined" Margin="Margin.Dense" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_body" Label="Message" Lines="12" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                <MudTextField @bind-Value="_body" Label="@Localizer["SendEmailDialog_Message"]" Lines="12" Variant="Variant.Outlined" Margin="Margin.Dense" />
             </MudItem>
             <MudItem xs="12">
                 <MudText Typo="Typo.caption" Color="Color.Secondary">
-                    Merge fields are resolved automatically from the linked record when you preview or send.
+                    @Localizer["SendEmailDialog_MergeFieldsCaption"]
                 </MudText>
             </MudItem>
         </MudGrid>
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="Cancel">Cancel</MudButton>
-        <MudButton StartIcon="@Icons.Material.Filled.Visibility" OnClick="Preview">Resolve Fields</MudButton>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Send" OnClick="Send">Send</MudButton>
+        <MudButton OnClick="Cancel">@Localizer["SendEmailDialog_Cancel"]</MudButton>
+        <MudButton StartIcon="@Icons.Material.Filled.Visibility" OnClick="Preview">@Localizer["SendEmailDialog_ResolveFields"]</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Send" OnClick="Send">@Localizer["SendEmailDialog_Send"]</MudButton>
     </DialogActions>
 </MudDialog>
 
@@ -72,7 +73,7 @@
         [EmailMergeFields.CompanyName] = Opportunity?.CustomerName,
         [EmailMergeFields.OpportunityName] = Opportunity?.Name,
         [EmailMergeFields.Amount] = Opportunity?.Amount.ToString("C0"),
-        [EmailMergeFields.SenderName] = string.IsNullOrWhiteSpace(SenderName) ? "Your Sales Team" : SenderName,
+        [EmailMergeFields.SenderName] = string.IsNullOrWhiteSpace(SenderName) ? Localizer["SendEmailDialog_DefaultSenderName"].Value : SenderName,
     };
 
     private void OnTemplateSelected(string? templateId)
@@ -98,7 +99,7 @@
 
         if (string.IsNullOrWhiteSpace(_subject))
         {
-            Snackbar.Add("Subject is required", Severity.Warning);
+            Snackbar.Add(Localizer["SendEmailDialog_SubjectRequired"].Value, Severity.Warning);
             return;
         }
 
@@ -112,7 +113,7 @@
             OpportunityId = Opportunity?.Id,
         });
 
-        Snackbar.Add("Email sent and logged to the timeline", Severity.Success);
+        Snackbar.Add(Localizer["SendEmailDialog_SentSuccess"].Value, Severity.Success);
         MudDialog.Close(DialogResult.Ok(true));
     }
 

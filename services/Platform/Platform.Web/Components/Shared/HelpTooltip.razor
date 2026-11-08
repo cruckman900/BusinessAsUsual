@@ -1,7 +1,9 @@
 @using MudBlazor
 
-<div class="d-inline-flex align-center" style="gap: 4px;">
-    @ChildContent
+<div class="d-flex align-center" style="gap: 4px; width: 100%;">
+    <div style="flex: 1; min-width: 0;">
+        @ChildContent
+    </div>
     <MudTooltip Text="@HelpText" Placement="@Placement" Arrow="true" Color="@Color">
         <MudIconButton Icon="@Icons.Material.Filled.HelpOutline" 
                        Size="Size.Small" 

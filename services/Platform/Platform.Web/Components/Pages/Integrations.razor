@@ -1,0 +1,148 @@
+@page "/platform/integrations"
+@rendermode InteractiveServer
+@using MudBlazor
+@using BusinessAsUsual.Core.Modules.Registries
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<PageTitle>Integrations - Platform</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <!-- Breadcrumb with Actions -->
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="AddIntegration">
+                Add Integration
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            Integrations
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Connect and manage third-party integrations and APIs
+        </MudText>
+    </div>
+
+    <!-- Stats Cards -->
+    <MudGrid Spacing="3" Class="mb-4">
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Total Integrations</MudText>
+                            <MudText Typo="Typo.h5">@_integrations.Count</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.Extension" Color="Color.Info" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Active</MudText>
+                            <MudText Typo="Typo.h5">@_integrations.Count(i => i.IsEnabled)</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Disabled</MudText>
+                            <MudText Typo="Typo.h5">@_integrations.Count(i => !i.IsEnabled)</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.PowerOff" Color="Color.Default" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <!-- Integrations Grid -->
+    <MudGrid Spacing="3">
+        @foreach (var integration in _integrations)
+        {
+            <MudItem xs="12" sm="6" md="4">
+                <MudCard Elevation="2" Class="d-flex flex-column" Style="height: 100%;">
+                    <MudCardContent Class="flex-grow-1">
+                        <div class="d-flex align-center justify-space-between mb-2">
+                            <div class="d-flex align-center">
+                                <MudIcon Icon="@integration.Icon" Class="mr-2" Color="Color.Primary" />
+                                <MudText Typo="Typo.h6">@integration.Name</MudText>
+                            </div>
+                            <MudSwitch T="bool" Value="integration.IsEnabled" ValueChanged="@((bool v) => ToggleIntegration(integration, v))" Color="Color.Success" />
+                        </div>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@integration.Description</MudText>
+                        <MudChip T="string" Size="Size.Small" Class="mt-2" Color="@(integration.IsEnabled ? Color.Success : Color.Default)" Variant="Variant.Text">
+                            @(integration.IsEnabled ? "Connected" : "Not Connected")
+                        </MudChip>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true"
+                                   OnClick="@(() => ConfigureIntegration(integration))">
+                            Configure
+                        </MudButton>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+</MudContainer>
+
+@code {
+    private class IntegrationDefinition
+    {
+        public string Name { get; set; } = "";
+        public string Description { get; set; } = "";
+        public string Icon { get; set; } = Icons.Material.Filled.Extension;
+        public bool IsEnabled { get; set; }
+    }
+
+    private List<IntegrationDefinition> _integrations = new();
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(PlatformModuleRegistry.Definition);
+
+    protected override void OnInitialized()
+    {
+        _integrations = new List<IntegrationDefinition>
+        {
+            new() { Name = "Slack", Description = "Send notifications to Slack channels", Icon = Icons.Material.Filled.Forum, IsEnabled = false },
+            new() { Name = "Microsoft Teams", Description = "Send notifications to Teams channels", Icon = Icons.Material.Filled.Groups, IsEnabled = false },
+            new() { Name = "Webhooks", Description = "Send event payloads to custom endpoints", Icon = Icons.Material.Filled.Webhook, IsEnabled = true },
+            new() { Name = "Single Sign-On (SSO)", Description = "Authenticate users via an external identity provider", Icon = Icons.Material.Filled.VpnKey, IsEnabled = false },
+            new() { Name = "REST API", Description = "Programmatic access to platform data", Icon = Icons.Material.Filled.Api, IsEnabled = true },
+        };
+    }
+
+    private void ToggleIntegration(IntegrationDefinition integration, bool enabled)
+    {
+        integration.IsEnabled = enabled;
+        Snackbar.Add($"{integration.Name} {(enabled ? "enabled" : "disabled")}", enabled ? Severity.Success : Severity.Info);
+    }
+
+    private void ConfigureIntegration(IntegrationDefinition integration)
+    {
+        Snackbar.Add($"Opening configuration for {integration.Name}...", Severity.Info);
+    }
+
+    private void AddIntegration()
+    {
+        Snackbar.Add("Add Integration is not yet implemented", Severity.Info);
+    }
+}

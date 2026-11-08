@@ -22,26 +22,10 @@ builder.Services.AddSwaggerGen(c =>
     c.SwaggerDoc("v1", new() { Title = "HR Service API", Version = "v1" });
 });
 
-// Database configuration from environment variable
-var connectionString = ConfigLoader.Get("HR_SQL_CONNECTION_STRING");
-
-// Fall back to in-memory when no HR connection string is configured (or when
-// explicitly requested) so the container stays healthy without a reachable
-// SQL Server. In-memory data is non-persistent across restarts.
-var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase", false)
-    || string.IsNullOrWhiteSpace(connectionString);
-
-if (useInMemory)
-{
-    Console.WriteLine("⚠️  HR_SQL_CONNECTION_STRING not set — using in-memory database for HR Service (non-persistent)");
-    builder.Services.AddDbContext<HRDbContext>(options =>
-        options.UseInMemoryDatabase("HR"));
-}
-else
-{
-    builder.Services.AddDbContext<HRDbContext>(options =>
-        options.UseSqlServer(connectionString));
-}
+// Database configuration - SQLite for demo persistence (default), SQL Server for production.
+// HR_SQL_CONNECTION_STRING (if set) supplies the production SQL Server connection string.
+var hrSqlServerConnectionString = ConfigLoader.Get("HR_SQL_CONNECTION_STRING");
+builder.Services.AddHRDbContext(builder.Configuration, hrSqlServerConnectionString);
 
 // Register repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
@@ -83,12 +67,9 @@ builder.Services.AddCors(options =>
     });
 });
 
-// Health checks (only add DB check if not using in-memory)
+// Health checks
 var healthChecks = builder.Services.AddHealthChecks();
-if (!useInMemory)
-{
-    healthChecks.AddDbContextCheck<HRDbContext>();
-}
+healthChecks.AddDbContextCheck<HRDbContext>();
 
 var app = builder.Build();
 
@@ -112,18 +93,18 @@ app.MapHealthChecks("/health").AllowAnonymousTenant();
 
 // Dev/demo-only endpoint that clears and reseeds the HR database so a fresh, fully
 // populated "tenant" dataset (departments/employees) is available on demand. Mirrors
-// the Sales/Inventory tenant-reset endpoints; only supported against the in-memory
-// demo database, not a shared SQL Server instance.
+// the Sales/Inventory tenant-reset endpoints.
 app.MapPost("/api/hr/tenant-reset", async (HRDbContext context) =>
 {
-    if (!useInMemory)
-    {
-        return Results.BadRequest("Tenant reset is only supported for the in-memory demo database.");
-    }
-
     context.TrainingCompletions.RemoveRange(context.TrainingCompletions);
     context.DepartmentManagers.RemoveRange(context.DepartmentManagers);
     context.EmployeeDepartments.RemoveRange(context.EmployeeDepartments);
+    context.Applicants.RemoveRange(context.Applicants);
+    context.PerformanceReviews.RemoveRange(context.PerformanceReviews);
+    context.Courses.RemoveRange(context.Courses);
+    context.CompensationRecords.RemoveRange(context.CompensationRecords);
+    context.TimeOffRequests.RemoveRange(context.TimeOffRequests);
+    context.EmployeeDemographics.RemoveRange(context.EmployeeDemographics);
     context.Employees.RemoveRange(context.Employees);
     context.Departments.RemoveRange(context.Departments);
     await context.SaveChangesAsync();
@@ -133,9 +114,8 @@ app.MapPost("/api/hr/tenant-reset", async (HRDbContext context) =>
     return Results.Ok(new { message = "HR tenant database reset and reseeded." });
 }).AllowAnonymousTenant();
 
-// Initialize database on startup. Runs in all environments so the shared RDS
-// database is created/migrated on first deploy (Production included). The
-// in-memory path is used only when UseInMemoryDatabase=true.
+// Initialize database on startup. Runs in all environments so the active database
+// (SQLite demo or SQL Server production) is created/migrated on first deploy.
 {
     try
     {

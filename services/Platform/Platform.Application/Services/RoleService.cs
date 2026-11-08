@@ -40,7 +40,7 @@ public class RoleService : IRoleService
             Id = Guid.NewGuid(),
             Name = createRoleDto.Name,
             Description = createRoleDto.Description,
-            IsSystemRole = false,
+            IsSystemRole = createRoleDto.IsSystemRole,
             CreatedAt = DateTime.UtcNow
         };
 
@@ -80,6 +80,7 @@ public class RoleService : IRoleService
 
         role.Name = updateRoleDto.Name;
         role.Description = updateRoleDto.Description;
+        role.IsSystemRole = updateRoleDto.IsSystemRole;
 
         // Update permissions - clear and reassign
         role.RolePermissions.Clear();

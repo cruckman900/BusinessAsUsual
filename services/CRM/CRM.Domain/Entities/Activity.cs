@@ -5,6 +5,7 @@ namespace CRM.Domain.Entities;
 public class Activity
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public ActivityType Type { get; set; }
     public string Subject { get; set; } = string.Empty;
     public string? Description { get; set; }

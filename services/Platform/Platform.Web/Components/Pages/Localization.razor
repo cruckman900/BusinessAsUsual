@@ -1,0 +1,156 @@
+@page "/platform/localization"
+@rendermode InteractiveServer
+@using MudBlazor
+@using BusinessAsUsual.Core.Modules.Registries
+@inject ISnackbar Snackbar
+
+<PageTitle>Localization - Platform</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <!-- Breadcrumb with Actions -->
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="AddLanguage">
+                Add Language
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <!-- Page Header -->
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            Localization
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Manage supported languages and regional settings
+        </MudText>
+    </div>
+
+    <!-- Stats Cards -->
+    <MudGrid Spacing="3" Class="mb-4">
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Supported Languages</MudText>
+                            <MudText Typo="Typo.h5">@_languages.Count</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.Language" Color="Color.Info" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Active</MudText>
+                            <MudText Typo="Typo.h5">@_languages.Count(l => l.IsActive)</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+        <MudItem xs="12" sm="4">
+            <MudCard Elevation="2">
+                <MudCardContent>
+                    <div class="d-flex align-center justify-space-between">
+                        <div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Default Language</MudText>
+                            <MudText Typo="Typo.h5">@(_languages.FirstOrDefault(l => l.IsDefault)?.Name ?? "—")</MudText>
+                        </div>
+                        <MudIcon Icon="@Icons.Material.Filled.Star" Color="Color.Warning" Size="Size.Large" />
+                    </div>
+                </MudCardContent>
+            </MudCard>
+        </MudItem>
+    </MudGrid>
+
+    <!-- Languages Table -->
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h6" Class="mb-3">Supported Languages</MudText>
+        <MudTable Items="_languages" Hover="true" Bordered="false" Dense="true">
+            <HeaderContent>
+                <MudTh>Language</MudTh>
+                <MudTh>Culture Code</MudTh>
+                <MudTh>Default</MudTh>
+                <MudTh>Status</MudTh>
+                <MudTh Style="text-align:right;">Actions</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd DataLabel="Language">@context.Name</MudTd>
+                <MudTd DataLabel="Culture Code">@context.CultureCode</MudTd>
+                <MudTd DataLabel="Default">
+                    @if (context.IsDefault)
+                    {
+                        <MudIcon Icon="@Icons.Material.Filled.Star" Color="Color.Warning" Size="Size.Small" />
+                    }
+                </MudTd>
+                <MudTd DataLabel="Status">
+                    <MudSwitch T="bool" Value="context.IsActive" ValueChanged="@((bool v) => ToggleLanguage(context, v))" Color="Color.Success" Disabled="context.IsDefault" />
+                </MudTd>
+                <MudTd DataLabel="Actions" Style="text-align:right;">
+                    <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small"
+                               Disabled="context.IsDefault"
+                               OnClick="@(() => SetAsDefault(context))">
+                        Set as Default
+                    </MudButton>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private class LanguageDefinition
+    {
+        public string Name { get; set; } = "";
+        public string CultureCode { get; set; } = "";
+        public bool IsActive { get; set; }
+        public bool IsDefault { get; set; }
+    }
+
+    private List<LanguageDefinition> _languages = new();
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(PlatformModuleRegistry.Definition);
+
+    protected override void OnInitialized()
+    {
+        _languages = new List<LanguageDefinition>
+        {
+            new() { Name = "English (US)", CultureCode = "en-US", IsActive = true, IsDefault = true },
+            new() { Name = "English (UK)", CultureCode = "en-GB", IsActive = false, IsDefault = false },
+            new() { Name = "Spanish", CultureCode = "es-ES", IsActive = false, IsDefault = false },
+            new() { Name = "French", CultureCode = "fr-FR", IsActive = false, IsDefault = false },
+        };
+    }
+
+    private void ToggleLanguage(LanguageDefinition language, bool active)
+    {
+        language.IsActive = active;
+        Snackbar.Add($"{language.Name} {(active ? "activated" : "deactivated")}", active ? Severity.Success : Severity.Info);
+    }
+
+    private void SetAsDefault(LanguageDefinition language)
+    {
+        foreach (var l in _languages)
+        {
+            l.IsDefault = false;
+        }
+        language.IsDefault = true;
+        language.IsActive = true;
+        Snackbar.Add($"{language.Name} set as default language", Severity.Success);
+    }
+
+    private void AddLanguage()
+    {
+        Snackbar.Add("Add Language is not yet implemented", Severity.Info);
+    }
+}

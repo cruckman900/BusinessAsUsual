@@ -8,6 +8,7 @@ namespace Finance.Domain.Entities;
 public class PayRun
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
 
     public DateTime RunDateUtc { get; set; } = DateTime.UtcNow;
 
@@ -30,6 +31,7 @@ public class PayRun
 public class PayRunLine
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public string PayRunId { get; set; } = string.Empty;
 
     public string EmployeeId { get; set; } = string.Empty;
     public string EmployeeName { get; set; } = string.Empty;

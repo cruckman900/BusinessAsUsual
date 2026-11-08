@@ -31,17 +31,23 @@ public class HrApiFactory : WebApplicationFactory<Program>
 
         builder.ConfigureServices(services =>
         {
-            // Program.cs registers the DbContext with SQL Server based on config read before
-            // this runs, so strip every EF Core registration and re-add the in-memory provider.
-            // In EF Core 9 the provider is applied via IDbContextOptionsConfiguration<T>, which
-            // must also be removed or both providers end up registered.
-            RemoveAll(services, typeof(DbContextOptions<HRDbContext>));
+            // Program.cs registers the DbContext with SQLite/SQL Server based on config read
+            // before this runs, so strip every EF Core registration and re-add the in-memory
+            // provider via a concrete HRDbContext subclass. In EF Core 9 the provider is applied
+            // via IDbContextOptionsConfiguration<T>, which must also be removed or multiple
+            // providers end up registered.
+            RemoveAll(services, typeof(DbContextOptions<HRSqliteDbContext>));
+            RemoveAll(services, typeof(DbContextOptions<HRSqlServerDbContext>));
             RemoveAll(services, typeof(DbContextOptions));
-            RemoveAll(services, typeof(IDbContextOptionsConfiguration<HRDbContext>));
+            RemoveAll(services, typeof(IDbContextOptionsConfiguration<HRSqliteDbContext>));
+            RemoveAll(services, typeof(IDbContextOptionsConfiguration<HRSqlServerDbContext>));
+            RemoveAll(services, typeof(HRSqliteDbContext));
+            RemoveAll(services, typeof(HRSqlServerDbContext));
             RemoveAll(services, typeof(HRDbContext));
 
-            services.AddDbContext<HRDbContext>(options =>
+            services.AddDbContext<HRSqliteDbContext>(options =>
                 options.UseInMemoryDatabase("HR-Tests"));
+            services.AddScoped<HRDbContext>(sp => sp.GetRequiredService<HRSqliteDbContext>());
 
             // Replace the real registration service with a no-op stub.
             RemoveAll(services, typeof(IModuleRegistrationService));

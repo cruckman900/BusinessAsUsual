@@ -5,6 +5,7 @@ namespace CRM.Domain.Entities;
 public class Opportunity
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public string Name { get; set; } = string.Empty;
     public string? CustomerId { get; set; }
     public string? LeadId { get; set; }

@@ -1,4 +1,5 @@
 ﻿using BusinessAsUsual.Admin.Services;
+using BusinessAsUsual.Admin.Services.Localization;
 using BusinessAsUsual.Admin.Services.Logs;
 // HR infrastructure references removed to fix Docker build
 // using HR.Infrastructure.Persistence;
@@ -40,6 +41,7 @@ namespace BusinessAsUsual.Admin.Extensions
             services.AddSingleton<LogQueryService>();
             services.AddSingleton<ILogReader, LocalLogReader>();
             services.AddSingleton<SystemSettingsService>();
+            services.AddScoped<ResxLocalizationService>();
             services.AddSignalR();
             services.AddHttpContextAccessor();
 

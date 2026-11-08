@@ -1,5 +1,8 @@
 @typeparam TItem
 @using MudBlazor
+@using Microsoft.Extensions.Localization
+@using BusinessAsUsual.Shared.UI.Resources
+@inject IStringLocalizer<SharedUIResources> Localizer
 
 <MudDataGrid @ref="dataGrid"
              T="TItem"
@@ -32,7 +35,7 @@
             @if (ShowSearch)
             {
                 <MudTextField @bind-Value="searchString"
-                              Placeholder="@SearchPlaceholder"
+                              Placeholder="@(SearchPlaceholder ?? Localizer["CustomDataGrid_SearchPlaceholder"].Value)"
                               Adornment="Adornment.Start"
                               AdornmentIcon="@Icons.Material.Filled.Search"
                               IconSize="Size.Medium"
@@ -95,10 +98,11 @@
     public bool ShowSearch { get; set; } = true;
 
     /// <summary>
-    /// Placeholder text for the search box.
+    /// Placeholder text for the search box. When null, falls back to the localized
+    /// "Search..." string from <see cref="SharedUIResources"/>.
     /// </summary>
     [Parameter]
-    public string SearchPlaceholder { get; set; } = "Search...";
+    public string? SearchPlaceholder { get; set; }
 
     /// <summary>
     /// Quick filter function for searching across rows.

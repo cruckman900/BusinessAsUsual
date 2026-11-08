@@ -1,0 +1,119 @@
+version: "3.8"
+
+# ============================================================================
+# PRODUCTION event-bus stack — self-hosted RabbitMQ (replaces Amazon MQ)
+# ============================================================================
+#
+# This runs the RabbitMQ broker itself on this host (intended for a small,
+# dedicated EC2 instance, e.g. t3.micro / t4g.micro) instead of paying for a
+# managed Amazon MQ broker. Amazon MQ bills by broker-hour regardless of
+# actual usage, which is why a near-idle broker can still cost ~$200-300/mo.
+# A small self-hosted instance running RabbitMQ typically costs only a few
+# dollars a month in EC2 + EBS charges.
+#
+# Differences from docker-compose.eventbus.yml (local/dev):
+#   - TLS is expected to terminate via RabbitMQ's built-in TLS listener
+#     (port 5671) using certs mounted into the container, OR via a reverse
+#     proxy/load balancer in front of this host. Set EventBus__RabbitMq__UseSsl
+#     accordingly.
+#   - Credentials and host come from environment variables populated from a
+#     gitignored .env (or your secrets manager of choice), never committed.
+#   - restart: unless-stopped is set on every service so they come back after
+#     an instance reboot/patch.
+#
+# Usage (on the EC2 instance, after populating .env):
+#   docker compose --env-file .env -f docker-compose.eventbus.selfhosted.yml up --build -d
+#
+# Required env vars (see .env.example):
+#   RABBITMQ_USER, RABBITMQ_PASSWORD
+#   RABBITMQ_TLS_ENABLED (true/false — whether RabbitMQ terminates TLS itself)
+#
+# Migration notes:
+#   1. Provision a small EC2 instance (t3.micro / t4g.micro), attach a
+#      persistent EBS volume, open inbound 5672 (AMQP) and/or 5671 (AMQPS)
+#      and 15672 (management UI, ideally restricted to your IP/VPN) in the
+#      security group.
+#   2. Copy this repo (or just this file + .env) to the instance, populate
+#      .env with strong RABBITMQ_PASSWORD, then run the command above.
+#   3. Point HR/Finance API task definitions or service configs at this
+#      broker's host/port via EventBus__RabbitMq__* settings below.
+#   4. Verify queues/consumers come up via the management UI, then decommission
+#      the Amazon MQ broker (AWS Console -> Amazon MQ -> broker -> Delete) to
+#      stop the broker-hour charges.
+
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    hostname: rabbitmq
+    restart: unless-stopped
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5672:5672"    # AMQP
+      - "5671:5671"    # AMQPS (TLS) — only active if TLS is configured below
+      - "15672:15672"  # management UI — restrict via security group in prod
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?RABBITMQ_USER is required}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+      # Uncomment and provide certs if terminating TLS at RabbitMQ itself:
+      # - ./certs/rabbitmq:/etc/rabbitmq/certs:ro
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  hr-api:
+    build:
+      context: .
+      dockerfile: services/HR/HR.API/Dockerfile
+    restart: unless-stopped
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5041:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+      - EventBus__Provider=Broker
+      - EventBus__RabbitMq__Host=rabbitmq
+      - EventBus__RabbitMq__Port=${RABBITMQ_PORT:-5672}
+      - EventBus__RabbitMq__UseSsl=${RABBITMQ_TLS_ENABLED:-false}
+      - EventBus__RabbitMq__Username=${RABBITMQ_USER:?RABBITMQ_USER is required}
+      - EventBus__RabbitMq__Password=${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      - EventBus__RabbitMq__RetryLimit=${MQ_RETRY_LIMIT:-5}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  finance-api:
+    build:
+      context: .
+      dockerfile: services/Finance/Finance.API/Dockerfile
+    restart: unless-stopped
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5051:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:80
+      - EventBus__Provider=Broker
+      - EventBus__RabbitMq__Host=rabbitmq
+      - EventBus__RabbitMq__Port=${RABBITMQ_PORT:-5672}
+      - EventBus__RabbitMq__UseSsl=${RABBITMQ_TLS_ENABLED:-false}
+      - EventBus__RabbitMq__Username=${RABBITMQ_USER:?RABBITMQ_USER is required}
+      - EventBus__RabbitMq__Password=${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD is required}
+      - EventBus__RabbitMq__RetryLimit=${MQ_RETRY_LIMIT:-5}
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+volumes:
+  rabbitmq_data:
+
+networks:
+  BusinessAsUsual:
+    driver: bridge

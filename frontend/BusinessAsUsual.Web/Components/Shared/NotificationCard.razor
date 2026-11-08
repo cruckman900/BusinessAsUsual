@@ -1,4 +1,7 @@
 @using static BusinessAsUsual.Web.Pages.Notifications
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
 <MudCard Elevation="1" Class="mb-3">
     <MudCardContent>
@@ -10,11 +13,11 @@
                 </MudText>
                 @if (Notification.Priority == NotificationPriority.High)
                 {
-                    <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined">Important</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Error" Variant="Variant.Outlined">@Localizer["NotificationCard_ImportantChip"]</MudChip>
                 }
                 @if (!Notification.IsRead)
                 {
-                    <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Filled">New</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Filled">@Localizer["NotificationCard_NewChip"]</MudChip>
                 }
             </div>
             <MudText Typo="Typo.caption" Color="Color.Secondary">
@@ -31,14 +34,14 @@
                           Variant="Variant.Text" 
                           Color="Color.Primary"
                           OnClick="@(() => OnMarkRead.InvokeAsync(Notification.Id))">
-                    Mark as Read
+                    @Localizer["NotificationCard_MarkAsReadButton"]
                 </MudButton>
             }
             <MudButton Size="Size.Small" 
                       Variant="Variant.Text" 
                       Color="Color.Error"
                       OnClick="@(() => OnDelete.InvokeAsync(Notification.Id))">
-                Delete
+                @Localizer["NotificationCard_DeleteButton"]
             </MudButton>
         </div>
     </MudCardContent>
@@ -85,14 +88,14 @@
         var timeSpan = DateTime.Now - timestamp;
 
         if (timeSpan.TotalMinutes < 1)
-            return "Just now";
+            return Localizer["NotificationCard_TimeAgoJustNow"];
         if (timeSpan.TotalMinutes < 60)
-            return $"{(int)timeSpan.TotalMinutes} min ago";
+            return Localizer["NotificationCard_TimeAgoMinutes", (int)timeSpan.TotalMinutes];
         if (timeSpan.TotalHours < 24)
-            return $"{(int)timeSpan.TotalHours} hr ago";
+            return Localizer["NotificationCard_TimeAgoHours", (int)timeSpan.TotalHours];
         if (timeSpan.TotalDays < 7)
-            return $"{(int)timeSpan.TotalDays} days ago";
+            return Localizer["NotificationCard_TimeAgoDays", (int)timeSpan.TotalDays];
 
-        return timestamp.ToString("MMM dd, yyyy");
+        return timestamp.ToString("MMM dd, yyyy", System.Globalization.CultureInfo.CurrentUICulture);
     }
 }

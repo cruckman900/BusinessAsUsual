@@ -1,32 +1,33 @@
 @page "/crm/opportunities"
-@using CRM.Web.Components.Shared
+@using BusinessAsUsual.Shared.UI.Components
 @using CRM.Application.DTOs
 @inject IOpportunityService OpportunityService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Opportunities</PageTitle>
+<PageTitle>@Localizer["Opportunities_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Opportunities</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Opportunities_Breadcrumb_Opportunities"]</MudText>
     </div>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
-            Opportunities
+            @Localizer["Opportunities_Title"]
         </MudText>
         <MudButton Variant="Variant.Filled" 
                    Color="Color.Primary" 
                    StartIcon="@Icons.Material.Filled.Add"
                    OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/new"))">
-            Add Opportunity
+            @Localizer["Opportunities_AddButton"]
         </MudButton>
     </MudStack>
 
@@ -41,7 +42,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Total Value</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Opportunities_Summary_TotalValue"]</MudText>
                         <MudText Typo="Typo.h5">@_totalValue.ToString("C0")</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -49,7 +50,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Weighted Value</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Opportunities_Summary_WeightedValue"]</MudText>
                         <MudText Typo="Typo.h5">@_weightedValue.ToString("C0")</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -57,7 +58,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Won</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Opportunities_Summary_Won"]</MudText>
                         <MudText Typo="Typo.h5" Color="Color.Success">@_wonCount</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -65,7 +66,7 @@
             <MudItem xs="12" sm="6" md="3">
                 <MudCard Elevation="2">
                     <MudCardContent>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary">Active</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Opportunities_Summary_Active"]</MudText>
                         <MudText Typo="Typo.h5" Color="Color.Info">@_activeCount</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -75,56 +76,56 @@
         <!-- Opportunities Grid -->
         <CustomDataGrid TItem="OpportunityDto"
                         Items="@FilteredOpportunities"
-                        Title="Opportunity List"
-                        SearchPlaceholder="Search opportunities..."
+                        Title="@Localizer["Opportunities_GridTitle"].Value"
+                        SearchPlaceholder="@Localizer["Opportunities_SearchPlaceholder"].Value"
                         QuickFilterFunc="@((OpportunityDto o) => 
                             string.IsNullOrEmpty(_searchString) || 
                             o.Name.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ||
                             (o.CustomerName?.Contains(_searchString, StringComparison.OrdinalIgnoreCase) ?? false))"
                         Elevation="2">
             <ToolbarContent>
-                <MudSelect T="string" @bind-Value="_stageFilter" Label="Stage" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
-                    <MudSelectItem Value="@("All")">All Stages</MudSelectItem>
-                    <MudSelectItem Value="@("Prospecting")">Prospecting</MudSelectItem>
-                    <MudSelectItem Value="@("Qualification")">Qualification</MudSelectItem>
-                    <MudSelectItem Value="@("Proposal")">Proposal</MudSelectItem>
-                    <MudSelectItem Value="@("Negotiation")">Negotiation</MudSelectItem>
-                    <MudSelectItem Value="@("Closed Won")">Closed Won</MudSelectItem>
-                    <MudSelectItem Value="@("Closed Lost")">Closed Lost</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_stageFilter" Label="@Localizer["Opportunities_Filter_Stage"]" Variant="Variant.Outlined" Class="ml-4" Style="min-width: 150px;">
+                    <MudSelectItem Value="@("All")">@Localizer["Opportunities_Filter_AllStages"]</MudSelectItem>
+                    <MudSelectItem Value="@("Prospecting")">@Localizer["Opportunities_Stage_Prospecting"]</MudSelectItem>
+                    <MudSelectItem Value="@("Qualification")">@Localizer["Opportunities_Stage_Qualification"]</MudSelectItem>
+                    <MudSelectItem Value="@("Proposal")">@Localizer["Opportunities_Stage_Proposal"]</MudSelectItem>
+                    <MudSelectItem Value="@("Negotiation")">@Localizer["Opportunities_Stage_Negotiation"]</MudSelectItem>
+                    <MudSelectItem Value="@("Closed Won")">@Localizer["Opportunities_Stage_ClosedWon"]</MudSelectItem>
+                    <MudSelectItem Value="@("Closed Lost")">@Localizer["Opportunities_Stage_ClosedLost"]</MudSelectItem>
                 </MudSelect>
             </ToolbarContent>
             <ChildContent>
-                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.Name" Title="Name" />
-                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.CustomerName" Title="Customer" />
-                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.Stage" Title="Stage">
+                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.Name" Title="@Localizer["Opportunities_Column_Name"].Value" />
+                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.CustomerName" Title="@Localizer["Opportunities_Column_Customer"].Value" />
+                <PropertyColumn T="OpportunityDto" TProperty="string" Property="o => o.Stage" Title="@Localizer["Opportunities_Column_Stage"].Value">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Color="@GetStageColor(context.Item.Stage)">
                             @context.Item.Stage
                         </MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.Amount" Title="Amount">
+                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.Amount" Title="@Localizer["Opportunities_Column_Amount"].Value">
                     <CellTemplate>
                         @context.Item.Amount.ToString("C0")
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.Probability" Title="Probability">
+                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.Probability" Title="@Localizer["Opportunities_Column_Probability"].Value">
                     <CellTemplate>
                         @context.Item.Probability%
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.WeightedAmount" Title="Weighted">
+                <PropertyColumn T="OpportunityDto" TProperty="decimal" Property="o => o.WeightedAmount" Title="@Localizer["Opportunities_Column_Weighted"].Value">
                     <CellTemplate>
                         @context.Item.WeightedAmount.ToString("C0")
                     </CellTemplate>
                 </PropertyColumn>
-                <TemplateColumn T="OpportunityDto" Title="Close Date">
+                <TemplateColumn T="OpportunityDto" Title="@Localizer["Opportunities_Column_CloseDate"].Value">
                     <CellTemplate>
-                        @(context.Item.ExpectedCloseDate?.ToString("MM/dd/yyyy") ?? "N/A")
+                        @(context.Item.ExpectedCloseDate?.ToString("MM/dd/yyyy") ?? Localizer["Opportunities_NotAvailable"].Value)
                     </CellTemplate>
                 </TemplateColumn>
-                <PropertyColumn T="OpportunityDto" TProperty="int" Property="o => o.DaysInStage" Title="Days in Stage" />
-                <TemplateColumn T="OpportunityDto" Title="Actions" Sortable="false" Filterable="false">
+                <PropertyColumn T="OpportunityDto" TProperty="int" Property="o => o.DaysInStage" Title="@Localizer["Opportunities_Column_DaysInStage"].Value" />
+                <TemplateColumn T="OpportunityDto" Title="@Localizer["Opportunities_Column_Actions"].Value" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudStack Row="true" Spacing="1">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit" 
@@ -189,7 +190,7 @@
     {
         await OpportunityService.DeleteOpportunityAsync(id);
         _opportunities.RemoveAll(o => o.Id == id);
-        Snackbar.Add("Opportunity deleted successfully", Severity.Success);
+        Snackbar.Add(Localizer["Opportunities_Message_DeleteSuccess"].Value, Severity.Success);
         await LoadOpportunities(); // Refresh metrics
     }
 

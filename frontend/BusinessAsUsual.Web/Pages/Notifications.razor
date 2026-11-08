@@ -1,26 +1,29 @@
 @page "/notifications"
 @using BusinessAsUsual.Web.Services
 @using BusinessAsUsual.Web.Components.Shared
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject AuthenticationService AuthService
 @inject NavigationManager NavigationManager
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Notifications - Business As Usual</PageTitle>
+<PageTitle>@Localizer["Notifications_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Notifications</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Notifications_BreadcrumbCurrent"]</MudText>
     </div>
 
     @if (AuthService.CurrentUser != null)
     {
         <div class="d-flex justify-space-between align-center mb-4">
             <div>
-                <MudText Typo="Typo.h4" GutterBottom="true">Notifications</MudText>
+                <MudText Typo="Typo.h4" GutterBottom="true">@Localizer["Notifications_PageHeading"]</MudText>
                 <MudText Typo="Typo.body1" Color="Color.Secondary">
-                    Stay up to date with your recent activity
+                    @Localizer["Notifications_PageSubtitle"]
                 </MudText>
             </div>
             <div>
@@ -28,20 +31,20 @@
                            Color="Color.Primary" 
                            OnClick="MarkAllAsRead"
                            StartIcon="@Icons.Material.Filled.DoneAll">
-                    Mark All as Read
+                    @Localizer["Notifications_MarkAllAsReadButton"]
                 </MudButton>
                 <MudButton Variant="Variant.Text" 
                            Color="Color.Error" 
                            OnClick="ClearAll"
                            StartIcon="@Icons.Material.Filled.ClearAll">
-                    Clear All
+                    @Localizer["Notifications_ClearAllButton"]
                 </MudButton>
             </div>
         </div>
 
         <MudTabs Elevation="0" Rounded="true" ApplyEffectsToContainer="true">
 
-            <MudTabPanel Text="All" Icon="@Icons.Material.Filled.Notifications" BadgeData="@_allCount">
+            <MudTabPanel Text="@Localizer["Notifications_TabAll"].Value" Icon="@Icons.Material.Filled.Notifications" BadgeData="@_allCount">
                 <MudPaper Elevation="0" Class="mt-4">
                     @foreach (var notification in _allNotifications)
                     {
@@ -50,7 +53,7 @@
                 </MudPaper>
             </MudTabPanel>
 
-            <MudTabPanel Text="Unread" Icon="@Icons.Material.Filled.FiberNew" BadgeData="@_unreadCount">
+            <MudTabPanel Text="@Localizer["Notifications_TabUnread"].Value" Icon="@Icons.Material.Filled.FiberNew" BadgeData="@_unreadCount">
                 <MudPaper Elevation="0" Class="mt-4">
                     @foreach (var notification in _allNotifications.Where(n => !n.IsRead))
                     {
@@ -59,13 +62,13 @@
                     @if (!_allNotifications.Any(n => !n.IsRead))
                     {
                         <MudText Align="Align.Center" Typo="Typo.body1" Color="Color.Secondary" Class="pa-8">
-                            No unread notifications
+                            @Localizer["Notifications_NoUnreadNotifications"]
                         </MudText>
                     }
                 </MudPaper>
             </MudTabPanel>
 
-            <MudTabPanel Text="Important" Icon="@Icons.Material.Filled.PriorityHigh">
+            <MudTabPanel Text="@Localizer["Notifications_TabImportant"].Value" Icon="@Icons.Material.Filled.PriorityHigh">
                 <MudPaper Elevation="0" Class="mt-4">
                     @foreach (var notification in _allNotifications.Where(n => n.Priority == NotificationPriority.High))
                     {
@@ -74,7 +77,7 @@
                     @if (!_allNotifications.Any(n => n.Priority == NotificationPriority.High))
                     {
                         <MudText Align="Align.Center" Typo="Typo.body1" Color="Color.Secondary" Class="pa-8">
-                            No important notifications
+                            @Localizer["Notifications_NoImportantNotifications"]
                         </MudText>
                     }
                 </MudPaper>
@@ -85,8 +88,8 @@
     else
     {
         <MudAlert Severity="Severity.Warning">
-            You need to be logged in to view this page.
-            <MudButton Color="Color.Primary" Href="/login" Class="ml-3">Go to Login</MudButton>
+            @Localizer["Notifications_NotLoggedInWarning"]
+            <MudButton Color="Color.Primary" Href="/" Class="ml-3">@Localizer["Notifications_GoToLoginButton"]</MudButton>
         </MudAlert>
     }
 </MudContainer>
@@ -100,7 +103,7 @@
     {
         if (AuthService.CurrentUser == null)
         {
-            NavigationManager.NavigateTo("/login");
+            NavigationManager.NavigateTo("/");
             return;
         }
 
@@ -115,8 +118,8 @@
             new NotificationItem
             {
                 Id = "1",
-                Title = "New invoice created",
-                Message = "Invoice #INV-2024-001 has been created for Acme Corp",
+                Title = Localizer["Notifications_MockInvoiceCreatedTitle"],
+                Message = Localizer["Notifications_MockInvoiceCreatedMessage"],
                 Timestamp = DateTime.Now.AddHours(-2),
                 Type = NotificationType.Invoice,
                 Priority = NotificationPriority.Normal,
@@ -125,8 +128,8 @@
             new NotificationItem
             {
                 Id = "2",
-                Title = "Payment received",
-                Message = "Payment of $5,000 received from Tech Solutions Inc.",
+                Title = Localizer["Notifications_MockPaymentReceivedTitle"],
+                Message = Localizer["Notifications_MockPaymentReceivedMessage"],
                 Timestamp = DateTime.Now.AddHours(-5),
                 Type = NotificationType.Payment,
                 Priority = NotificationPriority.High,
@@ -135,8 +138,8 @@
             new NotificationItem
             {
                 Id = "3",
-                Title = "Timesheet approved",
-                Message = "Your timesheet for the week of Jan 15 has been approved",
+                Title = Localizer["Notifications_MockTimesheetApprovedTitle"],
+                Message = Localizer["Notifications_MockTimesheetApprovedMessage"],
                 Timestamp = DateTime.Now.AddDays(-1),
                 Type = NotificationType.HR,
                 Priority = NotificationPriority.Normal,
@@ -145,8 +148,8 @@
             new NotificationItem
             {
                 Id = "4",
-                Title = "System maintenance scheduled",
-                Message = "System will be down for maintenance on Sunday 2AM-4AM",
+                Title = Localizer["Notifications_MockMaintenanceScheduledTitle"],
+                Message = Localizer["Notifications_MockMaintenanceScheduledMessage"],
                 Timestamp = DateTime.Now.AddDays(-2),
                 Type = NotificationType.System,
                 Priority = NotificationPriority.High,
@@ -155,8 +158,8 @@
             new NotificationItem
             {
                 Id = "5",
-                Title = "New lead assigned",
-                Message = "Lead 'Enterprise Solutions Co.' has been assigned to you",
+                Title = Localizer["Notifications_MockLeadAssignedTitle"],
+                Message = Localizer["Notifications_MockLeadAssignedMessage"],
                 Timestamp = DateTime.Now.AddDays(-3),
                 Type = NotificationType.CRM,
                 Priority = NotificationPriority.Normal,
@@ -172,7 +175,7 @@
         {
             notification.IsRead = true;
             StateHasChanged();
-            Snackbar.Add("Marked as read", Severity.Success);
+            Snackbar.Add(Localizer["Notifications_MarkedAsReadMessage"], Severity.Success);
         }
     }
 
@@ -180,7 +183,7 @@
     {
         _allNotifications.RemoveAll(n => n.Id == id);
         StateHasChanged();
-        Snackbar.Add("Notification deleted", Severity.Success);
+        Snackbar.Add(Localizer["Notifications_NotificationDeletedMessage"], Severity.Success);
     }
 
     private void MarkAllAsRead()
@@ -190,14 +193,14 @@
             notification.IsRead = true;
         }
         StateHasChanged();
-        Snackbar.Add("All notifications marked as read", Severity.Success);
+        Snackbar.Add(Localizer["Notifications_AllMarkedAsReadMessage"], Severity.Success);
     }
 
     private void ClearAll()
     {
         _allNotifications.Clear();
         StateHasChanged();
-        Snackbar.Add("All notifications cleared", Severity.Success);
+        Snackbar.Add(Localizer["Notifications_AllClearedMessage"], Severity.Success);
     }
 
     // Notification Component
@@ -206,6 +209,7 @@
         [Parameter] public NotificationItem Notification { get; set; } = null!;
         [Parameter] public EventCallback<string> OnMarkRead { get; set; }
         [Parameter] public EventCallback<string> OnDelete { get; set; }
+        [Inject] private IStringLocalizer<SharedResources> Localizer { get; set; } = null!;
 
         protected override void BuildRenderTree(Microsoft.AspNetCore.Components.Rendering.RenderTreeBuilder builder)
         {
@@ -312,10 +316,10 @@
         private string FormatTimestamp(DateTime timestamp)
         {
             var diff = DateTime.Now - timestamp;
-            if (diff.TotalMinutes < 1) return "Just now";
-            if (diff.TotalMinutes < 60) return $"{(int)diff.TotalMinutes} minutes ago";
-            if (diff.TotalHours < 24) return $"{(int)diff.TotalHours} hours ago";
-            if (diff.TotalDays < 7) return $"{(int)diff.TotalDays} days ago";
+            if (diff.TotalMinutes < 1) return Localizer["Notifications_TimeJustNow"];
+            if (diff.TotalMinutes < 60) return string.Format(Localizer["Notifications_TimeMinutesAgo"], (int)diff.TotalMinutes);
+            if (diff.TotalHours < 24) return string.Format(Localizer["Notifications_TimeHoursAgo"], (int)diff.TotalHours);
+            if (diff.TotalDays < 7) return string.Format(Localizer["Notifications_TimeDaysAgo"], (int)diff.TotalDays);
             return timestamp.ToString("MMM dd, yyyy");
         }
     }

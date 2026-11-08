@@ -172,6 +172,37 @@ body {
     }
 
 /* ============================================================
+   GLOBAL LOADING / WAIT CURSOR
+   - Applied to <body> via a small inline JS snippet (e.g. on the
+     login form's onsubmit) to give visible feedback while a
+     full-page POST (such as /account/login) is in flight.
+   ============================================================ */
+body.bau-loading,
+body.bau-loading * {
+    cursor: wait !important;
+}
+
+body.bau-loading {
+    pointer-events: none;
+}
+
+.bau-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-top-color: #fff;
+    border-radius: 50%;
+    vertical-align: middle;
+    animation: bau-spin 0.7s linear infinite;
+}
+
+@keyframes bau-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ============================================================
    MODAL OVERRIDES
    ============================================================ */
 

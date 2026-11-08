@@ -3,11 +3,15 @@
 @using System.Text
 @using Platform.Web.Components.Shared
 @using Platform.Web.Services
+@using HR.Application.Services
+@using HR.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject ISnackbar Snackbar
 @inject IJSRuntime JS
 @inject ToastService Toast
+@inject IApplicantService ApplicantService
 
 <PageTitle>Applicants - HR</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
@@ -177,19 +181,20 @@
     private async Task LoadApplicantsAsync()
     {
         isLoading = true;
-        await Task.Delay(500); // Simulate API call
 
-        allApplicants = new List<Applicant>
+        var dtos = await ApplicantService.GetAllApplicantsAsync();
+        allApplicants = dtos.Select(d => new Applicant
         {
-            new Applicant { Name = "Sarah Johnson", Email = "sarah.j@email.com", Position = "Software Engineer", Status = "Interview", AppliedDate = DateTime.Now.AddDays(-5), Experience = "5 years", Phone = "(555) 0101" },
-            new Applicant { Name = "Michael Chen", Email = "m.chen@email.com", Position = "Product Manager", Status = "Screening", AppliedDate = DateTime.Now.AddDays(-10), Experience = "8 years", Phone = "(555) 0102" },
-            new Applicant { Name = "Emily Rodriguez", Email = "emily.r@email.com", Position = "UX Designer", Status = "Offer", AppliedDate = DateTime.Now.AddDays(-15), Experience = "4 years", Phone = "(555) 0103" },
-            new Applicant { Name = "David Kim", Email = "d.kim@email.com", Position = "DevOps Engineer", Status = "Applied", AppliedDate = DateTime.Now.AddDays(-2), Experience = "6 years", Phone = "(555) 0104" },
-            new Applicant { Name = "Jessica Martinez", Email = "j.martinez@email.com", Position = "Data Analyst", Status = "Interview", AppliedDate = DateTime.Now.AddDays(-7), Experience = "3 years", Phone = "(555) 0105" },
-            new Applicant { Name = "Robert Taylor", Email = "r.taylor@email.com", Position = "Senior Developer", Status = "Hired", AppliedDate = DateTime.Now.AddDays(-30), Experience = "10 years", Phone = "(555) 0106" },
-            new Applicant { Name = "Amanda White", Email = "a.white@email.com", Position = "Marketing Specialist", Status = "Rejected", AppliedDate = DateTime.Now.AddDays(-20), Experience = "2 years", Phone = "(555) 0107" },
-            new Applicant { Name = "Christopher Lee", Email = "c.lee@email.com", Position = "QA Engineer", Status = "Screening", AppliedDate = DateTime.Now.AddDays(-4), Experience = "4 years", Phone = "(555) 0108" }
-        };
+            Id = d.Id.ToString(),
+            Name = d.Name,
+            Email = d.Email,
+            Position = d.Position,
+            Status = d.Status,
+            AppliedDate = d.AppliedDate,
+            Experience = d.Experience,
+            Phone = d.Phone,
+            Resume = d.Resume
+        }).ToList();
 
         FilterApplicants();
         isLoading = false;
@@ -262,10 +267,14 @@
             yesText: "Delete", cancelText: "Cancel");
         if (confirmed != true) return;
 
+        if (Guid.TryParse(id, out var applicantId))
+        {
+            await ApplicantService.DeleteApplicantAsync(applicantId);
+        }
+
         allApplicants.RemoveAll(a => a.Id == id);
         Toast.Deleted("Applicant", null);
         FilterApplicants();
-        await Task.CompletedTask;
     }
 
     private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
@@ -276,20 +285,7 @@
             Text = "HR", 
             Href = "/hr",
             Icon = Icons.Material.Filled.People,
-            SubModules = new List<PageBreadcrumb.SubModuleItem>
-            {
-                new() { Text = "HR Dashboard", Href = "/hr", Icon = Icons.Material.Filled.Dashboard, Color = Color.Default },
-                new() { Text = "Employees", Href = "/hr/employees", Icon = Icons.Material.Filled.People, Color = Color.Primary },
-                new() { Text = "Departments", Href = "/hr/departments", Icon = Icons.Material.Filled.AccountTree, Color = Color.Success },
-                new() { Text = "Recruiting", Href = "/hr/recruiting-hub", Icon = Icons.Material.Filled.PersonSearch, Color = Color.Info },
-                new() { Text = "Performance", Href = "/hr/performance-hub", Icon = Icons.Material.Filled.TrendingUp, Color = Color.Warning },
-                new() { Text = "Training", Href = "/hr/training-hub", Icon = Icons.Material.Filled.School, Color = Color.Secondary },
-                new() { Text = "Administration", Href = "/hr/hr-admin-hub", Icon = Icons.Material.Filled.AdminPanelSettings, Color = Color.Default },
-                new() { Text = "Timesheets", Href = "/hr/timesheets", Icon = Icons.Material.Filled.AccessTime, Color = Color.Primary },
-                new() { Text = "Approvals", Href = "/hr/approvals", Icon = Icons.Material.Filled.CheckCircle, Color = Color.Success },
-                new() { Text = "Reports", Href = "/hr/reports", Icon = Icons.Material.Filled.Assessment, Color = Color.Info },
-                new() { Text = "Settings", Href = "/hr/settings", Icon = Icons.Material.Filled.Settings, Color = Color.Secondary }
-            }
+            SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
         },
         new() { Text = "Recruiting", Href = "/hr/recruiting-hub", Icon = Icons.Material.Filled.PersonSearch },
         new() { Text = "Applicants", Href = "/hr/applicants" }

@@ -1,6 +1,9 @@
 ﻿@using BusinessAsUsual.Web.Modules._Shared
 @using BusinessAsUsual.Web.Modules.LMS.Components
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IConfiguration Configuration
+@inject IStringLocalizer<SharedResources> Localizer
 @* ============================
    DESKTOP TOP BAR
    ============================ *@
@@ -8,7 +11,7 @@
     <div class="topbar-inner">
         <div class="brand">
             <img src="images/logo.png" alt="BAU Logo" class="brand-logo" />
-            <MudText Typo="Typo.h6">Business As Usual</MudText>
+            <MudText Typo="Typo.h6">@Localizer["Shell_BrandName"]</MudText>
         </div>
 
         <div class="module-nav">
@@ -16,7 +19,7 @@
                         Match="NavLinkMatch.All"
                         Class="topnav-link">
                 <MudIcon Icon="@Icons.Material.Filled.Dashboard" Size="Size.Small" />
-                Dashboard
+                @Localizer["Nav_Dashboard"]
             </MudNavLink>
             @foreach (var module in Modules)
             {
@@ -43,10 +46,6 @@
             <TenantDisplay CurrentTenant="@CurrentTenant" />
             <NotificationBell />
             <UserMenu />
-            <!-- AI Assistant toggle is injected here so it's always available but unobtrusive -->
-            <div class="ai-assistant-host">
-                <AiAssistant CompanyId="@AiTestCompanyId" />
-            </div>
         </div>
     </div>
 </MudHidden>
@@ -61,7 +60,7 @@
                        Color="Color.Inherit"
                        OnClick="@(() => _mobileMenuOpen = true)" />
 
-        <MudText Typo="Typo.h6">Business As Usual</MudText>
+        <MudText Typo="Typo.h6">@Localizer["Shell_BrandName"]</MudText>
 
         <MudSpacer />
 
@@ -84,13 +83,13 @@
     <div class="mobile-nav-header">
         <div class="mobile-nav-brand">
             <img src="images/logo.png" alt="BAU Logo" class="brand-logo" />
-            <MudText Typo="Typo.subtitle1">Business As Usual</MudText>
+            <MudText Typo="Typo.subtitle1">@Localizer["Shell_BrandName"]</MudText>
         </div>
         <MudIconButton Icon="@Icons.Material.Filled.Close"
                        Size="Size.Small"
                        Color="Color.Inherit"
                        OnClick="@CloseMobileMenu"
-                       aria-label="Close menu" />
+                       aria-label="@Localizer["MainTopBar_CloseMenuAriaLabel"]" />
     </div>
 
     <MudDivider />
@@ -100,7 +99,7 @@
                     Match="NavLinkMatch.All"
                     Icon="@Icons.Material.Filled.Dashboard"
                     OnClick="@CloseMobileMenu">
-            Dashboard
+            @Localizer["Nav_Dashboard"]
         </MudNavLink>
         @foreach (var module in Modules)
         {

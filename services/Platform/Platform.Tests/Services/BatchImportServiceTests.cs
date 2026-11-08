@@ -13,7 +13,7 @@ namespace Platform.Tests.Services;
 
 public class BatchImportServiceTests : IDisposable
 {
-    private readonly PlatformDbContext _dbContext;
+    private readonly PlatformSqliteDbContext _dbContext;
     private readonly Mock<ILogger<BatchImportService>> _loggerMock;
     private readonly Mock<IDataTransformationService> _transformServiceMock;
     private readonly Mock<ISchemaIntrospectionService> _schemaServiceMock;
@@ -22,11 +22,11 @@ public class BatchImportServiceTests : IDisposable
 
     public BatchImportServiceTests()
     {
-        var options = new DbContextOptionsBuilder<PlatformDbContext>()
+        var options = new DbContextOptionsBuilder<PlatformSqliteDbContext>()
             .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
             .Options;
 
-        _dbContext = new PlatformDbContext(options);
+        _dbContext = new PlatformSqliteDbContext(options);
         _loggerMock = new Mock<ILogger<BatchImportService>>();
         _transformServiceMock = new Mock<IDataTransformationService>();
         _schemaServiceMock = new Mock<ISchemaIntrospectionService>();

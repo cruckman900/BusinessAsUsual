@@ -1,6 +1,9 @@
 ﻿@inherits LayoutComponentBase
 @using BusinessAsUsual.Web.Components.Layout.Sections
 @using BusinessAsUsual.Web.Themes
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
 <ThemeProviderWrapper />
 <MudDialogProvider />
@@ -8,7 +11,7 @@
 <MudPopoverProvider />
 
 <!-- Accessibility: Skip to main content -->
-<a href="#main-content" class="skip-link">Skip to main content</a>
+<a href="#main-content" class="skip-link">@Localizer["MainLayout_SkipToMainContent"]</a>
 
 <div class="app-shell">
     <MudLayout>

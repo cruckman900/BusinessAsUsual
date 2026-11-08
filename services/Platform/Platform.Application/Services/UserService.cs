@@ -34,7 +34,7 @@ public class UserService : IUserService
         return user != null ? MapToDto(user) : null;
     }
 
-    public async Task<UserDto> CreateUserAsync(CreateUserDto createUserDto)
+    public async Task<CreateUserResultDto> CreateUserAsync(CreateUserDto createUserDto)
     {
         // Validate uniqueness
         if (await _userRepository.UsernameExistsAsync(createUserDto.Username))
@@ -47,6 +47,8 @@ public class UserService : IUserService
             throw new InvalidOperationException($"Email '{createUserDto.Email}' already exists.");
         }
 
+        var oneTimePassword = PasswordHasher.GenerateOneTimePassword();
+
         var user = new User
         {
             Id = Guid.NewGuid(),
@@ -55,7 +57,9 @@ public class UserService : IUserService
             FirstName = createUserDto.FirstName,
             LastName = createUserDto.LastName,
             PhoneNumber = createUserDto.PhoneNumber,
-            PasswordHash = PasswordHasher.HashPassword(createUserDto.Password),
+            EmployeeId = createUserDto.EmployeeId,
+            PasswordHash = PasswordHasher.HashPassword(oneTimePassword),
+            MustChangePassword = true,
             IsActive = true,
             CreatedAt = DateTime.UtcNow
         };
@@ -72,7 +76,28 @@ public class UserService : IUserService
         }
 
         var createdUser = await _userRepository.AddAsync(user);
-        return MapToDto(createdUser);
+        return new CreateUserResultDto
+        {
+            User = MapToDto(createdUser),
+            OneTimePassword = oneTimePassword
+        };
+    }
+
+    public async Task<ResetPasswordResultDto> ResetPasswordAsync(Guid userId)
+    {
+        var user = await _userRepository.GetByIdAsync(userId);
+        if (user == null)
+        {
+            throw new KeyNotFoundException($"User with ID {userId} not found.");
+        }
+
+        var oneTimePassword = PasswordHasher.GenerateOneTimePassword();
+        user.PasswordHash = PasswordHasher.HashPassword(oneTimePassword);
+        user.MustChangePassword = true;
+
+        await _userRepository.UpdateAsync(user);
+
+        return new ResetPasswordResultDto { OneTimePassword = oneTimePassword };
     }
 
     public async Task<UserDto> UpdateUserAsync(Guid id, UpdateUserDto updateUserDto)
@@ -93,7 +118,10 @@ public class UserService : IUserService
         user.FirstName = updateUserDto.FirstName;
         user.LastName = updateUserDto.LastName;
         user.PhoneNumber = updateUserDto.PhoneNumber;
-        user.IsActive = updateUserDto.IsActive;
+
+        // System users (e.g. the seeded demo admin) must always remain active so the tenant
+        // never gets locked out.
+        user.IsActive = user.IsSystemUser ? true : updateUserDto.IsActive;
 
         // Update roles - clear and reassign
         user.UserRoles.Clear();
@@ -113,9 +141,15 @@ public class UserService : IUserService
 
     public async Task DeleteUserAsync(Guid id)
     {
-        if (!await _userRepository.ExistsAsync(id))
+        var user = await _userRepository.GetByIdAsync(id);
+        if (user == null)
         {
             throw new KeyNotFoundException($"User with ID {id} not found.");
+        }
+
+        if (user.IsSystemUser)
+        {
+            throw new InvalidOperationException("This account is a built-in system user and cannot be deleted.");
         }
 
         await _userRepository.DeleteAsync(id);
@@ -140,6 +174,9 @@ public class UserService : IUserService
             PhoneNumber = user.PhoneNumber,
             IsActive = user.IsActive,
             EmailConfirmed = user.EmailConfirmed,
+            MustChangePassword = user.MustChangePassword,
+            EmployeeId = user.EmployeeId,
+            IsSystemUser = user.IsSystemUser,
             CreatedAt = user.CreatedAt,
             UpdatedAt = user.UpdatedAt,
             LastLoginAt = user.LastLoginAt,

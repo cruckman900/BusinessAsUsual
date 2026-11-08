@@ -356,3 +356,17 @@ select:disabled {
 .shadow {
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
+
+/* === Localization Editor === */
+/* The English baseline text is reference-only (not an input), so it needs its own
+   background + strong foreground color rather than inheriting the table's default
+   (often muted/washed-out) text color across themes. Bootstrap sets table cell color
+   via a highly-specific selector (.table > :not(caption) > * > *), so we have to match
+   or exceed that specificity (and use !important) to reliably override it. */
+.table > :not(caption) > * > *.localization-english-value,
+.localization-english-value {
+    background-color: var(--card-bg, #ffffff) !important;
+    color: var(--card-text, #212529) !important;
+    font-weight: 500;
+}
+

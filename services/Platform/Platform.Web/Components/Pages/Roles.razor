@@ -1,6 +1,10 @@
 @page "/platform/roles"
 @rendermode InteractiveServer
 @using MudBlazor
+@using Platform.Application.DTOs
+@using Platform.Application.Interfaces
+@inject IRoleService RoleService
+@inject IPermissionService PermissionService
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
 @inject NavigationManager Navigation
@@ -172,17 +176,17 @@
                                 </MudText>
                                 <MudDivider Class="mb-2" />
                                 <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">
-                                    <strong>Permissions:</strong> @role.Permissions.Count
-                                </MudText>
-                                <div class="d-flex flex-wrap gap-1">
-                                    @foreach (var permission in role.Permissions.Take(4))
-                                {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@permission</MudChip>
-                                }
-                                @if (role.Permissions.Count > 4)
-                                {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">+@(role.Permissions.Count - 4) more</MudChip>
-                                }
+                                                    <strong>Permissions:</strong> @role.Permissions.Count
+                                                </MudText>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    @foreach (var permission in role.Permissions.Take(4))
+                                                {
+                                                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@permission.Name</MudChip>
+                                                }
+                                                @if (role.Permissions.Count > 4)
+                                                {
+                                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Text">+@(role.Permissions.Count - 4) more</MudChip>
+                                                }
                             </div>
                         </MudCardContent>
                         <MudCardActions>
@@ -232,21 +236,23 @@
             </MudTooltip>
         </div>
         <MudPaper Elevation="0" Class="pa-3 mb-3" Style="border: 1px solid var(--mud-palette-divider); max-height: 300px; overflow-y: auto;">
-            @foreach (var permission in _availablePermissions)
+            @foreach (var moduleGroup in _availablePermissions.GroupBy(p => p.Module).OrderBy(g => g.Key))
             {
-                <MudCheckBox T="bool" 
-                             Value="@_currentRole.Permissions.Contains(permission)"
-                             ValueChanged="@((bool isChecked) => TogglePermission(permission, isChecked))"
-                             Label="@permission" 
-                             Color="Color.Primary" 
-                             Dense="true" />
+                <MudText Typo="Typo.overline" Color="Color.Secondary" Class="mt-2">@moduleGroup.Key</MudText>
+                @foreach (var permission in moduleGroup.OrderBy(p => p.Name))
+                {
+                    <MudCheckBox T="bool"
+                                 Value="@_currentRole.PermissionIds.Contains(permission.Id)"
+                                 ValueChanged="@((bool isChecked) => TogglePermission(permission.Id, isChecked))"
+                                 Label="@permission.Name"
+                                 Color="Color.Primary"
+                                 Dense="true" />
+                }
             }
         </MudPaper>
 
-        @if (!_currentRole.IsSystemRole)
-        {
-            <MudSwitch @bind-Value="_currentRole.IsSystemRole" Label="System Role (cannot be deleted)" Color="Color.Warning" Disabled="true" />
-        }
+        <MudSwitch @bind-Value="_currentRole.IsSystemRole" Label="System Role (cannot be deleted)" Color="Color.Warning"
+                   Disabled="@(_isEditingRole && _currentRole.IsSystemRole)" />
     </DialogContent>
     <DialogActions>
         <MudButton OnClick="CloseRoleDialog">Cancel</MudButton>
@@ -257,8 +263,8 @@
 </MudDialog>
 
 @code {
-    private List<RoleModel> _roles = new();
-    private List<string> _availablePermissions = new();
+    private List<RoleDto> _roles = new();
+    private List<PermissionDto> _availablePermissions = new();
     private bool _roleDialogVisible = false;
     private bool _isEditingRole = false;
     private RoleModel _currentRole = new();
@@ -292,69 +298,24 @@
         _isLoading = true;
         StateHasChanged();
 
-        // Simulate API call delay
-        await Task.Delay(800);
-
-        // Seed available permissions
-        _availablePermissions = new List<string>
+        try
         {
-            "users.read",
-            "users.write",
-            "users.delete",
-            "roles.read",
-            "roles.write",
-            "roles.delete",
-            "audit.read",
-            "settings.read",
-            "settings.write",
-            "notifications.read",
-            "notifications.write",
-            "reports.read",
-            "reports.write",
-            "finance.read",
-            "finance.write",
-            "inventory.read",
-            "inventory.write"
-        };
+            var permissions = await PermissionService.GetAllPermissionsAsync();
+            _availablePermissions = permissions.ToList();
 
-        // Seed mock roles
-        _roles = new List<RoleModel>
+            var roles = await RoleService.GetAllRolesAsync();
+            _roles = roles.ToList();
+        }
+        catch (Exception ex)
         {
-            new RoleModel 
-            { 
-                Id = 1, 
-                Name = "Administrator", 
-                Description = "Full system access with all permissions", 
-                IsSystemRole = true,
-                Permissions = new List<string>(_availablePermissions)
-            },
-            new RoleModel 
-            { 
-                Id = 2, 
-                Name = "Manager", 
-                Description = "Manage users and view reports", 
-                IsSystemRole = true,
-                Permissions = new List<string> { "users.read", "users.write", "roles.read", "reports.read", "audit.read" }
-            },
-            new RoleModel 
-            { 
-                Id = 3, 
-                Name = "User", 
-                Description = "Basic user access with limited permissions", 
-                IsSystemRole = true,
-                Permissions = new List<string> { "users.read", "notifications.read", "reports.read" }
-            },
-            new RoleModel 
-            { 
-                Id = 4, 
-                Name = "Finance Manager", 
-                Description = "Manage financial operations and reports", 
-                IsSystemRole = false,
-                Permissions = new List<string> { "finance.read", "finance.write", "reports.read", "reports.write" }
-            }
-        };
-
-        _isLoading = false;
+            Snackbar.Add($"Failed to load roles/permissions: {ex.Message}", Severity.Error);
+            _availablePermissions = new List<PermissionDto>();
+            _roles = new List<RoleDto>();
+        }
+        finally
+        {
+            _isLoading = false;
+        }
     }
 
     private void OpenCreateRoleDialog()
@@ -364,16 +325,16 @@
         _roleDialogVisible = true;
     }
 
-    private void OpenEditRoleDialog(RoleModel role)
+    private void OpenEditRoleDialog(RoleDto role)
     {
         _isEditingRole = true;
         _currentRole = new RoleModel
         {
             Id = role.Id,
             Name = role.Name,
-            Description = role.Description,
+            Description = role.Description ?? string.Empty,
             IsSystemRole = role.IsSystemRole,
-            Permissions = new List<string>(role.Permissions)
+            PermissionIds = role.Permissions.Select(p => p.Id).ToList()
         };
         _roleDialogVisible = true;
     }
@@ -384,42 +345,66 @@
         _currentRole = new();
     }
 
-    private void TogglePermission(string permission, bool isChecked)
+    private void TogglePermission(Guid permissionId, bool isChecked)
     {
-        if (isChecked && !_currentRole.Permissions.Contains(permission))
+        if (isChecked && !_currentRole.PermissionIds.Contains(permissionId))
         {
-            _currentRole.Permissions.Add(permission);
+            _currentRole.PermissionIds.Add(permissionId);
         }
-        else if (!isChecked && _currentRole.Permissions.Contains(permission))
+        else if (!isChecked && _currentRole.PermissionIds.Contains(permissionId))
         {
-            _currentRole.Permissions.Remove(permission);
+            _currentRole.PermissionIds.Remove(permissionId);
         }
     }
 
-    private void SaveRole()
+    private async Task SaveRole()
     {
-        if (_isEditingRole)
+        try
         {
-            var existing = _roles.FirstOrDefault(r => r.Id == _currentRole.Id);
-            if (existing != null)
+            if (_isEditingRole)
             {
-                existing.Name = _currentRole.Name;
-                existing.Description = _currentRole.Description;
-                existing.Permissions = new List<string>(_currentRole.Permissions);
-                Toast.Saved(_currentRole.Name);
-            }
-        }
-        else
-        {
-            _currentRole.Id = _roles.Max(r => r.Id) + 1;
-            _roles.Add(_currentRole);
-            Toast.Created(_currentRole.Name);
-        }
+                var updated = await RoleService.UpdateRoleAsync(_currentRole.Id, new UpdateRoleDto
+                {
+                    Name = _currentRole.Name,
+                    Description = _currentRole.Description,
+                    PermissionIds = _currentRole.PermissionIds,
+                    IsSystemRole = _currentRole.IsSystemRole
+                });
 
-        CloseRoleDialog();
+                var index = _roles.FindIndex(r => r.Id == updated.Id);
+                if (index >= 0)
+                {
+                    _roles[index] = updated;
+                }
+                Toast.Saved(updated.Name);
+            }
+            else
+            {
+                var created = await RoleService.CreateRoleAsync(new CreateRoleDto
+                {
+                    Name = _currentRole.Name,
+                    Description = _currentRole.Description,
+                    PermissionIds = _currentRole.PermissionIds,
+                    IsSystemRole = _currentRole.IsSystemRole
+                });
+
+                _roles.Add(created);
+                Toast.Created(created.Name);
+            }
+
+            CloseRoleDialog();
+        }
+        catch (InvalidOperationException ex)
+        {
+            Snackbar.Add(ex.Message, Severity.Warning);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to save role: {ex.Message}", Severity.Error);
+        }
     }
 
-    private async Task DeleteRole(RoleModel role)
+    private async Task DeleteRole(RoleDto role)
     {
         if (role.IsSystemRole)
         {
@@ -427,17 +412,16 @@
             return;
         }
 
-        var deletedRole = role;
-        _roles.Remove(role);
-
-        Toast.Deleted($"Role '{role.Name}'", () =>
+        try
         {
-            // Undo delete
-            _roles.Add(deletedRole);
-            StateHasChanged();
-        });
-
-        await Task.CompletedTask;
+            await RoleService.DeleteRoleAsync(role.Id);
+            _roles.Remove(role);
+            Toast.Deleted($"Role '{role.Name}'");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to delete role: {ex.Message}", Severity.Error);
+        }
     }
 
     private async Task HandleKeyboardShortcut(string shortcut)
@@ -452,7 +436,7 @@
             case "alt-s":
                 if (_roleDialogVisible && _currentRole != null)
                 {
-                    SaveRole();
+                    await SaveRole();
                 }
                 break;
             case "escape":
@@ -483,13 +467,13 @@
         }
     }
 
-    // Model class
+    // Model class - dialog form backing model (Guid Id/PermissionIds match the real domain types)
     public class RoleModel
     {
-        public int Id { get; set; }
+        public Guid Id { get; set; }
         public string Name { get; set; } = "";
         public string Description { get; set; } = "";
         public bool IsSystemRole { get; set; }
-        public List<string> Permissions { get; set; } = new();
+        public List<Guid> PermissionIds { get; set; } = new();
     }
 }

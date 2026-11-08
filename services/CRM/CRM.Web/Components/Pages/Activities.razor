@@ -4,28 +4,29 @@
 @inject IActivityService ActivityService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
 <PageTitle>Activities</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Activities</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Activities_Breadcrumb_Activities"]</MudText>
     </div>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.Event" Class="mr-2" />
-            Activities & Timeline
+            @Localizer["Activities_Title"]
         </MudText>
         <MudButton Variant="Variant.Filled" 
                    Color="Color.Primary" 
                    StartIcon="@Icons.Material.Filled.Add"
                    OnClick="AddActivity">
-            Add Activity
+            @Localizer["Activities_AddButton"]
         </MudButton>
     </MudStack>
 
@@ -39,29 +40,29 @@
         <MudPaper Class="pa-4 mb-4" Elevation="1">
             <MudGrid Spacing="2">
                 <MudItem xs="12" sm="6" md="3">
-                    <MudSelect T="string" Label="Status" @bind-Value="_selectedStatus" Variant="Variant.Outlined" Margin="Margin.Dense">
-                        <MudSelectItem T="string" Value="@("All")">All Activities</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Upcoming")">Upcoming</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Overdue")">Overdue</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Completed")">Completed</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Pending")">Pending</MudSelectItem>
+                    <MudSelect T="string" Label="@Localizer["Activities_Filter_StatusLabel"]" @bind-Value="_selectedStatus" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem T="string" Value="@("All")">@Localizer["Activities_Filter_StatusAll"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Upcoming")">@Localizer["Activities_Filter_StatusUpcoming"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Overdue")">@Localizer["Activities_Filter_StatusOverdue"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Completed")">@Localizer["Activities_Filter_StatusCompleted"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Pending")">@Localizer["Activities_Filter_StatusPending"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6" md="3">
-                    <MudSelect T="string" Label="Type" @bind-Value="_selectedType" Variant="Variant.Outlined" Margin="Margin.Dense">
-                        <MudSelectItem T="string" Value="@("All")">All Types</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Call")">Calls</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Meeting")">Meetings</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Email")">Emails</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Task")">Tasks</MudSelectItem>
+                    <MudSelect T="string" Label="@Localizer["Activities_Filter_TypeLabel"]" @bind-Value="_selectedType" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem T="string" Value="@("All")">@Localizer["Activities_Filter_TypeAll"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Call")">@Localizer["Activities_Filter_TypeCalls"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Meeting")">@Localizer["Activities_Filter_TypeMeetings"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Email")">@Localizer["Activities_Filter_TypeEmails"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Task")">@Localizer["Activities_Filter_TypeTasks"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6" md="3">
-                    <MudSelect T="string" Label="Priority" @bind-Value="_selectedPriority" Variant="Variant.Outlined" Margin="Margin.Dense">
-                        <MudSelectItem T="string" Value="@("All")">All Priorities</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("High")">High</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Medium")">Medium</MudSelectItem>
-                        <MudSelectItem T="string" Value="@("Low")">Low</MudSelectItem>
+                    <MudSelect T="string" Label="@Localizer["Activities_Filter_PriorityLabel"]" @bind-Value="_selectedPriority" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem T="string" Value="@("All")">@Localizer["Activities_Filter_PriorityAll"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("High")">@Localizer["Activities_Filter_PriorityHigh"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Medium")">@Localizer["Activities_Filter_PriorityMedium"]</MudSelectItem>
+                        <MudSelectItem T="string" Value="@("Low")">@Localizer["Activities_Filter_PriorityLow"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" sm="6" md="3">
@@ -70,7 +71,7 @@
                                OnClick="ApplyFilters" 
                                FullWidth="true"
                                StartIcon="@Icons.Material.Filled.FilterAlt">
-                        Apply Filters
+                        @Localizer["Activities_Filter_ApplyButton"]
                     </MudButton>
                 </MudItem>
             </MudGrid>
@@ -82,7 +83,7 @@
                 <MudPaper Class="pa-4" Elevation="1">
                     <MudStack Spacing="1">
                         <MudText Typo="Typo.h4" Color="Color.Error">@_overdueCount</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Overdue</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Activities_Stats_Overdue"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -90,7 +91,7 @@
                 <MudPaper Class="pa-4" Elevation="1">
                     <MudStack Spacing="1">
                         <MudText Typo="Typo.h4" Color="Color.Warning">@_upcomingCount</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">This Week</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Activities_Stats_ThisWeek"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -98,7 +99,7 @@
                 <MudPaper Class="pa-4" Elevation="1">
                     <MudStack Spacing="1">
                         <MudText Typo="Typo.h4" Color="Color.Info">@_pendingCount</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Pending</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Activities_Stats_Pending"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -106,7 +107,7 @@
                 <MudPaper Class="pa-4" Elevation="1">
                     <MudStack Spacing="1">
                         <MudText Typo="Typo.h4" Color="Color.Success">@_completedCount</MudText>
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Completed</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["Activities_Stats_Completed"]</MudText>
                     </MudStack>
                 </MudPaper>
             </MudItem>
@@ -116,12 +117,12 @@
         <MudPaper Class="pa-4" Elevation="1">
             <MudText Typo="Typo.h6" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.Timeline" Class="mr-2" />
-                Activity Timeline
+                @Localizer["Activities_Timeline_Title"]
             </MudText>
 
             @if (!_filteredActivities.Any())
             {
-                <MudAlert Severity="Severity.Info" Class="mt-4">No activities found matching the selected filters.</MudAlert>
+                <MudAlert Severity="Severity.Info" Class="mt-4">@Localizer["Activities_Timeline_NoResults"]</MudAlert>
             }
             else
             {
@@ -150,19 +151,19 @@
                                             {
                                                 <MudChip T="string" Size="MudBlazor.Size.Small" Color="Color.Success" Variant="Variant.Text">
                                                     <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Size="MudBlazor.Size.Small" Class="mr-1" />
-                                                    Completed
+                                                    @Localizer["Activities_Chip_Completed"]
                                                 </MudChip>
                                             }
                                             else if (activity.DueDate.HasValue && activity.DueDate.Value < DateTime.UtcNow)
                                             {
                                                 <MudChip T="string" Size="MudBlazor.Size.Small" Color="Color.Error" Variant="Variant.Text">
                                                     <MudIcon Icon="@Icons.Material.Filled.Warning" Size="MudBlazor.Size.Small" Class="mr-1" />
-                                                    Overdue
+                                                    @Localizer["Activities_Chip_Overdue"]
                                                 </MudChip>
                                             }
                                             else
                                             {
-                                                <MudChip T="string" Size="MudBlazor.Size.Small" Color="Color.Default" Variant="Variant.Text">Pending</MudChip>
+                                                <MudChip T="string" Size="MudBlazor.Size.Small" Color="Color.Default" Variant="Variant.Text">@Localizer["Activities_Chip_Pending"]</MudChip>
                                             }
                                         </MudStack>
 
@@ -181,20 +182,20 @@
                                             <MudChip T="string" Size="MudBlazor.Size.Small" 
                                                     Color="@GetPriorityColor(activity.Priority)" 
                                                     Variant="Variant.Outlined">
-                                                @activity.Priority Priority
+                                                @Localizer["Activities_Chip_PriorityFormat", activity.Priority]
                                             </MudChip>
                                             @if (activity.DurationMinutes.HasValue)
                                             {
                                                 <MudChip T="string" Size="MudBlazor.Size.Small" Variant="Variant.Outlined">
                                                     <MudIcon Icon="@Icons.Material.Filled.Schedule" Size="MudBlazor.Size.Small" Class="mr-1" />
-                                                    @activity.DurationMinutes min
+                                                    @Localizer["Activities_Chip_DurationMinutes", activity.DurationMinutes]
                                                 </MudChip>
                                             }
                                             @if (activity.DueDate.HasValue && !activity.IsCompleted)
                                             {
                                                 <MudChip T="string" Size="MudBlazor.Size.Small" Variant="Variant.Outlined" Color="Color.Warning">
                                                     <MudIcon Icon="@Icons.Material.Filled.Event" Size="MudBlazor.Size.Small" Class="mr-1" />
-                                                    Due @activity.DueDate.Value.ToString("MMM dd")
+                                                    @Localizer["Activities_Chip_DueFormat", activity.DueDate.Value.ToString("MMM dd")]
                                                 </MudChip>
                                             }
                                         </MudStack>
@@ -202,12 +203,12 @@
                                         @if (activity.IsCompleted && !string.IsNullOrEmpty(activity.Outcome))
                                         {
                                             <MudDivider Class="my-2" />
-                                            <MudText Typo="Typo.caption" Style="font-weight: 500;">Outcome:</MudText>
+                                            <MudText Typo="Typo.caption" Style="font-weight: 500;">@Localizer["Activities_Outcome_Label"]</MudText>
                                             <MudText Typo="Typo.body2" Color="Color.Secondary">@activity.Outcome</MudText>
 
                                             @if (!string.IsNullOrEmpty(activity.NextSteps))
                                             {
-                                                <MudText Typo="Typo.caption" Style="font-weight: 500;" Class="mt-2">Next Steps:</MudText>
+                                                <MudText Typo="Typo.caption" Style="font-weight: 500;" Class="mt-2">@Localizer["Activities_NextSteps_Label"]</MudText>
                                                 <MudText Typo="Typo.body2" Color="Color.Secondary">@activity.NextSteps</MudText>
                                             }
                                         }
@@ -220,7 +221,7 @@
                                                       Color="Color.Success"
                                                       OnClick="@(() => CompleteActivity(activity))"
                                                       StartIcon="@Icons.Material.Filled.CheckCircle">
-                                                Complete
+                                                @Localizer["Activities_Action_Complete"]
                                             </MudButton>
                                         }
                                         <MudButton Size="MudBlazor.Size.Small" 
@@ -228,14 +229,14 @@
                                                   Color="Color.Primary"
                                                   OnClick="@(() => EditActivity(activity))"
                                                   StartIcon="@Icons.Material.Filled.Edit">
-                                            Edit
+                                            @Localizer["Activities_Action_Edit"]
                                         </MudButton>
                                         <MudButton Size="MudBlazor.Size.Small" 
                                                   Variant="Variant.Text" 
                                                   Color="Color.Error"
                                                   OnClick="@(() => DeleteActivity(activity))"
                                                   StartIcon="@Icons.Material.Filled.Delete">
-                                            Delete
+                                            @Localizer["Activities_Action_Delete"]
                                         </MudButton>
                                     </MudCardActions>
                                 </MudCard>
@@ -281,7 +282,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading activities: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Activities_Message_LoadError", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -368,18 +369,18 @@
         try
         {
             await ActivityService.CompleteActivityAsync(activity.Id);
-            Snackbar.Add("Activity marked as completed", Severity.Success);
+            Snackbar.Add(Localizer["Activities_Message_CompletedSuccess"].Value, Severity.Success);
             await LoadActivitiesAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error completing activity: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Activities_Message_CompleteError", ex.Message].Value, Severity.Error);
         }
     }
 
     private void EditActivity(ActivityDto activity)
     {
-        Snackbar.Add("Edit activity dialog coming soon", Severity.Info);
+        Snackbar.Add(Localizer["Activities_Message_EditComingSoon"].Value, Severity.Info);
         // TODO: Open edit dialog
     }
 
@@ -388,18 +389,18 @@
         try
         {
             await ActivityService.DeleteActivityAsync(activity.Id);
-            Snackbar.Add("Activity deleted successfully", Severity.Success);
+            Snackbar.Add(Localizer["Activities_Message_DeleteSuccess"].Value, Severity.Success);
             await LoadActivitiesAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error deleting activity: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Activities_Message_DeleteError", ex.Message].Value, Severity.Error);
         }
     }
 
     private void AddActivity()
     {
-        Snackbar.Add("Add activity dialog coming soon", Severity.Info);
+        Snackbar.Add(Localizer["Activities_Message_AddComingSoon"].Value, Severity.Info);
         // TODO: Open add dialog
     }
 }

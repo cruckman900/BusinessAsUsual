@@ -1,0 +1,85 @@
+@using System.Globalization
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResources> Localizer
+
+<div class="language-selector">
+    <span class="fi fi-@CurrentFlag language-flag-footer" title="@CurrentLanguage.NativeName"></span>
+
+    <MudSelect T="string" Label="@Localizer["LanguageSelector_LanguageLabel"]" Value="@_selectedLanguage" ValueChanged="OnLanguageChanged"
+               Dense="true" Style="min-width:220px;" ToStringFunc="@FormatSelected">
+        @foreach (var lang in _languages)
+        {
+            <MudSelectItem Value="@lang.Code">
+                <span class="fi fi-@lang.FlagCode language-flag"></span>
+                <span class="language-native">@lang.NativeName</span>
+                <span class="language-english">(@lang.DisplayName)</span>
+            </MudSelectItem>
+        }
+    </MudSelect>
+</div>
+
+@code {
+    // FlagCode uses the flag-icons library's ISO 3166-1 alpha-2 country codes
+    // (https://github.com/lipis/flag-icons), which renders real SVG flag sprites instead of
+    // relying on OS emoji font support (Windows often shows regional-indicator emoji as plain
+    // two-letter text instead of a flag glyph).
+    private sealed record LanguageOption(string Code, string FlagCode, string DisplayName, string NativeName);
+
+    private readonly List<LanguageOption> _languages = new()
+    {
+        new("en-US", "us", "English (US)", "English"),
+        new("en-GB", "gb", "English (UK)", "English"),
+        new("es",    "es", "Spanish",       "Español"),
+        new("fr",    "fr", "French",        "Français"),
+        new("de",    "de", "German",        "Deutsch"),
+        new("it",    "it", "Italian",       "Italiano"),
+        new("pt-BR", "br", "Portuguese (BR)", "Português"),
+        new("ja",    "jp", "Japanese",      "日本語"),
+        new("zh-CN", "cn", "Chinese (Simplified)", "中文"),
+        new("ko",    "kr", "Korean",        "한국어"),
+    };
+
+    private string _selectedLanguage = "en-US";
+
+    private LanguageOption CurrentLanguage =>
+        _languages.FirstOrDefault(l => l.Code == _selectedLanguage) ?? _languages[0];
+
+    private string CurrentFlag => CurrentLanguage.FlagCode;
+
+    private string FormatSelected(string code)
+    {
+        var lang = _languages.FirstOrDefault(l => l.Code == code);
+        return lang is null ? code : lang.NativeName;
+    }
+
+    private void OnLanguageChanged(string code)
+    {
+        if (code == _selectedLanguage)
+        {
+            return;
+        }
+
+        // Blazor Server cannot hot-swap CultureInfo.CurrentUICulture for an already-running
+        // circuit, so changing language performs a real HTTP round-trip to /culture/set, which
+        // writes the standard ASP.NET Core request-culture cookie and redirects back here. The
+        // forced full page load tears down this circuit and starts a fresh one with the new
+        // culture already applied (see docs/localization/LOCALIZATION_PLAN.md, Stage A).
+        var returnUrl = new Uri(NavigationManager.Uri).PathAndQuery;
+        var target = $"/culture/set?culture={Uri.EscapeDataString(code)}&returnUrl={Uri.EscapeDataString(returnUrl)}";
+        NavigationManager.NavigateTo(target, forceLoad: true);
+    }
+
+    protected override void OnInitialized()
+    {
+        // Reflect whatever culture ASP.NET Core's request localization middleware already
+        // resolved for this request (cookie, or Accept-Language on first visit) rather than a
+        // separate localStorage value, so the dropdown always matches the active UI culture.
+        var currentCulture = CultureInfo.CurrentUICulture.Name;
+        if (_languages.Any(l => l.Code == currentCulture))
+        {
+            _selectedLanguage = currentCulture;
+        }
+    }
+}

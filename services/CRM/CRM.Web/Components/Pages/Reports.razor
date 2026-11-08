@@ -6,47 +6,48 @@
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject IJSRuntime JSRuntime
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>CRM Reports</PageTitle>
+<PageTitle>@Localizer["Reports_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="MudBlazor.Color.Primary">Reports</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="MudBlazor.Color.Primary">@Localizer["Reports_Breadcrumb_Reports"]</MudText>
     </div>
 
     <!-- Header with Title and Date Filter -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.BarChart" Class="mr-2" />
-            CRM Reports & Analytics
+            @Localizer["Reports_Title"]
         </MudText>
 
         <MudSelect T="int" Value="_dateRange" ValueChanged="OnDateRangeChanged" 
-                   Label="Date Range" Variant="Variant.Outlined" 
+                   Label="@Localizer["Reports_DateRange_Label"]" Variant="Variant.Outlined" 
                    Style="min-width: 200px;">
-            <MudSelectItem Value="30">Last 30 Days</MudSelectItem>
-            <MudSelectItem Value="60">Last 60 Days</MudSelectItem>
-            <MudSelectItem Value="90">Last 90 Days</MudSelectItem>
-            <MudSelectItem Value="180">Last 6 Months</MudSelectItem>
-            <MudSelectItem Value="365">Last Year</MudSelectItem>
-            <MudSelectItem Value="0">All Time</MudSelectItem>
+            <MudSelectItem Value="30">@Localizer["Reports_DateRange_Last30"]</MudSelectItem>
+            <MudSelectItem Value="60">@Localizer["Reports_DateRange_Last60"]</MudSelectItem>
+            <MudSelectItem Value="90">@Localizer["Reports_DateRange_Last90"]</MudSelectItem>
+            <MudSelectItem Value="180">@Localizer["Reports_DateRange_Last6Months"]</MudSelectItem>
+            <MudSelectItem Value="365">@Localizer["Reports_DateRange_LastYear"]</MudSelectItem>
+            <MudSelectItem Value="0">@Localizer["Reports_DateRange_AllTime"]</MudSelectItem>
         </MudSelect>
 
         <MudIconButton Icon="@Icons.Material.Filled.Refresh" 
                        Color="MudBlazor.Color.Primary" 
                        OnClick="LoadReportsAsync"
-                       title="Refresh Reports" />
+                       title="@Localizer["Reports_RefreshTooltip"].Value" />
     </MudStack>
 
     @if (_loading)
     {
         <MudStack AlignItems="AlignItems.Center" Spacing="3" Class="mt-8">
             <MudProgressCircular Indeterminate="true" Size="MudBlazor.Size.Large" Color="MudBlazor.Color.Primary" />
-            <MudText Typo="Typo.h6" Color="MudBlazor.Color.Secondary">Loading reports...</MudText>
+            <MudText Typo="Typo.h6" Color="MudBlazor.Color.Secondary">@Localizer["Reports_Loading"]</MudText>
         </MudStack>
     }
     else
@@ -57,10 +58,10 @@
                 <MudCard Elevation="2" Style="height: 100%;">
                     <MudCardContent Class="pa-4">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">Pipeline Value</MudText>
+                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">@Localizer["Reports_Kpi_PipelineValue"]</MudText>
                             <MudText Typo="Typo.h5" Color="MudBlazor.Color.Primary">@_kpis.TotalPipelineValue.ToString("C0")</MudText>
                             <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                                Weighted: @_kpis.WeightedPipelineValue.ToString("C0")
+                                @Localizer["Reports_Kpi_Weighted", _kpis.WeightedPipelineValue.ToString("C0")]
                             </MudText>
                         </MudStack>
                     </MudCardContent>
@@ -71,10 +72,10 @@
                 <MudCard Elevation="2" Style="height: 100%;">
                     <MudCardContent Class="pa-4">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">Win Rate</MudText>
+                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">@Localizer["Reports_Kpi_WinRate"]</MudText>
                             <MudText Typo="Typo.h5" Color="MudBlazor.Color.Success">@_kpis.WinRate%</MudText>
                             <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                                Avg Deal: @_kpis.AverageDealSize.ToString("C0")
+                                @Localizer["Reports_Kpi_AvgDeal", _kpis.AverageDealSize.ToString("C0")]
                             </MudText>
                         </MudStack>
                     </MudCardContent>
@@ -85,10 +86,10 @@
                 <MudCard Elevation="2" Style="height: 100%;">
                     <MudCardContent Class="pa-4">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">Active Pipeline</MudText>
+                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">@Localizer["Reports_Kpi_ActivePipeline"]</MudText>
                             <MudText Typo="Typo.h5" Color="MudBlazor.Color.Info">@_kpis.ActiveOpportunities</MudText>
                             <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                                Opportunities
+                                @Localizer["Reports_Kpi_Opportunities"]
                             </MudText>
                         </MudStack>
                     </MudCardContent>
@@ -99,10 +100,10 @@
                 <MudCard Elevation="2" Style="height: 100%;">
                     <MudCardContent Class="pa-4">
                         <MudStack Spacing="1">
-                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">Lead Conversion</MudText>
+                            <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">@Localizer["Reports_Kpi_LeadConversion"]</MudText>
                             <MudText Typo="Typo.h5" Color="MudBlazor.Color.Warning">@_kpis.LeadConversionRate%</MudText>
                             <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                                @_kpis.TotalLeads Total Leads
+                                @Localizer["Reports_Kpi_TotalLeads", _kpis.TotalLeads]
                             </MudText>
                         </MudStack>
                     </MudCardContent>
@@ -111,24 +112,24 @@
         </MudGrid>
 
         <!-- Detailed Analytics -->
-        <MudText Typo="Typo.h6" Class="mb-3">Detailed Analytics</MudText>
+        <MudText Typo="Typo.h6" Class="mb-3">@Localizer["Reports_DetailedAnalytics"]</MudText>
         <MudGrid Spacing="3">
             <!-- Sales Pipeline Chart -->
             <MudItem xs="12" md="6">
                 <MudPaper Class="pa-4" Elevation="2" Style="min-height: 450px;">
                     <MudText Typo="Typo.h6" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
-                        Sales Pipeline by Stage
+                        @Localizer["Reports_PipelineChart_Title"]
                     </MudText>
                     @if (_pipelineChartData.Any())
                     {
                         <ApexChart TItem="ChartDataPoint"
-                                   Title="Opportunities by Stage"
+                                   Title="@Localizer["Reports_PipelineChart_ApexTitle"].Value"
                                    Height="300"
                                    Options="GetChartOptions()">
                             <ApexPointSeries TItem="ChartDataPoint"
                                            Items="_pipelineChartData"
-                                           Name="Opportunities"
+                                           Name="@Localizer["Reports_Series_Opportunities"].Value"
                                            SeriesType="SeriesType.Bar"
                                            XValue="e => e.Category"
                                            YValue="e => e.Value"
@@ -136,13 +137,12 @@
                         </ApexChart>
                         <MudDivider Class="my-2" />
                         <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                            Total: @_pipelineData.TotalValue.ToString("C0") |
-                            Weighted: @_pipelineData.WeightedValue.ToString("C0")
+                            @Localizer["Reports_PipelineChart_Summary", _pipelineData.TotalValue.ToString("C0"), _pipelineData.WeightedValue.ToString("C0")]
                         </MudText>
                     }
                     else
                     {
-                        <MudAlert Severity="Severity.Info">No pipeline data available</MudAlert>
+                        <MudAlert Severity="Severity.Info">@Localizer["Reports_NoPipelineData"]</MudAlert>
                     }
                 </MudPaper>
             </MudItem>
@@ -152,29 +152,29 @@
                 <MudPaper Class="pa-4" Elevation="2" Style="min-height: 450px;">
                     <MudText Typo="Typo.h6" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.PieChart" Class="mr-2" />
-                        Lead Sources
+                        @Localizer["Reports_LeadSourceChart_Title"]
                     </MudText>
                     @if (_leadSourceChartData.Any())
                     {
                         <ApexChart TItem="ChartDataPoint"
-                                   Title="Leads by Source"
+                                   Title="@Localizer["Reports_LeadSourceChart_ApexTitle"].Value"
                                    Height="300"
                                    Options="GetChartOptions()">
                             <ApexPointSeries TItem="ChartDataPoint"
                                            Items="_leadSourceChartData"
-                                           Name="Leads"
+                                           Name="@Localizer["Reports_Series_Leads"].Value"
                                            SeriesType="SeriesType.Donut"
                                            XValue="e => e.Category"
                                            YValue="e => e.Value" />
                         </ApexChart>
                         <MudDivider Class="my-2" />
                         <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                            Total Leads: @_leadSourceData.TotalLeads
+                            @Localizer["Reports_LeadSourceChart_Summary", _leadSourceData.TotalLeads]
                         </MudText>
                     }
                     else
                     {
-                        <MudAlert Severity="Severity.Info">No lead source data available</MudAlert>
+                        <MudAlert Severity="Severity.Info">@Localizer["Reports_NoLeadSourceData"]</MudAlert>
                     }
                 </MudPaper>
             </MudItem>
@@ -184,30 +184,30 @@
                 <MudPaper Class="pa-4" Elevation="2" Style="min-height: 450px;">
                     <MudText Typo="Typo.h6" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.BarChart" Class="mr-2" />
-                        Win/Loss Analysis
+                        @Localizer["Reports_WinLossChart_Title"]
                     </MudText>
                     @if (_winLossChartData.Any())
                     {
                         <ApexChart TItem="ChartDataPoint"
-                                   Title="Closed Opportunities"
+                                   Title="@Localizer["Reports_WinLossChart_ApexTitle"].Value"
                                    Height="300"
                                    Options="GetChartOptions()">
                             <ApexPointSeries TItem="ChartDataPoint"
                                            Items="_winLossChartData"
-                                           Name="Revenue"
+                                           Name="@Localizer["Reports_Series_Revenue"].Value"
                                            SeriesType="SeriesType.Bar"
                                            XValue="e => e.Category"
                                            YValue="e => e.Value" />
                         </ApexChart>
                         <MudDivider Class="my-2" />
                         <MudText Typo="Typo.body2" Color="MudBlazor.Color.Secondary">
-                            <strong>Win Rate:</strong> @_winLossData.WinRate% |
-                            <strong>Avg Deal:</strong> @_winLossData.AverageDealSize.ToString("C0")
+                            <strong>@Localizer["Reports_WinLossChart_WinRateLabel"]</strong> @_winLossData.WinRate% |
+                            <strong>@Localizer["Reports_WinLossChart_AvgDealLabel"]</strong> @_winLossData.AverageDealSize.ToString("C0")
                         </MudText>
                     }
                     else
                     {
-                        <MudAlert Severity="Severity.Info">No closed opportunities yet</MudAlert>
+                        <MudAlert Severity="Severity.Info">@Localizer["Reports_NoClosedOpportunities"]</MudAlert>
                     }
                 </MudPaper>
             </MudItem>
@@ -217,36 +217,35 @@
                 <MudPaper Class="pa-4" Elevation="2" Style="min-height: 450px;">
                     <MudText Typo="Typo.h6" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.Timeline" Class="mr-2" />
-                        Revenue Forecast (6 Months)
+                        @Localizer["Reports_ForecastChart_Title"]
                     </MudText>
                     @if (_forecastChartData.Any())
                     {
                         <ApexChart TItem="ForecastDataPoint"
-                                   Title="Revenue Projection"
+                                   Title="@Localizer["Reports_ForecastChart_ApexTitle"].Value"
                                    Height="300"
                                    Options="GetForecastChartOptions()">
                             <ApexPointSeries TItem="ForecastDataPoint"
                                            Items="_forecastChartData"
-                                           Name="Forecast"
+                                           Name="@Localizer["Reports_Series_Forecast"].Value"
                                            SeriesType="SeriesType.Line"
                                            XValue="e => e.Month"
                                            YValue="e => e.Value" />
                             <ApexPointSeries TItem="ForecastDataPoint"
                                            Items="_actualChartData"
-                                           Name="Actual"
+                                           Name="@Localizer["Reports_Series_Actual"].Value"
                                            SeriesType="SeriesType.Line"
                                            XValue="e => e.Month"
                                            YValue="e => e.Value" />
                         </ApexChart>
                         <MudDivider Class="my-2" />
                         <MudText Typo="Typo.caption" Color="MudBlazor.Color.Secondary">
-                            Total Forecast: @_forecastData.TotalForecast.ToString("C0") |
-                            Actual: @_forecastData.TotalActual.ToString("C0")
+                            @Localizer["Reports_ForecastChart_Summary", _forecastData.TotalForecast.ToString("C0"), _forecastData.TotalActual.ToString("C0")]
                         </MudText>
                     }
                     else
                     {
-                        <MudAlert Severity="Severity.Info">No forecast data available</MudAlert>
+                        <MudAlert Severity="Severity.Info">@Localizer["Reports_NoForecastData"]</MudAlert>
                     }
                 </MudPaper>
             </MudItem>
@@ -256,17 +255,17 @@
                 <MudPaper Class="pa-4" Elevation="2" Style="min-height: 450px;">
                     <MudText Typo="Typo.h6" Class="mb-3">
                         <MudIcon Icon="@Icons.Material.Filled.EmojiEvents" Class="mr-2" />
-                        Top 10 Customers by Revenue
+                        @Localizer["Reports_TopCustomersChart_Title"]
                     </MudText>
                     @if (_topCustomersChartData.Any())
                     {
                         <ApexChart TItem="ChartDataPoint"
-                                   Title="Lifetime Value"
+                                   Title="@Localizer["Reports_TopCustomersChart_ApexTitle"].Value"
                                    Height="350"
                                    Options="GetChartOptions()">
                             <ApexPointSeries TItem="ChartDataPoint"
                                            Items="_topCustomersChartData"
-                                           Name="Lifetime Value"
+                                           Name="@Localizer["Reports_Series_LifetimeValue"].Value"
                                            SeriesType="SeriesType.Bar"
                                            XValue="e => e.Category"
                                            YValue="e => e.Value"
@@ -275,7 +274,7 @@
                     }
                     else
                     {
-                        <MudAlert Severity="Severity.Info">No customer data available</MudAlert>
+                        <MudAlert Severity="Severity.Info">@Localizer["Reports_NoCustomerData"]</MudAlert>
                     }
                 </MudPaper>
             </MudItem>
@@ -285,28 +284,28 @@
                 <MudPaper Class="pa-4" Elevation="2">
                     <MudText Typo="Typo.h6" Class="mb-4">
                         <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
-                        Conversion Funnel
+                        @Localizer["Reports_ConversionFunnel_Title"]
                     </MudText>
                     <MudGrid>
                         <MudItem xs="12" sm="4">
                             <MudPaper Class="pa-4" Style="background: var(--mud-palette-primary-lighten); text-align: center;">
                                 <MudText Typo="Typo.h3" Color="MudBlazor.Color.Primary">@_conversionMetrics.LeadToOpportunityRate%</MudText>
-                                <MudText Typo="Typo.body1"><strong>Lead → Opportunity</strong></MudText>
-                                <MudText Typo="Typo.caption">@_conversionMetrics.TotalLeads Leads</MudText>
+                                <MudText Typo="Typo.body1"><strong>@Localizer["Reports_Funnel_LeadToOpportunity"]</strong></MudText>
+                                <MudText Typo="Typo.caption">@Localizer["Reports_Funnel_LeadsCount", _conversionMetrics.TotalLeads]</MudText>
                             </MudPaper>
                         </MudItem>
                         <MudItem xs="12" sm="4">
                             <MudPaper Class="pa-4" Style="background: var(--mud-palette-success-lighten); text-align: center;">
                                 <MudText Typo="Typo.h3" Color="MudBlazor.Color.Success">@_conversionMetrics.OpportunityToCustomerRate%</MudText>
-                                <MudText Typo="Typo.body1"><strong>Opportunity → Customer</strong></MudText>
-                                <MudText Typo="Typo.caption">@_conversionMetrics.TotalOpportunities Opportunities</MudText>
+                                <MudText Typo="Typo.body1"><strong>@Localizer["Reports_Funnel_OpportunityToCustomer"]</strong></MudText>
+                                <MudText Typo="Typo.caption">@Localizer["Reports_Funnel_OpportunitiesCount", _conversionMetrics.TotalOpportunities]</MudText>
                             </MudPaper>
                         </MudItem>
                         <MudItem xs="12" sm="4">
                             <MudPaper Class="pa-4" Style="background: var(--mud-palette-info-lighten); text-align: center;">
                                 <MudText Typo="Typo.h3" Color="MudBlazor.Color.Info">@_conversionMetrics.OverallConversionRate%</MudText>
-                                <MudText Typo="Typo.body1"><strong>Overall Conversion</strong></MudText>
-                                <MudText Typo="Typo.caption">Avg @_conversionMetrics.AverageDaysToConvert days</MudText>
+                                <MudText Typo="Typo.body1"><strong>@Localizer["Reports_Funnel_OverallConversion"]</strong></MudText>
+                                <MudText Typo="Typo.caption">@Localizer["Reports_Funnel_AvgDaysToConvert", _conversionMetrics.AverageDaysToConvert]</MudText>
                             </MudPaper>
                         </MudItem>
                     </MudGrid>
@@ -388,11 +387,11 @@
             // Prepare chart data
             PrepareChartData();
 
-            Snackbar.Add("Reports loaded successfully", Severity.Success);
+            Snackbar.Add(Localizer["Reports_Message_LoadSuccess"].Value, Severity.Success);
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading reports: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Reports_Message_LoadFailed", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -427,8 +426,8 @@
         // Win/Loss chart data
         _winLossChartData = new List<ChartDataPoint>
         {
-            new() { Category = "Closed Won", Value = (decimal)_winLossData.WonRevenue },
-            new() { Category = "Closed Lost", Value = (decimal)_winLossData.LostRevenue }
+            new() { Category = Localizer["Reports_WinLossChart_Category_ClosedWon"].Value, Value = (decimal)_winLossData.WonRevenue },
+            new() { Category = Localizer["Reports_WinLossChart_Category_ClosedLost"].Value, Value = (decimal)_winLossData.LostRevenue }
         };
 
         // Forecast chart data (two series)

@@ -1,5 +1,8 @@
 @page "/hr/training"
 @using HR.Web.Components.Shared
+@using HR.Application.Services
+@inject ICourseService CourseService
+@inject IEmployeeService EmployeeService
 
 <PageTitle>Training & Development</PageTitle>
 
@@ -288,43 +291,91 @@
 
     protected override async Task OnInitializedAsync()
     {
-        await Task.Delay(500);
-        LoadSampleData();
+        await LoadDataAsync();
         isLoading = false;
     }
 
-    private void LoadSampleData()
+    private async Task LoadDataAsync()
     {
-        complianceTraining = new List<ComplianceTraining>
-        {
-            new() { Name = "Workplace Safety", CompletionRate = 95, Completed = 71, Required = 75, Overdue = 4 },
-            new() { Name = "Anti-Harassment", CompletionRate = 89, Completed = 67, Required = 75, Overdue = 8 },
-            new() { Name = "Data Privacy", CompletionRate = 78, Completed = 59, Required = 75, Overdue = 16 },
-            new() { Name = "Cybersecurity Awareness", CompletionRate = 85, Completed = 64, Required = 75, Overdue = 11 },
-            new() { Name = "Ethics & Compliance", CompletionRate = 92, Completed = 69, Required = 75, Overdue = 6 },
-            new() { Name = "Diversity & Inclusion", CompletionRate = 73, Completed = 55, Required = 75, Overdue = 20 }
-        };
+        var courses = (await CourseService.GetAllCoursesAsync()).ToList();
+        var employees = (await EmployeeService.GetAllEmployeesAsync()).ToList();
 
-        trainingCourses = new List<TrainingCourse>
-        {
-            new() { Name = "Leadership Fundamentals", Provider = "LinkedIn Learning", Category = "Leadership", Type = "Optional", Duration = "8 hours", Enrolled = 22, CompletionRate = 68 },
-            new() { Name = "Project Management Professional (PMP)", Provider = "PMI", Category = "Certification", Type = "Certification", Duration = "35 hours", Enrolled = 8, CompletionRate = 50 },
-            new() { Name = "Advanced Excel", Provider = "Internal", Category = "Technical", Type = "Optional", Duration = "12 hours", Enrolled = 35, CompletionRate = 82 },
-            new() { Name = "Workplace Safety", Provider = "OSHA", Category = "Compliance", Type = "Required", Duration = "2 hours", Enrolled = 75, CompletionRate = 95 },
-            new() { Name = "Effective Communication", Provider = "Coursera", Category = "Soft Skills", Type = "Optional", Duration = "6 hours", Enrolled = 18, CompletionRate = 72 },
-            new() { Name = "AWS Cloud Practitioner", Provider = "AWS Training", Category = "Certification", Type = "Certification", Duration = "40 hours", Enrolled = 12, CompletionRate = 42 }
-        };
+        activePrograms = courses.Count(c => c.Status == "Active");
+        enrolledEmployees = employees.Count(e => e.TrainingCompletions.Any());
 
-        developmentPlans = new List<DevelopmentPlan>
+        var certificationCourseIds = courses
+            .Where(c => c.Category == "Certification")
+            .Select(c => c.Id)
+            .ToHashSet();
+        certificationsEarned = employees
+            .SelectMany(e => e.TrainingCompletions)
+            .Count(tc => certificationCourseIds.Contains(tc.CourseId));
+
+        complianceTraining = courses
+            .Where(c => c.Category == "Compliance")
+            .Select(c =>
+            {
+                var completed = employees.Count(e => e.TrainingCompletions.Any(tc => tc.CourseId == c.Id));
+                var required = employees.Count;
+                var completionRate = required > 0 ? (int)Math.Round(completed * 100.0 / required) : 0;
+                return new ComplianceTraining
+                {
+                    Name = c.Title,
+                    CompletionRate = completionRate,
+                    Completed = completed,
+                    Required = required,
+                    Overdue = Math.Max(0, required - completed)
+                };
+            }).ToList();
+
+        trainingCourses = courses.Select(c => new TrainingCourse
         {
-            new() { EmployeeName = "Sarah Johnson", Initials = "SJ", Department = "Engineering", ActiveGoals = 4, CompletedCourses = 8, InProgressCourses = 2, Certifications = 2, Progress = 75 },
-            new() { EmployeeName = "Michael Chen", Initials = "MC", Department = "Sales", ActiveGoals = 3, CompletedCourses = 5, InProgressCourses = 1, Certifications = 1, Progress = 60 },
-            new() { EmployeeName = "Emily Davis", Initials = "ED", Department = "Marketing", ActiveGoals = 5, CompletedCourses = 12, InProgressCourses = 3, Certifications = 0, Progress = 85 },
-            new() { EmployeeName = "James Wilson", Initials = "JW", Department = "Engineering", ActiveGoals = 2, CompletedCourses = 6, InProgressCourses = 1, Certifications = 3, Progress = 55 },
-            new() { EmployeeName = "Lisa Anderson", Initials = "LA", Department = "HR", ActiveGoals = 4, CompletedCourses = 10, InProgressCourses = 2, Certifications = 2, Progress = 80 },
-            new() { EmployeeName = "David Martinez", Initials = "DM", Department = "Finance", ActiveGoals = 3, CompletedCourses = 4, InProgressCourses = 0, Certifications = 1, Progress = 40 },
-            new() { EmployeeName = "Amanda Lee", Initials = "AL", Department = "Engineering", ActiveGoals = 6, CompletedCourses = 15, InProgressCourses = 4, Certifications = 4, Progress = 92 },
-            new() { EmployeeName = "Robert Taylor", Initials = "RT", Department = "Sales", ActiveGoals = 2, CompletedCourses = 3, InProgressCourses = 1, Certifications = 0, Progress = 35 }
+            Name = c.Title,
+            Provider = c.Instructor,
+            Category = c.Category,
+            Type = MapCourseType(c.Category),
+            Duration = c.Duration,
+            Enrolled = c.EnrolledCount,
+            CompletionRate = c.CompletionRate
+        }).ToList();
+
+        developmentPlans = employees
+            .Where(e => e.TrainingCompletions.Any())
+            .Select(e =>
+            {
+                var completions = e.TrainingCompletions;
+                var completedCourses = completions.Count;
+                var certifications = completions.Count(tc => certificationCourseIds.Contains(tc.CourseId));
+                var progress = courses.Any() ? (int)Math.Round(completedCourses * 100.0 / courses.Count) : 0;
+                return new DevelopmentPlan
+                {
+                    EmployeeName = e.FullName,
+                    Initials = GetInitials(e.FullName),
+                    Department = e.Department ?? "Unassigned",
+                    ActiveGoals = 0,
+                    CompletedCourses = completedCourses,
+                    InProgressCourses = 0,
+                    Certifications = certifications,
+                    Progress = Math.Min(100, progress)
+                };
+            }).ToList();
+    }
+
+    private static string MapCourseType(string category) => category switch
+    {
+        "Certification" => "Certification",
+        "Compliance" => "Required",
+        _ => "Optional"
+    };
+
+    private static string GetInitials(string name)
+    {
+        var parts = name.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length switch
+        {
+            0 => "NA",
+            1 => parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant(),
+            _ => $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant()
         };
     }
 

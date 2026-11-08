@@ -1,5 +1,6 @@
 using Finance.Application.DTOs;
 using Finance.Application.Services;
+using Finance.Domain.Enums;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Finance.API.Controllers;

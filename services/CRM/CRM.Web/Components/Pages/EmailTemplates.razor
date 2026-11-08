@@ -4,39 +4,40 @@
 @inject IEmailTemplateService EmailTemplateService
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Email Templates</PageTitle>
+<PageTitle>@Localizer["EmailTemplates_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Email Templates</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["EmailTemplates_Breadcrumb_EmailTemplates"]</MudText>
     </div>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
         <div>
             <MudText Typo="Typo.h5" Class="font-weight-bold">
                 <MudIcon Icon="@Icons.Material.Filled.Email" Class="mr-2" Style="vertical-align: text-bottom;" />
-                Email Templates
+                @Localizer["EmailTemplates_Title"]
             </MudText>
-            <MudText Typo="Typo.body2" Color="Color.Secondary">Reusable messages with merge fields for fast, personalized outreach.</MudText>
+            <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["EmailTemplates_Subtitle"]</MudText>
         </div>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => OpenEditor(null))">
-            New Template
+            @Localizer["EmailTemplates_NewButton"]
         </MudButton>
     </MudStack>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
-        <MudTextField @bind-Value="_searchString" Placeholder="Search templates..."
+        <MudTextField @bind-Value="_searchString" Placeholder="@Localizer["EmailTemplates_SearchPlaceholder"]"
                       Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
                       Variant="Variant.Outlined" Margin="Margin.Dense" Immediate="true"
                       Class="mr-2" Style="max-width: 280px;" />
-        <MudSelect T="string" @bind-Value="_categoryFilter" Label="Category" Dense="true"
+        <MudSelect T="string" @bind-Value="_categoryFilter" Label="@Localizer["EmailTemplates_CategoryLabel"]" Dense="true"
                    Variant="Variant.Outlined" Margin="Margin.Dense" Style="max-width: 200px;">
-            <MudSelectItem T="string" Value="@("All")">All Categories</MudSelectItem>
+            <MudSelectItem T="string" Value="@("All")">@Localizer["EmailTemplates_CategoryAll"]</MudSelectItem>
             @foreach (var cat in _categories)
             {
                 <MudSelectItem T="string" Value="@cat">@cat</MudSelectItem>
@@ -53,7 +54,7 @@
         <MudPaper Class="pa-8" Elevation="0" Outlined="true">
             <MudStack AlignItems="AlignItems.Center" Spacing="2">
                 <MudIcon Icon="@Icons.Material.Filled.MarkEmailUnread" Size="Size.Large" Color="Color.Secondary" />
-                <MudText Typo="Typo.body1" Color="Color.Secondary">No templates match your filters.</MudText>
+                <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["EmailTemplates_NoResults"]</MudText>
             </MudStack>
         </MudPaper>
     }
@@ -69,7 +70,7 @@
                                 <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@template.Category</MudChip>
                                 @if (!template.IsActive)
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">Inactive</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">@Localizer["EmailTemplates_InactiveChip"]</MudChip>
                                 }
                             </MudStack>
                             <MudText Typo="Typo.subtitle1" Class="font-weight-bold mt-2">@template.Name</MudText>
@@ -86,7 +87,7 @@
                             }
                         </MudCardContent>
                         <MudCardActions>
-                            <MudButton Size="Size.Small" StartIcon="@Icons.Material.Filled.Edit" OnClick="@(() => OpenEditor(template))">Edit</MudButton>
+                            <MudButton Size="Size.Small" StartIcon="@Icons.Material.Filled.Edit" OnClick="@(() => OpenEditor(template))">@Localizer["EmailTemplates_EditButton"]</MudButton>
                             <MudSpacer />
                             <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small" OnClick="@(() => DeleteTemplate(template))" />
                         </MudCardActions>
@@ -143,13 +144,13 @@
         };
         var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
         var dialog = await DialogService.ShowAsync<EmailTemplateEditorDialog>(
-            template is null ? "New Template" : "Edit Template", parameters, options);
+            template is null ? Localizer["EmailTemplates_DialogTitle_New"].Value : Localizer["EmailTemplates_DialogTitle_Edit"].Value, parameters, options);
         var result = await dialog.Result;
 
         if (result is not null && !result.Canceled)
         {
             await LoadAsync();
-            Snackbar.Add("Template saved", Severity.Success);
+            Snackbar.Add(Localizer["EmailTemplates_Message_Saved"].Value, Severity.Success);
         }
     }
 
@@ -157,6 +158,6 @@
     {
         await EmailTemplateService.DeleteTemplateAsync(template.Id);
         await LoadAsync();
-        Snackbar.Add($"'{template.Name}' deleted", Severity.Success);
+        Snackbar.Add(Localizer["EmailTemplates_Message_Deleted", template.Name].Value, Severity.Success);
     }
 }

@@ -5,6 +5,7 @@ namespace Finance.Domain.Entities;
 public class Invoice
 {
     public string Id { get; set; } = Guid.NewGuid().ToString();
+    public Guid CompanyId { get; set; }
     public string InvoiceNumber { get; set; } = string.Empty;
 
     // Party details

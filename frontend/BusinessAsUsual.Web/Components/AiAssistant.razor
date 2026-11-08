@@ -1,10 +1,13 @@
 @using System.Text.Json
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IJSRuntime JS
 @inject IHttpClientFactory HttpClientFactory
 @inject ILogger<AiAssistant> Logger
+@inject IStringLocalizer<SharedResources> Localizer
 
 <div id="ai-assistant-container" class="ai-assistant hidden">
-    <button class="ai-toggle" @onclick="ToggleOpen" title="AI Assistant" aria-label="Toggle AI Assistant">
+    <button class="ai-toggle" @onclick="ToggleOpen" title="@Localizer["AiAssistant_ToggleTitle"]" aria-label="@Localizer["AiAssistant_ToggleAriaLabel"]">
         <span class="ai-toggle-icon">@(_open ? "✕" : "🤖")</span>
     </button>
 
@@ -13,11 +16,11 @@
             <div class="ai-header-info">
                 <div class="ai-avatar">🤖</div>
                 <div class="ai-header-text">
-                    <span class="ai-title">AI Assistant</span>
-                    <span class="ai-subtitle"><span class="ai-status-dot"></span> Online</span>
+                    <span class="ai-title">@Localizer["AiAssistant_Title"]</span>
+                    <span class="ai-subtitle"><span class="ai-status-dot"></span> @Localizer["AiAssistant_Online"]</span>
                 </div>
             </div>
-            <button class="ai-close" @onclick="ToggleOpen" aria-label="Close">✕</button>
+            <button class="ai-close" @onclick="ToggleOpen" aria-label="@Localizer["AiAssistant_CloseAriaLabel"]">✕</button>
         </div>
 
         <div class="ai-messages" id="ai-messages">
@@ -25,12 +28,12 @@
             {
                 <div class="ai-empty">
                     <div class="ai-empty-icon">💬</div>
-                    <p class="ai-empty-title">How can I help?</p>
-                    <p class="ai-empty-hint">Ask me about leads, customers, or anything in the app.</p>
+                    <p class="ai-empty-title">@Localizer["AiAssistant_HowCanIHelp"]</p>
+                    <p class="ai-empty-hint">@Localizer["AiAssistant_EmptyHint"]</p>
                     <div class="ai-suggestions">
-                        <button class="ai-chip" @onclick='() => QuickAsk("Summarize my open leads")'>Summarize my open leads</button>
-                        <button class="ai-chip" @onclick='() => QuickAsk("Who are my top customers?")'>Who are my top customers?</button>
-                        <button class="ai-chip" @onclick='() => QuickAsk("What can you do?")'>What can you do?</button>
+                        <button class="ai-chip" @onclick='() => QuickAsk(Localizer["AiAssistant_SuggestionSummarizeLeads"])'>@Localizer["AiAssistant_SuggestionSummarizeLeads"]</button>
+                        <button class="ai-chip" @onclick='() => QuickAsk(Localizer["AiAssistant_SuggestionTopCustomers"])'>@Localizer["AiAssistant_SuggestionTopCustomers"]</button>
+                        <button class="ai-chip" @onclick='() => QuickAsk(Localizer["AiAssistant_SuggestionWhatCanYouDo"])'>@Localizer["AiAssistant_SuggestionWhatCanYouDo"]</button>
                     </div>
                 </div>
             }
@@ -59,10 +62,10 @@
 
         <div class="ai-input">
             <textarea @bind="QueryText" @bind:event="oninput"
-                      class="ai-textarea" placeholder="Ask me anything..." rows="1"
+                      class="ai-textarea" placeholder="@Localizer["AiAssistant_InputPlaceholder"]" rows="1"
                       disabled="@_busy"></textarea>
             <button class="ai-send" @onclick="SendQuery"
-                    disabled="@(_busy || string.IsNullOrWhiteSpace(QueryText))" aria-label="Send">
+                    disabled="@(_busy || string.IsNullOrWhiteSpace(QueryText))" aria-label="@Localizer["AiAssistant_SendAriaLabel"]">
                 ➤
             </button>
         </div>
@@ -125,18 +128,18 @@
             string answer;
             if (res.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
             {
-                answer = "⏳ You're sending messages too quickly. Please wait a moment and try again.";
+                answer = Localizer["AiAssistant_RateLimited"];
             }
             else if (!res.IsSuccessStatusCode)
             {
-                answer = $"⚠️ AI service unavailable ({(int)res.StatusCode}). Please try again later.";
+                answer = string.Format(Localizer["AiAssistant_ServiceUnavailable"], (int)res.StatusCode);
             }
             else
             {
                 var obj = await res.Content.ReadFromJsonAsync<JsonElement>();
                 answer = obj.ValueKind != JsonValueKind.Undefined && obj.TryGetProperty("answer", out var ans)
-                    ? ans.GetString() ?? "No answer returned."
-                    : "No answer returned.";
+                    ? ans.GetString() ?? Localizer["AiAssistant_NoAnswerReturned"]
+                    : Localizer["AiAssistant_NoAnswerReturned"];
             }
 
             _messages.Add(new ChatMessage(answer, false));
@@ -144,12 +147,12 @@
         catch (HttpRequestException ex)
         {
             Logger.LogWarning(ex, "AI service request failed.");
-            _messages.Add(new ChatMessage("⚠️ The AI service is offline right now. Start AI.Api or try again later.", false));
+            _messages.Add(new ChatMessage(Localizer["AiAssistant_ServiceOffline"], false));
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Unexpected error querying the AI service.");
-            _messages.Add(new ChatMessage("⚠️ Something went wrong contacting the AI service.", false));
+            _messages.Add(new ChatMessage(Localizer["AiAssistant_UnexpectedError"], false));
         }
         finally
         {

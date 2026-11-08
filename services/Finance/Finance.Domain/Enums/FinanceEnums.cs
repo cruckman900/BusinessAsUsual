@@ -49,3 +49,31 @@ public enum Currency
     AUD
 }
 
+public enum AccountType
+{
+    Asset,
+    Liability,
+    Equity,
+    Revenue,
+    Expense
+}
+
+public enum JournalEntrySource
+{
+    Manual,
+    Invoice,
+    Bill,
+    Payment,
+    VendorPayment,
+    Payroll,
+    BankReconciliation,
+    Adjustment
+}
+
+public enum JournalEntryStatus
+{
+    Draft,
+    Posted,
+    Void
+}
+

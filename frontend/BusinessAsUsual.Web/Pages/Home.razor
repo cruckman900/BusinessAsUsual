@@ -4,11 +4,12 @@
 @using BusinessAsUsual.Web.Components
 @using BusinessAsUsual.Web.Services
 @using BusinessAsUsual.Application.Services
+@using BusinessAsUsual.Web.Resources
+@using Microsoft.Extensions.Localization
+@using Microsoft.AspNetCore.WebUtilities
 @layout SplashLayout
 @inject NavigationManager NavigationManager
-@inject AuthenticationService AuthService
-@inject TenantDatabaseResetService TenantResetService
-@inject ITenantContext TenantContext
+@inject IStringLocalizer<SharedResources> Localizer
 
 <link href="css/organizational-background.css" rel="stylesheet" />
 
@@ -19,11 +20,10 @@
         <div class="hero-content">
             <div class="hero-left">
                 <img src="images/logo.png" class="hero-logo" alt="BAU Logo" />
-                <h1 class="hero-title">Business As Usual</h1>
-                <p class="hero-tagline">Enterprise Management, Simplified</p>
+                <h1 class="hero-title">@Localizer["Shell_BrandName"]</h1>
+                <p class="hero-tagline">@Localizer["Home_HeroTagline"]</p>
                 <p class="hero-description">
-                    The all-in-one platform for modern businesses. Manage HR, Finance, CRM, and more 
-                    with intelligent workflows and real-time insights.
+                    @Localizer["Home_HeroDescription"]
                 </p>
                 <div class="hero-actions">
                     <MudButton Variant="Variant.Filled" 
@@ -32,7 +32,7 @@
                                StartIcon="@Icons.Material.Filled.Rocket"
                                Href="/signup"
                                Class="hero-button-primary">
-                        Start Free Trial
+                        @Localizer["Home_StartFreeTrial"]
                     </MudButton>
                     <MudButton Variant="Variant.Filled" 
                                Color="Color.Primary" 
@@ -41,7 +41,7 @@
                                Href="/videos/business-as-usual-demo.mp4"
                                Target="_blank"
                                Class="hero-button-primary">
-                        Watch Demo
+                        @Localizer["Home_WatchDemo"]
                     </MudButton>
                 </div>
                 <div class="hero-app-actions">
@@ -51,7 +51,7 @@
                                StartIcon="@Icons.Material.Filled.Android"
                                Href="/get-app/android"
                                Class="app-store-button">
-                        Get the Android App
+                        @Localizer["Home_GetAndroidApp"]
                     </MudButton>
                     <MudButton Variant="Variant.Outlined"
                                Color="Color.Primary"
@@ -59,21 +59,21 @@
                                StartIcon="@Icons.Custom.Brands.Apple"
                                Href="/get-app/ios"
                                Class="app-store-button">
-                        Get the iOS App
+                        @Localizer["Home_GetIosApp"]
                     </MudButton>
                 </div>
                 <div class="hero-stats">
                     <div class="stat-item">
                         <MudText Typo="Typo.h4" Class="stat-number">500+</MudText>
-                        <MudText Typo="Typo.body2" Class="stat-label">Companies</MudText>
+                        <MudText Typo="Typo.body2" Class="stat-label">@Localizer["Home_StatCompanies"]</MudText>
                     </div>
                     <div class="stat-item">
                         <MudText Typo="Typo.h4" Class="stat-number">50K+</MudText>
-                        <MudText Typo="Typo.body2" Class="stat-label">Active Users</MudText>
+                        <MudText Typo="Typo.body2" Class="stat-label">@Localizer["Home_StatActiveUsers"]</MudText>
                     </div>
                     <div class="stat-item">
                         <MudText Typo="Typo.h4" Class="stat-number">99.9%</MudText>
-                        <MudText Typo="Typo.body2" Class="stat-label">Uptime</MudText>
+                        <MudText Typo="Typo.body2" Class="stat-label">@Localizer["Home_StatUptime"]</MudText>
                     </div>
                 </div>
             </div>
@@ -83,20 +83,24 @@
                 <MudPaper Class="login-widget pa-4" Elevation="8">
                     <MudText Typo="Typo.h6" Class="widget-title">
                         <MudIcon Icon="@Icons.Material.Filled.Login" Class="mr-2" />
-                        Sign In
+                        @Localizer["Home_SignIn"]
                     </MudText>
-                    <MudForm @ref="LoginForm">
+                    <form method="post" action="/account/login" id="login-form" data-enhance="false" onsubmit="document.body.classList.add('bau-loading'); return true;">
+                        <input type="hidden" name="companyId" value="@(SelectedCompany?.CompanyId)" />
+                        <input type="hidden" name="companyName" value="@(SelectedCompany?.Name)" />
+                        <input type="hidden" name="tenantDbName" value="@(SelectedCompany?.DbName)" />
+
                         <CompanyPicker @bind-SelectedCompany="SelectedCompany" Class="mb-3" />
 
-                        <MudTextField Label="Username"
+                        <MudTextField Label="@Localizer["Home_UsernameLabel"]"
                                       @bind-Value="Username"
                                       Immediate="true"
                                       Variant="Variant.Outlined"
                                       FullWidth="true"
                                       Class="mb-3"
-                                      @onkeydown="HandleKeyDown" />
+                                      UserAttributes="@(new Dictionary<string, object> { { "name", "username" } })" />
 
-                        <MudTextField Label="Password"
+                        <MudTextField Label="@Localizer["Home_PasswordLabel"]"
                                       @bind-Value="Password"
                                       Immediate="true"
                                       InputType="@PasswordInputType"
@@ -106,39 +110,41 @@
                                       Variant="Variant.Outlined"
                                       FullWidth="true"
                                       Class="mb-3"
-                                      @onkeydown="HandleKeyDown" />
-                    </MudForm>
+                                      UserAttributes="@(new Dictionary<string, object> { { "name", "password" }, { "type", "password" } })" />
 
-                    @if (ShowError)
-                    {
-                        <MudAlert Severity="Severity.Error" Dense="true" Class="mb-3">
-                            Invalid username or password
-                        </MudAlert>
-                    }
+                        @if (ShowError)
+                        {
+                            <MudAlert Severity="Severity.Error" Dense="true" Class="mb-3">
+                                @Localizer["Home_InvalidCredentials"]
+                            </MudAlert>
+                        }
 
-                    <MudButton Variant="Variant.Filled"
-                               Color="Color.Primary"
-                               FullWidth="true"
-                               Class="mb-2"
-                               OnClick="LoginUser"
-                               Disabled="@(_isLoggingIn || SelectedCompany is null)">
-                        @if (_isLoggingIn)
-                        {
-                            <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
-                            <span>Preparing tenant data...</span>
-                        }
-                        else
-                        {
-                            <span>Sign In</span>
-                        }
-                    </MudButton>
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Primary"
+                                   FullWidth="true"
+                                   Class="mb-2"
+                                   ButtonType="ButtonType.Submit"
+                                   OnClick="HandleLoginClick"
+                                   UserAttributes="@(new Dictionary<string, object> { { "id", "login-submit-btn" } })"
+                                   Disabled="@(_isSubmitting || SelectedCompany is null)">
+                            @if (_isSubmitting)
+                            {
+                                <MudProgressCircular Class="mr-2" Size="Size.Small" Indeterminate="true" />
+                                <span>@Localizer["Home_SigningInText"]</span>
+                            }
+                            else
+                            {
+                                <span>@Localizer["Home_SignIn"]</span>
+                            }
+                        </MudButton>
+                    </form>
 
                     <MudDivider Class="my-3" />
 
                     <MudText Typo="Typo.body2" Align="Align.Center" Class="signup-prompt">
-                        Don't have an account?
+                        @Localizer["Home_SignUpPrompt"]
                         <MudLink Href="/signup" Color="Color.Primary" Underline="Underline.Always">
-                            Sign up for free
+                            @Localizer["Home_SignUpForFree"]
                         </MudLink>
                     </MudText>
                 </MudPaper>
@@ -151,10 +157,10 @@
         <MudContainer MaxWidth="MaxWidth.ExtraLarge">
             <div class="section-header">
                 <MudText Typo="Typo.h3" Align="Align.Center" Class="section-title">
-                    Everything Your Business Needs
+                    @Localizer["Home_FeaturesSectionTitle"]
                 </MudText>
                 <MudText Typo="Typo.subtitle1" Align="Align.Center" Class="section-subtitle">
-                    Powerful modules that work together seamlessly
+                    @Localizer["Home_FeaturesSectionSubtitle"]
                 </MudText>
             </div>
 
@@ -165,9 +171,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.People" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">Human Resources</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureHrTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Manage employees, recruitment, onboarding, performance reviews, and benefits all in one place.
+                                @Localizer["Home_FeatureHrDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -179,9 +185,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.AttachMoney" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">Finance & Accounting</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureFinanceTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Track expenses, manage invoices, reconcile accounts, and generate financial reports effortlessly.
+                                @Localizer["Home_FeatureFinanceDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -193,9 +199,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.Contacts" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">CRM</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureCrmTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Build stronger customer relationships with comprehensive contact management and sales tracking.
+                                @Localizer["Home_FeatureCrmDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -207,9 +213,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">Operations</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureOperationsTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Streamline workflows, manage projects, track assets, and optimize business processes.
+                                @Localizer["Home_FeatureOperationsDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -221,9 +227,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.Assessment" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">Analytics</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureAnalyticsTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Make data-driven decisions with real-time dashboards, custom reports, and predictive insights.
+                                @Localizer["Home_FeatureAnalyticsDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -235,9 +241,9 @@
                             <div class="feature-icon" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
                                 <MudIcon Icon="@Icons.Material.Filled.Security" Size="Size.Large" Color="Color.Surface" />
                             </div>
-                            <MudText Typo="Typo.h6" Class="feature-title">Security & Compliance</MudText>
+                            <MudText Typo="Typo.h6" Class="feature-title">@Localizer["Home_FeatureSecurityTitle"]</MudText>
                             <MudText Typo="Typo.body2" Class="feature-description">
-                                Enterprise-grade security with role-based access, audit trails, and compliance management.
+                                @Localizer["Home_FeatureSecurityDescription"]
                             </MudText>
                         </div>
                     </MudPaper>
@@ -251,10 +257,10 @@
         <MudContainer MaxWidth="MaxWidth.Large">
             <div class="cta-content">
                 <MudText Typo="Typo.h3" Align="Align.Center" Class="cta-title">
-                    Ready to Transform Your Business?
+                    @Localizer["Home_CtaTitle"]
                 </MudText>
                 <MudText Typo="Typo.subtitle1" Align="Align.Center" Class="cta-subtitle">
-                    Join hundreds of companies already streamlining their operations
+                    @Localizer["Home_CtaSubtitle"]
                 </MudText>
                 <div class="cta-actions">
                     <MudButton Variant="Variant.Filled" 
@@ -263,7 +269,7 @@
                                StartIcon="@Icons.Material.Filled.Rocket"
                                Href="/signup"
                                Class="cta-button">
-                        Get Started Free
+                        @Localizer["Home_CtaButton"]
                     </MudButton>
                 </div>
             </div>
@@ -274,7 +280,7 @@
     <footer class="home-footer">
         <MudContainer MaxWidth="MaxWidth.ExtraLarge">
             <MudText Typo="Typo.body2" Align="Align.Center">
-                © 2024 Business As Usual. Powered by LinearDescent. All rights reserved.
+                @string.Format(Localizer["Home_FooterCopyright"], DateTime.Now.Year)
             </MudText>
         </MudContainer>
     </footer>
@@ -284,9 +290,8 @@
     string Username = "";
     string Password = "";
     bool ShowError = false;
-    bool _isLoggingIn = false;
+    bool _isSubmitting = false;
 
-    MudForm? LoginForm;
     InputType PasswordInputType = InputType.Password;
 
     CompanyOption? SelectedCompany;
@@ -302,53 +307,23 @@
             : InputType.Password;
     }
 
-    async Task HandleKeyDown(KeyboardEventArgs args)
+    // Switches the submit button into its disabled/spinner state immediately on click.
+    // The actual form submission remains a native full-page POST (enhanced nav is
+    // disabled via data-enhance="false" on the <form>), so this Blazor-rendered state
+    // stays visible for the duration of the real network request instead of being
+    // overwritten by Blazor's own re-render (which previously fought the old approach
+    // of mutating the button's innerHTML/disabled state directly via inline JS).
+    void HandleLoginClick()
     {
-        if (args.Key == "Enter")
-        {
-            await LoginUser();
-        }
+        _isSubmitting = true;
     }
 
-    async Task LoginUser()
+    protected override void OnInitialized()
     {
-        if (SelectedCompany is null)
-        {
-            ShowError = true;
-            return;
-        }
+        var uri = NavigationManager.ToAbsoluteUri(NavigationManager.Uri);
+        var query = QueryHelpers.ParseQuery(uri.Query);
 
-        if (Username == "admin" && Password == "password")
-        {
-            _isLoggingIn = true;
-            StateHasChanged();
-
-            var selected = SelectedCompany;
-
-            // Apply the selected tenant to this circuit before resetting/reseeding data so
-            // subsequent module calls resolve the chosen tenant instead of the default.
-            TenantContext.SetContext(selected.CompanyId, selected.DbName);
-
-            // Refresh all correlating module "tenant" databases so the demo always
-            // starts from a clean, fully-populated dataset (no stale/empty tables).
-            await TenantResetService.ResetAllAsync(selected.CompanyId, selected.DbName);
-
-            // Login the user with the AuthenticationService, persisting the selected company
-            // as part of the session identity.
-            AuthService.Login(
-                username: Username,
-                email: "admin@businessasusual.com",
-                fullName: "Admin User",
-                role: "Administrator",
-                companyId: selected.CompanyId,
-                companyName: selected.Name,
-                tenantDbName: selected.DbName
-            );
-
-            _isLoggingIn = false;
-            NavigationManager.NavigateTo("/dashboard");
-        }
-        else
+        if (query.TryGetValue("error", out _))
         {
             ShowError = true;
         }

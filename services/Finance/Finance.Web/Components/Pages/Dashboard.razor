@@ -1,7 +1,11 @@
 @page "/finance"
 @page "/finance/home"
-@inject IFinanceReportService ReportService
+@rendermode InteractiveServer
+@using Finance.Application.DTOs
+@using System.Net.Http.Json
+@inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
+@inject ISnackbar Snackbar
 
 <PageTitle>Finance</PageTitle>
 
@@ -290,7 +294,18 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _summary = await ReportService.GetSummaryAsync();
-        _loading = false;
+        try
+        {
+            var http = HttpClientFactory.CreateClient("FinanceApi");
+            _summary = await http.GetFromJsonAsync<FinanceSummaryDto>("api/reports/summary");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load finance summary: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
     }
 }

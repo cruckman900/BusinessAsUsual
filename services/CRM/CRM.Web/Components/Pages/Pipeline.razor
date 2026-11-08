@@ -5,26 +5,27 @@
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Sales Pipeline</PageTitle>
+<PageTitle>@Localizer["Pipeline_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Pipeline</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Pipeline_Breadcrumb_Pipeline"]</MudText>
     </div>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.ViewKanban" Class="mr-2" />
-            Sales Pipeline
+            @Localizer["Pipeline_Title"]
         </MudText>
         <MudTextField @bind-Value="_searchString"
-                      Placeholder="Search opportunities..."
+                      Placeholder="@Localizer["Pipeline_SearchPlaceholder"].Value"
                       Adornment="Adornment.Start"
                       AdornmentIcon="@Icons.Material.Filled.Search"
                       Variant="Variant.Outlined"
@@ -32,26 +33,26 @@
                       Immediate="true"
                       Class="mr-2"
                       Style="max-width: 280px;" />
-        <MudSelect T="string" @bind-Value="_ownerFilter" Label="Owner" Dense="true"
+        <MudSelect T="string" @bind-Value="_ownerFilter" Label="@Localizer["Pipeline_Filter_Owner"]" Dense="true"
                    Variant="Variant.Outlined" Margin="Margin.Dense" Class="mr-2" Style="max-width: 180px;">
-            <MudSelectItem T="string" Value="@("All")">All Owners</MudSelectItem>
+            <MudSelectItem T="string" Value="@("All")">@Localizer["Pipeline_Filter_AllOwners"]</MudSelectItem>
             @foreach (var owner in _owners)
             {
                 <MudSelectItem T="string" Value="@owner">@owner</MudSelectItem>
             }
         </MudSelect>
-        <MudSelect T="string" @bind-Value="_closeFilter" Label="Close Date" Dense="true"
+        <MudSelect T="string" @bind-Value="_closeFilter" Label="@Localizer["Pipeline_Filter_CloseDate"]" Dense="true"
                    Variant="Variant.Outlined" Margin="Margin.Dense" Class="mr-2" Style="max-width: 170px;">
-            <MudSelectItem T="string" Value="@("All")">Any Time</MudSelectItem>
-            <MudSelectItem T="string" Value="@("Overdue")">Overdue</MudSelectItem>
-            <MudSelectItem T="string" Value="@("30")">Next 30 days</MudSelectItem>
-            <MudSelectItem T="string" Value="@("90")">Next 90 days</MudSelectItem>
+            <MudSelectItem T="string" Value="@("All")">@Localizer["Pipeline_Filter_AnyTime"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("Overdue")">@Localizer["Pipeline_Filter_Overdue"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("30")">@Localizer["Pipeline_Filter_Next30"]</MudSelectItem>
+            <MudSelectItem T="string" Value="@("90")">@Localizer["Pipeline_Filter_Next90"]</MudSelectItem>
         </MudSelect>
         <MudButton Variant="Variant.Filled"
                    Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.Add"
                    OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/new"))">
-            Add Opportunity
+            @Localizer["Pipeline_AddButton"]
         </MudButton>
     </MudStack>
 
@@ -62,7 +63,7 @@
     else
     {
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-            Drag an opportunity card between columns to move it through the sales stages.
+            @Localizer["Pipeline_DragHint"]
         </MudText>
 
         <MudDropContainer T="OpportunityDto"
@@ -80,7 +81,7 @@
                         <div class="pipeline-column">
                             <MudPaper Elevation="1" Class="pipeline-column-header pa-3" Style="@ColumnHeaderStyle(stage.Color)">
                                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                                    <MudText Typo="Typo.subtitle2" Class="font-weight-bold">@stage.Label</MudText>
+                                    <MudText Typo="Typo.subtitle2" Class="font-weight-bold">@Localizer[$"OpportunityStage_{stage.Stage}"]</MudText>
                                     <MudChip T="string" Size="Size.Small" Color="stage.Color" Variant="Variant.Filled">@columnCount</MudChip>
                                 </MudStack>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">@columnValue.ToString("C0")</MudText>
@@ -103,10 +104,10 @@
                                      Dense="true"
                                      AnchorOrigin="Origin.BottomRight"
                                      TransformOrigin="Origin.TopRight">
-                                <MudMenuItem Icon="@Icons.Material.Filled.Visibility" OnClick="@(() => OpenOpportunity(context.Id))">View</MudMenuItem>
-                                <MudMenuItem Icon="@Icons.Material.Filled.Edit" OnClick="@(() => OpenOpportunity(context.Id))">Edit</MudMenuItem>
-                                <MudMenuItem Icon="@Icons.Material.Filled.Email" OnClick="@(() => SendEmail(context))">Send Email</MudMenuItem>
-                                <MudMenuItem Icon="@Icons.Material.Filled.Delete" IconColor="Color.Error" OnClick="@(() => DeleteOpportunity(context))">Delete</MudMenuItem>
+                                <MudMenuItem Icon="@Icons.Material.Filled.Visibility" OnClick="@(() => OpenOpportunity(context.Id))">@Localizer["Pipeline_Menu_View"]</MudMenuItem>
+                                <MudMenuItem Icon="@Icons.Material.Filled.Edit" OnClick="@(() => OpenOpportunity(context.Id))">@Localizer["Pipeline_Menu_Edit"]</MudMenuItem>
+                                <MudMenuItem Icon="@Icons.Material.Filled.Email" OnClick="@(() => SendEmail(context))">@Localizer["Pipeline_Menu_SendEmail"]</MudMenuItem>
+                                <MudMenuItem Icon="@Icons.Material.Filled.Delete" IconColor="Color.Error" OnClick="@(() => DeleteOpportunity(context))">@Localizer["Pipeline_Menu_Delete"]</MudMenuItem>
                             </MudMenu>
                         </MudStack>
                         @if (!string.IsNullOrWhiteSpace(context.CustomerName))
@@ -128,14 +129,14 @@
                                            Rounded="true" />
                         <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mt-2">
                             <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
-                                <MudTooltip Text="@(string.IsNullOrWhiteSpace(context.AssignedToEmployeeName) ? "Unassigned" : context.AssignedToEmployeeName)">
+                                <MudTooltip Text="@(string.IsNullOrWhiteSpace(context.AssignedToEmployeeName) ? Localizer["Pipeline_Unassigned"].Value : context.AssignedToEmployeeName)">
                                     <MudAvatar Size="Size.Small" Color="@AvatarColor(context.AssignedToEmployeeName)" Variant="Variant.Filled">
                                         @Initials(context.AssignedToEmployeeName)
                                     </MudAvatar>
                                 </MudTooltip>
                                 <MudText Typo="Typo.caption" Color="Color.Secondary">
                                     <MudIcon Icon="@Icons.Material.Filled.Schedule" Size="Size.Small" Class="mr-1" Style="vertical-align: text-bottom;" />
-                                    @context.DaysInStage d
+                                    @Localizer["Pipeline_DaysSuffix", context.DaysInStage]
                                 </MudText>
                             </MudStack>
                             @if (context.ExpectedCloseDate.HasValue)
@@ -311,12 +312,12 @@
                 Tags = item.Tags,
             });
 
-            Snackbar.Add($"'{item.Name}' moved to {NamedStage(newStageValue)}", Severity.Success);
+            Snackbar.Add(Localizer["Pipeline_Message_MovedSuccess", item.Name, NamedStage(newStageValue)].Value, Severity.Success);
         }
         catch (Exception)
         {
             item.Stage = previousStage; // revert on failure
-            Snackbar.Add("Failed to move opportunity. Please try again.", Severity.Error);
+            Snackbar.Add(Localizer["Pipeline_Message_MoveFailed"].Value, Severity.Error);
         }
     }
 
@@ -330,7 +331,7 @@
             { nameof(SendEmailDialog.SenderName), opp.AssignedToEmployeeName ?? "" }
         };
         var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
-        await DialogService.ShowAsync<SendEmailDialog>($"Email — {opp.Name}", parameters, options);
+        await DialogService.ShowAsync<SendEmailDialog>(Localizer["Pipeline_EmailDialogTitle", opp.Name].Value, parameters, options);
     }
 
     private bool MatchesFilters(OpportunityDto o) =>
@@ -345,11 +346,11 @@
         try
         {
             await OpportunityService.DeleteOpportunityAsync(opp.Id);            _opportunities.RemoveAll(o => o.Id == opp.Id);
-            Snackbar.Add($"'{opp.Name}' deleted", Severity.Success);
+            Snackbar.Add(Localizer["Pipeline_Message_DeleteSuccess", opp.Name].Value, Severity.Success);
         }
         catch (Exception)
         {
-            Snackbar.Add("Failed to delete opportunity.", Severity.Error);
+            Snackbar.Add(Localizer["Pipeline_Message_DeleteFailed"].Value, Severity.Error);
         }
     }
 
@@ -369,8 +370,11 @@
         return palette[index];
     }
 
-    private string NamedStage(string stageValue) =>
-        _stages.FirstOrDefault(s => s.Value == stageValue)?.Label ?? stageValue;
+    private string NamedStage(string stageValue)
+    {
+        var stage = _stages.FirstOrDefault(s => s.Value == stageValue);
+        return stage is null ? stageValue : Localizer[$"OpportunityStage_{stage.Stage}"].Value;
+    }
 
     private static string ColumnHeaderStyle(Color color) =>
         $"--pipeline-accent: var(--mud-palette-{ColorToken(color)});";

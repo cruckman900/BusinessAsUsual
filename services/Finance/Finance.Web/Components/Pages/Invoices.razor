@@ -1,6 +1,9 @@
 @page "/finance/invoices"
-@using Finance.Web.Components.Shared
-@inject IInvoiceService InvoiceService
+@rendermode InteractiveServer
+@using Finance.Application.DTOs
+@using BusinessAsUsual.Shared.UI.Components
+@using System.Net.Http.Json
+@inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
 
 <PageTitle>Invoices</PageTitle>
@@ -83,14 +86,34 @@
     private async Task LoadAsync()
     {
         _loading = true;
-        _invoices = (await InvoiceService.GetAllInvoicesAsync()).ToList();
-        _loading = false;
+        try
+        {
+            var http = HttpClientFactory.CreateClient("FinanceApi");
+            var result = await http.GetFromJsonAsync<List<InvoiceDto>>("api/invoices");
+            _invoices = result ?? new();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load invoices: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
     }
 
     private async Task SendAsync(string id)
     {
-        await InvoiceService.SendInvoiceAsync(id);
-        Snackbar.Add("Invoice sent", Severity.Success);
+        var http = HttpClientFactory.CreateClient("FinanceApi");
+        var response = await http.PostAsync($"api/invoices/{id}/send", null);
+        if (response.IsSuccessStatusCode)
+        {
+            Snackbar.Add("Invoice sent", Severity.Success);
+        }
+        else
+        {
+            Snackbar.Add("Failed to send invoice", Severity.Error);
+        }
         await LoadAsync();
     }
 

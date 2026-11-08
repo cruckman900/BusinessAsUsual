@@ -4,24 +4,25 @@
 @inject ILeadService LeadService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>@(IsEditMode ? "Edit Lead" : "New Lead")</PageTitle>
+<PageTitle>@(IsEditMode ? Localizer["LeadForm_Title_Edit"] : Localizer["LeadForm_Title_New"])</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm/leads">Leads</MudLink>
+        <MudLink Href="/crm/leads">@Localizer["LeadForm_Breadcrumb_Leads"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? "Edit" : "New")</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? Localizer["LeadForm_Breadcrumb_Edit"] : Localizer["LeadForm_Breadcrumb_New"])</MudText>
     </div>
 
     <!-- Header -->
     <MudText Typo="Typo.h4" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Class="mr-2" />
-        @(IsEditMode ? "Edit Lead" : "New Lead")
+        @(IsEditMode ? Localizer["LeadForm_Title_Edit"] : Localizer["LeadForm_Title_New"])
     </MudText>
 
     @if (_loading)
@@ -30,7 +31,7 @@
     }
     else if (_notFound)
     {
-        <MudAlert Severity="Severity.Error">Lead not found.</MudAlert>
+        <MudAlert Severity="Severity.Error">@Localizer["LeadForm_NotFound"]</MudAlert>
     }
     else
     {
@@ -41,119 +42,119 @@
                 <MudGrid>
                     <!-- Personal Information -->
                     <MudItem xs="12">
-                        <MudText Typo="Typo.h6" Class="mb-2">Personal Information</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadForm_PersonalInformation"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.FirstName" 
-                                      Label="First Name" 
+                                      Label="@Localizer["LeadForm_Field_FirstName"]" 
                                       Required="true"
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.LastName" 
-                                      Label="Last Name" 
+                                      Label="@Localizer["LeadForm_Field_LastName"]" 
                                       Required="true"
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.Email" 
-                                      Label="Email" 
+                                      Label="@Localizer["LeadForm_Field_Email"]" 
                                       InputType="InputType.Email"
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.Phone" 
-                                      Label="Phone" 
+                                      Label="@Localizer["LeadForm_Field_Phone"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <!-- Company Information -->
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" Class="mb-2">Company Information</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadForm_CompanyInformation"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.Company" 
-                                      Label="Company" 
+                                      Label="@Localizer["LeadForm_Field_Company"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.JobTitle" 
-                                      Label="Job Title" 
+                                      Label="@Localizer["LeadForm_Field_JobTitle"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <!-- Lead Details -->
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" Class="mb-2">Lead Details</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadForm_LeadDetails"]</MudText>
                     </MudItem>
 
                     @if (IsEditMode)
                     {
                         <MudItem xs="12" md="4">
-                            <MudSelect T="LeadStatus" @bind-Value="_model.Status" Label="Status" Variant="Variant.Outlined">
+                            <MudSelect T="LeadStatus" @bind-Value="_model.Status" Label="@Localizer["LeadForm_Field_Status"]" Variant="Variant.Outlined">
                                 @foreach (LeadStatus status in Enum.GetValues(typeof(LeadStatus)))
                                 {
-                                    <MudSelectItem Value="@status">@status.ToString()</MudSelectItem>
+                                    <MudSelectItem Value="@status">@Localizer[$"LeadStatus_{status}"]</MudSelectItem>
                                 }
                             </MudSelect>
                         </MudItem>
                     }
 
                     <MudItem xs="12" md="@(IsEditMode ? 4 : 6)">
-                        <MudSelect T="LeadSource" @bind-Value="_model.Source" Label="Source" Variant="Variant.Outlined">
+                        <MudSelect T="LeadSource" @bind-Value="_model.Source" Label="@Localizer["LeadForm_Field_Source"]" Variant="Variant.Outlined">
                             @foreach (LeadSource source in Enum.GetValues(typeof(LeadSource)))
                             {
-                                <MudSelectItem Value="@source">@source.ToString()</MudSelectItem>
+                                <MudSelectItem Value="@source">@Localizer[$"LeadSource_{source}"]</MudSelectItem>
                             }
                         </MudSelect>
                     </MudItem>
 
                     <MudItem xs="12" md="@(IsEditMode ? 4 : 6)">
                         <MudNumericField @bind-Value="_model.EstimatedValue" 
-                                         Label="Estimated Value" 
+                                         Label="@Localizer["LeadForm_Field_EstimatedValue"]" 
                                          Variant="Variant.Outlined"
                                          Format="C2" />
                     </MudItem>
 
                     <!-- Address -->
                     <MudItem xs="12" Class="mt-4">
-                        <MudText Typo="Typo.h6" Class="mb-2">Address</MudText>
+                        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["LeadForm_Address"]</MudText>
                     </MudItem>
 
                     <MudItem xs="12">
                         <MudTextField @bind-Value="_model.AddressLine1" 
-                                      Label="Street Address" 
+                                      Label="@Localizer["LeadForm_Field_StreetAddress"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="6">
                         <MudTextField @bind-Value="_model.City" 
-                                      Label="City" 
+                                      Label="@Localizer["LeadForm_Field_City"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="3">
                         <MudTextField @bind-Value="_model.State" 
-                                      Label="State" 
+                                      Label="@Localizer["LeadForm_Field_State"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <MudItem xs="12" md="3">
                         <MudTextField @bind-Value="_model.PostalCode" 
-                                      Label="Postal Code" 
+                                      Label="@Localizer["LeadForm_Field_PostalCode"]" 
                                       Variant="Variant.Outlined" />
                     </MudItem>
 
                     <!-- Description -->
                     <MudItem xs="12" Class="mt-4">
                         <MudTextField @bind-Value="_model.Description" 
-                                      Label="Description" 
+                                      Label="@Localizer["LeadForm_Field_Description"]" 
                                       Lines="4"
                                       Variant="Variant.Outlined" />
                     </MudItem>
@@ -165,12 +166,12 @@
                                        Variant="Variant.Filled" 
                                        Color="Color.Primary"
                                        StartIcon="@Icons.Material.Filled.Save">
-                                @(IsEditMode ? "Update" : "Create")
+                                @(IsEditMode ? Localizer["LeadForm_Button_Update"] : Localizer["LeadForm_Button_Create"])
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" 
                                        Color="Color.Default"
                                        OnClick="Cancel">
-                                Cancel
+                                @Localizer["LeadForm_Button_Cancel"]
                             </MudButton>
                         </MudStack>
                     </MudItem>
@@ -251,12 +252,12 @@
                 var updated = await LeadService.UpdateLeadAsync(Id!, request);
                 if (updated != null)
                 {
-                    Snackbar.Add("Lead updated successfully", Severity.Success);
+                    Snackbar.Add(Localizer["LeadForm_Message_UpdateSuccess"].Value, Severity.Success);
                     Navigation.NavigateTo("/crm/leads");
                 }
                 else
                 {
-                    Snackbar.Add("Failed to update lead", Severity.Error);
+                    Snackbar.Add(Localizer["LeadForm_Message_UpdateFailed"].Value, Severity.Error);
                 }
             }
             else
@@ -281,18 +282,18 @@
                 var created = await LeadService.CreateLeadAsync(request);
                 if (created != null)
                 {
-                    Snackbar.Add("Lead created successfully", Severity.Success);
+                    Snackbar.Add(Localizer["LeadForm_Message_CreateSuccess"].Value, Severity.Success);
                     Navigation.NavigateTo("/crm/leads");
                 }
                 else
                 {
-                    Snackbar.Add("Failed to create lead", Severity.Error);
+                    Snackbar.Add(Localizer["LeadForm_Message_CreateFailed"].Value, Severity.Error);
                 }
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["LeadForm_Message_Error", ex.Message].Value, Severity.Error);
         }
     }
 

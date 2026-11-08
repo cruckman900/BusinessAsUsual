@@ -63,6 +63,12 @@ public class TenantDatabaseResetService
             dbContext.TrainingCompletions.RemoveRange(dbContext.TrainingCompletions);
             dbContext.EmployeeDepartments.RemoveRange(dbContext.EmployeeDepartments);
             dbContext.DepartmentManagers.RemoveRange(dbContext.DepartmentManagers);
+            dbContext.Applicants.RemoveRange(dbContext.Applicants);
+            dbContext.PerformanceReviews.RemoveRange(dbContext.PerformanceReviews);
+            dbContext.Courses.RemoveRange(dbContext.Courses);
+            dbContext.CompensationRecords.RemoveRange(dbContext.CompensationRecords);
+            dbContext.TimeOffRequests.RemoveRange(dbContext.TimeOffRequests);
+            dbContext.EmployeeDemographics.RemoveRange(dbContext.EmployeeDemographics);
             dbContext.Employees.RemoveRange(dbContext.Employees);
             dbContext.Departments.RemoveRange(dbContext.Departments);
             await dbContext.SaveChangesAsync();

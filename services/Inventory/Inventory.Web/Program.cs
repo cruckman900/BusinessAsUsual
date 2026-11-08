@@ -4,6 +4,9 @@ using Inventory.Domain.Interfaces;
 using Inventory.Infrastructure.Persistence;
 using Inventory.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+using BusinessAsUsual.Shared.UI.Localization;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using MudBlazor;
 using MudBlazor.Services;
 using BusinessAsUsual.Application.Services;
 
@@ -13,25 +16,21 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
+// Localization infrastructure for shared UI components (e.g. BusinessAsUsual.Shared.UI's
+// CustomDataGrid, which injects IStringLocalizer<SharedUIResources>). Inventory.Web does not
+// yet localize its own pages, but must still register localization services so the shared
+// component resolves without throwing.
+builder.Services.AddLocalization();
+
 // Add MudBlazor services
 builder.Services.AddMudServices();
 
-// Database configuration - use in-memory for development
-var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase", true);
+// Override MudBlazor's built-in component strings so they follow the explicitly selected UI
+// culture cookie rather than geography (see BauMudLocalizer for details).
+builder.Services.Replace(ServiceDescriptor.Scoped<MudLocalizer, BauMudLocalizer>());
 
-if (useInMemory)
-{
-    Console.WriteLine("⚠️  Inventory.Web using in-memory database");
-    builder.Services.AddDbContext<InventoryDbContext>(options =>
-        options.UseInMemoryDatabase("Inventory_Web"));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("InventoryDatabase") 
-        ?? "Server=localhost;Database=BusinessAsUsual_Inventory;Trusted_Connection=True;TrustServerCertificate=True;";
-    builder.Services.AddDbContext<InventoryDbContext>(options =>
-        options.UseSqlServer(connectionString));
-}
+// Database configuration - SQLite for demo persistence (default), SQL Server for production
+builder.Services.AddInventoryDbContext(builder.Configuration);
 
 // Register repositories
 builder.Services.AddScoped<IProductRepository, ProductRepository>();
@@ -82,6 +81,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 app.UseRouting();
+app.UseRequestLocalization();
 app.UseCors("AllowWebShell");
 app.UseAntiforgery();
 

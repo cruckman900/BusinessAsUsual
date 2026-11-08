@@ -7,6 +7,7 @@ using HR.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
 using MudBlazor.Services;
 using BusinessAsUsual.Application.Services;
+using BusinessAsUsual.Infrastructure.Http;
 using HR.Web.Services;
 using Platform.Infrastructure;
 
@@ -19,25 +20,14 @@ builder.Services.AddServerSideBlazor();
 // Add MudBlazor services
 builder.Services.AddMudServices();
 
-// Database configuration - use in-memory for development
-var useInMemory = builder.Configuration.GetValue<bool>("UseInMemoryDatabase", true);
-
-if (useInMemory)
-{
-    Console.WriteLine("⚠️  HR.Web using in-memory database");
-    builder.Services.AddDbContext<HRDbContext>(options =>
-        options.UseInMemoryDatabase("HR_Web"));
-}
-else
-{
-    var connectionString = builder.Configuration.GetConnectionString("HRDatabase") 
-        ?? "Server=localhost;Database=BusinessAsUsual_HR;Trusted_Connection=True;TrustServerCertificate=True;";
-    builder.Services.AddDbContext<HRDbContext>(options =>
-        options.UseSqlServer(connectionString));
-}
+// Database configuration - SQLite for demo persistence (default), SQL Server for production
+builder.Services.AddHRDbContext(builder.Configuration);
 
 // Register tenant context (scoped per request/circuit)
 builder.Services.AddScoped<ITenantContext, TenantContext>();
+// Singleton AsyncLocal-backed accessor so TenantPropagationHandler (constructed in an
+// IHttpClientFactory-managed scope) can safely read the current request's tenant.
+builder.Services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 
 // Register circuit handler to initialize tenant context
 builder.Services.AddScoped<TenantContextCircuitHandler>();
@@ -47,11 +37,23 @@ builder.Services.AddScoped<Microsoft.AspNetCore.Components.Server.Circuits.Circu
 // Register repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+builder.Services.AddScoped<IApplicantRepository, ApplicantRepository>();
+builder.Services.AddScoped<IPerformanceReviewRepository, PerformanceReviewRepository>();
+builder.Services.AddScoped<ICourseRepository, CourseRepository>();
+builder.Services.AddScoped<ICompensationRepository, CompensationRepository>();
+builder.Services.AddScoped<ITimeOffRequestRepository, TimeOffRequestRepository>();
+builder.Services.AddScoped<IEmployeeDemographicsRepository, EmployeeDemographicsRepository>();
 
 // Register services
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 builder.Services.AddScoped<IDepartmentService, DepartmentService>();
 builder.Services.AddScoped<IExportService, ExportService>();
+builder.Services.AddScoped<IApplicantService, ApplicantService>();
+builder.Services.AddScoped<IPerformanceReviewService, PerformanceReviewService>();
+builder.Services.AddScoped<ICourseService, CourseService>();
+builder.Services.AddScoped<ICompensationService, CompensationService>();
+builder.Services.AddScoped<ITimeOffService, TimeOffService>();
+builder.Services.AddScoped<IEmployeeDemographicsService, EmployeeDemographicsService>();
 
 // Register Platform infrastructure (import services)
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -61,11 +63,12 @@ ImportServiceExtensions.RegisterHRTablesForImport();
 
 // Named HTTP client for the HR API so the Timesheets page can read live
 // punch-based timesheets recorded by the time clock.
+builder.Services.AddTransient<TenantPropagationHandler>();
 var hrApiUrl = builder.Configuration["HrService:Url"] ?? "http://localhost:5041";
 builder.Services.AddHttpClient("HrApi", client =>
 {
     client.BaseAddress = new Uri(hrApiUrl);
-});
+}).AddHttpMessageHandler<TenantPropagationHandler>();
 
 // CORS configuration for iframe embedding
 builder.Services.AddCors(options =>
@@ -84,8 +87,11 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Apply pending EF Core migrations (SQLite demo or SQL Server production) before seeding.
+await app.Services.MigrateHRDatabaseAsync();
+
 // Seed some sample data in development
-if (app.Environment.IsDevelopment() && useInMemory)
+if (app.Environment.IsDevelopment())
 {
     using var scope = app.Services.CreateScope();
     var dbContext = scope.ServiceProvider.GetRequiredService<HRDbContext>();
@@ -479,11 +485,121 @@ async Task SeedSampleData(HRDbContext context)
     context.DepartmentManagers.AddRange(departmentManagers);
     await context.SaveChangesAsync();
 
+    // Step 5: Seed Applicants (Recruiting)
+    var applicants = new[]
+    {
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "Alex Johnson", Email = "alex.johnson@example.com", Position = "Software Engineer", Status = HR.Domain.Entities.ApplicantStatus.Interview, AppliedDate = DateTime.Now.AddDays(-10), Experience = "3 years", Phone = "555-0201", Resume = "alex_johnson_resume.pdf" },
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "Maria Garcia", Email = "maria.garcia@example.com", Position = "Product Manager", Status = HR.Domain.Entities.ApplicantStatus.Screening, AppliedDate = DateTime.Now.AddDays(-6), Experience = "5 years", Phone = "555-0202", Resume = "maria_garcia_resume.pdf" },
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "James Lee", Email = "james.lee@example.com", Position = "UX Designer", Status = HR.Domain.Entities.ApplicantStatus.Applied, AppliedDate = DateTime.Now.AddDays(-2), Experience = "2 years", Phone = "555-0203", Resume = "james_lee_resume.pdf" },
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "Priya Patel", Email = "priya.patel@example.com", Position = "Data Analyst", Status = HR.Domain.Entities.ApplicantStatus.Offer, AppliedDate = DateTime.Now.AddDays(-20), Experience = "4 years", Phone = "555-0204", Resume = "priya_patel_resume.pdf" },
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "Chris Anderson", Email = "chris.anderson@example.com", Position = "QA Engineer", Status = HR.Domain.Entities.ApplicantStatus.Hired, AppliedDate = DateTime.Now.AddDays(-30), Experience = "6 years", Phone = "555-0205", Resume = "chris_anderson_resume.pdf" },
+        new HR.Domain.Entities.Applicant { Id = Guid.NewGuid(), Name = "Sofia Rossi", Email = "sofia.rossi@example.com", Position = "Software Engineer", Status = HR.Domain.Entities.ApplicantStatus.Rejected, AppliedDate = DateTime.Now.AddDays(-15), Experience = "1 year", Phone = "555-0206", Resume = "sofia_rossi_resume.pdf" }
+    };
+    foreach (var applicant in applicants)
+    {
+        applicant.CompanyId = defaultCompanyId;
+    }
+    context.Applicants.AddRange(applicants);
+    await context.SaveChangesAsync();
+
+    // Step 6: Seed Performance Reviews
+    var performanceReviews = new[]
+    {
+        new HR.Domain.Entities.PerformanceReview { Id = Guid.NewGuid(), EmployeeId = emp001, ReviewerName = "Lisa Chen", ReviewCycle = "2025 Annual", DueDate = DateTime.Now.AddDays(15), Status = HR.Domain.Entities.PerformanceReviewStatus.InProgress, Notes = "On track" },
+        new HR.Domain.Entities.PerformanceReview { Id = Guid.NewGuid(), EmployeeId = emp002, ReviewerName = "Sarah Sales Lead", ReviewCycle = "2025 Annual", DueDate = DateTime.Now.AddDays(-5), Status = HR.Domain.Entities.PerformanceReviewStatus.Overdue, Notes = "Needs scheduling" },
+        new HR.Domain.Entities.PerformanceReview { Id = Guid.NewGuid(), EmployeeId = emp003, ReviewerName = "Michael Director", ReviewCycle = "2025 Mid-Year", DueDate = DateTime.Now.AddDays(30), Status = HR.Domain.Entities.PerformanceReviewStatus.NotStarted, Notes = string.Empty },
+        new HR.Domain.Entities.PerformanceReview { Id = Guid.NewGuid(), EmployeeId = emp004, ReviewerName = "Emily HR Manager", ReviewCycle = "2024 Annual", DueDate = DateTime.Now.AddDays(-60), CompletedDate = DateTime.Now.AddDays(-55), Status = HR.Domain.Entities.PerformanceReviewStatus.Completed, OverallRating = 4, Notes = "Strong performance" },
+        new HR.Domain.Entities.PerformanceReview { Id = Guid.NewGuid(), EmployeeId = emp006, ReviewerName = "Lisa Chen", ReviewCycle = "2025 Annual", DueDate = DateTime.Now.AddDays(45), Status = HR.Domain.Entities.PerformanceReviewStatus.NotStarted, Notes = string.Empty }
+    };
+    foreach (var review in performanceReviews)
+    {
+        review.CompanyId = defaultCompanyId;
+    }
+    context.PerformanceReviews.AddRange(performanceReviews);
+    await context.SaveChangesAsync();
+
+    // Step 7: Seed Courses (Training)
+    var courses = new[]
+    {
+        new HR.Domain.Entities.Course { Id = Guid.NewGuid(), Title = "Leadership Fundamentals", Category = "Leadership", Instructor = "Jane Cooper", Duration = "4 weeks", Format = "Online", EnrolledCount = 24, Capacity = 30, CompletionRate = 78, Status = HR.Domain.Entities.CourseStatus.Active, Description = "Core leadership skills for new managers." },
+        new HR.Domain.Entities.Course { Id = Guid.NewGuid(), Title = "Advanced C# Programming", Category = "Technical", Instructor = "Robert Fox", Duration = "6 weeks", Format = "Hybrid", EnrolledCount = 18, Capacity = 20, CompletionRate = 92, Status = HR.Domain.Entities.CourseStatus.Active, Description = "Deep dive into modern C# features." },
+        new HR.Domain.Entities.Course { Id = Guid.NewGuid(), Title = "Workplace Safety", Category = "Compliance", Instructor = "Wade Warren", Duration = "1 week", Format = "In-person", EnrolledCount = 45, Capacity = 50, CompletionRate = 100, Status = HR.Domain.Entities.CourseStatus.Completed, Description = "Mandatory safety training." },
+        new HR.Domain.Entities.Course { Id = Guid.NewGuid(), Title = "Diversity & Inclusion", Category = "Culture", Instructor = "Esther Howard", Duration = "2 weeks", Format = "Online", EnrolledCount = 12, Capacity = 40, CompletionRate = 40, Status = HR.Domain.Entities.CourseStatus.Upcoming, Description = "Building an inclusive workplace culture." },
+        new HR.Domain.Entities.Course { Id = Guid.NewGuid(), Title = "Sales Negotiation Tactics", Category = "Sales", Instructor = "Cameron Williamson", Duration = "3 weeks", Format = "Online", EnrolledCount = 15, Capacity = 25, CompletionRate = 60, Status = HR.Domain.Entities.CourseStatus.Active, Description = "Techniques for closing complex deals." }
+    };
+    foreach (var course in courses)
+    {
+        course.CompanyId = defaultCompanyId;
+    }
+    context.Courses.AddRange(courses);
+    await context.SaveChangesAsync();
+
+    // Step 8: Seed Compensation Records
+    var compensationRecords = new[]
+    {
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp001, AnnualSalary = 95000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddYears(-2), IsCurrent = false },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp001, AnnualSalary = 102000, ChangeType = HR.Domain.Entities.CompensationChangeType.MeritIncrease, Reason = "Annual review", EffectiveDate = DateTime.Now.AddYears(-1), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp002, AnnualSalary = 78000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddYears(-1).AddMonths(-6), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp003, AnnualSalary = 88000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddMonths(-6), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp004, AnnualSalary = 85000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddYears(-3), IsCurrent = false },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp004, AnnualSalary = 92000, ChangeType = HR.Domain.Entities.CompensationChangeType.Promotion, Reason = "Promoted to HR Manager", EffectiveDate = DateTime.Now.AddYears(-1), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp005, AnnualSalary = 91000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddMonths(-9), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp006, AnnualSalary = 118000, ChangeType = HR.Domain.Entities.CompensationChangeType.MarketAdjustment, Reason = "Market rate adjustment", EffectiveDate = DateTime.Now.AddMonths(-4), IsCurrent = true },
+        new HR.Domain.Entities.CompensationRecord { Id = Guid.NewGuid(), EmployeeId = emp007, AnnualSalary = 72000, ChangeType = HR.Domain.Entities.CompensationChangeType.Hire, EffectiveDate = DateTime.Now.AddMonths(-3), IsCurrent = true }
+    };
+    foreach (var record in compensationRecords)
+    {
+        record.CompanyId = defaultCompanyId;
+    }
+    context.CompensationRecords.AddRange(compensationRecords);
+    await context.SaveChangesAsync();
+
+    // Step 9: Seed Time Off Requests
+    var timeOffRequests = new[]
+    {
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp001, Type = HR.Domain.Entities.TimeOffType.Vacation, StartDate = DateTime.Now.AddDays(10), EndDate = DateTime.Now.AddDays(14), Hours = 32, Status = HR.Domain.Entities.TimeOffStatus.Approved, RequestedDate = DateTime.Now.AddDays(-5), DecisionDate = DateTime.Now.AddDays(-4), AnnualBalanceHours = 120 },
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp002, Type = HR.Domain.Entities.TimeOffType.Sick, StartDate = DateTime.Now.AddDays(-2), EndDate = DateTime.Now.AddDays(-1), Hours = 16, Status = HR.Domain.Entities.TimeOffStatus.Approved, RequestedDate = DateTime.Now.AddDays(-3), DecisionDate = DateTime.Now.AddDays(-3), AnnualBalanceHours = 64 },
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp003, Type = HR.Domain.Entities.TimeOffType.Vacation, StartDate = DateTime.Now.AddDays(20), EndDate = DateTime.Now.AddDays(25), Hours = 40, Status = HR.Domain.Entities.TimeOffStatus.Pending, RequestedDate = DateTime.Now.AddDays(-1), AnnualBalanceHours = 96 },
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp004, Type = HR.Domain.Entities.TimeOffType.Personal, StartDate = DateTime.Now.AddDays(3), EndDate = DateTime.Now.AddDays(3), Hours = 8, Status = HR.Domain.Entities.TimeOffStatus.Pending, RequestedDate = DateTime.Now, AnnualBalanceHours = 80 },
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp006, Type = HR.Domain.Entities.TimeOffType.Vacation, StartDate = DateTime.Now.AddDays(-15), EndDate = DateTime.Now.AddDays(-10), Hours = 40, Status = HR.Domain.Entities.TimeOffStatus.Approved, RequestedDate = DateTime.Now.AddDays(-20), DecisionDate = DateTime.Now.AddDays(-19), AnnualBalanceHours = 104 },
+        new HR.Domain.Entities.TimeOffRequest { Id = Guid.NewGuid(), EmployeeId = emp007, Type = HR.Domain.Entities.TimeOffType.Unpaid, StartDate = DateTime.Now.AddDays(30), EndDate = DateTime.Now.AddDays(32), Hours = 24, Status = HR.Domain.Entities.TimeOffStatus.Denied, RequestedDate = DateTime.Now.AddDays(-2), DecisionDate = DateTime.Now.AddDays(-1), AnnualBalanceHours = 40 }
+    };
+    foreach (var request in timeOffRequests)
+    {
+        request.CompanyId = defaultCompanyId;
+    }
+    context.TimeOffRequests.AddRange(timeOffRequests);
+    await context.SaveChangesAsync();
+
+    // Step 10: Seed Employee Demographics (aggregate-only reporting data)
+    var demographics = new[]
+    {
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp001, Gender = "Male", EthnicityGroup = "White", AgeRangeMin = 25, AgeRangeMax = 34, IsVeteran = false, HasDisability = false },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp002, Gender = "Female", EthnicityGroup = "Hispanic or Latino", AgeRangeMin = 35, AgeRangeMax = 44, IsVeteran = false, HasDisability = false },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp003, Gender = "Male", EthnicityGroup = "Asian", AgeRangeMin = 25, AgeRangeMax = 34, IsVeteran = true, HasDisability = false },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp004, Gender = "Female", EthnicityGroup = "Black or African American", AgeRangeMin = 45, AgeRangeMax = 54, IsVeteran = false, HasDisability = false },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp005, Gender = "Male", EthnicityGroup = "White", AgeRangeMin = 35, AgeRangeMax = 44, IsVeteran = false, HasDisability = true },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp006, Gender = "Female", EthnicityGroup = "Asian", AgeRangeMin = 35, AgeRangeMax = 44, IsVeteran = false, HasDisability = false },
+        new HR.Domain.Entities.EmployeeDemographics { Id = Guid.NewGuid(), EmployeeId = emp007, Gender = "Non-binary", EthnicityGroup = "White", AgeRangeMin = 25, AgeRangeMax = 34, IsVeteran = false, HasDisability = false }
+    };
+    foreach (var demo in demographics)
+    {
+        demo.CompanyId = defaultCompanyId;
+    }
+    context.EmployeeDemographics.AddRange(demographics);
+    await context.SaveChangesAsync();
+
     Console.WriteLine("✓ Seeded comprehensive HR data:");
     Console.WriteLine("  - 7 employees with full details");
     Console.WriteLine("  - 7 departments (5 main + 2 sub-departments/pods)");
     Console.WriteLine("  - Multiple managers per department");
     Console.WriteLine("  - Employees in multiple departments");
     Console.WriteLine("  - Department hierarchy (Engineering with Frontend/Backend teams)");
+    Console.WriteLine("  - 6 recruiting applicants");
+    Console.WriteLine("  - 5 performance reviews");
+    Console.WriteLine("  - 5 training courses");
+    Console.WriteLine("  - 8 compensation records");
+    Console.WriteLine("  - 6 time off requests");
+    Console.WriteLine("  - 7 employee demographics records");
 }
 #pragma warning restore CS0618

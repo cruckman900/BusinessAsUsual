@@ -1,26 +1,27 @@
 @page "/crm/leads-hub"
 @using MudBlazor
 @inject NavigationManager NavigationManager
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Lead Management</PageTitle>
+<PageTitle>@Localizer["LeadsHub_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
+        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
         <span class="mx-2">/</span>
-        <MudLink Href="/crm">CRM</MudLink>
+        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
         <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Lead Management</MudText>
+        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["LeadsHub_Breadcrumb_LeadManagement"]</MudText>
     </div>
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Class="mr-2" />
-                Lead Management
+                @Localizer["LeadsHub_Title"]
             </MudText>
             <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Capture, qualify, and nurture potential customers through your sales funnel
+                @Localizer["LeadsHub_Subtitle"]
             </MudText>
         </div>
     </div>
@@ -31,13 +32,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.List" Size="Size.Large" Color="Color.Primary" Class="mr-3" />
-                        <MudText Typo="Typo.h6">All Leads</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_AllLeads_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        View and manage all leads in your pipeline, with advanced filtering and search
+                        @Localizer["LeadsHub_AllLeads_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/leads">
-                        View Leads →
+                        @Localizer["LeadsHub_AllLeads_ViewButton"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -48,13 +49,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.PersonAdd" Size="Size.Large" Color="Color.Success" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Add New Lead</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_AddLead_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Capture a new lead from marketing campaigns, referrals, or direct outreach
+                        @Localizer["LeadsHub_AddLead_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/leads/create">
-                        Add Lead →
+                        @Localizer["LeadsHub_AddLead_Button"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -65,13 +66,13 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.Score" Size="Size.Large" Color="Color.Warning" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Lead Scoring</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_LeadScoring_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Prioritize leads based on engagement, demographics, and behavioral signals
+                        @Localizer["LeadsHub_LeadScoring_Description"]
                     </MudText>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/crm/lead-scoring">
-                        View Scores →
+                        @Localizer["LeadsHub_LeadScoring_Button"]
                     </MudButton>
                 </MudCardContent>
             </MudCard>
@@ -82,12 +83,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.Source" Size="Size.Large" Color="Color.Info" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Lead Sources</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_LeadSources_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Track which marketing channels and campaigns generate the most leads
+                        @Localizer["LeadsHub_LeadSources_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["LeadsHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -97,12 +98,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.AssignmentInd" Size="Size.Large" Color="Color.Secondary" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Lead Assignment</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_LeadAssignment_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Automatically or manually assign leads to sales reps based on rules
+                        @Localizer["LeadsHub_LeadAssignment_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["LeadsHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -112,12 +113,12 @@
                 <MudCardContent>
                     <div class="d-flex align-center mb-2">
                         <MudIcon Icon="@Icons.Material.Filled.Spa" Size="Size.Large" Color="Color.Tertiary" Class="mr-3" />
-                        <MudText Typo="Typo.h6">Lead Nurturing</MudText>
+                        <MudText Typo="Typo.h6">@Localizer["LeadsHub_LeadNurturing_Title"]</MudText>
                     </div>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
-                        Set up automated email sequences and follow-up workflows for cold leads
+                        @Localizer["LeadsHub_LeadNurturing_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["LeadsHub_ComingSoon"]</MudChip>
                 </MudCardContent>
             </MudCard>
         </MudItem>
@@ -126,24 +127,24 @@
     <!-- Quick Stats & Actions Section -->
     <MudGrid Class="mt-6">
         <MudItem xs="12">
-            <MudText Typo="Typo.h6" Class="mb-3">Quick Actions</MudText>
+            <MudText Typo="Typo.h6" Class="mb-3">@Localizer["LeadsHub_QuickActions_Title"]</MudText>
         </MudItem>
         <MudItem xs="12" md="6">
             <MudCard Elevation="2">
                 <MudCardContent>
-                    <MudText Typo="Typo.subtitle2" GutterBottom="true">Common Tasks</MudText>
+                    <MudText Typo="Typo.subtitle2" GutterBottom="true">@Localizer["LeadsHub_CommonTasks_Title"]</MudText>
                     <MudList T="string" Dense="true">
                         <MudListItem Icon="@Icons.Material.Filled.PersonAdd" Href="/crm/leads/create">
-                            Add New Lead
+                            @Localizer["LeadsHub_Task_AddNewLead"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.List" Href="/crm/leads">
-                            View All Leads
+                            @Localizer["LeadsHub_Task_ViewAllLeads"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.Score" Href="/crm/lead-scoring">
-                            Review Lead Scores
+                            @Localizer["LeadsHub_Task_ReviewScores"]
                         </MudListItem>
                         <MudListItem Icon="@Icons.Material.Filled.ImportExport">
-                            Import Leads from CSV
+                            @Localizer["LeadsHub_Task_ImportCsv"]
                         </MudListItem>
                     </MudList>
                 </MudCardContent>
@@ -153,15 +154,15 @@
         <MudItem xs="12" md="6">
             <MudCard Elevation="2">
                 <MudCardContent>
-                    <MudText Typo="Typo.subtitle2" GutterBottom="true">Lead Insights</MudText>
+                    <MudText Typo="Typo.subtitle2" GutterBottom="true">@Localizer["LeadsHub_Insights_Title"]</MudText>
                     <MudAlert Severity="Severity.Info" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>Hot Leads:</strong> 12 leads with scores above 80
+                        <strong>@Localizer["LeadsHub_Insights_HotLeadsLabel"]</strong> @Localizer["LeadsHub_Insights_HotLeadsText", 12]
                     </MudAlert>
                     <MudAlert Severity="Severity.Success" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>New Today:</strong> 5 new leads captured
+                        <strong>@Localizer["LeadsHub_Insights_NewTodayLabel"]</strong> @Localizer["LeadsHub_Insights_NewTodayText", 5]
                     </MudAlert>
                     <MudAlert Severity="Severity.Warning" Variant="Variant.Text" Dense="true" Class="my-2">
-                        <strong>Follow-up Required:</strong> 8 leads need contact
+                        <strong>@Localizer["LeadsHub_Insights_FollowUpLabel"]</strong> @Localizer["LeadsHub_Insights_FollowUpText", 8]
                     </MudAlert>
                 </MudCardContent>
             </MudCard>
