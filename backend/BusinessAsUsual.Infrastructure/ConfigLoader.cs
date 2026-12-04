@@ -26,6 +26,36 @@ namespace BusinessAsUsual.Infrastructure
             return value;
         }
 
+        /// <summary>
+        /// Determines whether AWS Secrets Manager calls should be skipped, such as in CI
+        /// pipelines or test runs where there is no route/credentials to AWS and the SDK's
+        /// default retry/backoff behavior would otherwise cause long hangs before failing.
+        /// </summary>
+        private static bool ShouldSkipAwsSecretsManager()
+        {
+            if (string.Equals(Environment.GetEnvironmentVariable("SKIP_AWS_SECRETS_MANAGER"), "true", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            // GitHub Actions automatically sets GITHUB_ACTIONS=true for every step on
+            // GitHub-hosted and self-hosted runners alike.
+            if (string.Equals(Environment.GetEnvironmentVariable("GITHUB_ACTIONS"), "true", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            var environment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+            if (string.Equals(environment, "Development", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(environment, "CI", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(environment, "Testing", StringComparison.OrdinalIgnoreCase))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
         private static string GetProjectRoot()
         {
             var envOverride = Environment.GetEnvironmentVariable("PROJECT_ROOT");
@@ -92,30 +122,38 @@ namespace BusinessAsUsual.Infrastructure
             {
                 Console.WriteLine("ℹ️ ConfigLoader: Skipping .env loading in Production environment.");
 
-                // 2. Attempt AWS Secrets Manager
-                try
+                // 2. Attempt AWS Secrets Manager (skipped entirely in CI/test runs - see
+                // ShouldSkipAwsSecretsManager for rationale).
+                if (ShouldSkipAwsSecretsManager())
                 {
-                    var client = new AmazonSecretsManagerClient();
-                    var request = new GetSecretValueRequest
-                    {
-                        SecretId = "BusinessAsUsual/Secrets"
-                    };
-
-                    var response = await client.GetSecretValueAsync(request);
-                    var secrets = JsonSerializer.Deserialize<Dictionary<string, string>>(response.SecretString);
-
-                    var safeSecrets = secrets ?? new Dictionary<string, string>();
-
-                    foreach (var kvp in safeSecrets
-                        .Where(kvp => !string.IsNullOrWhiteSpace(kvp.Value)))
-                    {
-                        Environment.SetEnvironmentVariable(kvp.Key, kvp.Value);
-                        Console.WriteLine($"🔐 ConfigLoader: Loaded {kvp.Key}={kvp.Value} from AWS Secrets Manager");
-                    }
+                    Console.WriteLine("ℹ️ ConfigLoader: Skipping AWS Secrets Manager (CI/test environment detected).");
                 }
-                catch (Exception ex)
+                else
                 {
-                    Console.WriteLine($"⚠️ ConfigLoader: Failed to load secrets from AWS — {ex.Message}");
+                    try
+                    {
+                        var client = new AmazonSecretsManagerClient();
+                        var request = new GetSecretValueRequest
+                        {
+                            SecretId = "BusinessAsUsual/Secrets"
+                        };
+
+                        var response = await client.GetSecretValueAsync(request);
+                        var secrets = JsonSerializer.Deserialize<Dictionary<string, string>>(response.SecretString);
+
+                        var safeSecrets = secrets ?? new Dictionary<string, string>();
+
+                        foreach (var kvp in safeSecrets
+                            .Where(kvp => !string.IsNullOrWhiteSpace(kvp.Value)))
+                        {
+                            Environment.SetEnvironmentVariable(kvp.Key, kvp.Value);
+                            Console.WriteLine($"🔐 ConfigLoader: Loaded {kvp.Key}={kvp.Value} from AWS Secrets Manager");
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"⚠️ ConfigLoader: Failed to load secrets from AWS — {ex.Message}");
+                    }
                 }
             }
 
@@ -154,7 +192,15 @@ namespace BusinessAsUsual.Infrastructure
                 Console.WriteLine($"⚠️ ConfigLoader: No .env file found at {envFilePath}");
             }
 
-            // 2. Load from AWS Secrets Manager if available
+            // 2. Load from AWS Secrets Manager if available (skipped entirely in CI/test runs -
+            // see ShouldSkipAwsSecretsManager for rationale).
+            if (ShouldSkipAwsSecretsManager())
+            {
+                Console.WriteLine("ℹ️ ConfigLoader: Skipping AWS Secrets Manager (CI/test environment detected).");
+                Console.WriteLine("✅ ConfigLoader: Environment loading complete.");
+                return;
+            }
+
             try
             {
                 var client = new AmazonSecretsManagerClient();
