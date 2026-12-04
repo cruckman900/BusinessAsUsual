@@ -12,7 +12,7 @@ public class InvoicesControllerTests : IClassFixture<WebApplicationFactory<Progr
 
     public InvoicesControllerTests(WebApplicationFactory<Program> factory)
     {
-        _client = factory.CreateClient();
+        _client = factory.CreateTenantClient();
     }
 
     [Fact]

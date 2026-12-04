@@ -20,7 +20,7 @@ public class ServicesApiTests : IClassFixture<WebApplicationFactory<Services.API
     [Fact]
     public async Task GetServices_ReturnsOkAndArray()
     {
-        var client = _factory.CreateClient();
+        var client = _factory.CreateTenantClient();
         var res = await client.GetAsync("/api/services");
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
 

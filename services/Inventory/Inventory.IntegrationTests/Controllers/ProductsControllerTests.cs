@@ -14,7 +14,7 @@ public class ProductsControllerTests : IClassFixture<WebApplicationFactory<Progr
     public ProductsControllerTests(WebApplicationFactory<Program> factory)
     {
         _factory = factory;
-        _client = _factory.CreateClient();
+        _client = _factory.CreateTenantClient();
     }
 
     [Fact]

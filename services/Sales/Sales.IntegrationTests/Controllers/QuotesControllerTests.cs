@@ -15,7 +15,7 @@ public class QuotesControllerTests : IClassFixture<WebApplicationFactory<Program
     public QuotesControllerTests(WebApplicationFactory<Program> factory)
     {
         _factory = factory;
-        _client = _factory.CreateClient();
+        _client = _factory.CreateTenantClient();
     }
 
     [Fact]

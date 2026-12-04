@@ -1,0 +1,59 @@
+using BusinessAsUsual.Infrastructure.Testing;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Finance.IntegrationTests;
+
+/// <summary>
+/// Helper for creating <see cref="HttpClient"/> instances in integration tests that
+/// automatically satisfy BusinessAsUsual.Infrastructure.Middleware.TenantResolutionMiddleware
+/// AND the real JWT bearer authentication configured for Finance.API (the only API in this
+/// solution that calls AddSharedJwtAuthentication with a RequireAuthenticatedUser fallback
+/// policy). Without a valid bearer token, UseAuthorization() rejects every request with 401
+/// before TenantResolutionMiddleware's own tenant-header check even runs, so for Finance we
+/// must swap in TestAuthHandler as the default authentication scheme for the test host and
+/// send its expected X-Test-* headers (which it turns into CompanyId/TenantDb claims that
+/// TenantResolutionMiddleware reads).
+/// </summary>
+internal static class TestClientExtensions
+{
+    public const string TestCompanyId = "11111111-1111-1111-1111-111111111111";
+    public const string TestTenantDb = "TestTenantDb";
+    public const string TestUserId = "22222222-2222-2222-2222-222222222222";
+
+    public static HttpClient CreateTenantClient<TEntryPoint>(this WebApplicationFactory<TEntryPoint> factory)
+        where TEntryPoint : class
+    {
+        var testFactory = factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureTestServices(services =>
+            {
+                services.AddAuthentication(TestAuthHandler.SchemeName)
+                    .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(TestAuthHandler.SchemeName, _ => { });
+
+                // Force the "Test" scheme to be used for authenticate/challenge, overriding the
+                // real JWT bearer scheme registered by Finance.API's Program.cs so [Authorize]/
+                // the RequireAuthenticatedUser fallback policy are satisfied by TestAuthHandler.
+                services.PostConfigure<Microsoft.AspNetCore.Authentication.AuthenticationOptions>(options =>
+                {
+                    options.DefaultAuthenticateScheme = TestAuthHandler.SchemeName;
+                    options.DefaultChallengeScheme = TestAuthHandler.SchemeName;
+                    options.DefaultScheme = TestAuthHandler.SchemeName;
+                });
+            });
+        });
+
+        var client = testFactory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Test-CompanyId", TestCompanyId);
+        client.DefaultRequestHeaders.Add("X-Test-TenantDb", TestTenantDb);
+        client.DefaultRequestHeaders.Add("X-Test-UserId", TestUserId);
+        client.DefaultRequestHeaders.Add("X-Company-Id", TestCompanyId);
+        client.DefaultRequestHeaders.Add("X-Tenant-Db", TestTenantDb);
+        client.DefaultRequestHeaders.Add("X-User-Id", TestUserId);
+        return client;
+    }
+}
+

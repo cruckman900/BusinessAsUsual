@@ -14,7 +14,7 @@ public class StockControllerTests : IClassFixture<WebApplicationFactory<Program>
     public StockControllerTests(WebApplicationFactory<Program> factory)
     {
         _factory = factory;
-        _client = _factory.CreateClient();
+        _client = _factory.CreateTenantClient();
     }
 
     [Fact]
