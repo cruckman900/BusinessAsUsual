@@ -3,9 +3,27 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Http;
 using Sales.Infrastructure.Persistence;
 
 namespace Sales.IntegrationTests;
+
+/// <summary>
+/// Delegating handler that immediately fails every request without attempting a real
+/// network connection. Used to replace the "InventoryApi"/"CrmApi" named HttpClients in
+/// tests: Sales.API's startup-time SalesSeeder calls these synchronously via
+/// IHttpClientFactory to fetch cross-module demo data, and the real base addresses
+/// (http://localhost:5142 / :5004) have nothing listening on them in CI, so letting the
+/// real HttpClientHandler attempt a TCP connect can add substantial delay (compounded
+/// across every WebApplicationFactory instance/test class) before SalesSeeder's try/catch
+/// falls back to hardcoded data. SalesSeeder already handles failures gracefully, so
+/// failing fast here is safe and preserves the intended fallback behavior.
+/// </summary>
+internal sealed class ImmediateFailureHandler : DelegatingHandler
+{
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        => throw new HttpRequestException("Simulated unreachable host for integration tests.");
+}
 
 /// <summary>
 /// Helper for creating <see cref="HttpClient"/> instances in integration tests that
@@ -55,6 +73,18 @@ internal static class TestClientExtensions
                 {
                     services.Remove(hostedServiceDescriptor);
                 }
+
+                // SalesSeeder (invoked synchronously during app startup, before this test
+                // server finishes starting) calls out over HTTP to the "InventoryApi" and
+                // "CrmApi" named clients to fetch cross-module demo data. Nothing listens on
+                // their real base addresses in tests/CI, so replace the primary handler for
+                // both with one that fails instantly instead of attempting a real (and
+                // potentially slow-to-fail) TCP connection. SalesSeeder already falls back to
+                // hardcoded data on failure, so this preserves existing seeding behavior.
+                services.AddHttpClient("InventoryApi")
+                    .ConfigurePrimaryHttpMessageHandler(() => new ImmediateFailureHandler());
+                services.AddHttpClient("CrmApi")
+                    .ConfigurePrimaryHttpMessageHandler(() => new ImmediateFailureHandler());
             });
         });
 
