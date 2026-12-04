@@ -1,6 +1,7 @@
 using HR.Application.DTOs;
 using HR.Application.Services;
 using Microsoft.AspNetCore.Mvc;
+using static HR.Application.Services.TimekeepingService;
 
 namespace HR.API.Controllers;
 
@@ -29,6 +30,7 @@ public class TimeClockController : ControllerBase
     [HttpPost("punch")]
     [ProducesResponseType(typeof(TimesheetDto), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
     public async Task<ActionResult<TimesheetDto>> Punch([FromBody] PunchRequest request)
     {
         if (request.EmployeeId == Guid.Empty)
@@ -37,8 +39,24 @@ public class TimeClockController : ControllerBase
         }
 
         _logger.LogInformation("Punch '{Action}' for employee {EmployeeId}", request.Action, request.EmployeeId);
-        var timesheet = await _timekeepingService.RecordPunchAsync(request);
-        return Ok(timesheet);
+
+        try
+        {
+            var timesheet = await _timekeepingService.RecordPunchAsync(request);
+            return Ok(timesheet);
+        }
+        catch (TimesheetAlreadySubmittedException ex)
+        {
+            // Another request (double click, retry, duplicate tab) already
+            // closed out this employee's timesheet for the day. This is a
+            // definitive business outcome, not a transient failure, so it is
+            // surfaced as 409 Conflict rather than a 500 - the client can
+            // treat it as "already recorded" and reconcile from the server.
+            _logger.LogInformation(ex,
+                "Duplicate end-day punch rejected for employee {EmployeeId}: timesheet {TimesheetId} already submitted",
+                request.EmployeeId, ex.TimesheetId);
+            return Conflict(new { message = ex.Message, timesheetId = ex.TimesheetId });
+        }
     }
 
     /// <summary>

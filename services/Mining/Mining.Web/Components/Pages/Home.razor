@@ -1,0 +1,201 @@
+@page "/mining"
+@using BusinessAsUsual.Core.Modules
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Mining.Application.Services
+@inject IExtractionSiteService SiteService
+@inject IMaterialExtractionService ExtractionService
+@inject IEquipmentService EquipmentService
+@inject ISafetyIncidentService SafetyService
+
+<PageTitle>Mining Dashboard</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Terrain" Class="mr-2" />
+            Mining
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Manage extraction sites, material extraction, equipment, and safety incidents
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressCircular Indeterminate="true" />
+        <MudText Class="mt-2">Loading dashboard data...</MudText>
+    }
+    else
+    {
+        @if (_openHighSeverityIncidents > 0)
+        {
+            <MudAlert Severity="Severity.Warning" Variant="Variant.Filled" Class="mb-4">
+                <MudText>
+                    @_openHighSeverityIncidents open high/critical-severity safety incident(s). Logistics has been notified for automatic
+                    equipment recall / priority shipment handling.
+                </MudText>
+            </MudAlert>
+        }
+
+        <!-- Module Navigation Cards (driven by MiningModuleRegistry) -->
+        <MudGrid Spacing="3" Class="mb-6">
+            @foreach (var feature in MiningModuleRegistry.Definition.Features.Where(f => f.ShowOnDashboard))
+            {
+                var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+                    ?? feature.Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View)
+                    ?? feature.Actions.FirstOrDefault();
+
+                <MudItem xs="12" sm="6" md="4" lg="3">
+                    <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                        <MudCardContent Class="text-center pa-6 flex-grow-1">
+                            <MudIcon Icon="@(feature.Icon ?? MiningModuleRegistry.Definition.Icon)" Size="Size.Large" Color="@feature.CardColor" Class="mb-4" />
+                            <MudText Typo="Typo.h6" GutterBottom="true">@feature.Title</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                @feature.Description
+                            </MudText>
+                            @if (feature.StatKey != null && _statValues.TryGetValue(feature.StatKey, out var statValue))
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@statValue @(feature.StatSuffix ?? feature.Title)</MudChip>
+                            }
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="@(primaryAction?.Route ?? MiningModuleRegistry.Definition.Route)">
+                                @(feature.CardButtonLabel ?? $"View {feature.Title}")
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+            }
+        </MudGrid>
+
+        <!-- Quick Stats Row -->
+        <MudPaper Class="pa-4 mb-4" Elevation="1">
+            <MudText Typo="Typo.h6" GutterBottom="true">
+                <MudIcon Icon="@Icons.Material.Filled.QueryStats" Class="mr-2" />
+                Quick Stats
+            </MudText>
+            <MudGrid Spacing="2">
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.h4" Color="Color.Primary">@_totalSites</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Extraction Sites</MudText>
+                    </MudStack>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.h4" Color="Color.Info">@_readyForTransport</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Ready for Transport</MudText>
+                    </MudStack>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.h4" Color="Color.Success">@_operationalEquipment</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Operational Equipment</MudText>
+                    </MudStack>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <MudStack Spacing="0">
+                        <MudText Typo="Typo.h4" Color="Color.Error">@_openHighSeverityIncidents</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">Open High/Critical Incidents</MudText>
+                    </MudStack>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        <!-- About Module -->
+        <MudGrid>
+            <MudItem xs="12" md="8">
+                <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                    <MudText Typo="Typo.h6" GutterBottom="true">
+                        <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
+                        About Mining Module
+                    </MudText>
+                    <MudText Typo="Typo.body2" Class="mb-4">
+                        The Mining module manages extraction site operations end-to-end, and showcases
+                        cross-module integration via events:
+                    </MudText>
+                    <MudList T="string" Dense="true">
+                        <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                            <strong>Extraction Sites</strong> - Open pit, underground, quarry, and placer site operations
+                        </MudListItem>
+                        <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                            <strong>Material Extraction</strong> - Track batches from extraction through staging to shipment
+                        </MudListItem>
+                        <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                            <strong>Equipment</strong> - Heavy equipment inventory, inspections, and operational status
+                        </MudListItem>
+                        <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                            <strong>Safety Incidents</strong> - Incident reporting with automatic Logistics notification
+                        </MudListItem>
+                        <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                            <strong>Logistics Integration</strong> - Marking a batch "Ready for Transport" publishes an
+                            event consumed by Logistics to auto-create a shipment request; High/Critical safety
+                            incidents publish an event that can trigger equipment recall or priority dispatch
+                        </MudListItem>
+                    </MudList>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="12" md="4">
+                <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                    <MudText Typo="Typo.h6" GutterBottom="true">
+                        <MudIcon Icon="@Icons.Material.Filled.Bolt" Class="mr-2" />
+                        Quick Actions
+                    </MudText>
+                    <MudStack Spacing="2">
+                        <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" Href="/mining/sites" FullWidth="true">
+                            Add Extraction Site
+                        </MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Landslide" Href="/mining/extractions" FullWidth="true">
+                            Log Material Extraction
+                        </MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Error" StartIcon="@Icons.Material.Filled.Warning" Href="/mining/safety" FullWidth="true">
+                            Report Safety Incident
+                        </MudButton>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition);
+
+    private bool _loading = true;
+    private int _totalSites;
+    private int _readyForTransport;
+    private int _operationalEquipment;
+    private int _openHighSeverityIncidents;
+    private readonly Dictionary<string, string> _statValues = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var sites = (await SiteService.GetAllAsync()).ToList();
+            var extractions = (await ExtractionService.GetAllAsync()).ToList();
+            var equipment = (await EquipmentService.GetAllAsync()).ToList();
+            var incidents = (await SafetyService.GetAllAsync()).ToList();
+
+            _totalSites = sites.Count;
+            _readyForTransport = extractions.Count(e => e.Status == "ReadyForTransport");
+            _operationalEquipment = equipment.Count(e => e.Status == "Operational");
+            _openHighSeverityIncidents = incidents.Count(i =>
+                (i.Severity == "High" || i.Severity == "Critical") &&
+                i.Status != "Resolved" && i.Status != "Closed");
+
+            _statValues["TotalSites"] = _totalSites.ToString();
+            _statValues["TotalExtractions"] = extractions.Count.ToString();
+            _statValues["TotalEquipment"] = equipment.Count.ToString();
+            _statValues["OpenIncidents"] = incidents.Count(i => i.Status != "Resolved" && i.Status != "Closed").ToString();
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+}

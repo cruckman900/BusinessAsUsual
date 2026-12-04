@@ -136,21 +136,60 @@ public class SubmitQuizAttemptCommandHandler : ICommandHandler<SubmitQuizAttempt
             }
             else if (question.Type == QuestionType.ShortAnswer)
             {
-                // Short answer requires manual grading for now
-                // Could implement keyword matching or AI grading in the future
-                answer.IsCorrect = false;
-                answer.PointsEarned = 0;
-                // TODO: Flag for manual review
+                // Short-answer questions have no dedicated "correct answer" field in the schema,
+                // so we reuse Question.Options rows flagged IsCorrect as the set of acceptable
+                // answer texts (course builders can add one or more accepted phrasings). Grading
+                // is case-insensitive and trims surrounding whitespace. If it matches an accepted
+                // answer we auto-grade it; otherwise we leave IsCorrect null (pending manual
+                // review) rather than auto-failing, since free-text answers may still be correct
+                // in ways the accepted-answers list didn't anticipate. An instructor/admin grades
+                // it later via GradeAnswerCommandHandler, which recalculates the attempt's score.
+                var acceptedAnswers = question.Options
+                    .Where(o => o.IsCorrect)
+                    .Select(o => o.OptionText?.Trim())
+                    .Where(text => !string.IsNullOrWhiteSpace(text))
+                    .ToList();
+
+                var submittedText = answer.TextAnswer?.Trim();
+
+                if (!string.IsNullOrWhiteSpace(submittedText) &&
+                    acceptedAnswers.Any(a => string.Equals(a, submittedText, StringComparison.OrdinalIgnoreCase)))
+                {
+                    answer.IsCorrect = true;
+                    answer.PointsEarned = question.Points;
+                    earnedPoints += question.Points;
+                }
+                else if (string.IsNullOrWhiteSpace(submittedText))
+                {
+                    // No answer submitted at all -- definitively incorrect, not pending review.
+                    answer.IsCorrect = false;
+                    answer.PointsEarned = 0;
+                }
+                else
+                {
+                    // Answered, but didn't match an accepted phrasing -- needs manual review.
+                    answer.IsCorrect = null;
+                    answer.PointsEarned = 0;
+                }
             }
 
             attempt.Answers.Add(answer);
         }
 
-        // Calculate final score
-        attempt.TotalPoints = totalPoints;
+        // If any answer is still ungraded (IsCorrect == null), hold the attempt in
+        // PendingManualGrading rather than Completed. Score/Passed are computed from only the
+        // answers graded so far (pending answers contribute 0 toward both earned and total
+        // points) and will be recalculated once GradeAnswerCommandHandler grades the rest.
+        var hasPendingAnswers = attempt.Answers.Any(a => a.IsCorrect == null);
+        var gradedTotalPoints = totalPoints - attempt.Answers
+            .Where(a => a.IsCorrect == null)
+            .Sum(a => a.Question.Points);
+
+        attempt.TotalPoints = gradedTotalPoints;
         attempt.PointsEarned = earnedPoints;
-        attempt.ScorePercentage = totalPoints > 0 ? (decimal)earnedPoints / totalPoints * 100 : 0;
-        attempt.Passed = attempt.ScorePercentage >= quiz.PassingScore;
+        attempt.ScorePercentage = gradedTotalPoints > 0 ? (decimal)earnedPoints / gradedTotalPoints * 100 : 0;
+        attempt.Passed = !hasPendingAnswers && attempt.ScorePercentage >= quiz.PassingScore;
+        attempt.Status = hasPendingAnswers ? QuizAttemptStatus.PendingManualGrading : QuizAttemptStatus.Completed;
 
         // Save the attempt
         await _quizAttemptRepository.AddAsync(attempt, cancellationToken);

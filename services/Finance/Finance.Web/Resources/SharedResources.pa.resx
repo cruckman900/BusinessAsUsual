@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard_Card_Receivables_Title" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Dashboard_Card_Receivables_Description" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਅਤੇ ਵਸੂਲੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।</value></data>
+  <data name="Dashboard_Card_Receivables_Button" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Card_Receivables_StatSuffix" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Dashboard_Card_Payables_Title" xml:space="preserve"><value>ਦੇਣਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Dashboard_Card_Payables_Description" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਬਿੱਲ ਅਤੇ ਭੁਗਤਾਨ ਟਰੈਕ ਕਰੋ।</value></data>
+  <data name="Dashboard_Card_Payables_Button" xml:space="preserve"><value>ਦੇਣਯੋਗ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Card_Payables_StatSuffix" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Dashboard_Card_Payments_Title" xml:space="preserve"><value>ਭੁਗਤਾਨ</value></data>
+  <data name="Dashboard_Card_Payments_Description" xml:space="preserve"><value>ਆਉਣ ਵਾਲੇ ਭੁਗਤਾਨਾਂ ਨੂੰ ਦਰਜ ਅਤੇ ਮੇਲ ਕਰੋ।</value></data>
+  <data name="Dashboard_Card_Payments_Button" xml:space="preserve"><value>ਭੁਗਤਾਨ ਵੇਖੋ</value></data>
+  <data name="Dashboard_Card_Payments_StatSuffix" xml:space="preserve"><value>ਇਸ ਮਹੀਨੇ</value></data>
+  <data name="Dashboard_Card_Payroll_Title" xml:space="preserve"><value>ਪੇਰੋਲ</value></data>
+  <data name="Dashboard_Card_Payroll_Description" xml:space="preserve"><value>ਤਨਖਾਹ ਚੱਕਰ ਚਲਾਓ ਅਤੇ ਕਟੌਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ।</value></data>
+  <data name="Dashboard_Card_Payroll_Button" xml:space="preserve"><value>ਪੇਰੋਲ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Card_Banking_Title" xml:space="preserve"><value>ਬੈਂਕਿੰਗ</value></data>
+  <data name="Dashboard_Card_Banking_Description" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤੇ, ਲੈਣ-ਦੇਣ, ਮੇਲ-ਮਿਲਾਪ।</value></data>
+  <data name="Dashboard_Card_Banking_Button" xml:space="preserve"><value>ਬੈਂਕਿੰਗ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Title" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Description" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ, ਜਰਨਲ ਐਂਟਰੀਆਂ, ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ।</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Button" xml:space="preserve"><value>ਲੇਜਰ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Card_Reports_Title" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Dashboard_Card_Reports_Description" xml:space="preserve"><value>ਆਮਦਨ ਰੁਝਾਨ ਅਤੇ ਵਿੱਤੀ ਰਿਪੋਰਟਿੰਗ।</value></data>
+  <data name="Dashboard_Card_Reports_Button" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਵੇਖੋ</value></data>
+  <data name="Dashboard_PageTitle" xml:space="preserve"><value>ਵਿੱਤ</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>ਵਿੱਤ</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ, ਦੇਣਯੋਗ ਅਤੇ ਪੇਰੋਲ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ, ਅਤੇ ਆਮਦਨ ਨੂੰ ਟਰੈਕ ਕਰੋ</value></data>
+  <data name="Dashboard_CardButton_ViewFeature" xml:space="preserve"><value>{0} ਵੇਖੋ →</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>ਤੁਰੰਤ ਅੰਕੜੇ</value></data>
+  <data name="Dashboard_QuickStats_Outstanding" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Dashboard_QuickStats_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Dashboard_QuickStats_PaidThisMonth" xml:space="preserve"><value>ਇਸ ਮਹੀਨੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Dashboard_QuickStats_OverdueInvoices" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੇ ਇਨਵੌਇਸ</value></data>
+  <data name="Dashboard_LoadSummaryError" xml:space="preserve"><value>ਵਿੱਤ ਸਾਰਾਂਸ਼ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>ਵਿੱਤ ਮੋਡੀਊਲ ਬਾਰੇ</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>ਵਿੱਤ ਮੋਡੀਊਲ ਹੇਠ ਲਿਖੀਆਂ ਸ਼ਾਮਲ ਵਿਆਪਕ ਵਿੱਤੀ ਪ੍ਰਬੰਧਨ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ:</value></data>
+  <data name="Dashboard_About_Receivables_Title" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Dashboard_About_Receivables_Description" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਅਤੇ ਵਸੂਲੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Dashboard_About_Payables_Title" xml:space="preserve"><value>ਦੇਣਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Dashboard_About_Payables_Description" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਬਿੱਲ ਅਤੇ ਭੁਗਤਾਨ ਟਰੈਕ ਕਰੋ</value></data>
+  <data name="Dashboard_About_Invoicing_Title" xml:space="preserve"><value>ਇਨਵੌਇਸਿੰਗ</value></data>
+  <data name="Dashboard_About_Invoicing_Description" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਬਣਾਓ, ਭੇਜੋ ਅਤੇ ਟਰੈਕ ਕਰੋ</value></data>
+  <data name="Dashboard_About_Payments_Title" xml:space="preserve"><value>ਭੁਗਤਾਨ</value></data>
+  <data name="Dashboard_About_Payments_Description" xml:space="preserve"><value>ਆਉਣ ਵਾਲੇ ਭੁਗਤਾਨਾਂ ਨੂੰ ਦਰਜ ਅਤੇ ਮੇਲ ਕਰੋ</value></data>
+  <data name="Dashboard_About_Payroll_Title" xml:space="preserve"><value>ਪੇਰੋਲ</value></data>
+  <data name="Dashboard_About_Payroll_Description" xml:space="preserve"><value>ਤਨਖਾਹ ਚੱਕਰ ਚਲਾਓ ਅਤੇ ਕਟੌਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>ਰਿਪੋਰਟਿੰਗ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>ਆਮਦਨ ਰੁਝਾਨ ਅਤੇ ਵਿੱਤੀ ਰਿਪੋਰਟਿੰਗ</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>ਇਹ ਮੋਡੀਊਲ ਮੋਡੀਊਲ ਰਜਿਸਟਰੀ ਸੇਵਾ ਰਾਹੀਂ ਗਤੀਸ਼ੀਲ ਰੂਪ ਵਿੱਚ ਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਵੈੱਬ UI ਅਤੇ ਮੋਬਾਈਲ API ਇਕਰਾਰਨਾਮੇ ਦੋਵੇਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>ਮੋਡੀਊਲ ਜਾਣਕਾਰੀ</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>ਮੋਡੀਊਲ ਆਈਡੀ</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>ਵਰਜਨ</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>API ਪੋਰਟ</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>ਵੈੱਬ UI ਪੋਰਟ</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>ਮੋਬਾਈਲ ਸਮਰਥਨ</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport_Yes" xml:space="preserve"><value>ਹਾਂ</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Dashboard_ModuleInfo_Status_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Banking_PageTitle" xml:space="preserve"><value>ਬੈਂਕਿੰਗ</value></data>
+  <data name="Banking_Title" xml:space="preserve"><value>ਬੈਂਕਿੰਗ</value></data>
+  <data name="Banking_Subtitle" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤਿਆਂ ਅਤੇ ਲੈਣ-ਦੇਣ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Banking_AddBankAccount" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤਾ ਜੋੜੋ</value></data>
+  <data name="Banking_Status_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Banking_Status_Inactive" xml:space="preserve"><value>ਨਿਸ਼ਕਿਰਿਆ</value></data>
+  <data name="Banking_Available" xml:space="preserve"><value>ਉਪਲਬਧ: {0}</value></data>
+  <data name="Banking_LastReconciled" xml:space="preserve"><value>ਆਖਰੀ ਮੇਲ-ਮਿਲਾਪ: {0}</value></data>
+  <data name="Banking_ViewTransactions" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਵੇਖੋ</value></data>
+  <data name="Banking_AddTransaction" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਜੋੜੋ</value></data>
+  <data name="Banking_TransactionsFor" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ - {0}</value></data>
+  <data name="Banking_Close" xml:space="preserve"><value>ਬੰਦ ਕਰੋ</value></data>
+  <data name="Banking_Column_Date" xml:space="preserve"><value>ਤਾਰੀਖ</value></data>
+  <data name="Banking_Column_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="Banking_Column_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="Banking_Column_Type" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="Banking_Column_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="Banking_Column_Balance" xml:space="preserve"><value>ਬਾਕੀ</value></data>
+  <data name="Banking_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Banking_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Banking_Status_Reconciled" xml:space="preserve"><value>ਮੇਲ ਕੀਤਾ</value></data>
+  <data name="Banking_Status_Pending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Banking_Reconcile" xml:space="preserve"><value>ਮੇਲ ਕਰੋ</value></data>
+  <data name="Banking_NoTransactions" xml:space="preserve"><value>ਇਸ ਖਾਤੇ ਲਈ ਕੋਈ ਲੈਣ-ਦੇਣ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="Banking_NoAccounts" xml:space="preserve"><value>ਕੋਈ ਬੈਂਕ ਖਾਤਾ ਨਹੀਂ ਮਿਲਿਆ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਬੈਂਕ ਖਾਤਾ ਜੋੜੋ।</value></data>
+  <data name="Banking_Dialog_AddAccount_Title" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤਾ ਜੋੜੋ</value></data>
+  <data name="Banking_Dialog_AccountName" xml:space="preserve"><value>ਖਾਤਾ ਨਾਮ</value></data>
+  <data name="Banking_Dialog_BankName" xml:space="preserve"><value>ਬੈਂਕ ਦਾ ਨਾਮ</value></data>
+  <data name="Banking_Dialog_AccountNumber" xml:space="preserve"><value>ਖਾਤਾ ਨੰਬਰ</value></data>
+  <data name="Banking_Dialog_AccountType" xml:space="preserve"><value>ਖਾਤਾ ਕਿਸਮ</value></data>
+  <data name="Banking_Dialog_AccountType_Checking" xml:space="preserve"><value>ਚੈਕਿੰਗ</value></data>
+  <data name="Banking_Dialog_AccountType_Savings" xml:space="preserve"><value>ਬੱਚਤ</value></data>
+  <data name="Banking_Dialog_AccountType_CreditCard" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ ਕਾਰਡ</value></data>
+  <data name="Banking_Dialog_AccountType_LineOfCredit" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ ਲਾਈਨ</value></data>
+  <data name="Banking_Dialog_OpeningBalance" xml:space="preserve"><value>ਸ਼ੁਰੂਆਤੀ ਬਾਕੀ</value></data>
+  <data name="Banking_Dialog_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="Banking_Dialog_CreateAccount" xml:space="preserve"><value>ਖਾਤਾ ਬਣਾਓ</value></data>
+  <data name="Banking_Dialog_Creating" xml:space="preserve"><value>ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="Banking_Dialog_AddTransaction_Title" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਜੋੜੋ</value></data>
+  <data name="Banking_Dialog_TransactionDate" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="Banking_Dialog_Type" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="Banking_Dialog_Type_Deposit" xml:space="preserve"><value>ਜਮ੍ਹਾਂ (ਕ੍ਰੈਡਿਟ)</value></data>
+  <data name="Banking_Dialog_Type_Withdrawal" xml:space="preserve"><value>ਕਢਵਾਉਣਾ (ਡੈਬਿਟ)</value></data>
+  <data name="Banking_Dialog_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="Banking_Dialog_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="Banking_Dialog_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="Banking_Dialog_Category" xml:space="preserve"><value>ਸ਼੍ਰੇਣੀ</value></data>
+  <data name="Banking_Dialog_Category_Placeholder" xml:space="preserve"><value>ਉਦਾਹਰਨ: ਗਾਹਕ ਭੁਗਤਾਨ, ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ, ਪੇਰੋਲ...</value></data>
+  <data name="Banking_Dialog_Adding" xml:space="preserve"><value>ਜੋੜਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="Banking_Error_AccountNameRequired" xml:space="preserve"><value>ਖਾਤਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="Banking_Error_DescriptionRequired" xml:space="preserve"><value>ਵੇਰਵਾ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="Banking_Error_LoadAccounts" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤੇ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Banking_Error_LoadTransactions" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Banking_Error_CreateAccount" xml:space="preserve"><value>ਖਾਤਾ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Banking_Error_CreateTransaction" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਜੋੜਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Banking_Error_Generic" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Banking_Success_AccountCreated" xml:space="preserve"><value>ਬੈਂਕ ਖਾਤਾ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="Banking_Success_TransactionAdded" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਸਫਲਤਾਪੂਰਵਕ ਜੋੜਿਆ ਗਿਆ</value></data>
+  <data name="Banking_Success_TransactionReconciled" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਦਾ ਮੇਲ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="Banking_Error_ReconcileTransaction" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਮੇਲ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="Banking_Success_TransactionDeleted" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="Banking_Error_DeleteTransaction" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="BillCreate_PageTitle" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਓ</value></data>
+  <data name="BillCreate_Title" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਓ</value></data>
+  <data name="BillCreate_VendorInformation" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਜਾਣਕਾਰੀ</value></data>
+  <data name="BillCreate_VendorName" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਨਾਮ</value></data>
+  <data name="BillCreate_VendorEmail" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਈਮੇਲ</value></data>
+  <data name="BillCreate_BillDetails" xml:space="preserve"><value>ਬਿੱਲ ਵੇਰਵੇ</value></data>
+  <data name="BillCreate_Currency" xml:space="preserve"><value>ਮੁਦਰਾ</value></data>
+  <data name="BillCreate_Currency_USD" xml:space="preserve"><value>USD - ਅਮਰੀਕੀ ਡਾਲਰ</value></data>
+  <data name="BillCreate_Currency_EUR" xml:space="preserve"><value>EUR - ਯੂਰੋ</value></data>
+  <data name="BillCreate_Currency_GBP" xml:space="preserve"><value>GBP - ਬ੍ਰਿਟਿਸ਼ ਪਾਊਂਡ</value></data>
+  <data name="BillCreate_Currency_CAD" xml:space="preserve"><value>CAD - ਕੈਨੇਡੀਅਨ ਡਾਲਰ</value></data>
+  <data name="BillCreate_DueDate" xml:space="preserve"><value>ਦੇਣ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="BillCreate_AssignedTo" xml:space="preserve"><value>ਸੌਂਪਿਆ ਗਿਆ (ਕਰਮਚਾਰੀ ਆਈਡੀ)</value></data>
+  <data name="BillCreate_LineItems" xml:space="preserve"><value>ਲਾਈਨ ਆਈਟਮ</value></data>
+  <data name="BillCreate_AddItem" xml:space="preserve"><value>ਆਈਟਮ ਜੋੜੋ</value></data>
+  <data name="BillCreate_LineItem_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="BillCreate_LineItem_Qty" xml:space="preserve"><value>ਮਾਤਰਾ</value></data>
+  <data name="BillCreate_LineItem_UnitPrice" xml:space="preserve"><value>ਇਕਾਈ ਮੁੱਲ</value></data>
+  <data name="BillCreate_LineItem_TaxPercent" xml:space="preserve"><value>ਟੈਕਸ %</value></data>
+  <data name="BillCreate_NoLineItems" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਉਣ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="BillCreate_Subtotal" xml:space="preserve"><value>ਉਪ-ਜੋੜ:</value></data>
+  <data name="BillCreate_Tax" xml:space="preserve"><value>ਟੈਕਸ:</value></data>
+  <data name="BillCreate_Total" xml:space="preserve"><value>ਕੁੱਲ:</value></data>
+  <data name="BillCreate_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="BillCreate_PaymentTerms" xml:space="preserve"><value>ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ</value></data>
+  <data name="BillCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>ਉਦਾਹਰਨ: Net 30, ਪ੍ਰਾਪਤੀ 'ਤੇ ਦੇਣਯੋਗ...</value></data>
+  <data name="BillCreate_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="BillCreate_Creating" xml:space="preserve"><value>ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="BillCreate_CreateBill" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਓ</value></data>
+  <data name="BillCreate_Error_VendorNameRequired" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="BillCreate_Error_LineItemRequired" xml:space="preserve"><value>ਵੇਰਵੇ ਸਮੇਤ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="BillCreate_Success_Created" xml:space="preserve"><value>ਬਿੱਲ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="BillCreate_Error_Create" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="BillCreate_Error_Generic" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਉਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="BillEdit_PageTitle" xml:space="preserve"><value>ਬਿੱਲ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="BillEdit_NotFound" xml:space="preserve"><value>ਬਿੱਲ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="BillEdit_Title" xml:space="preserve"><value>ਬਿੱਲ {0} ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="BillEdit_VendorInformation" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਜਾਣਕਾਰੀ</value></data>
+  <data name="BillEdit_VendorName" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਨਾਮ</value></data>
+  <data name="BillEdit_VendorEmail" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਈਮੇਲ</value></data>
+  <data name="BillEdit_BillDetails" xml:space="preserve"><value>ਬਿੱਲ ਵੇਰਵੇ</value></data>
+  <data name="BillEdit_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="BillEdit_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="BillEdit_Status_Received" xml:space="preserve"><value>ਪ੍ਰਾਪਤ ਕੀਤਾ</value></data>
+  <data name="BillEdit_Status_PartiallyPaid" xml:space="preserve"><value>ਅੰਸ਼ਿਕ ਤੌਰ 'ਤੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="BillEdit_Status_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="BillEdit_Status_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="BillEdit_Status_Cancelled" xml:space="preserve"><value>ਰੱਦ ਕੀਤਾ</value></data>
+  <data name="BillEdit_Currency" xml:space="preserve"><value>ਮੁਦਰਾ</value></data>
+  <data name="BillEdit_DueDate" xml:space="preserve"><value>ਦੇਣ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="BillEdit_AssignedTo" xml:space="preserve"><value>ਸੌਂਪਿਆ ਗਿਆ (ਕਰਮਚਾਰੀ ਆਈਡੀ)</value></data>
+  <data name="BillEdit_LineItems" xml:space="preserve"><value>ਲਾਈਨ ਆਈਟਮ</value></data>
+  <data name="BillEdit_AddItem" xml:space="preserve"><value>ਆਈਟਮ ਜੋੜੋ</value></data>
+  <data name="BillEdit_LineItem_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="BillEdit_LineItem_Qty" xml:space="preserve"><value>ਮਾਤਰਾ</value></data>
+  <data name="BillEdit_LineItem_UnitPrice" xml:space="preserve"><value>ਇਕਾਈ ਮੁੱਲ</value></data>
+  <data name="BillEdit_LineItem_TaxPercent" xml:space="preserve"><value>ਟੈਕਸ %</value></data>
+  <data name="BillEdit_Subtotal" xml:space="preserve"><value>ਉਪ-ਜੋੜ:</value></data>
+  <data name="BillEdit_Tax" xml:space="preserve"><value>ਟੈਕਸ:</value></data>
+  <data name="BillEdit_Total" xml:space="preserve"><value>ਕੁੱਲ:</value></data>
+  <data name="BillEdit_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="BillEdit_PaymentTerms" xml:space="preserve"><value>ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ</value></data>
+  <data name="BillEdit_Delete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="BillEdit_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="BillEdit_Saving" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="BillEdit_SaveChanges" xml:space="preserve"><value>ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ</value></data>
+  <data name="BillEdit_Error_LoadBill" xml:space="preserve"><value>ਬਿੱਲ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="BillEdit_Error_VendorNameRequired" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="BillEdit_Error_LineItemRequired" xml:space="preserve"><value>ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="BillEdit_Success_Updated" xml:space="preserve"><value>ਬਿੱਲ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="BillEdit_Error_Update" xml:space="preserve"><value>ਬਿੱਲ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="BillEdit_Error_Generic" xml:space="preserve"><value>ਬਿੱਲ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="BillEdit_Success_Deleted" xml:space="preserve"><value>ਬਿੱਲ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="BillEdit_Error_Delete" xml:space="preserve"><value>ਬਿੱਲ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="BillEdit_Error_DeleteGeneric" xml:space="preserve"><value>ਬਿੱਲ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Bills_PageTitle" xml:space="preserve"><value>ਬਿੱਲ</value></data>
+  <data name="Bills_Title" xml:space="preserve"><value>ਬਿੱਲ</value></data>
+  <data name="Bills_Subtitle" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਬਿੱਲ ਦਰਜ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Bills_CreateBill" xml:space="preserve"><value>ਬਿੱਲ ਬਣਾਓ</value></data>
+  <data name="Bills_Grid_Title" xml:space="preserve"><value>ਬਿੱਲ</value></data>
+  <data name="Bills_Grid_SearchPlaceholder" xml:space="preserve"><value>ਬਿੱਲ ਖੋਜੋ...</value></data>
+  <data name="Bills_Column_BillNumber" xml:space="preserve"><value>ਬਿੱਲ ਨੰਬਰ</value></data>
+  <data name="Bills_Column_Vendor" xml:space="preserve"><value>ਵਿਕਰੇਤਾ</value></data>
+  <data name="Bills_Column_Total" xml:space="preserve"><value>ਕੁੱਲ</value></data>
+  <data name="Bills_Column_BalanceDue" xml:space="preserve"><value>ਬਕਾਇਆ ਰਾਸ਼ੀ</value></data>
+  <data name="Bills_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Bills_Column_DueDate" xml:space="preserve"><value>ਦੇਣ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="Bills_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Bills_Edit" xml:space="preserve"><value>ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Bills_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="Bills_Status_Received" xml:space="preserve"><value>ਪ੍ਰਾਪਤ ਕੀਤਾ</value></data>
+  <data name="Bills_Status_PartiallyPaid" xml:space="preserve"><value>ਅੰਸ਼ਿਕ ਤੌਰ 'ਤੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Bills_Status_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Bills_Status_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Bills_Status_Cancelled" xml:space="preserve"><value>ਰੱਦ ਕੀਤਾ</value></data>
+  <data name="Bills_NoBills" xml:space="preserve"><value>ਕੋਈ ਬਿੱਲ ਨਹੀਂ ਮਿਲਿਆ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਬਿੱਲ ਬਣਾਓ।</value></data>
+  <data name="Bills_Error_Load" xml:space="preserve"><value>ਬਿੱਲ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="ChartOfAccounts_PageTitle" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ - ਵਿੱਤ</value></data>
+  <data name="ChartOfAccounts_AddAccount" xml:space="preserve"><value>ਖਾਤਾ ਜੋੜੋ</value></data>
+  <data name="ChartOfAccounts_Title" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ</value></data>
+  <data name="ChartOfAccounts_Subtitle" xml:space="preserve"><value>ਖਾਤਾ ਪੱਧਰ ਅਤੇ ਢਾਂਚੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="ChartOfAccounts_FilterType" xml:space="preserve"><value>ਕਿਸਮ ਅਨੁਸਾਰ ਫਿਲਟਰ ਕਰੋ</value></data>
+  <data name="ChartOfAccounts_Search" xml:space="preserve"><value>ਖੋਜੋ</value></data>
+  <data name="ChartOfAccounts_SearchPlaceholder" xml:space="preserve"><value>ਖਾਤਾ ਨੰਬਰ ਜਾਂ ਨਾਮ...</value></data>
+  <data name="ChartOfAccounts_Column_Number" xml:space="preserve"><value>ਨੰਬਰ</value></data>
+  <data name="ChartOfAccounts_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="ChartOfAccounts_Column_Type" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="ChartOfAccounts_Column_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="ChartOfAccounts_Column_Balance" xml:space="preserve"><value>ਬਾਕੀ</value></data>
+  <data name="ChartOfAccounts_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="ChartOfAccounts_Dialog_CreateTitle" xml:space="preserve"><value>ਖਾਤਾ ਬਣਾਓ</value></data>
+  <data name="ChartOfAccounts_Dialog_EditTitle" xml:space="preserve"><value>ਖਾਤਾ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="ChartOfAccounts_Field_AccountNumber" xml:space="preserve"><value>ਖਾਤਾ ਨੰਬਰ *</value></data>
+  <data name="ChartOfAccounts_Field_AccountType" xml:space="preserve"><value>ਖਾਤਾ ਕਿਸਮ *</value></data>
+  <data name="ChartOfAccounts_Field_AccountName" xml:space="preserve"><value>ਖਾਤਾ ਨਾਮ *</value></data>
+  <data name="ChartOfAccounts_Field_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="ChartOfAccounts_Field_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="ChartOfAccounts_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="ChartOfAccounts_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="ChartOfAccounts_Update" xml:space="preserve"><value>ਅਪਡੇਟ ਕਰੋ</value></data>
+  <data name="ChartOfAccounts_Error_Load" xml:space="preserve"><value>ਖਾਤੇ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Created" xml:space="preserve"><value>ਖਾਤਾ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="ChartOfAccounts_Success_Updated" xml:space="preserve"><value>ਖਾਤਾ ਅਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="ChartOfAccounts_Error_Save" xml:space="preserve"><value>ਖਾਤਾ ਸੰਭਾਲਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Deleted" xml:space="preserve"><value>ਖਾਤਾ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="ChartOfAccounts_Error_Delete" xml:space="preserve"><value>ਖਾਤਾ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="ChartOfAccounts_HistoryComingSoon" xml:space="preserve"><value>ਖਾਤਾ ਇਤਿਹਾਸ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="ChartOfAccounts_Type_Asset" xml:space="preserve"><value>ਜਾਇਦਾਦ</value></data>
+  <data name="ChartOfAccounts_Type_Liability" xml:space="preserve"><value>ਦੇਣਦਾਰੀ</value></data>
+  <data name="ChartOfAccounts_Type_Equity" xml:space="preserve"><value>ਇਕੁਇਟੀ</value></data>
+  <data name="ChartOfAccounts_Type_Revenue" xml:space="preserve"><value>ਆਮਦਨ</value></data>
+  <data name="ChartOfAccounts_Type_Expense" xml:space="preserve"><value>ਖਰਚਾ</value></data>
+  <data name="Collections_PageTitle" xml:space="preserve"><value>ਵਸੂਲੀ</value></data>
+  <data name="Collections_LogActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਲੌਗ ਕਰੋ</value></data>
+  <data name="Collections_Title" xml:space="preserve"><value>ਵਸੂਲੀ</value></data>
+  <data name="Collections_Subtitle" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀਆਂ ਪ੍ਰਾਪਤੀਆਂ 'ਤੇ ਫਾਲੋ-ਅੱਪ ਕਰੋ</value></data>
+  <data name="Collections_Tab_AgingReport" xml:space="preserve"><value>ਏਜਿੰਗ ਰਿਪੋਰਟ</value></data>
+  <data name="Collections_Tab_Activities" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ</value></data>
+  <data name="Collections_AgingSummary" xml:space="preserve"><value>{0} ਤੱਕ AR ਏਜਿੰਗ ਸਾਰਾਂਸ਼</value></data>
+  <data name="Collections_Current" xml:space="preserve"><value>ਮੌਜੂਦਾ</value></data>
+  <data name="Collections_Days30" xml:space="preserve"><value>1-30 ਦਿਨ</value></data>
+  <data name="Collections_Days60" xml:space="preserve"><value>31-60 ਦਿਨ</value></data>
+  <data name="Collections_Days90" xml:space="preserve"><value>61-90 ਦਿਨ</value></data>
+  <data name="Collections_Days120Plus" xml:space="preserve"><value>90+ ਦਿਨ</value></data>
+  <data name="Collections_Total" xml:space="preserve"><value>ਕੁੱਲ</value></data>
+  <data name="Collections_Column_Customer" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Collections_Column_Current" xml:space="preserve"><value>ਮੌਜੂਦਾ</value></data>
+  <data name="Collections_Column_30" xml:space="preserve"><value>1-30</value></data>
+  <data name="Collections_Column_60" xml:space="preserve"><value>31-60</value></data>
+  <data name="Collections_Column_90" xml:space="preserve"><value>61-90</value></data>
+  <data name="Collections_Column_120Plus" xml:space="preserve"><value>90+</value></data>
+  <data name="Collections_Column_Total" xml:space="preserve"><value>ਕੁੱਲ</value></data>
+  <data name="Collections_Column_Invoices" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Collections_Column_Date" xml:space="preserve"><value>ਤਾਰੀਖ</value></data>
+  <data name="Collections_Column_Invoice" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Collections_Column_Type" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="Collections_Column_Contact" xml:space="preserve"><value>ਸੰਪਰਕ</value></data>
+  <data name="Collections_Column_Outcome" xml:space="preserve"><value>ਨਤੀਜਾ</value></data>
+  <data name="Collections_Column_Promised" xml:space="preserve"><value>ਵਾਅਦਾ ਕੀਤਾ</value></data>
+  <data name="Collections_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Collections_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Collections_EditActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Collections_DeleteActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਮਿਟਾਓ</value></data>
+  <data name="Collections_NoActivities" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਵਸੂਲੀ ਗਤੀਵਿਧੀ ਲੌਗ ਨਹੀਂ ਕੀਤੀ ਗਈ।</value></data>
+  <data name="Collections_Dialog_LogTitle" xml:space="preserve"><value>ਵਸੂਲੀ ਗਤੀਵਿਧੀ ਲੌਗ ਕਰੋ</value></data>
+  <data name="Collections_Dialog_EditTitle" xml:space="preserve"><value>ਵਸੂਲੀ ਗਤੀਵਿਧੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Collections_Field_InvoiceId" xml:space="preserve"><value>ਇਨਵੌਇਸ ਆਈਡੀ</value></data>
+  <data name="Collections_Field_ActivityType" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਕਿਸਮ</value></data>
+  <data name="Collections_Field_ContactPerson" xml:space="preserve"><value>ਸੰਪਰਕ ਵਿਅਕਤੀ</value></data>
+  <data name="Collections_Field_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="Collections_Field_Outcome" xml:space="preserve"><value>ਨਤੀਜਾ</value></data>
+  <data name="Collections_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Collections_Field_PromisedPaymentDate" xml:space="preserve"><value>ਵਾਅਦਾ ਕੀਤੀ ਭੁਗਤਾਨ ਤਾਰੀਖ</value></data>
+  <data name="Collections_Field_PromisedAmount" xml:space="preserve"><value>ਵਾਅਦਾ ਕੀਤੀ ਰਕਮ</value></data>
+  <data name="Collections_ActivityType_PhoneCall" xml:space="preserve"><value>ਫ਼ੋਨ ਕਾਲ</value></data>
+  <data name="Collections_ActivityType_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="Collections_ActivityType_Letter" xml:space="preserve"><value>ਚਿੱਠੀ</value></data>
+  <data name="Collections_ActivityType_Meeting" xml:space="preserve"><value>ਮੀਟਿੰਗ</value></data>
+  <data name="Collections_ActivityType_Other" xml:space="preserve"><value>ਹੋਰ</value></data>
+  <data name="Collections_Outcome_PaymentPromised" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਾ ਵਾਅਦਾ ਕੀਤਾ</value></data>
+  <data name="Collections_Outcome_DisputeRaised" xml:space="preserve"><value>ਵਿਵਾਦ ਉਠਾਇਆ ਗਿਆ</value></data>
+  <data name="Collections_Outcome_NoResponse" xml:space="preserve"><value>ਕੋਈ ਜਵਾਬ ਨਹੀਂ</value></data>
+  <data name="Collections_Outcome_PaymentPlanAgreed" xml:space="preserve"><value>ਭੁਗਤਾਨ ਯੋਜਨਾ ਸਹਿਮਤ ਹੋਈ</value></data>
+  <data name="Collections_Outcome_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Collections_Outcome_Other" xml:space="preserve"><value>ਹੋਰ</value></data>
+  <data name="Collections_Status_Open" xml:space="preserve"><value>ਖੁੱਲ੍ਹਾ</value></data>
+  <data name="Collections_Status_Closed" xml:space="preserve"><value>ਬੰਦ</value></data>
+  <data name="Collections_Status_FollowUpRequired" xml:space="preserve"><value>ਫਾਲੋ-ਅੱਪ ਲੋੜੀਂਦਾ</value></data>
+  <data name="Collections_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="Collections_Logging" xml:space="preserve"><value>ਲੌਗ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="Collections_Updating" xml:space="preserve"><value>ਅਪਡੇਟ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="Collections_UpdateActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਅਪਡੇਟ ਕਰੋ</value></data>
+  <data name="Collections_Error_InvoiceIdRequired" xml:space="preserve"><value>ਇਨਵੌਇਸ ਆਈਡੀ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="Collections_Error_LoadReport" xml:space="preserve"><value>ਏਜਿੰਗ ਰਿਪੋਰਟ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Collections_Error_LoadActivities" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Collections_Success_Logged" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸਫਲਤਾਪੂਰਵਕ ਲੌਗ ਕੀਤੀ ਗਈ</value></data>
+  <data name="Collections_Error_LogActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਲੌਗ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Collections_Error_Generic" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Collections_Success_Deleted" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਮਿਟਾਈ ਗਈ</value></data>
+  <data name="Collections_Error_DeleteActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="Collections_Success_Updated" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਕੀਤੀ ਗਈ</value></data>
+  <data name="Collections_Error_UpdateActivity" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Deductions_PageTitle" xml:space="preserve"><value>ਕਟੌਤੀਆਂ</value></data>
+  <data name="Deductions_ConfigureRates" xml:space="preserve"><value>ਦਰਾਂ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Deductions_Title" xml:space="preserve"><value>ਪੇਰੋਲ ਕਟੌਤੀਆਂ</value></data>
+  <data name="Deductions_Subtitle" xml:space="preserve"><value>ਟੈਕਸ ਅਤੇ ਲਾਭ ਕਟੌਤੀ ਦਰਾਂ ਵੇਖੋ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Deductions_CurrentRates" xml:space="preserve"><value>ਮੌਜੂਦਾ ਕਟੌਤੀ ਦਰਾਂ</value></data>
+  <data name="Deductions_TaxWithholding" xml:space="preserve"><value>ਟੈਕਸ ਰੋਕ</value></data>
+  <data name="Deductions_TaxWithholding_Description" xml:space="preserve"><value>ਸੰਘੀ, ਰਾਜ ਅਤੇ ਸਥਾਨਕ ਟੈਕਸ</value></data>
+  <data name="Deductions_OtherDeductions" xml:space="preserve"><value>ਹੋਰ ਕਟੌਤੀਆਂ</value></data>
+  <data name="Deductions_OtherDeductions_Description" xml:space="preserve"><value>ਲਾਭ, ਰਿਟਾਇਰਮੈਂਟ, ਬੀਮਾ</value></data>
+  <data name="Deductions_ExampleCalculation" xml:space="preserve"><value>ਉਦਾਹਰਨ ਗਣਨਾ</value></data>
+  <data name="Deductions_ExampleFor" xml:space="preserve"><value>{0} ਘੰਟਿਆਂ ਲਈ {1}/ਘੰਟਾ 'ਤੇ:</value></data>
+  <data name="Deductions_GrossPay" xml:space="preserve"><value>ਕੁੱਲ ਤਨਖਾਹ:</value></data>
+  <data name="Deductions_MinusTaxes" xml:space="preserve"><value>- ਟੈਕਸ:</value></data>
+  <data name="Deductions_MinusDeductions" xml:space="preserve"><value>- ਕਟੌਤੀਆਂ:</value></data>
+  <data name="Deductions_NetPay" xml:space="preserve"><value>ਸ਼ੁੱਧ ਤਨਖਾਹ:</value></data>
+  <data name="Deductions_Categories" xml:space="preserve"><value>ਕਟੌਤੀ ਸ਼੍ਰੇਣੀਆਂ</value></data>
+  <data name="Deductions_FederalIncomeTax" xml:space="preserve"><value>ਸੰਘੀ ਆਮਦਨ ਟੈਕਸ</value></data>
+  <data name="Deductions_IncludedInTaxRate" xml:space="preserve"><value>ਟੈਕਸ ਰੋਕ ਦਰ ਵਿੱਚ ਸ਼ਾਮਲ</value></data>
+  <data name="Deductions_StateLocalTax" xml:space="preserve"><value>ਰਾਜ ਅਤੇ ਸਥਾਨਕ ਟੈਕਸ</value></data>
+  <data name="Deductions_HealthInsurance" xml:space="preserve"><value>ਸਿਹਤ ਬੀਮਾ</value></data>
+  <data name="Deductions_IncludedInOtherDeductions" xml:space="preserve"><value>ਹੋਰ ਕਟੌਤੀਆਂ ਵਿੱਚ ਸ਼ਾਮਲ</value></data>
+  <data name="Deductions_RetirementContributions" xml:space="preserve"><value>ਰਿਟਾਇਰਮੈਂਟ ਯੋਗਦਾਨ</value></data>
+  <data name="Deductions_RetirementDescription" xml:space="preserve"><value>401(k), IRA, ਆਦਿ - ਹੋਰ ਕਟੌਤੀਆਂ ਵਿੱਚ ਸ਼ਾਮਲ</value></data>
+  <data name="Deductions_SimplifiedNotice" xml:space="preserve"><value>ਇਹ ਪੰਨਾ ਵਰਤਮਾਨ ਵਿੱਚ ਸਰਲ ਫਲੈਟ-ਦਰ ਕਟੌਤੀਆਂ ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ। ਭਵਿੱਖ ਦੇ ਸੁਧਾਰ ਵਿਅਕਤੀਗਤ ਕਟੌਤੀ ਆਈਟਮਾਂ, ਟੈਕਸ ਬ੍ਰੈਕਟਾਂ, ਅਤੇ ਪ੍ਰਤੀ-ਕਰਮਚਾਰੀ ਲਾਭ ਚੋਣ ਦਾ ਸਮਰਥਨ ਕਰਨਗੇ।</value></data>
+  <data name="Deductions_ImpactSummary" xml:space="preserve"><value>ਕਟੌਤੀ ਪ੍ਰਭਾਵ ਸਾਰਾਂਸ਼</value></data>
+  <data name="Deductions_NoPayRuns" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਪੇ ਰਨ ਉਪਲਬਧ ਨਹੀਂ ਹੈ। ਕਟੌਤੀ ਪ੍ਰਭਾਵ ਵੇਖਣ ਲਈ ਪੇਰੋਲ ਚਲਾਓ।</value></data>
+  <data name="Deductions_Column_PayRunDate" xml:space="preserve"><value>ਪੇ ਰਨ ਤਾਰੀਖ</value></data>
+  <data name="Deductions_Column_Employees" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="Deductions_Column_GrossPay" xml:space="preserve"><value>ਕੁੱਲ ਤਨਖਾਹ</value></data>
+  <data name="Deductions_Column_TotalTaxes" xml:space="preserve"><value>ਕੁੱਲ ਟੈਕਸ</value></data>
+  <data name="Deductions_Column_TotalDeductions" xml:space="preserve"><value>ਕੁੱਲ ਕਟੌਤੀਆਂ</value></data>
+  <data name="Deductions_Column_NetPay" xml:space="preserve"><value>ਸ਼ੁੱਧ ਤਨਖਾਹ</value></data>
+  <data name="Deductions_Column_TakeHomePercent" xml:space="preserve"><value>ਟੇਕ-ਹੋਮ %</value></data>
+  <data name="Deductions_Error_Load" xml:space="preserve"><value>ਕਟੌਤੀ ਡੇਟਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="GeneralLedger_PageTitle" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ - ਵਿੱਤ</value></data>
+  <data name="GeneralLedger_Title" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ</value></data>
+  <data name="GeneralLedger_Subtitle" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ, ਜਰਨਲ ਐਂਟਰੀਆਂ, ਅਤੇ ਵਿੱਤੀ ਰਿਪੋਰਟਿੰਗ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="GeneralLedger_ChartOfAccounts" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ</value></data>
+  <data name="GeneralLedger_ChartOfAccounts_Description" xml:space="preserve"><value>ਖਾਤਾ ਪੱਧਰ ਅਤੇ ਢਾਂਚੇ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="GeneralLedger_ManageAccounts" xml:space="preserve"><value>ਖਾਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="GeneralLedger_JournalEntries" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀਆਂ</value></data>
+  <data name="GeneralLedger_JournalEntries_Description" xml:space="preserve"><value>ਮੈਨੂਅਲ ਐਂਟਰੀਆਂ ਅਤੇ ਸਮਾਯੋਜਨ ਦਰਜ ਕਰੋ</value></data>
+  <data name="GeneralLedger_ViewEntries" xml:space="preserve"><value>ਐਂਟਰੀਆਂ ਵੇਖੋ</value></data>
+  <data name="GeneralLedger_TrialBalance" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ</value></data>
+  <data name="GeneralLedger_TrialBalance_Description" xml:space="preserve"><value>ਲੇਜਰ ਬਾਕੀ ਦੀ ਅਖੰਡਤਾ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ</value></data>
+  <data name="GeneralLedger_ViewReport" xml:space="preserve"><value>ਰਿਪੋਰਟ ਵੇਖੋ</value></data>
+  <data name="GeneralLedger_AccountHistory" xml:space="preserve"><value>ਖਾਤਾ ਇਤਿਹਾਸ</value></data>
+  <data name="GeneralLedger_AccountHistory_Description" xml:space="preserve"><value>ਕਿਸੇ ਵੀ ਖਾਤੇ ਲਈ ਵਿਸਤ੍ਰਿਤ ਲੈਣ-ਦੇਣ ਇਤਿਹਾਸ ਵੇਖੋ</value></data>
+  <data name="GeneralLedger_ViewHistory" xml:space="preserve"><value>ਇਤਿਹਾਸ ਵੇਖੋ</value></data>
+  <data name="GeneralLedger_FinancialStatements" xml:space="preserve"><value>ਵਿੱਤੀ ਬਿਆਨ</value></data>
+  <data name="GeneralLedger_FinancialStatements_Description" xml:space="preserve"><value>P&amp;L, ਬੈਲੇਂਸ ਸ਼ੀਟ ਅਤੇ ਨਕਦ ਵਹਾਅ ਰਿਪੋਰਟਾਂ</value></data>
+  <data name="GeneralLedger_ViewStatements" xml:space="preserve"><value>ਬਿਆਨ ਵੇਖੋ</value></data>
+  <data name="GeneralLedger_Budgets" xml:space="preserve"><value>ਬਜਟ</value></data>
+  <data name="GeneralLedger_Budgets_Description" xml:space="preserve"><value>ਬਜਟ ਯੋਜਨਾਬੰਦੀ ਅਤੇ ਵਿਭਿੰਨਤਾ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="GeneralLedger_ManageBudgets" xml:space="preserve"><value>ਬਜਟ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="GeneralLedger_Live" xml:space="preserve"><value>✓ ਲਾਈਵ</value></data>
+  <data name="GeneralLedger_ComingSoon" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="GeneralLedger_About" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ ਬਾਰੇ</value></data>
+  <data name="GeneralLedger_About_Description" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ ਤੁਹਾਡੀ ਲੇਖਾ ਪ੍ਰਣਾਲੀ ਦਾ ਮੁੱਖ ਹਿੱਸਾ ਹੈ, ਜੋ ਸਾਰੇ ਵਿੱਤੀ ਲੈਣ-ਦੇਣ ਦਾ ਮੁਕੰਮਲ ਰਿਕਾਰਡ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।</value></data>
+  <data name="GeneralLedger_About_ChartOfAccounts" xml:space="preserve"><value>ਖਾਤਿਆਂ ਦਾ ਚਾਰਟ - ਸਾਰੀਆਂ ਪੰਜ ਖਾਤਾ ਕਿਸਮਾਂ (ਜਾਇਦਾਦ, ਦੇਣਦਾਰੀ, ਇਕੁਇਟੀ, ਆਮਦਨ, ਖਰਚਾ) ਵਿੱਚ ਆਪਣੀ ਖਾਤਾ ਬਣਤਰ ਨੂੰ ਪਰਿਭਾਸ਼ਿਤ ਅਤੇ ਸੰਗਠਿਤ ਕਰੋ</value></data>
+  <data name="GeneralLedger_About_JournalEntries" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀਆਂ - ਪੂਰੇ ਡੈਬਿਟ/ਕ੍ਰੈਡਿਟ ਤਸਦੀਕ ਨਾਲ ਮੈਨੂਅਲ ਐਂਟਰੀਆਂ, ਸਮਾਯੋਜਨ, ਅਤੇ ਸੁਧਾਰ ਦਰਜ ਕਰੋ</value></data>
+  <data name="GeneralLedger_About_TrialBalance" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ - ਰੀਅਲ-ਟਾਈਮ ਡੈਬਿਟ ਅਤੇ ਕ੍ਰੈਡਿਟ ਜੋੜਾਂ ਨਾਲ ਆਪਣੀਆਂ ਕਿਤਾਬਾਂ ਦੇ ਸੰਤੁਲਨ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ</value></data>
+  <data name="GeneralLedger_About_AccountHistory" xml:space="preserve"><value>ਖਾਤਾ ਇਤਿਹਾਸ - ਵਿਸਤ੍ਰਿਤ ਲੈਣ-ਦੇਣ ਇਤਿਹਾਸ ਵੇਖਣ ਲਈ ਕਿਸੇ ਵੀ ਖਾਤੇ ਵਿੱਚ ਜਾਓ (ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ)</value></data>
+  <data name="GeneralLedger_About_FinancialStatements" xml:space="preserve"><value>ਵਿੱਤੀ ਬਿਆਨ - P&amp;L, ਬੈਲੇਂਸ ਸ਼ੀਟ ਅਤੇ ਨਕਦ ਵਹਾਅ ਬਿਆਨ ਤਿਆਰ ਕਰੋ (ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ)</value></data>
+  <data name="GeneralLedger_About_Budgets" xml:space="preserve"><value>ਬਜਟ - ਬਜਟ ਬਣਾਓ ਅਤੇ ਅਸਲ ਬਨਾਮ ਬਜਟ ਵਾਲੀ ਕਾਰਗੁਜ਼ਾਰੀ ਟਰੈਕ ਕਰੋ (ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ)</value></data>
+  <data name="GeneralLedger_KeyFeatures" xml:space="preserve"><value>ਮੁੱਖ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ:</value></data>
+  <data name="GeneralLedger_Feature_DoubleEntry" xml:space="preserve"><value>ਡਬਲ-ਐਂਟਰੀ ਲੇਖਾਕਾਰੀ - ਹਰ ਲੈਣ-ਦੇਣ ਮੂਲ ਲੇਖਾ ਸਮੀਕਰਨ ਨੂੰ ਬਰਕਰਾਰ ਰੱਖਦਾ ਹੈ</value></data>
+  <data name="GeneralLedger_Feature_AutoPosting" xml:space="preserve"><value>ਆਟੋ-ਪੋਸਟਿੰਗ - ਇਨਵੌਇਸ, ਬਿੱਲ, ਅਤੇ ਭੁਗਤਾਨ ਆਪਣੇ ਆਪ ਜਰਨਲ ਐਂਟਰੀਆਂ ਬਣਾਉਂਦੇ ਹਨ</value></data>
+  <data name="GeneralLedger_Feature_RealTimeBalances" xml:space="preserve"><value>ਰੀਅਲ-ਟਾਈਮ ਬਾਕੀ - ਐਂਟਰੀਆਂ ਪੋਸਟ ਹੁੰਦੇ ਹੀ ਖਾਤਾ ਬਾਕੀ ਤੁਰੰਤ ਅਪਡੇਟ ਹੁੰਦਾ ਹੈ</value></data>
+  <data name="GeneralLedger_Feature_AuditTrail" xml:space="preserve"><value>ਆਡਿਟ ਟ੍ਰੇਲ - ਸਰੋਤ ਟਰੈਕਿੰਗ ਅਤੇ ਰੱਦ ਕਰਨ ਦੀ ਸਮਰੱਥਾ ਨਾਲ ਸਾਰੀਆਂ ਐਂਟਰੀਆਂ ਦਾ ਮੁਕੰਮਲ ਇਤਿਹਾਸ</value></data>
+  <data name="InvoiceCreate_PageTitle" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਓ</value></data>
+  <data name="InvoiceCreate_Title" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਓ</value></data>
+  <data name="InvoiceCreate_CustomerInformation" xml:space="preserve"><value>ਗਾਹਕ ਜਾਣਕਾਰੀ</value></data>
+  <data name="InvoiceCreate_CustomerName" xml:space="preserve"><value>ਗਾਹਕ ਦਾ ਨਾਮ</value></data>
+  <data name="InvoiceCreate_CustomerEmail" xml:space="preserve"><value>ਗਾਹਕ ਦਾ ਈਮੇਲ</value></data>
+  <data name="InvoiceCreate_InvoiceDetails" xml:space="preserve"><value>ਇਨਵੌਇਸ ਵੇਰਵੇ</value></data>
+  <data name="InvoiceCreate_Currency" xml:space="preserve"><value>ਮੁਦਰਾ</value></data>
+  <data name="InvoiceCreate_Currency_USD" xml:space="preserve"><value>USD - ਅਮਰੀਕੀ ਡਾਲਰ</value></data>
+  <data name="InvoiceCreate_Currency_EUR" xml:space="preserve"><value>EUR - ਯੂਰੋ</value></data>
+  <data name="InvoiceCreate_Currency_GBP" xml:space="preserve"><value>GBP - ਬ੍ਰਿਟਿਸ਼ ਪਾਊਂਡ</value></data>
+  <data name="InvoiceCreate_Currency_CAD" xml:space="preserve"><value>CAD - ਕੈਨੇਡੀਅਨ ਡਾਲਰ</value></data>
+  <data name="InvoiceCreate_DueDate" xml:space="preserve"><value>ਦੇਣ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="InvoiceCreate_AssignedTo" xml:space="preserve"><value>ਸੌਂਪਿਆ ਗਿਆ (ਕਰਮਚਾਰੀ ਆਈਡੀ)</value></data>
+  <data name="InvoiceCreate_LineItems" xml:space="preserve"><value>ਲਾਈਨ ਆਈਟਮ</value></data>
+  <data name="InvoiceCreate_AddItem" xml:space="preserve"><value>ਆਈਟਮ ਜੋੜੋ</value></data>
+  <data name="InvoiceCreate_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="InvoiceCreate_Qty" xml:space="preserve"><value>ਮਾਤਰਾ</value></data>
+  <data name="InvoiceCreate_UnitPrice" xml:space="preserve"><value>ਇਕਾਈ ਮੁੱਲ</value></data>
+  <data name="InvoiceCreate_DiscPercent" xml:space="preserve"><value>ਛੋਟ %</value></data>
+  <data name="InvoiceCreate_TaxPercent" xml:space="preserve"><value>ਟੈਕਸ %</value></data>
+  <data name="InvoiceCreate_AddLineItemPrompt" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਉਣ ਲਈ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="InvoiceCreate_Subtotal" xml:space="preserve"><value>ਉਪ-ਜੋੜ:</value></data>
+  <data name="InvoiceCreate_Discount" xml:space="preserve"><value>ਛੋਟ:</value></data>
+  <data name="InvoiceCreate_Tax" xml:space="preserve"><value>ਟੈਕਸ:</value></data>
+  <data name="InvoiceCreate_Total" xml:space="preserve"><value>ਕੁੱਲ:</value></data>
+  <data name="InvoiceCreate_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="InvoiceCreate_PaymentTerms" xml:space="preserve"><value>ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ</value></data>
+  <data name="InvoiceCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>ਉਦਾਹਰਨ: Net 30, ਪ੍ਰਾਪਤੀ 'ਤੇ ਦੇਣਯੋਗ...</value></data>
+  <data name="InvoiceCreate_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="InvoiceCreate_Creating" xml:space="preserve"><value>ਬਣਾਇਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="InvoiceCreate_CreateInvoice" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਓ</value></data>
+  <data name="InvoiceCreate_Error_CustomerNameRequired" xml:space="preserve"><value>ਗਾਹਕ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="InvoiceCreate_Error_LineItemRequired" xml:space="preserve"><value>ਵੇਰਵੇ ਸਮੇਤ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="InvoiceCreate_Success_Created" xml:space="preserve"><value>ਇਨਵੌਇਸ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="InvoiceCreate_Error_Create" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="InvoiceCreate_Error_Generic" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਉਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="InvoiceEdit_PageTitle" xml:space="preserve"><value>ਇਨਵੌਇਸ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="InvoiceEdit_NotFound" xml:space="preserve"><value>ਇਨਵੌਇਸ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="InvoiceEdit_Title" xml:space="preserve"><value>ਇਨਵੌਇਸ {0} ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="InvoiceEdit_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="InvoiceEdit_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="InvoiceEdit_Status_Sent" xml:space="preserve"><value>ਭੇਜਿਆ ਗਿਆ</value></data>
+  <data name="InvoiceEdit_Status_PartiallyPaid" xml:space="preserve"><value>ਅੰਸ਼ਿਕ ਤੌਰ 'ਤੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="InvoiceEdit_Status_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="InvoiceEdit_Status_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="InvoiceEdit_Status_Cancelled" xml:space="preserve"><value>ਰੱਦ ਕੀਤਾ</value></data>
+  <data name="InvoiceEdit_Delete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="InvoiceEdit_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="InvoiceEdit_Saving" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="InvoiceEdit_SaveChanges" xml:space="preserve"><value>ਤਬਦੀਲੀਆਂ ਸੰਭਾਲੋ</value></data>
+  <data name="InvoiceEdit_Error_Load" xml:space="preserve"><value>ਇਨਵੌਇਸ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="InvoiceEdit_Error_CustomerNameRequired" xml:space="preserve"><value>ਗਾਹਕ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ।</value></data>
+  <data name="InvoiceEdit_Error_LineItemRequired" xml:space="preserve"><value>ਵੇਰਵੇ ਸਮੇਤ ਘੱਟੋ-ਘੱਟ ਇੱਕ ਲਾਈਨ ਆਈਟਮ ਜੋੜੋ।</value></data>
+  <data name="InvoiceEdit_Success_Updated" xml:space="preserve"><value>ਇਨਵੌਇਸ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="InvoiceEdit_Error_Update" xml:space="preserve"><value>ਇਨਵੌਇਸ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="InvoiceEdit_Error_Generic" xml:space="preserve"><value>ਇਨਵੌਇਸ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="InvoiceEdit_Success_Deleted" xml:space="preserve"><value>ਇਨਵੌਇਸ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="InvoiceEdit_Error_Delete" xml:space="preserve"><value>ਇਨਵੌਇਸ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="InvoiceEdit_Error_DeleteGeneric" xml:space="preserve"><value>ਇਨਵੌਇਸ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Invoices_PageTitle" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Invoices_CreateInvoice" xml:space="preserve"><value>ਇਨਵੌਇਸ ਬਣਾਓ</value></data>
+  <data name="Invoices_Title" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Invoices_Subtitle" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਬਣਾਓ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Invoices_Grid_Title" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Invoices_Grid_SearchPlaceholder" xml:space="preserve"><value>ਇਨਵੌਇਸ ਖੋਜੋ...</value></data>
+  <data name="Invoices_Column_InvoiceNumber" xml:space="preserve"><value>ਇਨਵੌਇਸ #</value></data>
+  <data name="Invoices_Column_Customer" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Invoices_Column_Total" xml:space="preserve"><value>ਕੁੱਲ</value></data>
+  <data name="Invoices_Column_Balance" xml:space="preserve"><value>ਬਾਕੀ</value></data>
+  <data name="Invoices_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Invoices_Column_Due" xml:space="preserve"><value>ਦੇਣਯੋਗ</value></data>
+  <data name="Invoices_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Invoices_Edit" xml:space="preserve"><value>ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Invoices_Send" xml:space="preserve"><value>ਭੇਜੋ</value></data>
+  <data name="Invoices_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="Invoices_Status_Sent" xml:space="preserve"><value>ਭੇਜਿਆ ਗਿਆ</value></data>
+  <data name="Invoices_Status_PartiallyPaid" xml:space="preserve"><value>ਅੰਸ਼ਿਕ ਤੌਰ 'ਤੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Invoices_Status_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Invoices_Status_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Invoices_Error_Load" xml:space="preserve"><value>ਇਨਵੌਇਸ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Invoices_Success_Sent" xml:space="preserve"><value>ਇਨਵੌਇਸ ਭੇਜਿਆ ਗਿਆ</value></data>
+  <data name="Invoices_Error_Send" xml:space="preserve"><value>ਇਨਵੌਇਸ ਭੇਜਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="JournalEntries_PageTitle" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀਆਂ - ਵਿੱਤ</value></data>
+  <data name="JournalEntries_NewEntry" xml:space="preserve"><value>ਨਵੀਂ ਐਂਟਰੀ</value></data>
+  <data name="JournalEntries_Title" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀਆਂ</value></data>
+  <data name="JournalEntries_Subtitle" xml:space="preserve"><value>ਜਨਰਲ ਲੇਜਰ ਲੈਣ-ਦੇਣ ਦਰਜ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="JournalEntries_TotalEntries" xml:space="preserve"><value>ਕੁੱਲ ਐਂਟਰੀਆਂ</value></data>
+  <data name="JournalEntries_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="JournalEntries_Posted" xml:space="preserve"><value>ਪੋਸਟ ਕੀਤਾ</value></data>
+  <data name="JournalEntries_Column_EntryNumber" xml:space="preserve"><value>ਐਂਟਰੀ #</value></data>
+  <data name="JournalEntries_Column_Date" xml:space="preserve"><value>ਤਾਰੀਖ</value></data>
+  <data name="JournalEntries_Column_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="JournalEntries_Column_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="JournalEntries_Column_Source" xml:space="preserve"><value>ਸਰੋਤ</value></data>
+  <data name="JournalEntries_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="JournalEntries_Column_Debits" xml:space="preserve"><value>ਡੈਬਿਟ</value></data>
+  <data name="JournalEntries_Column_Credits" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ</value></data>
+  <data name="JournalEntries_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="JournalEntries_PostEntry" xml:space="preserve"><value>ਐਂਟਰੀ ਪੋਸਟ ਕਰੋ</value></data>
+  <data name="JournalEntries_DeleteDraft" xml:space="preserve"><value>ਡਰਾਫਟ ਮਿਟਾਓ</value></data>
+  <data name="JournalEntries_VoidEntry" xml:space="preserve"><value>ਐਂਟਰੀ ਰੱਦ ਕਰੋ</value></data>
+  <data name="JournalEntries_ViewDetails" xml:space="preserve"><value>ਵੇਰਵੇ ਵੇਖੋ</value></data>
+  <data name="JournalEntries_Dialog_CreateTitle" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀ ਬਣਾਓ</value></data>
+  <data name="JournalEntries_Field_EntryDate" xml:space="preserve"><value>ਐਂਟਰੀ ਤਾਰੀਖ *</value></data>
+  <data name="JournalEntries_Field_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="JournalEntries_Field_Description" xml:space="preserve"><value>ਵੇਰਵਾ *</value></data>
+  <data name="JournalEntries_Lines" xml:space="preserve"><value>ਲਾਈਨਾਂ</value></data>
+  <data name="JournalEntries_Field_Account" xml:space="preserve"><value>ਖਾਤਾ *</value></data>
+  <data name="JournalEntries_Field_Debit" xml:space="preserve"><value>ਡੈਬਿਟ</value></data>
+  <data name="JournalEntries_Field_Credit" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ</value></data>
+  <data name="JournalEntries_Field_LineDescription" xml:space="preserve"><value>ਲਾਈਨ ਵੇਰਵਾ</value></data>
+  <data name="JournalEntries_AddLine" xml:space="preserve"><value>ਲਾਈਨ ਜੋੜੋ</value></data>
+  <data name="JournalEntries_TotalDebits" xml:space="preserve"><value>ਕੁੱਲ ਡੈਬਿਟ: {0}</value></data>
+  <data name="JournalEntries_TotalCredits" xml:space="preserve"><value>ਕੁੱਲ ਕ੍ਰੈਡਿਟ: {0}</value></data>
+  <data name="JournalEntries_BalanceWarning" xml:space="preserve"><value>ਡੈਬਿਟ ਅਤੇ ਕ੍ਰੈਡਿਟ ਬਰਾਬਰ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ!</value></data>
+  <data name="JournalEntries_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="JournalEntries_CreateEntry" xml:space="preserve"><value>ਐਂਟਰੀ ਬਣਾਓ</value></data>
+  <data name="JournalEntries_ViewDialog_Date" xml:space="preserve"><value>ਤਾਰੀਖ:</value></data>
+  <data name="JournalEntries_ViewDialog_Description" xml:space="preserve"><value>ਵੇਰਵਾ:</value></data>
+  <data name="JournalEntries_ViewDialog_Reference" xml:space="preserve"><value>ਹਵਾਲਾ:</value></data>
+  <data name="JournalEntries_ViewDialog_Status" xml:space="preserve"><value>ਸਥਿਤੀ:</value></data>
+  <data name="JournalEntries_Column_Account" xml:space="preserve"><value>ਖਾਤਾ</value></data>
+  <data name="JournalEntries_ViewDialog_TotalDebits" xml:space="preserve"><value>ਕੁੱਲ ਡੈਬਿਟ:</value></data>
+  <data name="JournalEntries_ViewDialog_TotalCredits" xml:space="preserve"><value>ਕੁੱਲ ਕ੍ਰੈਡਿਟ:</value></data>
+  <data name="JournalEntries_Close" xml:space="preserve"><value>ਬੰਦ ਕਰੋ</value></data>
+  <data name="Payables_PageTitle" xml:space="preserve"><value>ਦੇਣਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Payables_Title" xml:space="preserve"><value>ਦੇਣਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Payables_Subtitle" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਬਿੱਲ ਅਤੇ ਭੁਗਤਾਨ ਟਰੈਕ ਕਰੋ</value></data>
+  <data name="Payables_Bills_Title" xml:space="preserve"><value>ਬਿੱਲ</value></data>
+  <data name="Payables_Bills_Description" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਬਿੱਲ ਦਰਜ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="Payables_Bills_ViewButton" xml:space="preserve"><value>ਬਿੱਲ ਵੇਖੋ</value></data>
+  <data name="Payables_VendorPayments_Title" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ</value></data>
+  <data name="Payables_VendorPayments_Description" xml:space="preserve"><value>ਵਿਕਰੇਤਾਵਾਂ ਨੂੰ ਭੁਗਤਾਨ ਸ਼ਡਿਊਲ ਅਤੇ ਜਾਰੀ ਕਰੋ</value></data>
+  <data name="Payables_VendorPayments_ViewButton" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਵੇਖੋ</value></data>
+  <data name="Payments_PageTitle" xml:space="preserve"><value>ਭੁਗਤਾਨ</value></data>
+  <data name="Payments_Title" xml:space="preserve"><value>ਭੁਗਤਾਨ</value></data>
+  <data name="Payments_Subtitle" xml:space="preserve"><value>ਆਉਣ ਵਾਲੇ ਭੁਗਤਾਨਾਂ ਨੂੰ ਦਰਜ ਅਤੇ ਮੇਲ ਕਰੋ</value></data>
+  <data name="Payments_RecordPayment" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ</value></data>
+  <data name="Payments_Column_InvoiceNumber" xml:space="preserve"><value>ਇਨਵੌਇਸ #</value></data>
+  <data name="Payments_Column_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="Payments_Column_Method" xml:space="preserve"><value>ਤਰੀਕਾ</value></data>
+  <data name="Payments_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Payments_Column_Date" xml:space="preserve"><value>ਤਾਰੀਖ</value></data>
+  <data name="Payments_Column_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="Payments_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Payments_Empty" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਭੁਗਤਾਨ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ।</value></data>
+  <data name="Payments_Dialog_Title" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ</value></data>
+  <data name="Payments_Field_InvoiceId" xml:space="preserve"><value>ਇਨਵੌਇਸ ਆਈਡੀ (ਵਿਕਲਪਿਕ)</value></data>
+  <data name="Payments_Field_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="Payments_Field_Method" xml:space="preserve"><value>ਭੁਗਤਾਨ ਤਰੀਕਾ</value></data>
+  <data name="Payments_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Payments_Field_PaymentDate" xml:space="preserve"><value>ਭੁਗਤਾਨ ਤਾਰੀਖ</value></data>
+  <data name="Payments_Field_TransactionReference" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਹਵਾਲਾ</value></data>
+  <data name="Payments_Field_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="Payments_Method_CreditCard" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ ਕਾਰਡ</value></data>
+  <data name="Payments_Method_BankTransfer" xml:space="preserve"><value>ਬੈਂਕ ਟ੍ਰਾਂਸਫਰ</value></data>
+  <data name="Payments_Method_Cash" xml:space="preserve"><value>ਨਕਦ</value></data>
+  <data name="Payments_Method_Check" xml:space="preserve"><value>ਚੈੱਕ</value></data>
+  <data name="Payments_Method_PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Payments_Method_Other" xml:space="preserve"><value>ਹੋਰ</value></data>
+  <data name="Payments_Status_Pending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Payments_Status_Completed" xml:space="preserve"><value>ਪੂਰਾ ਹੋਇਆ</value></data>
+  <data name="Payments_Status_Failed" xml:space="preserve"><value>ਅਸਫਲ</value></data>
+  <data name="Payments_Status_Refunded" xml:space="preserve"><value>ਵਾਪਸ ਕੀਤਾ</value></data>
+  <data name="Payments_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="Payments_Recording" xml:space="preserve"><value>ਦਰਜ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="Payments_Error_AmountRequired" xml:space="preserve"><value>ਰਕਮ ਜ਼ੀਰੋ ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</value></data>
+  <data name="Payments_Error_LoadPayments" xml:space="preserve"><value>ਭੁਗਤਾਨ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Payments_Success_Recorded" xml:space="preserve"><value>ਭੁਗਤਾਨ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="Payments_Error_Record" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="Payments_Error_RecordException" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Payments_Success_Deleted" xml:space="preserve"><value>ਭੁਗਤਾਨ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="Payments_Error_Delete" xml:space="preserve"><value>ਭੁਗਤਾਨ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="Payments_Error_Generic" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Payroll_PageTitle" xml:space="preserve"><value>ਪੇਰੋਲ</value></data>
+  <data name="Payroll_Title" xml:space="preserve"><value>ਪੇਰੋਲ</value></data>
+  <data name="Payroll_Subtitle" xml:space="preserve"><value>ਤਨਖਾਹ ਚੱਕਰ ਚਲਾਓ ਅਤੇ ਕਟੌਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Payroll_PayRuns_Title" xml:space="preserve"><value>ਪੇ ਰਨ</value></data>
+  <data name="Payroll_PayRuns_Description" xml:space="preserve"><value>ਪੇਰੋਲ ਚੱਕਰਾਂ ਦੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਸਮੀਖਿਆ ਕਰੋ</value></data>
+  <data name="Payroll_PayRuns_ViewButton" xml:space="preserve"><value>ਪੇ ਰਨ ਵੇਖੋ</value></data>
+  <data name="Payroll_Deductions_Title" xml:space="preserve"><value>ਕਟੌਤੀਆਂ</value></data>
+  <data name="Payroll_Deductions_Description" xml:space="preserve"><value>ਟੈਕਸ, ਲਾਭ ਅਤੇ ਰੋਕਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Payroll_Deductions_ViewButton" xml:space="preserve"><value>ਕਟੌਤੀਆਂ ਵੇਖੋ</value></data>
+  <data name="Payroll_Configuration_Title" xml:space="preserve"><value>ਸੰਰਚਨਾ</value></data>
+  <data name="Payroll_Configuration_Description" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਤਨਖਾਹ, ਟੈਕਸ ਦਰਾਂ ਅਤੇ ਕਟੌਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Payroll_Configuration_ComingSoon" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="Payroll_Configuration_Button" xml:space="preserve"><value>ਪੇਰੋਲ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="PayrollConfig_PageTitle" xml:space="preserve"><value>ਪੇਰੋਲ ਸੰਰਚਨਾ</value></data>
+  <data name="PayrollConfig_Title" xml:space="preserve"><value>ਪੇਰੋਲ ਸੰਰਚਨਾ</value></data>
+  <data name="PayrollConfig_Subtitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਤਨਖਾਹ, ਟੈਕਸ ਦਰਾਂ ਅਤੇ ਕਟੌਤੀ ਦਰਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="PayrollConfig_GlobalRates_Title" xml:space="preserve"><value>ਗਲੋਬਲ ਦਰਾਂ</value></data>
+  <data name="PayrollConfig_Field_DefaultRate" xml:space="preserve"><value>ਡਿਫਾਲਟ ਘੰਟਾਵਾਰ ਦਰ</value></data>
+  <data name="PayrollConfig_Field_TaxRate" xml:space="preserve"><value>ਟੈਕਸ ਦਰ (%)</value></data>
+  <data name="PayrollConfig_Field_DeductionRate" xml:space="preserve"><value>ਹੋਰ ਕਟੌਤੀਆਂ (%)</value></data>
+  <data name="PayrollConfig_Saving" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="PayrollConfig_SaveGlobalRates" xml:space="preserve"><value>ਗਲੋਬਲ ਦਰਾਂ ਸੰਭਾਲੋ</value></data>
+  <data name="PayrollConfig_EmployeeWages_Title" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਤਨਖਾਹ</value></data>
+  <data name="PayrollConfig_AddEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਜੋੜੋ</value></data>
+  <data name="PayrollConfig_NoWages" xml:space="preserve"><value>ਕੋਈ ਕਰਮਚਾਰੀ-ਵਿਸ਼ੇਸ਼ ਤਨਖਾਹ ਸੰਰਚਿਤ ਨਹੀਂ ਕੀਤੀ ਗਈ। ਕਰਮਚਾਰੀ ਡਿਫਾਲਟ ਦਰ ਵਰਤਣਗੇ।</value></data>
+  <data name="PayrollConfig_HourlyRateSuffix" xml:space="preserve"><value>{0}/ਘੰਟਾ</value></data>
+  <data name="PayrollConfig_Dialog_AddTitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਤਨਖਾਹ ਜੋੜੋ</value></data>
+  <data name="PayrollConfig_Dialog_EditTitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਤਨਖਾਹ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="PayrollConfig_LookupEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਲੱਭੋ</value></data>
+  <data name="PayrollConfig_EnterEmployeeId" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਆਈਡੀ ਦਰਜ ਕਰੋ</value></data>
+  <data name="PayrollConfig_Field_SelectEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਚੁਣੋ</value></data>
+  <data name="PayrollConfig_Field_EmployeeId" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਆਈਡੀ</value></data>
+  <data name="PayrollConfig_Field_HourlyRate" xml:space="preserve"><value>ਘੰਟਾਵਾਰ ਦਰ</value></data>
+  <data name="PayrollConfig_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="PayrollConfig_Save" xml:space="preserve"><value>ਸੰਭਾਲੋ</value></data>
+  <data name="PayrollConfig_Error_LoadConfiguration" xml:space="preserve"><value>ਸੰਰਚਨਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="PayrollConfig_Success_RatesUpdated" xml:space="preserve"><value>ਗਲੋਬਲ ਦਰਾਂ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਕੀਤੀਆਂ ਗਈਆਂ</value></data>
+  <data name="PayrollConfig_Error_UpdateRates" xml:space="preserve"><value>ਦਰਾਂ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveRates" xml:space="preserve"><value>ਦਰਾਂ ਸੰਭਾਲਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="PayrollConfig_Warning_SelectEmployee" xml:space="preserve"><value>ਕਿਰਪਾ ਕਰਕੇ ਇੱਕ ਕਰਮਚਾਰੀ ਚੁਣੋ</value></data>
+  <data name="PayrollConfig_Warning_EmployeeIdRequired" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਆਈਡੀ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="PayrollConfig_Success_WageUpdated" xml:space="preserve"><value>{0} ਦੀ ਤਨਖਾਹ ਸਫਲਤਾਪੂਰਵਕ ਅਪਡੇਟ ਕੀਤੀ ਗਈ</value></data>
+  <data name="PayrollConfig_Error_UpdateWage" xml:space="preserve"><value>ਤਨਖਾਹ ਅਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveWage" xml:space="preserve"><value>ਤਨਖਾਹ ਸੰਭਾਲਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="PayRuns_PageTitle" xml:space="preserve"><value>ਪੇ ਰਨ</value></data>
+  <data name="PayRuns_Title" xml:space="preserve"><value>ਪੇ ਰਨ</value></data>
+  <data name="PayRuns_Subtitle" xml:space="preserve"><value>ਪੇਰੋਲ ਚੱਕਰਾਂ ਦੀ ਪ੍ਰਕਿਰਿਆ ਅਤੇ ਸਮੀਖਿਆ ਕਰੋ</value></data>
+  <data name="PayRuns_Running" xml:space="preserve"><value>ਚੱਲ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="PayRuns_RunPayroll" xml:space="preserve"><value>ਪੇਰੋਲ ਚਲਾਓ</value></data>
+  <data name="PayRuns_PendingTimesheets" xml:space="preserve"><value>ਬਕਾਇਆ ਟਾਈਮਸ਼ੀਟਾਂ</value></data>
+  <data name="PayRuns_NoTimesheets" xml:space="preserve"><value>ਕੋਈ ਟਾਈਮਸ਼ੀਟ ਉਡੀਕ ਵਿੱਚ ਨਹੀਂ। ਜਦੋਂ ਕਰਮਚਾਰੀ ਦਿਨ ਲਈ ਕਲਾਕ ਆਊਟ ਕਰਦੇ ਹਨ, ਤਾਂ ਉਨ੍ਹਾਂ ਦੀਆਂ ਟਾਈਮਸ਼ੀਟਾਂ ਇੱਥੇ ਆਉਂਦੀਆਂ ਹਨ।</value></data>
+  <data name="PayRuns_Column_Employee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="PayRuns_Column_WorkDate" xml:space="preserve"><value>ਕੰਮ ਦੀ ਤਾਰੀਖ</value></data>
+  <data name="PayRuns_Column_Hours" xml:space="preserve"><value>ਘੰਟੇ</value></data>
+  <data name="PayRuns_RecentPayRuns" xml:space="preserve"><value>ਹਾਲੀਆ ਪੇ ਰਨ</value></data>
+  <data name="PayRuns_NoPayRuns" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਪੇ ਰਨ ਨਹੀਂ ਹੈ।</value></data>
+  <data name="PayRuns_Column_RunDate" xml:space="preserve"><value>ਰਨ ਤਾਰੀਖ</value></data>
+  <data name="PayRuns_Column_Employees" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="PayRuns_Column_GrossPay" xml:space="preserve"><value>ਕੁੱਲ ਤਨਖਾਹ</value></data>
+  <data name="PayRuns_Column_Taxes" xml:space="preserve"><value>ਟੈਕਸ</value></data>
+  <data name="PayRuns_Column_Deductions" xml:space="preserve"><value>ਕਟੌਤੀਆਂ</value></data>
+  <data name="PayRuns_Column_NetPay" xml:space="preserve"><value>ਸ਼ੁੱਧ ਤਨਖਾਹ</value></data>
+  <data name="PayRuns_Error_LoadData" xml:space="preserve"><value>ਪੇਰੋਲ ਡੇਟਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="PayRuns_Success_Completed" xml:space="preserve"><value>ਪੇਰੋਲ ਰਨ ਪੂਰਾ ਹੋਇਆ।</value></data>
+  <data name="PayRuns_Error_RunFailed" xml:space="preserve"><value>ਪੇਰੋਲ ਚਲਾਉਣਾ ਅਸਫਲ: {0}</value></data>
+  <data name="PayRuns_Error_RunException" xml:space="preserve"><value>ਪੇਰੋਲ ਚਲਾਉਣਾ ਅਸਫਲ: {0}</value></data>
+  <data name="Receivables_PageTitle" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Receivables_Title" xml:space="preserve"><value>ਪ੍ਰਾਪਤੀਯੋਗ ਖਾਤੇ</value></data>
+  <data name="Receivables_Subtitle" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਅਤੇ ਵਸੂਲੀ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Receivables_Invoices_Title" xml:space="preserve"><value>ਇਨਵੌਇਸ</value></data>
+  <data name="Receivables_Invoices_Description" xml:space="preserve"><value>ਗਾਹਕ ਇਨਵੌਇਸ ਬਣਾਓ ਅਤੇ ਟਰੈਕ ਕਰੋ</value></data>
+  <data name="Receivables_Invoices_ViewButton" xml:space="preserve"><value>ਇਨਵੌਇਸ ਵੇਖੋ</value></data>
+  <data name="Receivables_Collections_Title" xml:space="preserve"><value>ਵਸੂਲੀ</value></data>
+  <data name="Receivables_Collections_Description" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀਆਂ ਪ੍ਰਾਪਤੀਆਂ 'ਤੇ ਫਾਲੋ-ਅੱਪ ਕਰੋ</value></data>
+  <data name="Receivables_Collections_ViewButton" xml:space="preserve"><value>ਵਸੂਲੀ ਵੇਖੋ</value></data>
+  <data name="Reports_PageTitle" xml:space="preserve"><value>ਵਿੱਤ ਰਿਪੋਰਟਾਂ</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>ਵਿੱਤ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Reports_Subtitle" xml:space="preserve"><value>ਆਮਦਨ ਰੁਝਾਨ ਅਤੇ ਵਿੱਤੀ ਰਿਪੋਰਟਿੰਗ</value></data>
+  <data name="Reports_Revenue_Title" xml:space="preserve"><value>ਆਮਦਨ (ਪਿਛਲੇ 6 ਮਹੀਨੇ)</value></data>
+  <data name="Reports_Column_Month" xml:space="preserve"><value>ਮਹੀਨਾ</value></data>
+  <data name="Reports_Column_Revenue" xml:space="preserve"><value>ਆਮਦਨ</value></data>
+  <data name="Reports_InvoicesByStatus_Title" xml:space="preserve"><value>ਸਥਿਤੀ ਅਨੁਸਾਰ ਇਨਵੌਇਸ</value></data>
+  <data name="Reports_Error_LoadReports" xml:space="preserve"><value>ਵਿੱਤ ਰਿਪੋਰਟਾਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="TrialBalance_PageTitle" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ - ਵਿੱਤ</value></data>
+  <data name="TrialBalance_AsOfDate" xml:space="preserve"><value>ਤਾਰੀਖ ਤੱਕ</value></data>
+  <data name="TrialBalance_Title" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ</value></data>
+  <data name="TrialBalance_Subtitle" xml:space="preserve"><value>ਲੇਜਰ ਬਾਕੀ ਦੀ ਅਖੰਡਤਾ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ</value></data>
+  <data name="TrialBalance_TotalDebits" xml:space="preserve"><value>ਕੁੱਲ ਡੈਬਿਟ</value></data>
+  <data name="TrialBalance_TotalCredits" xml:space="preserve"><value>ਕੁੱਲ ਕ੍ਰੈਡਿਟ</value></data>
+  <data name="TrialBalance_InBalance" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ ਸੰਤੁਲਿਤ ਹੈ! ਡੈਬਿਟ ਕ੍ਰੈਡਿਟ ਦੇ ਬਰਾਬਰ ਹੈ।</value></data>
+  <data name="TrialBalance_OutOfBalance_Label" xml:space="preserve"><value>ਅਸੰਤੁਲਿਤ!</value></data>
+  <data name="TrialBalance_OutOfBalance_Difference" xml:space="preserve"><value>ਫਰਕ: {0}</value></data>
+  <data name="TrialBalance_Column_AccountNumber" xml:space="preserve"><value>ਖਾਤਾ ਨੰਬਰ</value></data>
+  <data name="TrialBalance_Column_AccountName" xml:space="preserve"><value>ਖਾਤਾ ਨਾਮ</value></data>
+  <data name="TrialBalance_Column_Type" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="TrialBalance_Column_Debit" xml:space="preserve"><value>ਡੈਬਿਟ</value></data>
+  <data name="TrialBalance_Column_Credit" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ</value></data>
+  <data name="TrialBalance_Footer_TotalDebits" xml:space="preserve"><value>ਕੁੱਲ ਡੈਬਿਟ: {0}</value></data>
+  <data name="TrialBalance_Footer_TotalCredits" xml:space="preserve"><value>ਕੁੱਲ ਕ੍ਰੈਡਿਟ: {0}</value></data>
+  <data name="TrialBalance_AccountCount" xml:space="preserve"><value>{0} ਖਾਤਾ(ਤੇ)</value></data>
+  <data name="TrialBalance_Breakdown_Debit" xml:space="preserve"><value>ਡੈਬਿਟ: {0}</value></data>
+  <data name="TrialBalance_Breakdown_Credit" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ: {0}</value></data>
+  <data name="TrialBalance_Error_LoadTrialBalance" xml:space="preserve"><value>ਟ੍ਰਾਇਲ ਬੈਲੇਂਸ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="TrialBalance_Type_Asset" xml:space="preserve"><value>ਜਾਇਦਾਦ</value></data>
+  <data name="TrialBalance_Type_Liability" xml:space="preserve"><value>ਦੇਣਦਾਰੀ</value></data>
+  <data name="TrialBalance_Type_Equity" xml:space="preserve"><value>ਇਕੁਇਟੀ</value></data>
+  <data name="TrialBalance_Type_Revenue" xml:space="preserve"><value>ਆਮਦਨ</value></data>
+  <data name="TrialBalance_Type_Expense" xml:space="preserve"><value>ਖਰਚਾ</value></data>
+  <data name="VendorPayments_PageTitle" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ</value></data>
+  <data name="VendorPayments_RecordPayment" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ</value></data>
+  <data name="VendorPayments_Title" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ</value></data>
+  <data name="VendorPayments_Subtitle" xml:space="preserve"><value>ਵਿਕਰੇਤਾਵਾਂ ਨੂੰ ਭੁਗਤਾਨ ਸ਼ਡਿਊਲ ਅਤੇ ਜਾਰੀ ਕਰੋ</value></data>
+  <data name="VendorPayments_Column_Vendor" xml:space="preserve"><value>ਵਿਕਰੇਤਾ</value></data>
+  <data name="VendorPayments_Column_BillNumber" xml:space="preserve"><value>ਬਿੱਲ #</value></data>
+  <data name="VendorPayments_Column_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="VendorPayments_Column_Method" xml:space="preserve"><value>ਤਰੀਕਾ</value></data>
+  <data name="VendorPayments_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="VendorPayments_Column_Date" xml:space="preserve"><value>ਤਾਰੀਖ</value></data>
+  <data name="VendorPayments_Column_Reference" xml:space="preserve"><value>ਹਵਾਲਾ</value></data>
+  <data name="VendorPayments_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="VendorPayments_Empty" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਦਰਜ ਨਹੀਂ ਕੀਤਾ ਗਿਆ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਆਪਣਾ ਪਹਿਲਾ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ।</value></data>
+  <data name="VendorPayments_Dialog_Title" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਦਰਜ ਕਰੋ</value></data>
+  <data name="VendorPayments_Field_BillId" xml:space="preserve"><value>ਬਿੱਲ ਆਈਡੀ (ਵਿਕਲਪਿਕ)</value></data>
+  <data name="VendorPayments_Field_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="VendorPayments_Field_Method" xml:space="preserve"><value>ਭੁਗਤਾਨ ਤਰੀਕਾ</value></data>
+  <data name="VendorPayments_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="VendorPayments_Field_PaymentDate" xml:space="preserve"><value>ਭੁਗਤਾਨ ਤਾਰੀਖ</value></data>
+  <data name="VendorPayments_Field_TransactionReference" xml:space="preserve"><value>ਲੈਣ-ਦੇਣ ਹਵਾਲਾ</value></data>
+  <data name="VendorPayments_Field_Notes" xml:space="preserve"><value>ਨੋਟਸ</value></data>
+  <data name="VendorPayments_Method_CreditCard" xml:space="preserve"><value>ਕ੍ਰੈਡਿਟ ਕਾਰਡ</value></data>
+  <data name="VendorPayments_Method_BankTransfer" xml:space="preserve"><value>ਬੈਂਕ ਟ੍ਰਾਂਸਫਰ</value></data>
+  <data name="VendorPayments_Method_Cash" xml:space="preserve"><value>ਨਕਦ</value></data>
+  <data name="VendorPayments_Method_Check" xml:space="preserve"><value>ਚੈੱਕ</value></data>
+  <data name="VendorPayments_Method_Other" xml:space="preserve"><value>ਹੋਰ</value></data>
+  <data name="VendorPayments_Status_Pending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="VendorPayments_Status_Completed" xml:space="preserve"><value>ਪੂਰਾ ਹੋਇਆ</value></data>
+  <data name="VendorPayments_Status_Failed" xml:space="preserve"><value>ਅਸਫਲ</value></data>
+  <data name="VendorPayments_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="VendorPayments_Recording" xml:space="preserve"><value>ਦਰਜ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="VendorPayments_Error_AmountRequired" xml:space="preserve"><value>ਰਕਮ ਜ਼ੀਰੋ ਤੋਂ ਵੱਧ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।</value></data>
+  <data name="VendorPayments_Error_LoadPayments" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="VendorPayments_Success_Recorded" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਸਫਲਤਾਪੂਰਵਕ ਦਰਜ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="VendorPayments_Error_Record" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="VendorPayments_Error_RecordException" xml:space="preserve"><value>ਭੁਗਤਾਨ ਦਰਜ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="VendorPayments_Success_Deleted" xml:space="preserve"><value>ਵਿਕਰੇਤਾ ਭੁਗਤਾਨ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="VendorPayments_Error_Delete" xml:space="preserve"><value>ਭੁਗਤਾਨ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="VendorPayments_Error_Generic" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Reports_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="Reports_Status_Sent" xml:space="preserve"><value>ਭੇਜਿਆ ਗਿਆ</value></data>
+  <data name="Reports_Status_PartiallyPaid" xml:space="preserve"><value>ਅੰਸ਼ਿਕ ਤੌਰ 'ਤੇ ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Reports_Status_Paid" xml:space="preserve"><value>ਭੁਗਤਾਨ ਕੀਤਾ</value></data>
+  <data name="Reports_Status_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Reports_Status_Cancelled" xml:space="preserve"><value>ਰੱਦ ਕੀਤਾ</value></data>
+  <data name="Reports_InvoiceCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="JournalEntries_Status_Draft" xml:space="preserve"><value>ਡਰਾਫਟ</value></data>
+  <data name="JournalEntries_Status_Posted" xml:space="preserve"><value>ਪੋਸਟ ਕੀਤਾ</value></data>
+  <data name="JournalEntries_Status_Void" xml:space="preserve"><value>ਰੱਦ</value></data>
+  <data name="JournalEntries_Error_LoadEntries" xml:space="preserve"><value>ਐਂਟਰੀਆਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="JournalEntries_Error_LoadAccounts" xml:space="preserve"><value>ਖਾਤੇ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="JournalEntries_Success_Created" xml:space="preserve"><value>ਜਰਨਲ ਐਂਟਰੀ ਬਣਾਈ ਗਈ</value></data>
+  <data name="JournalEntries_Error_Create" xml:space="preserve"><value>ਐਂਟਰੀ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="JournalEntries_Success_Posted" xml:space="preserve"><value>ਐਂਟਰੀ ਸਫਲਤਾਪੂਰਵਕ ਪੋਸਟ ਕੀਤੀ ਗਈ</value></data>
+  <data name="JournalEntries_Error_Post" xml:space="preserve"><value>ਐਂਟਰੀ ਪੋਸਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="JournalEntries_Success_Voided" xml:space="preserve"><value>ਐਂਟਰੀ ਰੱਦ ਕੀਤੀ ਗਈ</value></data>
+  <data name="JournalEntries_Error_Void" xml:space="preserve"><value>ਐਂਟਰੀ ਰੱਦ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+</root>

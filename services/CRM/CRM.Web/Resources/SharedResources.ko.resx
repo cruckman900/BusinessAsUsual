@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SendEmailDialog_StartFromTemplate" xml:space="preserve"><value>템플릿에서 시작</value></data>
+  <data name="SendEmailDialog_To" xml:space="preserve"><value>받는 사람</value></data>
+  <data name="SendEmailDialog_Subject" xml:space="preserve"><value>제목</value></data>
+  <data name="SendEmailDialog_Message" xml:space="preserve"><value>메시지</value></data>
+  <data name="SendEmailDialog_MergeFieldsCaption" xml:space="preserve"><value>병합 필드는 미리보기 또는 전송 시 연결된 레코드에서 자동으로 해결됩니다.</value></data>
+  <data name="SendEmailDialog_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="SendEmailDialog_ResolveFields" xml:space="preserve"><value>필드 해결</value></data>
+  <data name="SendEmailDialog_Send" xml:space="preserve"><value>보내기</value></data>
+  <data name="SendEmailDialog_SubjectRequired" xml:space="preserve"><value>제목은 필수입니다</value></data>
+  <data name="SendEmailDialog_SentSuccess" xml:space="preserve"><value>이메일이 전송되어 타임라인에 기록되었습니다</value></data>
+  <data name="SendEmailDialog_DefaultSenderName" xml:space="preserve"><value>귀하의 영업팀</value></data>
+  <data name="Settings_Breadcrumb_Settings" xml:space="preserve"><value>설정</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>CRM 설정</value></data>
+  <data name="Settings_General_Title" xml:space="preserve"><value>일반 설정</value></data>
+  <data name="Settings_General_CompanyName" xml:space="preserve"><value>회사명</value></data>
+  <data name="Settings_General_DefaultCurrency" xml:space="preserve"><value>기본 통화</value></data>
+  <data name="Settings_General_DateFormat" xml:space="preserve"><value>날짜 형식</value></data>
+  <data name="Settings_General_ComingSoon" xml:space="preserve"><value>구성 옵션은 곧 제공됩니다</value></data>
+  <data name="Settings_Lead_Title" xml:space="preserve"><value>리드 설정</value></data>
+  <data name="Settings_Lead_Description" xml:space="preserve"><value>리드 상태, 소스 및 할당 규칙을 구성합니다</value></data>
+  <data name="Settings_Lead_ManageStatuses" xml:space="preserve"><value>리드 상태 관리</value></data>
+  <data name="Settings_Lead_ManageSources" xml:space="preserve"><value>리드 소스 관리</value></data>
+  <data name="Settings_Lead_AutoAssignmentRules" xml:space="preserve"><value>자동 할당 규칙</value></data>
+  <data name="Settings_Opportunity_Title" xml:space="preserve"><value>영업 기회 설정</value></data>
+  <data name="Settings_Opportunity_Description" xml:space="preserve"><value>영업 단계, 확률 및 예측을 구성합니다</value></data>
+  <data name="Settings_Opportunity_ManageSalesStages" xml:space="preserve"><value>영업 단계 관리</value></data>
+  <data name="Settings_Opportunity_StageProbabilities" xml:space="preserve"><value>단계별 확률</value></data>
+  <data name="Settings_Opportunity_ForecastSettings" xml:space="preserve"><value>예측 설정</value></data>
+  <data name="Settings_Customer_Title" xml:space="preserve"><value>고객 설정</value></data>
+  <data name="Settings_Customer_Description" xml:space="preserve"><value>고객 세그먼트, 카테고리 및 필드를 구성합니다</value></data>
+  <data name="Settings_Customer_ManageSegments" xml:space="preserve"><value>세그먼트 관리</value></data>
+  <data name="Settings_Customer_CustomFields" xml:space="preserve"><value>사용자 지정 필드</value></data>
+  <data name="Settings_Customer_AccountManagers" xml:space="preserve"><value>계정 관리자</value></data>
+  <data name="Settings_Notifications_Title" xml:space="preserve"><value>알림 및 경고</value></data>
+  <data name="Settings_Notifications_Description" xml:space="preserve"><value>이메일 알림 및 리마인더를 구성합니다</value></data>
+  <data name="Settings_Notifications_EmailTemplates" xml:space="preserve"><value>이메일 템플릿</value></data>
+  <data name="Settings_Notifications_NotificationRules" xml:space="preserve"><value>알림 규칙</value></data>
+  <data name="Settings_Notifications_ReminderSettings" xml:space="preserve"><value>리마인더 설정</value></data>
+  <data name="Settings_Integrations_Title" xml:space="preserve"><value>통합</value></data>
+  <data name="Settings_Integrations_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Settings_Integrations_Calendar" xml:space="preserve"><value>캘린더</value></data>
+  <data name="Settings_Integrations_Phone" xml:space="preserve"><value>전화</value></data>
+  <data name="Settings_Integrations_Api" xml:space="preserve"><value>API</value></data>
+  <data name="Settings_Integrations_ComingSoon" xml:space="preserve"><value>곧 제공 예정</value></data>
+  <data name="LeadStatus_New" xml:space="preserve"><value>신규</value></data>
+  <data name="LeadStatus_Contacted" xml:space="preserve"><value>연락함</value></data>
+  <data name="LeadStatus_Qualified" xml:space="preserve"><value>검증됨</value></data>
+  <data name="LeadStatus_Unqualified" xml:space="preserve"><value>미검증</value></data>
+  <data name="LeadStatus_Converted" xml:space="preserve"><value>전환됨</value></data>
+  <data name="LeadSource_Website" xml:space="preserve"><value>웹사이트</value></data>
+  <data name="LeadSource_Referral" xml:space="preserve"><value>추천</value></data>
+  <data name="LeadSource_SocialMedia" xml:space="preserve"><value>소셜 미디어</value></data>
+  <data name="LeadSource_EmailCampaign" xml:space="preserve"><value>이메일 캠페인</value></data>
+  <data name="LeadSource_Event" xml:space="preserve"><value>이벤트</value></data>
+  <data name="LeadSource_Partner" xml:space="preserve"><value>파트너</value></data>
+  <data name="LeadSource_DirectCall" xml:space="preserve"><value>직접 전화</value></data>
+  <data name="LeadSource_Other" xml:space="preserve"><value>기타</value></data>
+  <data name="Leads_Breadcrumb_Leads" xml:space="preserve"><value>리드</value></data>
+  <data name="Leads_Title" xml:space="preserve"><value>리드</value></data>
+  <data name="Leads_AddButton" xml:space="preserve"><value>리드 추가</value></data>
+  <data name="Leads_GridTitle" xml:space="preserve"><value>리드 목록</value></data>
+  <data name="Leads_SearchPlaceholder" xml:space="preserve"><value>리드 검색...</value></data>
+  <data name="Leads_Filter_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Leads_Filter_AllStatuses" xml:space="preserve"><value>모든 상태</value></data>
+  <data name="Leads_Filter_Source" xml:space="preserve"><value>소스</value></data>
+  <data name="Leads_Filter_AllSources" xml:space="preserve"><value>모든 소스</value></data>
+  <data name="Leads_Source_ColdCall" xml:space="preserve"><value>콜드콜</value></data>
+  <data name="Leads_Source_TradeShow" xml:space="preserve"><value>무역 박람회</value></data>
+  <data name="Leads_Column_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Leads_Column_Company" xml:space="preserve"><value>회사</value></data>
+  <data name="Leads_Column_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Leads_Column_Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="Leads_Column_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Leads_Column_Source" xml:space="preserve"><value>소스</value></data>
+  <data name="Leads_Column_Value" xml:space="preserve"><value>가치</value></data>
+  <data name="Leads_Column_Created" xml:space="preserve"><value>생성일</value></data>
+  <data name="Leads_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="Leads_ConvertTooltip" xml:space="preserve"><value>고객으로 전환</value></data>
+  <data name="Leads_Message_DeleteSuccess" xml:space="preserve"><value>리드가 성공적으로 삭제되었습니다</value></data>
+  <data name="Leads_Message_ConvertSuccess" xml:space="preserve"><value>리드가 고객으로 성공적으로 전환되었습니다</value></data>
+  <data name="Leads_Message_ConvertFailed" xml:space="preserve"><value>리드 전환에 실패했습니다</value></data>
+  <data name="LeadScoring_Breadcrumb_LeadScoring" xml:space="preserve"><value>리드 스코어링</value></data>
+  <data name="LeadScoring_Title" xml:space="preserve"><value>리드 스코어링</value></data>
+  <data name="LeadScoring_Subtitle" xml:space="preserve"><value>참여도와 적합성에 따라 리드의 우선순위를 지정합니다</value></data>
+  <data name="LeadScoring_ConfigButton" xml:space="preserve"><value>스코어링 구성</value></data>
+  <data name="LeadScoring_Tab_HotLeads" xml:space="preserve"><value>핫 리드</value></data>
+  <data name="LeadScoring_Tab_AllScores" xml:space="preserve"><value>모든 리드 점수</value></data>
+  <data name="LeadScoring_Tab_ScoringRules" xml:space="preserve"><value>스코어링 규칙</value></data>
+  <data name="LeadScoring_Column_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="LeadScoring_Column_Company" xml:space="preserve"><value>회사</value></data>
+  <data name="LeadScoring_Column_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="LeadScoring_Column_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="LeadScoring_Column_EstimatedValue" xml:space="preserve"><value>예상 가치</value></data>
+  <data name="LeadScoring_Column_Source" xml:space="preserve"><value>소스</value></data>
+  <data name="LeadScoring_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="LeadScoring_NoHotLeads" xml:space="preserve"><value>현재 핫 리드가 없습니다.</value></data>
+  <data name="LeadScoring_Column_LeadId" xml:space="preserve"><value>리드 ID</value></data>
+  <data name="LeadScoring_Column_Score" xml:space="preserve"><value>점수</value></data>
+  <data name="LeadScoring_Points" xml:space="preserve"><value>점</value></data>
+  <data name="LeadScoring_Column_Level" xml:space="preserve"><value>레벨</value></data>
+  <data name="LeadScoring_Column_TopReasons" xml:space="preserve"><value>주요 이유</value></data>
+  <data name="LeadScoring_Column_Calculated" xml:space="preserve"><value>계산됨</value></data>
+  <data name="LeadScoring_Thresholds" xml:space="preserve"><value>임계값</value></data>
+  <data name="LeadScoring_HotThresholdLabel" xml:space="preserve"><value>핫 리드 임계값:</value></data>
+  <data name="LeadScoring_PointsSuffix" xml:space="preserve"><value>+ 점</value></data>
+  <data name="LeadScoring_WarmThresholdLabel" xml:space="preserve"><value>웜 리드 임계값:</value></data>
+  <data name="LeadScoring_ScoreDecayLabel" xml:space="preserve"><value>점수 감쇠:</value></data>
+  <data name="LeadScoring_ScoreDecayValue" xml:space="preserve"><value>{1}일 후 매월 {0}% 감소</value></data>
+  <data name="LeadScoring_ActiveRules" xml:space="preserve"><value>활성 스코어링 규칙</value></data>
+  <data name="LeadScoring_Column_RuleName" xml:space="preserve"><value>규칙 이름</value></data>
+  <data name="LeadScoring_Column_Category" xml:space="preserve"><value>카테고리</value></data>
+  <data name="LeadScoring_Column_Points" xml:space="preserve"><value>점수</value></data>
+  <data name="LeadScoring_Column_Description" xml:space="preserve"><value>설명</value></data>
+  <data name="LeadScoring_Dialog_Title" xml:space="preserve"><value>스코어링 구성</value></data>
+  <data name="LeadScoring_Dialog_HotThreshold" xml:space="preserve"><value>핫 리드 임계값</value></data>
+  <data name="LeadScoring_Dialog_WarmThreshold" xml:space="preserve"><value>웜 리드 임계값</value></data>
+  <data name="LeadScoring_Dialog_DecayDays" xml:space="preserve"><value>점수 감쇠 시작 일수</value></data>
+  <data name="LeadScoring_Dialog_DecayPercent" xml:space="preserve"><value>월별 감쇠 비율</value></data>
+  <data name="LeadScoring_Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="LeadScoring_Button_SaveConfig" xml:space="preserve"><value>구성 저장</value></data>
+  <data name="LeadScoring_Message_HotLeadsFailed" xml:space="preserve"><value>핫 리드 로드 실패: {0}</value></data>
+  <data name="LeadScoring_Message_ScoresFailed" xml:space="preserve"><value>리드 점수 로드 실패: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigLoadFailed" xml:space="preserve"><value>구성 로드 실패: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigSaved" xml:space="preserve"><value>구성이 저장되었습니다</value></data>
+  <data name="LeadScoring_Message_ConfigSaveFailed" xml:space="preserve"><value>구성 저장 실패: {0}</value></data>
+  <data name="LeadsHub_Breadcrumb_LeadManagement" xml:space="preserve"><value>리드 관리</value></data>
+  <data name="LeadsHub_Title" xml:space="preserve"><value>리드 관리</value></data>
+  <data name="LeadsHub_Subtitle" xml:space="preserve"><value>영업 퍼널을 통해 잠재 고객을 확보, 검증 및 육성합니다</value></data>
+  <data name="LeadsHub_AllLeads_Title" xml:space="preserve"><value>모든 리드</value></data>
+  <data name="LeadsHub_AllLeads_Description" xml:space="preserve"><value>고급 필터링과 검색으로 파이프라인의 모든 리드를 보고 관리합니다</value></data>
+  <data name="LeadsHub_AllLeads_ViewButton" xml:space="preserve"><value>리드 보기 →</value></data>
+  <data name="LeadsHub_AddLead_Title" xml:space="preserve"><value>새 리드 추가</value></data>
+  <data name="LeadsHub_AddLead_Description" xml:space="preserve"><value>마케팅 캠페인, 추천 또는 직접 접촉을 통해 새 리드를 확보합니다</value></data>
+  <data name="LeadsHub_AddLead_Button" xml:space="preserve"><value>리드 추가 →</value></data>
+  <data name="LeadsHub_LeadScoring_Title" xml:space="preserve"><value>리드 스코어링</value></data>
+  <data name="LeadsHub_LeadScoring_Description" xml:space="preserve"><value>참여도, 인구통계 및 행동 신호에 따라 리드의 우선순위를 지정합니다</value></data>
+  <data name="LeadsHub_LeadScoring_Button" xml:space="preserve"><value>점수 보기 →</value></data>
+  <data name="LeadsHub_LeadSources_Title" xml:space="preserve"><value>리드 소스</value></data>
+  <data name="LeadsHub_LeadSources_Description" xml:space="preserve"><value>어떤 마케팅 채널과 캠페인이 가장 많은 리드를 생성하는지 추적합니다</value></data>
+  <data name="LeadsHub_ComingSoon" xml:space="preserve"><value>곧 제공 예정</value></data>
+  <data name="LeadsHub_LeadAssignment_Title" xml:space="preserve"><value>리드 할당</value></data>
+  <data name="LeadsHub_LeadAssignment_Description" xml:space="preserve"><value>규칙에 따라 영업 담당자에게 리드를 자동 또는 수동으로 할당합니다</value></data>
+  <data name="LeadsHub_LeadNurturing_Title" xml:space="preserve"><value>리드 육성</value></data>
+  <data name="LeadsHub_LeadNurturing_Description" xml:space="preserve"><value>콜드 리드를 위한 자동화된 이메일 시퀀스 및 후속 조치 워크플로를 설정합니다</value></data>
+  <data name="LeadsHub_QuickActions_Title" xml:space="preserve"><value>빠른 작업</value></data>
+  <data name="LeadsHub_CommonTasks_Title" xml:space="preserve"><value>일반 작업</value></data>
+  <data name="LeadsHub_Task_AddNewLead" xml:space="preserve"><value>새 리드 추가</value></data>
+  <data name="LeadsHub_Task_ViewAllLeads" xml:space="preserve"><value>모든 리드 보기</value></data>
+  <data name="LeadsHub_Task_ReviewScores" xml:space="preserve"><value>리드 점수 검토</value></data>
+  <data name="LeadsHub_Task_ImportCsv" xml:space="preserve"><value>CSV에서 리드 가져오기</value></data>
+  <data name="LeadsHub_Insights_Title" xml:space="preserve"><value>리드 인사이트</value></data>
+  <data name="LeadsHub_Insights_HotLeadsLabel" xml:space="preserve"><value>핫 리드:</value></data>
+  <data name="LeadsHub_Insights_HotLeadsText" xml:space="preserve"><value>점수 80 이상인 리드 {0}건</value></data>
+  <data name="LeadsHub_Insights_NewTodayLabel" xml:space="preserve"><value>오늘 신규:</value></data>
+  <data name="LeadsHub_Insights_NewTodayText" xml:space="preserve"><value>신규 리드 {0}건 확보</value></data>
+  <data name="LeadsHub_Insights_FollowUpLabel" xml:space="preserve"><value>후속 조치 필요:</value></data>
+  <data name="LeadsHub_Insights_FollowUpText" xml:space="preserve"><value>{0}건의 리드에 연락이 필요합니다</value></data>
+  <data name="Opportunities_Breadcrumb_Opportunities" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Opportunities_Title" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Opportunities_AddButton" xml:space="preserve"><value>영업 기회 추가</value></data>
+  <data name="Opportunities_Summary_TotalValue" xml:space="preserve"><value>총 가치</value></data>
+  <data name="Opportunities_Summary_WeightedValue" xml:space="preserve"><value>가중 가치</value></data>
+  <data name="Opportunities_Summary_Won" xml:space="preserve"><value>수주</value></data>
+  <data name="Opportunities_Summary_Active" xml:space="preserve"><value>진행 중</value></data>
+  <data name="Opportunities_GridTitle" xml:space="preserve"><value>영업 기회 목록</value></data>
+  <data name="Opportunities_SearchPlaceholder" xml:space="preserve"><value>영업 기회 검색...</value></data>
+  <data name="Opportunities_Filter_Stage" xml:space="preserve"><value>단계</value></data>
+  <data name="Opportunities_Filter_AllStages" xml:space="preserve"><value>모든 단계</value></data>
+  <data name="Opportunities_Stage_Prospecting" xml:space="preserve"><value>발굴</value></data>
+  <data name="Opportunities_Stage_Qualification" xml:space="preserve"><value>검증</value></data>
+  <data name="Opportunities_Stage_Proposal" xml:space="preserve"><value>제안</value></data>
+  <data name="Opportunities_Stage_Negotiation" xml:space="preserve"><value>협상</value></data>
+  <data name="Opportunities_Stage_ClosedWon" xml:space="preserve"><value>종료(수주)</value></data>
+  <data name="Opportunities_Stage_ClosedLost" xml:space="preserve"><value>종료(실주)</value></data>
+  <data name="Opportunities_Column_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="Opportunities_Column_Customer" xml:space="preserve"><value>고객</value></data>
+  <data name="Opportunities_Column_Stage" xml:space="preserve"><value>단계</value></data>
+  <data name="Opportunities_Column_Amount" xml:space="preserve"><value>금액</value></data>
+  <data name="Opportunities_Column_Probability" xml:space="preserve"><value>확률</value></data>
+  <data name="Opportunities_Column_Weighted" xml:space="preserve"><value>가중치</value></data>
+  <data name="Opportunities_Column_CloseDate" xml:space="preserve"><value>종료일</value></data>
+  <data name="Opportunities_NotAvailable" xml:space="preserve"><value>해당 없음</value></data>
+  <data name="Opportunities_Column_DaysInStage" xml:space="preserve"><value>단계 경과일</value></data>
+  <data name="Opportunities_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="Opportunities_Message_DeleteSuccess" xml:space="preserve"><value>영업 기회가 성공적으로 삭제되었습니다</value></data>
+  <data name="OpportunitiesHub_Breadcrumb_OpportunityManagement" xml:space="preserve"><value>영업 기회 관리</value></data>
+  <data name="OpportunitiesHub_Title" xml:space="preserve"><value>영업 기회 관리</value></data>
+  <data name="OpportunitiesHub_Subtitle" xml:space="preserve"><value>검증된 영업 기회를 추적하고 영업 파이프라인을 통해 거래를 관리합니다</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Title" xml:space="preserve"><value>모든 영업 기회</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Description" xml:space="preserve"><value>상세한 추적 및 분석으로 모든 영업 기회를 보고 관리합니다</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Button" xml:space="preserve"><value>영업 기회 보기 →</value></data>
+  <data name="OpportunitiesHub_Create_Title" xml:space="preserve"><value>영업 기회 생성</value></data>
+  <data name="OpportunitiesHub_Create_Description" xml:space="preserve"><value>검증된 리드 또는 고객 요청에서 새 영업 기회를 추가합니다</value></data>
+  <data name="OpportunitiesHub_Create_Button" xml:space="preserve"><value>영업 기회 생성 →</value></data>
+  <data name="OpportunitiesHub_Pipeline_Title" xml:space="preserve"><value>파이프라인 보드</value></data>
+  <data name="OpportunitiesHub_Pipeline_Description" xml:space="preserve"><value>영업 단계 간에 영업 기회를 끌어다 놓을 수 있는 시각적 칸반 보드</value></data>
+  <data name="OpportunitiesHub_Pipeline_Button" xml:space="preserve"><value>파이프라인 열기 →</value></data>
+  <data name="OpportunitiesHub_Stages_Title" xml:space="preserve"><value>영업 기회 단계</value></data>
+  <data name="OpportunitiesHub_Stages_Description" xml:space="preserve"><value>영업 파이프라인 단계, 확률 및 전환을 구성하고 관리합니다</value></data>
+  <data name="OpportunitiesHub_ComingSoon" xml:space="preserve"><value>곧 제공 예정</value></data>
+  <data name="OpportunitiesHub_WinLoss_Title" xml:space="preserve"><value>수주/실주 분석</value></data>
+  <data name="OpportunitiesHub_WinLoss_Description" xml:space="preserve"><value>종료된 거래를 분석하여 승률, 실주 사유 및 추세를 파악합니다</value></data>
+  <data name="OpportunitiesHub_Forecasting_Title" xml:space="preserve"><value>매출 예측</value></data>
+  <data name="OpportunitiesHub_Forecasting_Description" xml:space="preserve"><value>파이프라인 단계, 확률 및 종료일을 기반으로 향후 매출을 예측합니다</value></data>
+  <data name="OpportunitiesHub_QuickActions_Title" xml:space="preserve"><value>빠른 작업</value></data>
+  <data name="OpportunitiesHub_CommonTasks_Title" xml:space="preserve"><value>일반 작업</value></data>
+  <data name="OpportunitiesHub_Task_CreateNew" xml:space="preserve"><value>새 영업 기회 생성</value></data>
+  <data name="OpportunitiesHub_Task_OpenPipeline" xml:space="preserve"><value>파이프라인 보드 열기</value></data>
+  <data name="OpportunitiesHub_Task_ViewAll" xml:space="preserve"><value>모든 영업 기회 보기</value></data>
+  <data name="OpportunitiesHub_Task_ViewReports" xml:space="preserve"><value>영업 보고서 보기</value></data>
+  <data name="OpportunitiesHub_Insights_Title" xml:space="preserve"><value>파이프라인 인사이트</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonLabel" xml:space="preserve"><value>곧 종료:</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonText" xml:space="preserve"><value>최종 단계의 영업 기회 {0}건</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterLabel" xml:space="preserve"><value>이번 분기:</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterText" xml:space="preserve"><value>예상 매출 {0}</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionLabel" xml:space="preserve"><value>주의 필요:</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionText" xml:space="preserve"><value>정체된 거래 {0}건</value></data>
+  <data name="OpportunityStage_Prospecting" xml:space="preserve"><value>발굴</value></data>
+  <data name="OpportunityStage_Qualification" xml:space="preserve"><value>검증</value></data>
+  <data name="OpportunityStage_NeedsAnalysis" xml:space="preserve"><value>니즈 분석</value></data>
+  <data name="OpportunityStage_Proposal" xml:space="preserve"><value>제안</value></data>
+  <data name="OpportunityStage_Negotiation" xml:space="preserve"><value>협상</value></data>
+  <data name="OpportunityStage_ClosedWon" xml:space="preserve"><value>종료(수주)</value></data>
+  <data name="OpportunityStage_ClosedLost" xml:space="preserve"><value>종료(실주)</value></data>
+  <data name="OpportunityForm_Breadcrumb_Opportunities" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="OpportunityForm_Breadcrumb_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="OpportunityForm_Breadcrumb_New" xml:space="preserve"><value>신규</value></data>
+  <data name="OpportunityForm_Title_Edit" xml:space="preserve"><value>영업 기회 편집</value></data>
+  <data name="OpportunityForm_Title_New" xml:space="preserve"><value>새 영업 기회</value></data>
+  <data name="OpportunityForm_NotFound" xml:space="preserve"><value>영업 기회를 찾을 수 없습니다.</value></data>
+  <data name="OpportunityForm_BasicInformation" xml:space="preserve"><value>기본 정보</value></data>
+  <data name="OpportunityForm_Field_Name" xml:space="preserve"><value>영업 기회 이름</value></data>
+  <data name="OpportunityForm_Field_Customer" xml:space="preserve"><value>고객</value></data>
+  <data name="OpportunityForm_SelectCustomer" xml:space="preserve"><value>고객 선택...</value></data>
+  <data name="OpportunityForm_FinancialDetails" xml:space="preserve"><value>재무 세부 정보</value></data>
+  <data name="OpportunityForm_Field_Amount" xml:space="preserve"><value>금액</value></data>
+  <data name="OpportunityForm_Field_Probability" xml:space="preserve"><value>확률 (%)</value></data>
+  <data name="OpportunityForm_StageTimeline" xml:space="preserve"><value>단계 및 일정</value></data>
+  <data name="OpportunityForm_Field_Stage" xml:space="preserve"><value>단계</value></data>
+  <data name="OpportunityForm_Field_ExpectedCloseDate" xml:space="preserve"><value>예상 종료일</value></data>
+  <data name="OpportunityForm_Field_Description" xml:space="preserve"><value>설명</value></data>
+  <data name="OpportunityForm_Button_Update" xml:space="preserve"><value>업데이트</value></data>
+  <data name="OpportunityForm_Button_Create" xml:space="preserve"><value>생성</value></data>
+  <data name="OpportunityForm_Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="OpportunityForm_Message_UpdateSuccess" xml:space="preserve"><value>영업 기회가 성공적으로 업데이트되었습니다</value></data>
+  <data name="OpportunityForm_Message_UpdateFailed" xml:space="preserve"><value>영업 기회 업데이트에 실패했습니다</value></data>
+  <data name="OpportunityForm_Message_CreateSuccess" xml:space="preserve"><value>영업 기회가 성공적으로 생성되었습니다</value></data>
+  <data name="OpportunityForm_Message_CreateFailed" xml:space="preserve"><value>영업 기회 생성에 실패했습니다</value></data>
+  <data name="OpportunityForm_Message_Error" xml:space="preserve"><value>오류: {0}</value></data>
+  <data name="Pipeline_Breadcrumb_Pipeline" xml:space="preserve"><value>파이프라인</value></data>
+  <data name="Pipeline_Title" xml:space="preserve"><value>영업 파이프라인</value></data>
+  <data name="Pipeline_SearchPlaceholder" xml:space="preserve"><value>영업 기회 검색...</value></data>
+  <data name="Pipeline_Filter_Owner" xml:space="preserve"><value>담당자</value></data>
+  <data name="Pipeline_Filter_AllOwners" xml:space="preserve"><value>모든 담당자</value></data>
+  <data name="Pipeline_Filter_CloseDate" xml:space="preserve"><value>종료일</value></data>
+  <data name="Pipeline_Filter_AnyTime" xml:space="preserve"><value>전체 기간</value></data>
+  <data name="Pipeline_Filter_Overdue" xml:space="preserve"><value>기한 초과</value></data>
+  <data name="Pipeline_Filter_Next30" xml:space="preserve"><value>향후 30일</value></data>
+  <data name="Pipeline_Filter_Next90" xml:space="preserve"><value>향후 90일</value></data>
+  <data name="Pipeline_AddButton" xml:space="preserve"><value>영업 기회 추가</value></data>
+  <data name="Pipeline_DragHint" xml:space="preserve"><value>영업 기회 카드를 열 사이로 끌어서 영업 단계를 이동시킵니다.</value></data>
+  <data name="Pipeline_Menu_View" xml:space="preserve"><value>보기</value></data>
+  <data name="Pipeline_Menu_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="Pipeline_Menu_SendEmail" xml:space="preserve"><value>이메일 보내기</value></data>
+  <data name="Pipeline_Menu_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Pipeline_Unassigned" xml:space="preserve"><value>미할당</value></data>
+  <data name="Pipeline_DaysSuffix" xml:space="preserve"><value>{0}일</value></data>
+  <data name="Pipeline_Message_MovedSuccess" xml:space="preserve"><value>'{0}'을(를) {1}(으)로 이동했습니다</value></data>
+  <data name="Pipeline_Message_MoveFailed" xml:space="preserve"><value>영업 기회 이동에 실패했습니다. 다시 시도해 주세요.</value></data>
+  <data name="Pipeline_Message_DeleteSuccess" xml:space="preserve"><value>'{0}'이(가) 삭제되었습니다</value></data>
+  <data name="Pipeline_Message_DeleteFailed" xml:space="preserve"><value>영업 기회 삭제에 실패했습니다.</value></data>
+  <data name="Pipeline_EmailDialogTitle" xml:space="preserve"><value>이메일 — {0}</value></data>
+  <data name="Reports_Breadcrumb_Reports" xml:space="preserve"><value>보고서</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>CRM 보고서 및 분석</value></data>
+  <data name="Reports_DateRange_Label" xml:space="preserve"><value>기간</value></data>
+  <data name="Reports_DateRange_Last30" xml:space="preserve"><value>최근 30일</value></data>
+  <data name="Reports_DateRange_Last60" xml:space="preserve"><value>최근 60일</value></data>
+  <data name="Reports_DateRange_Last90" xml:space="preserve"><value>최근 90일</value></data>
+  <data name="Reports_DateRange_Last6Months" xml:space="preserve"><value>최근 6개월</value></data>
+  <data name="Reports_DateRange_LastYear" xml:space="preserve"><value>최근 1년</value></data>
+  <data name="Reports_DateRange_AllTime" xml:space="preserve"><value>전체 기간</value></data>
+  <data name="Reports_RefreshTooltip" xml:space="preserve"><value>보고서 새로 고침</value></data>
+  <data name="Reports_Loading" xml:space="preserve"><value>보고서를 로드하는 중...</value></data>
+  <data name="Reports_Kpi_PipelineValue" xml:space="preserve"><value>파이프라인 가치</value></data>
+  <data name="Reports_Kpi_Weighted" xml:space="preserve"><value>가중치: {0}</value></data>
+  <data name="Reports_Kpi_WinRate" xml:space="preserve"><value>승률</value></data>
+  <data name="Reports_Kpi_AvgDeal" xml:space="preserve"><value>평균 거래액: {0}</value></data>
+  <data name="Reports_Kpi_ActivePipeline" xml:space="preserve"><value>활성 파이프라인</value></data>
+  <data name="Reports_Kpi_Opportunities" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Reports_Kpi_LeadConversion" xml:space="preserve"><value>리드 전환율</value></data>
+  <data name="Reports_Kpi_TotalLeads" xml:space="preserve"><value>총 리드 {0}건</value></data>
+  <data name="Reports_DetailedAnalytics" xml:space="preserve"><value>상세 분석</value></data>
+  <data name="Reports_PipelineChart_Title" xml:space="preserve"><value>단계별 영업 파이프라인</value></data>
+  <data name="Reports_PipelineChart_ApexTitle" xml:space="preserve"><value>단계별 영업 기회</value></data>
+  <data name="Reports_Series_Opportunities" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Reports_PipelineChart_Summary" xml:space="preserve"><value>합계: {0} | 가중치: {1}</value></data>
+  <data name="Reports_NoPipelineData" xml:space="preserve"><value>파이프라인 데이터가 없습니다</value></data>
+  <data name="Reports_LeadSourceChart_Title" xml:space="preserve"><value>리드 소스</value></data>
+  <data name="Reports_LeadSourceChart_ApexTitle" xml:space="preserve"><value>소스별 리드</value></data>
+  <data name="Reports_Series_Leads" xml:space="preserve"><value>리드</value></data>
+  <data name="Reports_LeadSourceChart_Summary" xml:space="preserve"><value>총 리드 수: {0}</value></data>
+  <data name="Reports_NoLeadSourceData" xml:space="preserve"><value>리드 소스 데이터가 없습니다</value></data>
+  <data name="Reports_WinLossChart_Title" xml:space="preserve"><value>수주/실주 분석</value></data>
+  <data name="Reports_WinLossChart_ApexTitle" xml:space="preserve"><value>종료된 영업 기회</value></data>
+  <data name="Reports_Series_Revenue" xml:space="preserve"><value>매출</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedWon" xml:space="preserve"><value>종료(수주)</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedLost" xml:space="preserve"><value>종료(실주)</value></data>
+  <data name="Reports_WinLossChart_WinRateLabel" xml:space="preserve"><value>승률:</value></data>
+  <data name="Reports_WinLossChart_AvgDealLabel" xml:space="preserve"><value>평균 거래액:</value></data>
+  <data name="Reports_NoClosedOpportunities" xml:space="preserve"><value>아직 종료된 영업 기회가 없습니다</value></data>
+  <data name="Reports_ForecastChart_Title" xml:space="preserve"><value>매출 예측 (6개월)</value></data>
+  <data name="Reports_ForecastChart_ApexTitle" xml:space="preserve"><value>매출 전망</value></data>
+  <data name="Reports_Series_Forecast" xml:space="preserve"><value>예측</value></data>
+  <data name="Reports_Series_Actual" xml:space="preserve"><value>실적</value></data>
+  <data name="Reports_ForecastChart_Summary" xml:space="preserve"><value>총 예측: {0} | 실적: {1}</value></data>
+  <data name="Reports_NoForecastData" xml:space="preserve"><value>예측 데이터가 없습니다</value></data>
+  <data name="Reports_TopCustomersChart_Title" xml:space="preserve"><value>매출 상위 10 고객</value></data>
+  <data name="Reports_TopCustomersChart_ApexTitle" xml:space="preserve"><value>고객 생애 가치</value></data>
+  <data name="Reports_Series_LifetimeValue" xml:space="preserve"><value>생애 가치</value></data>
+  <data name="Reports_NoCustomerData" xml:space="preserve"><value>고객 데이터가 없습니다</value></data>
+  <data name="Reports_ConversionFunnel_Title" xml:space="preserve"><value>전환 퍼널</value></data>
+  <data name="Reports_Funnel_LeadToOpportunity" xml:space="preserve"><value>리드 → 영업 기회</value></data>
+  <data name="Reports_Funnel_LeadsCount" xml:space="preserve"><value>리드 {0}건</value></data>
+  <data name="Reports_Funnel_OpportunityToCustomer" xml:space="preserve"><value>영업 기회 → 고객</value></data>
+  <data name="Reports_Funnel_OpportunitiesCount" xml:space="preserve"><value>영업 기회 {0}건</value></data>
+  <data name="Reports_Funnel_OverallConversion" xml:space="preserve"><value>전체 전환율</value></data>
+  <data name="Reports_Funnel_AvgDaysToConvert" xml:space="preserve"><value>평균 {0}일</value></data>
+  <data name="Reports_Message_LoadSuccess" xml:space="preserve"><value>보고서가 성공적으로 로드되었습니다</value></data>
+  <data name="Reports_Message_LoadFailed" xml:space="preserve"><value>보고서 로드 오류: {0}</value></data>
+  <data name="Dashboard_Breadcrumb_Dashboard" xml:space="preserve"><value>대시보드</value></data>
+  <data name="Dashboard_Breadcrumb_Crm" xml:space="preserve"><value>CRM</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>고객 관계 관리</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>리드를 관리하고, 영업 기회를 추적하고, 고객 관계를 육성합니다</value></data>
+  <data name="Dashboard_Leads_Title" xml:space="preserve"><value>리드</value></data>
+  <data name="Dashboard_Leads_Description" xml:space="preserve"><value>잠재 고객을 확보 및 검증하고 리드 스코어링과 육성을 관리합니다</value></data>
+  <data name="Dashboard_Leads_ActiveChip" xml:space="preserve"><value>{0}건 진행 중</value></data>
+  <data name="Dashboard_Leads_ManageButton" xml:space="preserve"><value>리드 관리 →</value></data>
+  <data name="Dashboard_Opportunities_Title" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Dashboard_Opportunities_Description" xml:space="preserve"><value>영업 파이프라인을 통해 검증된 거래를 추적하고 매출을 예측합니다</value></data>
+  <data name="Dashboard_Opportunities_ActiveChip" xml:space="preserve"><value>{0}건 진행 중</value></data>
+  <data name="Dashboard_Opportunities_ManageButton" xml:space="preserve"><value>영업 기회 관리 →</value></data>
+  <data name="Dashboard_Customers_Title" xml:space="preserve"><value>고객</value></data>
+  <data name="Dashboard_Customers_Description" xml:space="preserve"><value>고객 프로필, 연락처 및 계정 기록을 유지합니다</value></data>
+  <data name="Dashboard_Customers_TotalChip" xml:space="preserve"><value>총 {0}건</value></data>
+  <data name="Dashboard_Customers_ViewButton" xml:space="preserve"><value>고객 보기</value></data>
+  <data name="Dashboard_Activities_Title" xml:space="preserve"><value>활동</value></data>
+  <data name="Dashboard_Activities_Description" xml:space="preserve"><value>통화, 회의, 이메일 및 기타 고객 상호작용을 기록합니다</value></data>
+  <data name="Dashboard_LiveChip" xml:space="preserve"><value>✓ 라이브</value></data>
+  <data name="Dashboard_Activities_ViewButton" xml:space="preserve"><value>활동 보기</value></data>
+  <data name="Dashboard_EmailTemplates_Title" xml:space="preserve"><value>이메일 템플릿</value></data>
+  <data name="Dashboard_EmailTemplates_Description" xml:space="preserve"><value>빠르고 개인화된 접촉을 위한 병합 필드가 포함된 재사용 가능한 메시지</value></data>
+  <data name="Dashboard_EmailTemplates_ManageButton" xml:space="preserve"><value>템플릿 관리</value></data>
+  <data name="Dashboard_Reports_Title" xml:space="preserve"><value>보고서 및 분석</value></data>
+  <data name="Dashboard_Reports_Description" xml:space="preserve"><value>매출 예측, 파이프라인 분석 및 성과 지표</value></data>
+  <data name="Dashboard_Reports_ViewButton" xml:space="preserve"><value>보고서 보기</value></data>
+  <data name="Dashboard_Settings_Title" xml:space="preserve"><value>설정</value></data>
+  <data name="Dashboard_Settings_Description" xml:space="preserve"><value>단계, 상태, 필드 및 CRM 기본 설정을 구성합니다</value></data>
+  <data name="Dashboard_Settings_ComingSoonChip" xml:space="preserve"><value>곧 제공 예정</value></data>
+  <data name="Dashboard_Settings_ConfigureButton" xml:space="preserve"><value>구성</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>빠른 통계</value></data>
+  <data name="Dashboard_QuickStats_TotalLeads" xml:space="preserve"><value>총 리드 수</value></data>
+  <data name="Dashboard_QuickStats_ActiveOpportunities" xml:space="preserve"><value>진행 중인 영업 기회</value></data>
+  <data name="Dashboard_QuickStats_TotalCustomers" xml:space="preserve"><value>총 고객 수</value></data>
+  <data name="Dashboard_QuickStats_PipelineValue" xml:space="preserve"><value>파이프라인 가치</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>CRM 모듈 정보</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>고객 관계 관리 모듈은 다음을 포함한 포괄적인 영업 및 고객 관리 기능을 제공합니다:</value></data>
+  <data name="Dashboard_About_LeadManagement_Title" xml:space="preserve"><value>리드 관리</value></data>
+  <data name="Dashboard_About_LeadManagement_Description" xml:space="preserve"><value>여러 소스에서 리드를 확보하고 검증 진행 상황을 추적합니다</value></data>
+  <data name="Dashboard_About_SalesPipeline_Title" xml:space="preserve"><value>영업 파이프라인</value></data>
+  <data name="Dashboard_About_SalesPipeline_Description" xml:space="preserve"><value>확률 추적과 함께 각 단계의 영업 기회를 관리합니다</value></data>
+  <data name="Dashboard_About_CustomerManagement_Title" xml:space="preserve"><value>고객 관리</value></data>
+  <data name="Dashboard_About_CustomerManagement_Description" xml:space="preserve"><value>상세한 고객 프로필 및 상호작용 기록을 유지합니다</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>보고서 및 분석</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>영업 파이프라인, 예측 및 KPI가 포함된 대화형 차트 ✓</value></data>
+  <data name="Dashboard_About_ActivityTracking_Title" xml:space="preserve"><value>활동 추적</value></data>
+  <data name="Dashboard_About_ActivityTracking_Description" xml:space="preserve"><value>통화, 회의, 이메일 및 작업이 포함된 타임라인 보기 ✓</value></data>
+  <data name="Dashboard_About_EmailTemplates_Title" xml:space="preserve"><value>이메일 템플릿</value></data>
+  <data name="Dashboard_About_EmailTemplates_Description" xml:space="preserve"><value>마케팅 캠페인 및 자동 후속 조치 (곧 제공 예정)</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>이 모듈은 모듈 레지스트리 서비스를 통해 동적으로 로드되며 웹 UI 및 모바일 API 계약을 모두 제공합니다.</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>모듈 정보</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>모듈 ID</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>버전</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPages" xml:space="preserve"><value>총 페이지 수</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPagesValue" xml:space="preserve"><value>10페이지</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>API 포트</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>웹 UI 포트</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>모바일 지원</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupportYes" xml:space="preserve"><value>예</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Dashboard_ModuleInfo_StatusInDevelopment" xml:space="preserve"><value>개발 중</value></data>
+  <data name="Activities_Breadcrumb_Activities" xml:space="preserve"><value>활동</value></data>
+  <data name="Activities_Title" xml:space="preserve"><value>활동 및 타임라인</value></data>
+  <data name="Activities_AddButton" xml:space="preserve"><value>활동 추가</value></data>
+  <data name="Activities_Filter_StatusLabel" xml:space="preserve"><value>상태</value></data>
+  <data name="Activities_Filter_StatusAll" xml:space="preserve"><value>모든 활동</value></data>
+  <data name="Activities_Filter_StatusUpcoming" xml:space="preserve"><value>예정됨</value></data>
+  <data name="Activities_Filter_StatusOverdue" xml:space="preserve"><value>기한 초과</value></data>
+  <data name="Activities_Filter_StatusCompleted" xml:space="preserve"><value>완료됨</value></data>
+  <data name="Activities_Filter_StatusPending" xml:space="preserve"><value>보류 중</value></data>
+  <data name="Activities_Filter_TypeLabel" xml:space="preserve"><value>유형</value></data>
+  <data name="Activities_Filter_TypeAll" xml:space="preserve"><value>모든 유형</value></data>
+  <data name="Activities_Filter_TypeCalls" xml:space="preserve"><value>통화</value></data>
+  <data name="Activities_Filter_TypeMeetings" xml:space="preserve"><value>회의</value></data>
+  <data name="Activities_Filter_TypeEmails" xml:space="preserve"><value>이메일</value></data>
+  <data name="Activities_Filter_TypeTasks" xml:space="preserve"><value>작업</value></data>
+  <data name="Activities_Filter_PriorityLabel" xml:space="preserve"><value>우선순위</value></data>
+  <data name="Activities_Filter_PriorityAll" xml:space="preserve"><value>모든 우선순위</value></data>
+  <data name="Activities_Filter_PriorityHigh" xml:space="preserve"><value>높음</value></data>
+  <data name="Activities_Filter_PriorityMedium" xml:space="preserve"><value>중간</value></data>
+  <data name="Activities_Filter_PriorityLow" xml:space="preserve"><value>낮음</value></data>
+  <data name="Activities_Filter_ApplyButton" xml:space="preserve"><value>필터 적용</value></data>
+  <data name="Activities_Stats_Overdue" xml:space="preserve"><value>기한 초과</value></data>
+  <data name="Activities_Stats_ThisWeek" xml:space="preserve"><value>이번 주</value></data>
+  <data name="Activities_Stats_Pending" xml:space="preserve"><value>보류 중</value></data>
+  <data name="Activities_Stats_Completed" xml:space="preserve"><value>완료됨</value></data>
+  <data name="Activities_Timeline_Title" xml:space="preserve"><value>활동 타임라인</value></data>
+  <data name="Activities_Timeline_NoResults" xml:space="preserve"><value>선택한 필터와 일치하는 활동이 없습니다.</value></data>
+  <data name="Activities_Chip_Completed" xml:space="preserve"><value>완료됨</value></data>
+  <data name="Activities_Chip_Overdue" xml:space="preserve"><value>기한 초과</value></data>
+  <data name="Activities_Chip_Pending" xml:space="preserve"><value>보류 중</value></data>
+  <data name="Activities_Chip_PriorityFormat" xml:space="preserve"><value>{0} 우선순위</value></data>
+  <data name="Activities_Chip_DurationMinutes" xml:space="preserve"><value>{0}분</value></data>
+  <data name="Activities_Chip_DueFormat" xml:space="preserve"><value>기한: {0}</value></data>
+  <data name="Activities_Outcome_Label" xml:space="preserve"><value>결과:</value></data>
+  <data name="Activities_NextSteps_Label" xml:space="preserve"><value>다음 단계:</value></data>
+  <data name="Activities_Action_Complete" xml:space="preserve"><value>완료</value></data>
+  <data name="Activities_Action_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="Activities_Action_Delete" xml:space="preserve"><value>삭제</value></data>
+  <data name="Activities_Message_LoadError" xml:space="preserve"><value>활동 로드 오류: {0}</value></data>
+  <data name="Activities_Message_CompletedSuccess" xml:space="preserve"><value>활동이 완료로 표시되었습니다</value></data>
+  <data name="Activities_Message_CompleteError" xml:space="preserve"><value>활동 완료 처리 오류: {0}</value></data>
+  <data name="Activities_Message_EditComingSoon" xml:space="preserve"><value>활동 편집 대화 상자는 곧 제공됩니다</value></data>
+  <data name="Activities_Message_DeleteSuccess" xml:space="preserve"><value>활동이 성공적으로 삭제되었습니다</value></data>
+  <data name="Activities_Message_DeleteError" xml:space="preserve"><value>활동 삭제 오류: {0}</value></data>
+  <data name="Activities_Message_AddComingSoon" xml:space="preserve"><value>활동 추가 대화 상자는 곧 제공됩니다</value></data>
+  <data name="CustomerDetail_Breadcrumb_Customers" xml:space="preserve"><value>고객</value></data>
+  <data name="CustomerDetail_Breadcrumb_Details" xml:space="preserve"><value>세부 정보</value></data>
+  <data name="CustomerDetail_Breadcrumb_New" xml:space="preserve"><value>신규</value></data>
+  <data name="CustomerDetail_Title_Edit" xml:space="preserve"><value>고객 세부 정보</value></data>
+  <data name="CustomerDetail_Title_New" xml:space="preserve"><value>새 고객</value></data>
+  <data name="CustomerDetail_NotFound" xml:space="preserve"><value>고객을 찾을 수 없습니다.</value></data>
+  <data name="CustomerDetail_BasicInformation" xml:space="preserve"><value>기본 정보</value></data>
+  <data name="CustomerDetail_Field_Name" xml:space="preserve"><value>고객 이름</value></data>
+  <data name="CustomerDetail_Field_CompanyName" xml:space="preserve"><value>회사명</value></data>
+  <data name="CustomerDetail_Field_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="CustomerDetail_Field_Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="CustomerDetail_Field_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="CustomerDetail_Status_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="CustomerDetail_Status_Inactive" xml:space="preserve"><value>비활성</value></data>
+  <data name="CustomerDetail_Status_Prospect" xml:space="preserve"><value>잠재 고객</value></data>
+  <data name="CustomerDetail_Field_Segment" xml:space="preserve"><value>세그먼트</value></data>
+  <data name="CustomerDetail_Field_SegmentPlaceholder" xml:space="preserve"><value>예: 대기업, 중소기업</value></data>
+  <data name="CustomerDetail_DescriptionHeading" xml:space="preserve"><value>설명</value></data>
+  <data name="CustomerDetail_Field_Description" xml:space="preserve"><value>설명</value></data>
+  <data name="CustomerDetail_Button_Update" xml:space="preserve"><value>업데이트</value></data>
+  <data name="CustomerDetail_Button_Create" xml:space="preserve"><value>생성</value></data>
+  <data name="CustomerDetail_Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="CustomerDetail_Message_UpdateSuccess" xml:space="preserve"><value>고객이 성공적으로 업데이트되었습니다</value></data>
+  <data name="CustomerDetail_Message_UpdateFailed" xml:space="preserve"><value>고객 업데이트에 실패했습니다</value></data>
+  <data name="CustomerDetail_Message_CreateSuccess" xml:space="preserve"><value>고객이 성공적으로 생성되었습니다</value></data>
+  <data name="CustomerDetail_Message_CreateFailed" xml:space="preserve"><value>고객 생성에 실패했습니다</value></data>
+  <data name="CustomerDetail_Message_Error" xml:space="preserve"><value>오류: {0}</value></data>
+  <data name="Customers_Breadcrumb_Customers" xml:space="preserve"><value>고객</value></data>
+  <data name="Customers_Title" xml:space="preserve"><value>고객</value></data>
+  <data name="Customers_AddButton" xml:space="preserve"><value>고객 추가</value></data>
+  <data name="Customers_Summary_TotalCustomers" xml:space="preserve"><value>총 고객 수</value></data>
+  <data name="Customers_Summary_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="Customers_Summary_TotalLifetimeValue" xml:space="preserve"><value>총 생애 가치</value></data>
+  <data name="Customers_Summary_AvgLifetimeValue" xml:space="preserve"><value>평균 생애 가치</value></data>
+  <data name="Customers_Grid_Title" xml:space="preserve"><value>고객 목록</value></data>
+  <data name="Customers_Grid_SearchPlaceholder" xml:space="preserve"><value>고객 검색...</value></data>
+  <data name="Customers_Filter_StatusLabel" xml:space="preserve"><value>상태</value></data>
+  <data name="Customers_Filter_StatusAll" xml:space="preserve"><value>모든 상태</value></data>
+  <data name="Customers_Filter_StatusActive" xml:space="preserve"><value>활성</value></data>
+  <data name="Customers_Filter_StatusInactive" xml:space="preserve"><value>비활성</value></data>
+  <data name="Customers_Filter_StatusProspect" xml:space="preserve"><value>잠재 고객</value></data>
+  <data name="Customers_Column_Company" xml:space="preserve"><value>회사</value></data>
+  <data name="Customers_Column_ContactPerson" xml:space="preserve"><value>담당자</value></data>
+  <data name="Customers_Column_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="Customers_Column_Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="Customers_Column_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="Customers_Column_Segment" xml:space="preserve"><value>세그먼트</value></data>
+  <data name="Customers_Column_LifetimeValue" xml:space="preserve"><value>생애 가치</value></data>
+  <data name="Customers_Column_Opportunities" xml:space="preserve"><value>영업 기회</value></data>
+  <data name="Customers_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="Customers_Message_DeleteSuccess" xml:space="preserve"><value>고객이 성공적으로 삭제되었습니다</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Name" xml:space="preserve"><value>템플릿 이름</value></data>
+  <data name="EmailTemplateEditorDialog_Field_NameRequired" xml:space="preserve"><value>이름은 필수입니다</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Category" xml:space="preserve"><value>카테고리</value></data>
+  <data name="EmailTemplateEditorDialog_Field_CategoryRequired" xml:space="preserve"><value>카테고리는 필수입니다</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Subject" xml:space="preserve"><value>제목</value></data>
+  <data name="EmailTemplateEditorDialog_Field_SubjectRequired" xml:space="preserve"><value>제목은 필수입니다</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Body" xml:space="preserve"><value>본문</value></data>
+  <data name="EmailTemplateEditorDialog_Field_BodyRequired" xml:space="preserve"><value>본문은 필수입니다</value></data>
+  <data name="EmailTemplateEditorDialog_MergeFieldLabel" xml:space="preserve"><value>병합 필드 삽입:</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Save" xml:space="preserve"><value>저장</value></data>
+  <data name="EmailTemplateEditorDialog_Message_Saved" xml:space="preserve"><value>템플릿이 저장되었습니다</value></data>
+  <data name="EmailTemplates_Breadcrumb_EmailTemplates" xml:space="preserve"><value>이메일 템플릿</value></data>
+  <data name="EmailTemplates_Title" xml:space="preserve"><value>이메일 템플릿</value></data>
+  <data name="EmailTemplates_Subtitle" xml:space="preserve"><value>빠르고 개인화된 접촉을 위한 병합 필드가 포함된 재사용 가능한 메시지입니다.</value></data>
+  <data name="EmailTemplates_NewButton" xml:space="preserve"><value>새 템플릿</value></data>
+  <data name="EmailTemplates_SearchPlaceholder" xml:space="preserve"><value>템플릿 검색...</value></data>
+  <data name="EmailTemplates_CategoryLabel" xml:space="preserve"><value>카테고리</value></data>
+  <data name="EmailTemplates_CategoryAll" xml:space="preserve"><value>모든 카테고리</value></data>
+  <data name="EmailTemplates_NoResults" xml:space="preserve"><value>필터와 일치하는 템플릿이 없습니다.</value></data>
+  <data name="EmailTemplates_InactiveChip" xml:space="preserve"><value>비활성</value></data>
+  <data name="EmailTemplates_EditButton" xml:space="preserve"><value>편집</value></data>
+  <data name="EmailTemplates_DialogTitle_New" xml:space="preserve"><value>새 템플릿</value></data>
+  <data name="EmailTemplates_DialogTitle_Edit" xml:space="preserve"><value>템플릿 편집</value></data>
+  <data name="EmailTemplates_Message_Saved" xml:space="preserve"><value>템플릿이 저장되었습니다</value></data>
+  <data name="EmailTemplates_Message_Deleted" xml:space="preserve"><value>'{0}'이(가) 삭제되었습니다</value></data>
+  <data name="LeadForm_Breadcrumb_Leads" xml:space="preserve"><value>리드</value></data>
+  <data name="LeadForm_Breadcrumb_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="LeadForm_Breadcrumb_New" xml:space="preserve"><value>신규</value></data>
+  <data name="LeadForm_Title_Edit" xml:space="preserve"><value>리드 편집</value></data>
+  <data name="LeadForm_Title_New" xml:space="preserve"><value>새 리드</value></data>
+  <data name="LeadForm_NotFound" xml:space="preserve"><value>리드를 찾을 수 없습니다.</value></data>
+  <data name="LeadForm_PersonalInformation" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="LeadForm_Field_FirstName" xml:space="preserve"><value>이름</value></data>
+  <data name="LeadForm_Field_LastName" xml:space="preserve"><value>성</value></data>
+  <data name="LeadForm_Field_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="LeadForm_Field_Phone" xml:space="preserve"><value>전화번호</value></data>
+  <data name="LeadForm_CompanyInformation" xml:space="preserve"><value>회사 정보</value></data>
+  <data name="LeadForm_Field_Company" xml:space="preserve"><value>회사</value></data>
+  <data name="LeadForm_Field_JobTitle" xml:space="preserve"><value>직책</value></data>
+  <data name="LeadForm_LeadDetails" xml:space="preserve"><value>리드 세부 정보</value></data>
+  <data name="LeadForm_Field_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="LeadForm_Field_Source" xml:space="preserve"><value>소스</value></data>
+  <data name="LeadForm_Field_EstimatedValue" xml:space="preserve"><value>예상 가치</value></data>
+  <data name="LeadForm_Address" xml:space="preserve"><value>주소</value></data>
+  <data name="LeadForm_Field_StreetAddress" xml:space="preserve"><value>도로명 주소</value></data>
+  <data name="LeadForm_Field_City" xml:space="preserve"><value>시/군/구</value></data>
+  <data name="LeadForm_Field_State" xml:space="preserve"><value>주/도</value></data>
+  <data name="LeadForm_Field_PostalCode" xml:space="preserve"><value>우편번호</value></data>
+  <data name="LeadForm_Field_Description" xml:space="preserve"><value>설명</value></data>
+  <data name="LeadForm_Button_Update" xml:space="preserve"><value>업데이트</value></data>
+  <data name="LeadForm_Button_Create" xml:space="preserve"><value>생성</value></data>
+  <data name="LeadForm_Button_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="LeadForm_Message_UpdateSuccess" xml:space="preserve"><value>리드가 성공적으로 업데이트되었습니다</value></data>
+  <data name="LeadForm_Message_UpdateFailed" xml:space="preserve"><value>리드 업데이트에 실패했습니다</value></data>
+  <data name="LeadForm_Message_CreateSuccess" xml:space="preserve"><value>리드가 성공적으로 생성되었습니다</value></data>
+  <data name="LeadForm_Message_CreateFailed" xml:space="preserve"><value>리드 생성에 실패했습니다</value></data>
+  <data name="LeadForm_Message_Error" xml:space="preserve"><value>오류: {0}</value></data>
+</root>

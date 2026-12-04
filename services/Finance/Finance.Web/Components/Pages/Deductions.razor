@@ -2,39 +2,35 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Deductions</PageTitle>
+<PageTitle>@Localizer["Deductions_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/payroll">Payroll</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Deductions</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Settings"
+                       Href="/finance/payroll/config">
+                @Localizer["Deductions_ConfigureRates"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.RemoveCircleOutline" Class="mr-2" />
-                Payroll Deductions
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                View and manage tax and benefit deduction rates
-            </MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Settings"
-                   Href="/finance/payroll/config">
-            Configure Rates
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.RemoveCircleOutline" Class="mr-2" />
+        @Localizer["Deductions_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
+        @Localizer["Deductions_Subtitle"]
+    </MudText>
 
     <MudGrid Spacing="3">
         <!-- Current Rate Configuration -->
@@ -42,7 +38,7 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Info" Size="Size.Small" Class="mr-2" />
-                    Current Deduction Rates
+                    @Localizer["Deductions_CurrentRates"]
                 </MudText>
 
                 @if (_rates == null)
@@ -55,9 +51,9 @@
                         <MudListItem T="string">
                             <div class="d-flex justify-space-between align-center">
                                 <div>
-                                    <MudText Typo="Typo.body1">Tax Withholding</MudText>
+                                    <MudText Typo="Typo.body1">@Localizer["Deductions_TaxWithholding"]</MudText>
                                     <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                        Federal, state, and local taxes
+                                        @Localizer["Deductions_TaxWithholding_Description"]
                                     </MudText>
                                 </div>
                                 <MudChip T="string" Color="Color.Error" Size="Size.Small">
@@ -70,9 +66,9 @@
                         <MudListItem T="string">
                             <div class="d-flex justify-space-between align-center">
                                 <div>
-                                    <MudText Typo="Typo.body1">Other Deductions</MudText>
+                                    <MudText Typo="Typo.body1">@Localizer["Deductions_OtherDeductions"]</MudText>
                                     <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                        Benefits, retirement, insurance
+                                        @Localizer["Deductions_OtherDeductions_Description"]
                                     </MudText>
                                 </div>
                                 <MudChip T="string" Color="Color.Warning" Size="Size.Small">
@@ -84,28 +80,28 @@
 
                     <MudDivider Class="my-4" />
 
-                    <MudText Typo="Typo.subtitle2" GutterBottom="true">Example Calculation</MudText>
+                    <MudText Typo="Typo.subtitle2" GutterBottom="true">@Localizer["Deductions_ExampleCalculation"]</MudText>
                     <MudPaper Class="pa-3" Outlined="true">
                         <MudText Typo="Typo.body2" Class="mb-2">
-                            For <strong>@_exampleHours hours</strong> at <strong>@_rates.DefaultHourlyRate.ToString("C")/hr</strong>:
+                            @Localizer["Deductions_ExampleFor", _exampleHours, _rates.DefaultHourlyRate.ToString("C")]
                         </MudText>
                         <MudGrid Spacing="1">
                             <MudItem xs="6">
-                                <MudText Typo="Typo.body2" Color="Color.Secondary">Gross Pay:</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Deductions_GrossPay"]</MudText>
                             </MudItem>
                             <MudItem xs="6" Class="text-right">
                                 <MudText Typo="Typo.body2">@_exampleGross.ToString("C")</MudText>
                             </MudItem>
 
                             <MudItem xs="6">
-                                <MudText Typo="Typo.body2" Color="Color.Error">- Taxes:</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Error">@Localizer["Deductions_MinusTaxes"]</MudText>
                             </MudItem>
                             <MudItem xs="6" Class="text-right">
                                 <MudText Typo="Typo.body2" Color="Color.Error">@_exampleTaxes.ToString("C")</MudText>
                             </MudItem>
 
                             <MudItem xs="6">
-                                <MudText Typo="Typo.body2" Color="Color.Warning">- Deductions:</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Warning">@Localizer["Deductions_MinusDeductions"]</MudText>
                             </MudItem>
                             <MudItem xs="6" Class="text-right">
                                 <MudText Typo="Typo.body2" Color="Color.Warning">@_exampleDeductions.ToString("C")</MudText>
@@ -114,7 +110,7 @@
                             <MudItem xs="12"><MudDivider /></MudItem>
 
                             <MudItem xs="6">
-                                <MudText Typo="Typo.body1" Style="font-weight: 500">Net Pay:</MudText>
+                                <MudText Typo="Typo.body1" Style="font-weight: 500">@Localizer["Deductions_NetPay"]</MudText>
                             </MudItem>
                             <MudItem xs="6" Class="text-right">
                                 <MudText Typo="Typo.body1" Color="Color.Success" Style="font-weight: 500">
@@ -132,7 +128,7 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.PieChart" Size="Size.Small" Class="mr-2" />
-                    Deduction Categories
+                    @Localizer["Deductions_Categories"]
                 </MudText>
 
                 <MudList T="string" Dense="true">
@@ -140,9 +136,9 @@
                         <div class="d-flex align-center">
                             <MudIcon Icon="@Icons.Material.Filled.AccountBalance" Color="Color.Error" Class="mr-3" />
                             <div>
-                                <MudText Typo="Typo.body1">Federal Income Tax</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Deductions_FederalIncomeTax"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                    Included in tax withholding rate
+                                    @Localizer["Deductions_IncludedInTaxRate"]
                                 </MudText>
                             </div>
                         </div>
@@ -153,9 +149,9 @@
                         <div class="d-flex align-center">
                             <MudIcon Icon="@Icons.Material.Filled.LocationCity" Color="Color.Error" Class="mr-3" />
                             <div>
-                                <MudText Typo="Typo.body1">State & Local Tax</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Deductions_StateLocalTax"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                    Included in tax withholding rate
+                                    @Localizer["Deductions_IncludedInTaxRate"]
                                 </MudText>
                             </div>
                         </div>
@@ -166,9 +162,9 @@
                         <div class="d-flex align-center">
                             <MudIcon Icon="@Icons.Material.Filled.HealthAndSafety" Color="Color.Warning" Class="mr-3" />
                             <div>
-                                <MudText Typo="Typo.body1">Health Insurance</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Deductions_HealthInsurance"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                    Included in other deductions
+                                    @Localizer["Deductions_IncludedInOtherDeductions"]
                                 </MudText>
                             </div>
                         </div>
@@ -179,9 +175,9 @@
                         <div class="d-flex align-center">
                             <MudIcon Icon="@Icons.Material.Filled.Savings" Color="Color.Warning" Class="mr-3" />
                             <div>
-                                <MudText Typo="Typo.body1">Retirement Contributions</MudText>
+                                <MudText Typo="Typo.body1">@Localizer["Deductions_RetirementContributions"]</MudText>
                                 <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                    401(k), IRA, etc. - Included in other deductions
+                                    @Localizer["Deductions_RetirementDescription"]
                                 </MudText>
                             </div>
                         </div>
@@ -190,8 +186,7 @@
 
                 <MudAlert Severity="Severity.Info" Variant="Variant.Outlined" Class="mt-4" Dense="true">
                     <MudText Typo="Typo.body2">
-                        This page currently uses simplified flat-rate deductions. 
-                        Future enhancements will support individual deduction items, tax brackets, and per-employee benefit elections.
+                        @Localizer["Deductions_SimplifiedNotice"]
                     </MudText>
                 </MudAlert>
             </MudPaper>
@@ -202,13 +197,13 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Timeline" Size="Size.Small" Class="mr-2" />
-                    Deduction Impact Summary
+                    @Localizer["Deductions_ImpactSummary"]
                 </MudText>
 
                 @if (_payRuns == null || !_payRuns.Any())
                 {
                     <MudText Typo="Typo.body2" Color="Color.Secondary">
-                        No pay runs available yet. Run payroll to see deduction impact.
+                        @Localizer["Deductions_NoPayRuns"]
                     </MudText>
                 }
                 else
@@ -216,13 +211,13 @@
                     <MudSimpleTable Dense="true" Hover="true">
                         <thead>
                             <tr>
-                                <th>Pay Run Date</th>
-                                <th style="text-align:right">Employees</th>
-                                <th style="text-align:right">Gross Pay</th>
-                                <th style="text-align:right">Total Taxes</th>
-                                <th style="text-align:right">Total Deductions</th>
-                                <th style="text-align:right">Net Pay</th>
-                                <th style="text-align:right">Take-Home %</th>
+                                <th>@Localizer["Deductions_Column_PayRunDate"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_Employees"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_GrossPay"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_TotalTaxes"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_TotalDeductions"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_NetPay"]</th>
+                                <th style="text-align:right">@Localizer["Deductions_Column_TakeHomePercent"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -255,6 +250,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Payroll", "/finance/payroll", "Deductions");
+
     private PayrollRatesDto? _rates;
     private List<PayRunDto> _payRuns = new();
 
@@ -278,7 +276,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load deduction data: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Deductions_Error_Load", ex.Message].Value, Severity.Error);
         }
     }
 }

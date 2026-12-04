@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 
 namespace LMS.Application.Features.Courses.Commands;
 
-public class UnpublishCourseCommandHandler
+public class UnpublishCourseCommandHandler : ICommandHandler<UnpublishCourseCommand, Result>
 {
     private readonly ICourseRepository _courseRepository;
     private readonly ILogger<UnpublishCourseCommandHandler> _logger;
@@ -18,7 +18,7 @@ public class UnpublishCourseCommandHandler
         _logger = logger;
     }
 
-    public async Task<Result> Handle(UnpublishCourseCommand command, CancellationToken cancellationToken = default)
+    public async Task<Result> HandleAsync(UnpublishCourseCommand command, CancellationToken cancellationToken = default)
     {
         try
         {

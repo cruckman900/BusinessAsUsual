@@ -1,23 +1,22 @@
 @page "/finance/receivables"
 @rendermode InteractiveServer
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Accounts Receivable</PageTitle>
+<PageTitle>@Localizer["Receivables_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Accounts Receivable</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.RequestQuote" Class="mr-2" />
-        Accounts Receivable
+        @Localizer["Receivables_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Manage customer invoices and collections
+        @Localizer["Receivables_Subtitle"]
     </MudText>
 
     <MudGrid Spacing="3">
@@ -25,14 +24,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Receipt" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Invoices</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Receivables_Invoices_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Create and track customer invoices
+                        @Localizer["Receivables_Invoices_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/invoices">
-                        View Invoices
+                        @Localizer["Receivables_Invoices_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -42,14 +41,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.NotificationsActive" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Collections</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Receivables_Collections_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Follow up on overdue receivables
+                        @Localizer["Receivables_Collections_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/receivables/collections">
-                        View Collections
+                        @Localizer["Receivables_Collections_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -67,3 +66,8 @@
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
     }
 </style>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "Accounts Receivable");
+}

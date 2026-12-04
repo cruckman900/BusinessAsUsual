@@ -1,0 +1,156 @@
+@page "/admin/courses/create"
+@page "/lms/admin/courses/create"
+@rendermode InteractiveServer
+@using LMS.Application.Features.Courses.Commands
+@using LMS.Domain.Entities
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject CreateCourseCommandHandler CreateCourseCommandHandler
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<PageTitle>Create Course - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" Class="mb-4">
+        <MudIcon Icon="@Icons.Material.Filled.Add" Class="mr-2" />
+        Create New Course
+    </MudText>
+
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudForm @ref="_form" Model="_model">
+            <MudTextField @bind-Value="_model.Title"
+                          Label="Course Title"
+                          Required="true"
+                          RequiredError="Course title is required"
+                          Class="mb-3" />
+
+            <MudTextField @bind-Value="_model.Description"
+                          Label="Description"
+                          Required="true"
+                          RequiredError="Course description is required"
+                          Lines="3"
+                          Class="mb-3" />
+
+            <MudTextField @bind-Value="_model.Category"
+                          Label="Category"
+                          Class="mb-3" />
+
+            <MudSelect T="CourseDifficulty" @bind-Value="_model.Difficulty" Label="Difficulty" Class="mb-3">
+                @foreach (var difficulty in Enum.GetValues<CourseDifficulty>())
+                {
+                    <MudSelectItem T="CourseDifficulty" Value="@difficulty">@difficulty.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+
+            <MudNumericField @bind-Value="_model.EstimatedDurationMinutes"
+                              Label="Estimated Duration (minutes)"
+                              Min="0"
+                              Class="mb-3" />
+
+            <MudDivider Class="my-3" />
+            <MudText Typo="Typo.subtitle1" Class="mb-2">Assessment Settings</MudText>
+
+            <MudCheckBox @bind-Value="_model.RequiresAssessment" Label="Requires Assessment" Class="mb-2" />
+
+            @if (_model.RequiresAssessment)
+            {
+                <MudNumericField @bind-Value="_model.PassingScore"
+                                  Label="Passing Score (%)"
+                                  Min="0" Max="100"
+                                  Class="mb-3" />
+
+                <MudNumericField @bind-Value="_model.MaxAttempts"
+                                  Label="Max Attempts"
+                                  Min="1"
+                                  Class="mb-3" />
+            }
+
+            <MudCheckBox @bind-Value="_model.IssuesCertificate" Label="Issues Certificate on Completion" Class="mb-2" />
+
+            @if (_model.IssuesCertificate)
+            {
+                <MudNumericField @bind-Value="_model.CertificateValidityDays"
+                                  Label="Certificate Validity (days, blank = never expires)"
+                                  Min="1"
+                                  Class="mb-3" />
+            }
+        </MudForm>
+
+        <MudDivider Class="my-3" />
+
+        <MudStack Row="true" Spacing="2">
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Save"
+                       Disabled="@_isSaving"
+                       OnClick="@CreateCourse">
+                Create Course
+            </MudButton>
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Secondary"
+                       OnClick="@(() => Navigation.NavigateTo("/lms/admin"))">
+                Cancel
+            </MudButton>
+        </MudStack>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.BuildForDetail(LMSModuleRegistry.Definition, "Course Management", "/lms/admin/courses", "Create Course");
+
+    private MudForm _form = new();
+    private bool _isSaving;
+
+    private readonly CreateCourseCommand _model = new()
+    {
+        Difficulty = CourseDifficulty.Beginner,
+        EstimatedDurationMinutes = 30,
+        RequiresAssessment = true,
+        PassingScore = 70,
+        MaxAttempts = 3,
+        IssuesCertificate = true,
+        CreatedBy = "admin" // TODO: Get from auth context once shell auth flows into LMS.Web.
+    };
+
+    private async Task CreateCourse()
+    {
+        await _form.Validate();
+        if (!_form.IsValid)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_model.Title) || string.IsNullOrWhiteSpace(_model.Description))
+        {
+            Snackbar.Add("⚠️ Title and description are required.", Severity.Warning);
+            return;
+        }
+
+        _isSaving = true;
+        try
+        {
+            var result = await CreateCourseCommandHandler.HandleAsync(_model);
+            if (result.Success)
+            {
+                Snackbar.Add("✅ Course created! Add modules, lessons, and a final test in the Builder.", Severity.Success);
+                Navigation.NavigateTo($"/lms/builder/{result.Data}");
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"❌ Failed to create course: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+}

@@ -3,6 +3,7 @@ using BusinessAsUsual.Admin.Extensions;
 using BusinessAsUsual.Admin.Hubs;
 using BusinessAsUsual.Admin.Logging;
 using BusinessAsUsual.Admin.Services;
+using BusinessAsUsual.Infrastructure;
 using BusinessAsUsual.Infrastructure.Monitoring;
 using CorrelationId;
 using CorrelationId.DependencyInjection;
@@ -66,6 +67,11 @@ namespace BusinessAsUsual.Admin
             try
             {
                 Log.Information("Starting BusinessAsUsual.Admin web host");
+
+                // Load .env.local (Development) / .env.ci / AWS Secrets Manager (Production)
+                // the same way every other service in the solution does. Do not wire up
+                // environment variables any other way (e.g. DotNetEnv.Env.Load()).
+                await ConfigLoader.LoadEnvironmentVariables();
 
                 var builder = WebApplication.CreateBuilder(args);
 
@@ -145,6 +151,34 @@ namespace BusinessAsUsual.Admin
                     );
                     client.Timeout = TimeSpan.FromSeconds(30);
                 });
+
+                // HttpClient for the GitHub REST API, used by the dependency/vulnerability
+                // dashboard to query Dependabot alerts. The token is read via ConfigLoader,
+                // which is populated from .env.local (Development) or AWS Secrets Manager
+                // (Production) in the ConfigLoader.LoadEnvironmentVariables() call above.
+                builder.Services.AddHttpClient("GitHubApi", client =>
+                {
+                    client.BaseAddress = new Uri("https://api.github.com/");
+                    client.DefaultRequestHeaders.UserAgent.ParseAdd("BusinessAsUsual-Admin-DependencyScanner");
+                    client.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
+                    client.DefaultRequestHeaders.Add("X-GitHub-Api-Version", "2022-11-28");
+
+                    var token = ConfigLoader.Get("GITHUB_DEPENDENCY_SCAN_TOKEN");
+                    if (!string.IsNullOrWhiteSpace(token))
+                    {
+                        client.DefaultRequestHeaders.Authorization =
+                            new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", token);
+                    }
+                    else
+                    {
+                        Log.Warning("GITHUB_DEPENDENCY_SCAN_TOKEN is not set; dependency dashboard scans will fail.");
+                    }
+                });
+
+                builder.Services.AddSingleton<IGitHubSecurityService, GitHubSecurityService>();
+                builder.Services.AddSingleton<IDependencyScanCache, DependencyScanCache>();
+                builder.Services.AddSingleton<DependencyScanRefreshService>();
+                builder.Services.AddHostedService(sp => sp.GetRequiredService<DependencyScanRefreshService>());
 
                 var app = builder.Build();
 

@@ -1,0 +1,190 @@
+@page "/mining/permits"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IPermitService PermitService
+@inject IExtractionSiteService SiteService
+@inject IRegulatoryReportService ReportService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<PageTitle>Permits &amp; Licensing</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Outlined" Color="Color.Default" StartIcon="@Icons.Material.Filled.Download" OnClick="ExportCsv" Class="mr-2">
+                Export CSV
+            </MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Add Permit
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Gavel" Class="mr-2" />
+            Permits &amp; Licensing
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Track operating permits, mining leases, and other regulatory licenses, including renewal deadlines.
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="PermitDto"
+                                Items="@_permits"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by site, name, or number..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.SiteName" Title="Site" T="PermitDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Name" Title="Name" T="PermitDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.PermitNumber" Title="Permit #" T="PermitDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.PermitType" Title="Type" T="PermitDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.ExpirationDate" Title="Expires" T="PermitDto" TProperty="DateTime">
+                            <CellTemplate>@context.Item.ExpirationDate.ToString("d")</CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="PermitDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item)">@context.Item.Status</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="PermitDto">
+                            <CellTemplate>
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeletePermit(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_permits.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No permits tracked yet.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Permits & Licensing");
+
+    private bool _loading = true;
+    private List<PermitDto> _permits = new();
+    private List<ExtractionSiteDto> _sites = new();
+
+    private static readonly string[] PermitTypes = { "Operating", "AirQuality", "WaterDischarge", "Blasting", "MiningLease", "Reclamation", "Other" };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites: {ex.Message}", Severity.Error);
+        }
+        await LoadPermits();
+    }
+
+    private async Task LoadPermits()
+    {
+        _loading = true;
+        try
+        {
+            _permits = (await PermitService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading permits: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static Color StatusColor(PermitDto permit)
+    {
+        if (permit.Status == "Expired" || permit.Status == "Revoked") return Color.Error;
+        if (permit.Status == "PendingRenewal" || permit.DaysUntilExpiration <= 30) return Color.Warning;
+        return Color.Success;
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            { "Sites", _sites },
+            { "PermitTypes", PermitTypes.ToList() }
+        };
+        var dialog = await DialogService.ShowAsync<PermitDialog>("Add Permit", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreatePermitRequest request })
+        {
+            try
+            {
+                await PermitService.CreateAsync(request);
+                Snackbar.Add("Permit added", Severity.Success);
+                await LoadPermits();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task ExportCsv()
+    {
+        try
+        {
+            var bytes = await ReportService.ExportPermitsCsvAsync();
+            await JS.InvokeVoidAsync("eval", $"var a=document.createElement('a');a.href='data:text/csv;base64,{Convert.ToBase64String(bytes)}';a.download='permits.csv';a.click();");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error exporting: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task DeletePermit(PermitDto permit)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Permit",
+            $"Delete permit '{permit.Name}'?",
+            yesText: "Delete", cancelText: "Cancel");
+
+        if (confirmed == true)
+        {
+            try
+            {
+                await PermitService.DeleteAsync(permit.Id);
+                Snackbar.Add("Permit deleted", Severity.Success);
+                await LoadPermits();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+}

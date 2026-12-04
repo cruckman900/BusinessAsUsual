@@ -39,47 +39,22 @@ public class TenantDatabaseResetService
     /// </summary>
     public async Task ResetAllAsync(Guid? companyId, string? tenantDbName)
     {
-        await ResetHRAsync();
+        // HR reset is intentionally NOT done in-process here (see removed ResetHRAsync()).
+        // HR.API is the sole owner of hr.db: it owns migrations, seeding, and now tenant
+        // reset too. Previously this method called BOTH an in-process reset (direct delete
+        // + HRDataSeeder reseed against Web's own HRDbContext) AND the HTTP call below
+        // against HR.API's own /api/hr/tenant-reset endpoint. Running both concurrently
+        // against the same SQLite file - especially while a user had an open time-clock
+        // punch in flight through HR.API's TimekeepingService - produced
+        // DbUpdateConcurrencyException ("expected 1 row, 0 affected") because two separate
+        // processes/DbContexts were deleting/recreating/updating the same rows at once.
+        // Only the HTTP call remains; HR.API handles its own database reset atomically
+        // in-process.
         await ResetLMSAsync();
         await ResetViaHttpAsync("InventoryApi", "api/inventory/tenant-reset", companyId, tenantDbName);
         await ResetViaHttpAsync("SalesApi", "api/sales/tenant-reset", companyId, tenantDbName);
         await ResetViaHttpAsync("ServicesApi", "api/services/tenant-reset", companyId, tenantDbName);
         await ResetViaHttpAsync("HrApi", "api/hr/tenant-reset", companyId, tenantDbName);
-    }
-
-    private async Task ResetHRAsync()
-    {
-        try
-        {
-            using var scope = _serviceProvider.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<HR.Infrastructure.Persistence.HRDbContext>();
-
-            if (dbContext.Database.IsRelational())
-            {
-                _logger.LogInformation("HR shell database is relational; skipping in-process reset.");
-                return;
-            }
-
-            dbContext.TrainingCompletions.RemoveRange(dbContext.TrainingCompletions);
-            dbContext.EmployeeDepartments.RemoveRange(dbContext.EmployeeDepartments);
-            dbContext.DepartmentManagers.RemoveRange(dbContext.DepartmentManagers);
-            dbContext.Applicants.RemoveRange(dbContext.Applicants);
-            dbContext.PerformanceReviews.RemoveRange(dbContext.PerformanceReviews);
-            dbContext.Courses.RemoveRange(dbContext.Courses);
-            dbContext.CompensationRecords.RemoveRange(dbContext.CompensationRecords);
-            dbContext.TimeOffRequests.RemoveRange(dbContext.TimeOffRequests);
-            dbContext.EmployeeDemographics.RemoveRange(dbContext.EmployeeDemographics);
-            dbContext.Employees.RemoveRange(dbContext.Employees);
-            dbContext.Departments.RemoveRange(dbContext.Departments);
-            await dbContext.SaveChangesAsync();
-
-            await Program.SeedHRDataAsync(_serviceProvider);
-            _logger.LogInformation("HR shell database reset and reseeded.");
-        }
-        catch (Exception ex)
-        {
-            _logger.LogError(ex, "Failed to reset HR shell database.");
-        }
     }
 
     private async Task ResetLMSAsync()
@@ -114,7 +89,7 @@ public class TenantDatabaseResetService
             context.Courses.RemoveRange(context.Courses);
             await context.SaveChangesAsync();
 
-            await Program.SeedLMSDataAsync(_serviceProvider);
+            await BusinessAsUsual.Web.SeedData.LMSDataSeeder.SeedAsync(_serviceProvider);
             _logger.LogInformation("LMS shell database reset and reseeded.");
         }
         catch (Exception ex)

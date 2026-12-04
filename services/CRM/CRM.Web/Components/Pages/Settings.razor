@@ -1,4 +1,6 @@
 @page "/crm/settings"
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
 @inject IStringLocalizer<SharedResources> Localizer
@@ -6,13 +8,7 @@
 <PageTitle>@Localizer["Settings_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Settings_Breadcrumb_Settings"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <MudText Typo="Typo.h4" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
@@ -187,4 +183,7 @@
 @code {
     private string _companyName = "Business As Usual";
     private string _defaultCurrency = "USD";
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["Settings_Title"].Value);
 }

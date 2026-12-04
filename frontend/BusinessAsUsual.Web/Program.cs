@@ -3,9 +3,11 @@ using ApexCharts;
 using BusinessAsUsual.Application.Services;
 using BusinessAsUsual.Core.Events;
 using BusinessAsUsual.Infrastructure.Monitoring;
+using BusinessAsUsual.Shared.Auth;
 using BusinessAsUsual.Shared.UI.Localization;
-using BusinessAsUsual.Web.Modules.HR.Services;
+using BusinessAsUsual.Web.SeedData;
 using BusinessAsUsual.Web.Services;
+using BusinessAsUsual.Web.Startup;
 using HR.Infrastructure.Extensions;
 using LMS.Application;
 using LMS.Infrastructure;
@@ -42,7 +44,7 @@ namespace BusinessAsUsual.Web
         /// </summary>
         internal static readonly string[] SupportedCultures =
         {
-            "en-US", "en-GB", "es", "fr", "de", "it", "pt-BR", "ja", "zh-CN", "ko"
+            "en-US", "en-GB", "es", "fr", "de", "it", "pt-BR", "ja", "zh-CN", "ko", "hi", "pa"
         };
 
         /// <summary>
@@ -58,6 +60,14 @@ namespace BusinessAsUsual.Web
         /// </remarks>
         public static async Task Main(string[] args)
         {
+            // Load JWT_SIGNING_KEY (and any other shared secrets) from .env.local/.env.ci or AWS
+            // Secrets Manager before building the host, exactly like every standalone service API
+            // (HR.API, Platform.API, etc.) does. Without this call, AuthService.IssueToken here
+            // would never see JWT_SIGNING_KEY and would silently sign tokens with the per-project
+            // appsettings.json "Jwt:Key" placeholder instead of the real shared key, causing every
+            // JWT-protected service API to reject the token with 401 due to a signature mismatch.
+            await BusinessAsUsual.Infrastructure.ConfigLoader.LoadEnvironmentVariables();
+
             var builder = WebApplication.CreateBuilder(args);
 
             // Configure Kestrel for large file uploads
@@ -133,21 +143,23 @@ namespace BusinessAsUsual.Web
                 options.AddPolicy("AdminOnly", policy => policy.RequireRole("Admin"));
             });
 
-            // Cookie authentication: the real signed-in identity for the shell. Sign-in/out
-            // happens via the /account/login and /account/logout minimal API endpoints (a
-            // Blazor Server circuit cannot call HttpContext.SignInAsync directly - it requires
-            // a real HTTP request/response, not a SignalR message).
-            builder.Services
-                .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-                .AddCookie(CookieAuthenticationDefaults.AuthenticationScheme, options =>
+            // Shared cookie authentication: the real signed-in identity for the shell, using the
+            // same cookie name and the same Platform-DB-backed Data Protection key ring as every
+            // other BusinessAsUsual host (see BusinessAsUsual.Shared.Auth). This is what lets a
+            // single shell login carry over when a user is redirected into a standalone service
+            // app (e.g. LMS.Web) running under the same parent hostname. Sign-in/out happens via
+            // the /account/login and /account/logout minimal API endpoints (a Blazor Server
+            // circuit cannot call HttpContext.SignInAsync directly - it requires a real HTTP
+            // request/response, not a SignalR message). Must be registered after Platform's
+            // DbContext (added below via RegisterPlatformModuleServices -> AddInfrastructure),
+            // since the key ring is persisted through PlatformDbContext.
+            builder.Services.AddSharedCookieAuthentication(builder.Configuration);
+            builder.Services.Configure<Microsoft.AspNetCore.Authentication.Cookies.CookieAuthenticationOptions>(
+                CookieAuthenticationDefaults.AuthenticationScheme,
+                options =>
                 {
                     options.LoginPath = "/";
                     options.AccessDeniedPath = "/";
-                    options.ExpireTimeSpan = TimeSpan.FromHours(8);
-                    options.SlidingExpiration = true;
-                    options.Cookie.Name = "BusinessAsUsual.Auth";
-                    options.Cookie.HttpOnly = true;
-                    options.Cookie.SameSite = SameSiteMode.Lax;
                 });
 
             // Register ThemeContext as a singleton (global theme state)
@@ -177,12 +189,21 @@ namespace BusinessAsUsual.Web
             builder.Services.AddTransient<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
             builder.Services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 
+            // Register the DelegatingHandler that forwards the Platform-issued JWT (preserved in
+            // the shared auth cookie at /account/login) as an Authorization: Bearer header on
+            // outgoing requests, bridging the shell's cookie auth to JWT-only service APIs. See
+            // docs/JWT_AUTHENTICATION.md. Must be paired with AccessTokenCircuitHandler below,
+            // which re-asserts the ambient token into IAccessTokenAccessor on every circuit
+            // activity (mirrors TenantContextCircuitHandler's rationale for tenant headers).
+            builder.Services.AddTransient<BusinessAsUsual.Infrastructure.Http.BearerTokenPropagationHandler>();
+            builder.Services.AddSharedAccessTokenAccessor();
+            builder.Services.AddScoped<BusinessAsUsual.Shared.Auth.SharedAccessTokenCircuitHandler>();
+            builder.Services.AddScoped<CircuitHandler>(sp =>
+                sp.GetRequiredService<BusinessAsUsual.Shared.Auth.SharedAccessTokenCircuitHandler>());
+
             // Register Platform module services
             builder.Services.AddScoped<Platform.Web.Services.ToastService>();
             builder.Services.AddScoped<Platform.Web.Services.SmartDefaultsService>();
-
-            // DI Registration
-            builder.Services.AddScoped<IHRService, HRService>();
 
             // Register Module Discovery Service
             builder.Services.AddHttpClient<IModuleDiscoveryService, ModuleDiscoveryService>();
@@ -205,7 +226,8 @@ namespace BusinessAsUsual.Web
             {
                 client.BaseAddress = new Uri(hrServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
-            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>()
+              .AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.BearerTokenPropagationHandler>();
 
             // Register named HttpClient for the Finance microservice (services/Finance/Finance.API).
             // The Pay Runs page reaches payroll data over HTTP because the PayrollDataStore /
@@ -215,7 +237,8 @@ namespace BusinessAsUsual.Web
             {
                 client.BaseAddress = new Uri(financeServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
-            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>()
+              .AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.BearerTokenPropagationHandler>();
 
             // Register named HttpClient for the Inventory microservice
             var inventoryServiceUrl = builder.Configuration["InventoryService:Url"] ?? "http://localhost:5142";
@@ -224,6 +247,9 @@ namespace BusinessAsUsual.Web
                 client.BaseAddress = new Uri(inventoryServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
             }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            // NOTE: Inventory.API does not currently call AddSharedJwtAuthentication (no JWT
+            // fallback policy), so the bearer handler is intentionally omitted here. Add it if
+            // Inventory.API later adopts JWT bearer auth - see docs/JWT_AUTHENTICATION.md.
 
             // Register LMS Service for integrated learning module (using repositories, not HTTP)
             builder.Services.AddScoped<ILMSService, LMSService>();
@@ -235,6 +261,7 @@ namespace BusinessAsUsual.Web
                 client.BaseAddress = new Uri(salesServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
             }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            // NOTE: Sales.API does not currently call AddSharedJwtAuthentication - see note above.
 
             // Register named HttpClient for the CRM microservice
             var crmServiceUrl = builder.Configuration["CrmApi:Url"] ?? "http://localhost:5004";
@@ -242,7 +269,8 @@ namespace BusinessAsUsual.Web
             {
                 client.BaseAddress = new Uri(crmServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
-            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>()
+              .AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.BearerTokenPropagationHandler>();
 
             // Register named HttpClient for the Services microservice
             var servicesServiceUrl = builder.Configuration["ServicesApi:Url"] ?? "http://localhost:7286";
@@ -251,6 +279,7 @@ namespace BusinessAsUsual.Web
                 client.BaseAddress = new Uri(servicesServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
             }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            // NOTE: Services.API does not currently call AddSharedJwtAuthentication - see note above.
 
             // Register named HttpClient for the Platform microservice
             var platformServiceUrl = builder.Configuration["PlatformApi:Url"] ?? "http://localhost:7400";
@@ -258,7 +287,8 @@ namespace BusinessAsUsual.Web
             {
                 client.BaseAddress = new Uri(platformServiceUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
-            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>();
+            }).AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.TenantPropagationHandler>()
+              .AddHttpMessageHandler<BusinessAsUsual.Infrastructure.Http.BearerTokenPropagationHandler>();
 
             // Register named HttpClient for the backend provisioning API (BusinessAsUsual.API).
             // Used by the login/splash page to fetch the list of provisioned tenants/companies.
@@ -275,25 +305,28 @@ namespace BusinessAsUsual.Web
             builder.Services.AddScoped<ModuleRouteInterceptor>();
 
             // Register HR Module services (for embedded HR.Web components)
-            RegisterHRModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterHRModuleServices(builder.Services, builder.Configuration);
 
             // Register CRM Module services (for embedded CRM.Web components)
-            RegisterCRMModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterCRMModuleServices(builder.Services, builder.Configuration);
 
             // Register CRM Lead Scoring Service
             builder.Services.AddScoped<CRM.Application.Services.ILeadScoringService, CRM.Application.Services.LeadScoringService>();
 
             // Register Services Module services (for embedded Services.Web components)
-            RegisterServicesModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterServicesModuleServices(builder.Services, builder.Configuration);
 
             // Register Platform Module services (for embedded Platform.Web components)
-            RegisterPlatformModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterPlatformModuleServices(builder.Services, builder.Configuration);
 
             // Register Sales Module services (for embedded Sales.Web components)
-            RegisterSalesModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterSalesModuleServices(builder.Services, builder.Configuration);
 
             // Register Inventory Module services (for embedded Inventory.Web components)
-            RegisterInventoryModuleServices(builder.Services, builder.Configuration);
+            ModuleServiceRegistration.RegisterInventoryModuleServices(builder.Services, builder.Configuration);
+
+            // Register Mining Module services (for embedded Mining.Web components)
+            ModuleServiceRegistration.RegisterMiningModuleServices(builder.Services, builder.Configuration);
 
             // Register LMS Module services for integrated course builder
             builder.Services.AddLMSApplication();
@@ -319,25 +352,39 @@ namespace BusinessAsUsual.Web
             var app = builder.Build();
 
             // Initialize LMS database in all environments (migrations only, no seed data in production)
-            await InitializeLMSDatabaseAsync(app.Services);
+            await DatabaseMigration.InitializeLMSDatabaseAsync(app.Services);
 
             // Apply SQLite migrations for other modules (idempotent) before seeding
-            await MigrateModuleDatabaseAsync<HR.Infrastructure.Persistence.HRDbContext>(app.Services, "HR");
-            await MigrateModuleDatabaseAsync<Sales.Infrastructure.Persistence.SalesDbContext>(app.Services, "Sales");
-            await MigrateModuleDatabaseAsync<Inventory.Infrastructure.Persistence.InventoryDbContext>(app.Services, "Inventory");
-            await MigrateModuleDatabaseAsync<global::Services.Infrastructure.Data.ServicesDbContext>(app.Services, "Services");
-            await MigrateModuleDatabaseAsync<CRM.Infrastructure.Persistence.CrmDbContext>(app.Services, "CRM");
-            await MigrateModuleDatabaseAsync<Platform.Infrastructure.Data.PlatformDbContext>(app.Services, "Platform");
+            //
+            // NOTE: HR is intentionally NOT migrated/seeded here. HR.API is the canonical owner
+            // of the HR database (hr.db) - it runs its own migrations and HRSeeder at its own
+            // startup (services/HR/HR.API/Program.cs). Having both this Web shell process and the
+            // standalone HR.API process independently run EF migrations and seed data against the
+            // same SQLite file at startup caused two classes of bugs: (1) DbUpdateConcurrencyException
+            // from two processes racing to open/migrate/write the same hr.db concurrently, and
+            // (2) duplicate-seed unique constraint failures (e.g. TrainingCompletions.SourceEventId).
+            // Web's HRDbContext registration (ModuleServiceRegistration.RegisterHRModuleServices) is
+            // retained for direct read/write access from embedded HR module pages, but must never
+            // run migrations or seed data itself - only HR.API does that.
+            await DatabaseMigration.MigrateModuleDatabaseAsync<Sales.Infrastructure.Persistence.SalesDbContext>(app.Services, "Sales");
+            await DatabaseMigration.MigrateModuleDatabaseAsync<Inventory.Infrastructure.Persistence.InventoryDbContext>(app.Services, "Inventory");
+            await DatabaseMigration.MigrateModuleDatabaseAsync<Mining.Infrastructure.Persistence.MiningDbContext>(app.Services, "Mining");
+            await DatabaseMigration.MigrateModuleDatabaseAsync<global::Services.Infrastructure.Data.ServicesDbContext>(app.Services, "Services");
+            await DatabaseMigration.MigrateModuleDatabaseAsync<CRM.Infrastructure.Persistence.CrmDbContext>(app.Services, "CRM");
+            await DatabaseMigration.MigrateModuleDatabaseAsync<Platform.Infrastructure.Data.PlatformDbContext>(app.Services, "Platform");
 
             // Seed HR data in development
-            if (app.Environment.IsDevelopment())
+            if (app.Environment.IsDevelopment() || app.Environment.IsEnvironment("CI"))
             {
-                await SeedHRDataAsync(app.Services);
-                await SeedLMSDataAsync(app.Services);
-                await SeedInventoryDataAsync(app.Services);
-                await SeedSalesDataAsync(app.Services);
-                await SeedServicesDataAsync(app.Services);
-                await SeedCRMDataAsync(app.Services);
+                // NOTE: HRDataSeeder.SeedAsync is intentionally NOT called here anymore - see the
+                // comment above DatabaseMigration.MigrateModuleDatabaseAsync<...>("Sales") call for
+                // the full rationale. HR.API's own HRSeeder is the sole seeder for hr.db.
+                await LMSDataSeeder.SeedAsync(app.Services);
+                await InventoryDataSeeder.SeedAsync(app.Services);
+                await SalesDataSeeder.SeedAsync(app.Services);
+                await ServicesDataSeeder.SeedAsync(app.Services);
+                await CRMDataSeeder.SeedAsync(app.Services);
+                await MiningDataSeeder.SeedAsync(app.Services);
             }
 
             if (app.Environment.IsProduction())
@@ -368,9 +415,9 @@ namespace BusinessAsUsual.Web
 
             app.MapControllers(); // Map MVC controllers for API endpoints for testing purposes
 
-            MapAccountEndpoints(app);
+            AccountEndpoints.Map(app);
 
-            MapCultureEndpoints(app);
+            CultureEndpoints.Map(app);
 
             // Map LMS certificate PDF endpoint
             app.MapGet("/certificates/{certificateId:guid}", async (Guid certificateId, LMS.Application.Services.ICertificatePdfService pdfService, LMS.Domain.Repositories.ICertificateRepository certRepo) =>
@@ -400,292 +447,8 @@ namespace BusinessAsUsual.Web
             await app.RunAsync().ConfigureAwait(false);
         }
 
-        /// <summary>
-        /// Maps the real cookie sign-in/sign-out endpoints. A Blazor Server circuit cannot call
-        /// <c>HttpContext.SignInAsync</c>/<c>SignOutAsync</c> directly (there is no real
-        /// request/response outside of the initial connection), so the login widget on
-        /// <c>Home.razor</c> (the splash page at <c>/</c>) posts a normal (non-Blazor) HTML form
-        /// to <c>/account/login</c>, which verifies credentials via Platform's
-        /// <see cref="Platform.Application.Interfaces.IAuthService"/>, issues the cookie from the
-        /// resulting JWT's claims, and redirects back into the app.
-        /// </summary>
-        private static void MapAccountEndpoints(WebApplication app)
-        {
-            app.MapPost("/account/login", async (
-                HttpContext httpContext,
-                [Microsoft.AspNetCore.Mvc.FromForm] string username,
-                [Microsoft.AspNetCore.Mvc.FromForm] string password,
-                [Microsoft.AspNetCore.Mvc.FromForm] Guid companyId,
-                [Microsoft.AspNetCore.Mvc.FromForm] string companyName,
-                [Microsoft.AspNetCore.Mvc.FromForm] string tenantDbName,
-                [Microsoft.AspNetCore.Mvc.FromForm] string? returnUrl,
-                Platform.Application.Interfaces.IAuthService authService,
-                ITenantContext tenantContext,
-                TenantDatabaseResetService tenantResetService) =>
-            {
-                var result = await authService.LoginAsync(new Platform.Application.DTOs.LoginRequestDto
-                {
-                    Username = username,
-                    Password = password,
-                    CompanyId = companyId
-                });
-
-                if (result == null)
-                {
-                    return Results.Redirect($"/?error=1{(string.IsNullOrEmpty(returnUrl) ? "" : $"&returnUrl={Uri.EscapeDataString(returnUrl)}")}");
-                }
-
-                // Apply the selected tenant for this request and refresh all correlating module
-                // "tenant" databases so the demo always starts from a clean, fully-populated
-                // dataset (no stale/empty tables). Must happen here (server-side, pre-redirect)
-                // rather than in the old Blazor circuit, since a full page navigation discards
-                // that circuit and starts a new one once the cookie redirect completes.
-                tenantContext.SetContext(companyId, tenantDbName);
-                await tenantResetService.ResetAllAsync(companyId, tenantDbName);
-
-                var claims = new List<System.Security.Claims.Claim>
-                {
-                    new(System.Security.Claims.ClaimTypes.Name, result.User.Username),
-                    new(System.Security.Claims.ClaimTypes.NameIdentifier, result.User.Id.ToString()),
-                    new(System.Security.Claims.ClaimTypes.Email, result.User.Email),
-                    new(System.Security.Claims.ClaimTypes.Role, result.User.Roles.Count > 0 ? result.User.Roles[0].Name : "User"),
-                    new("FullName", result.User.FullName),
-                    new("company_id", companyId.ToString()),
-                    new("company_name", companyName),
-                    new("tenant_db", tenantDbName)
-                };
-                claims.AddRange(result.Permissions.Select(p => new System.Security.Claims.Claim("permission", p)));
-
-                var identity = new System.Security.Claims.ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                var principal = new System.Security.Claims.ClaimsPrincipal(identity);
-
-                await httpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, principal, new Microsoft.AspNetCore.Authentication.AuthenticationProperties
-                {
-                    IsPersistent = true,
-                    ExpiresUtc = result.ExpiresAt
-                });
-
-                return Results.Redirect(string.IsNullOrEmpty(returnUrl) ? "/dashboard" : returnUrl);
-            }).DisableAntiforgery();
-
-            app.MapGet("/account/logout", async (HttpContext httpContext) =>
-            {
-                await httpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                return Results.Redirect("/");
-            });
-
-            app.MapPost("/account/logout", async (HttpContext httpContext) =>
-            {
-                await httpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
-                return Results.Redirect("/");
-            }).DisableAntiforgery();
-        }
-
-        /// <summary>
-        /// Maps the culture-switching endpoint used by
-        /// <see cref="BusinessAsUsual.Web.Components.LanguageSelector"/>. Blazor Server cannot
-        /// hot-swap <see cref="CultureInfo.CurrentUICulture"/> for an already-running circuit,
-        /// so changing language performs a real HTTP round-trip: this endpoint writes the
-        /// standard ASP.NET Core culture cookie (read by <c>UseRequestLocalization</c> on the
-        /// next request) and redirects back to the page the user was on, which triggers a full
-        /// page reload and a brand-new circuit that starts with the newly selected culture
-        /// already applied.
-        /// </summary>
-        private static void MapCultureEndpoints(WebApplication app)
-        {
-            app.MapGet("/culture/set", (
-                string culture,
-                string? returnUrl,
-                HttpContext httpContext) => SetCultureAndRedirect(httpContext, culture, returnUrl));
-
-            app.MapPost("/culture/set", (
-                [Microsoft.AspNetCore.Mvc.FromForm] string culture,
-                [Microsoft.AspNetCore.Mvc.FromForm] string? returnUrl,
-                HttpContext httpContext) => SetCultureAndRedirect(httpContext, culture, returnUrl))
-                .DisableAntiforgery();
-        }
-
-        private static IResult SetCultureAndRedirect(HttpContext httpContext, string culture, string? returnUrl)
-        {
-            var safeCulture = SupportedCultures.Contains(culture, StringComparer.OrdinalIgnoreCase)
-                ? culture
-                : "en-US";
-
-            httpContext.Response.Cookies.Append(
-                CookieRequestCultureProvider.DefaultCookieName,
-                CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(safeCulture)),
-                new CookieOptions
-                {
-                    Expires = DateTimeOffset.UtcNow.AddYears(1),
-                    IsEssential = true,
-                    SameSite = SameSiteMode.Lax
-                });
-
-            var redirectTarget = !string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith('/')
-                ? returnUrl
-                : "/";
-
-            return Results.Redirect(redirectTarget);
-        }
-
-        /// <summary>
-        /// Registers HR module services needed for embedded HR.Web components.
-        /// </summary>
-        private static void RegisterHRModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            // Database configuration - SQLite for demo persistence (default), SQL Server for production
-            HR.Infrastructure.Persistence.HRDbContextRegistration.AddHRDbContext(services, configuration);
-
-            // Register tenant context (scoped per request/circuit). Resolves the default demo
-            // tenant immediately upon construction so the static prerender pass of
-            // @rendermode InteractiveServer pages - which runs before any SignalR circuit exists
-            // and therefore before TenantContextCircuitHandler.OnCircuitOpenedAsync fires - still
-            // has a resolved tenant available for outgoing HttpClient calls. Without this, that
-            // prerender pass's API calls carry no tenant headers and are rejected with 401 by
-            // TenantResolutionMiddleware, even though the page then loads fine moments later once
-            // the circuit connects (the "flash of dashboard then error page" symptom).
-            services.AddScoped<BusinessAsUsual.Application.Services.ITenantContext>(sp =>
-                new BusinessAsUsual.Application.Services.TenantContext(
-                    sp.GetRequiredService<ITenantContextAccessor>(),
-                    new BusinessAsUsual.Application.Services.TenantSnapshot(
-                        BusinessAsUsual.Web.Services.AuthenticationService.DefaultCompanyId,
-                        BusinessAsUsual.Web.Services.AuthenticationService.DefaultTenantDbName,
-                        null)));
-
-            // Register circuit handler to initialize tenant context
-            services.AddScoped<BusinessAsUsual.Web.Services.TenantContextCircuitHandler>();
-            services.AddScoped<Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler>(sp => 
-                sp.GetRequiredService<BusinessAsUsual.Web.Services.TenantContextCircuitHandler>());
-
-            // Register repositories
-            services.AddScoped<HR.Domain.Repositories.IEmployeeRepository, HR.Infrastructure.Repositories.EmployeeRepository>();
-            services.AddScoped<HR.Domain.Repositories.IDepartmentRepository, HR.Infrastructure.Repositories.DepartmentRepository>();
-            services.AddScoped<HR.Domain.Repositories.IApplicantRepository, HR.Infrastructure.Repositories.ApplicantRepository>();
-            services.AddScoped<HR.Domain.Repositories.IPerformanceReviewRepository, HR.Infrastructure.Repositories.PerformanceReviewRepository>();
-            services.AddScoped<HR.Domain.Repositories.ICourseRepository, HR.Infrastructure.Repositories.CourseRepository>();
-            services.AddScoped<HR.Domain.Repositories.ICompensationRepository, HR.Infrastructure.Repositories.CompensationRepository>();
-            services.AddScoped<HR.Domain.Repositories.ITimeOffRequestRepository, HR.Infrastructure.Repositories.TimeOffRequestRepository>();
-            services.AddScoped<HR.Domain.Repositories.IEmployeeDemographicsRepository, HR.Infrastructure.Repositories.EmployeeDemographicsRepository>();
-
-            // Register services
-            services.AddScoped<HR.Application.Services.IEmployeeService, HR.Application.Services.EmployeeService>();
-            services.AddScoped<HR.Application.Services.IDepartmentService, HR.Application.Services.DepartmentService>();
-            services.AddScoped<HR.Application.Services.IExportService, HR.Application.Services.ExportService>();
-            services.AddScoped<HR.Application.Services.IApplicantService, HR.Application.Services.ApplicantService>();
-            services.AddScoped<HR.Application.Services.IPerformanceReviewService, HR.Application.Services.PerformanceReviewService>();
-            services.AddScoped<HR.Application.Services.ICourseService, HR.Application.Services.CourseService>();
-            services.AddScoped<HR.Application.Services.ICompensationService, HR.Application.Services.CompensationService>();
-            services.AddScoped<HR.Application.Services.ITimeOffService, HR.Application.Services.TimeOffService>();
-            services.AddScoped<HR.Application.Services.IEmployeeDemographicsService, HR.Application.Services.EmployeeDemographicsService>();
-        }
-
-        /// <summary>
-        /// Registers CRM module services and infrastructure for embedded CRM.Web components.
-        /// Configures in-memory database for development and SQL Server for production.
-        /// </summary>
-        private static void RegisterCRMModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            // Database configuration - SQLite for demo persistence (default), SQL Server for production
-            CRM.Infrastructure.Persistence.CrmDbContextRegistration.AddCrmDbContext(services, configuration);
-
-            // Register CRM services (EF-backed, tenant-scoped persistence)
-            services.AddScoped<CRM.Application.Services.ILeadService, CRM.Infrastructure.Services.EfLeadService>();
-            services.AddScoped<CRM.Application.Services.IOpportunityService, CRM.Infrastructure.Services.EfOpportunityService>();
-            services.AddScoped<CRM.Application.Services.ICustomerService, CRM.Infrastructure.Services.EfCustomerService>();
-            services.AddScoped<CRM.Application.Interfaces.IReportService, CRM.Application.Services.ReportService>();
-            services.AddScoped<CRM.Application.Interfaces.IActivityService, CRM.Infrastructure.Services.EfActivityService>();
-            services.AddScoped<CRM.Application.Interfaces.IEmailTemplateService, CRM.Infrastructure.Services.EfEmailTemplateService>();
-        }
-
-        /// <summary>
-        /// Registers Services module services for embedded Services.Web components.
-        /// Uses a real repository-backed service so seeded Service Catalog data surfaces in the shell.
-        /// </summary>
-        private static void RegisterServicesModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            var useInMemory = configuration.GetValue<bool>("UseInMemoryDatabase", true);
-
-            if (useInMemory)
-            {
-                services.AddDbContext<global::Services.Infrastructure.Data.ServicesDbContext>(options =>
-                    options.UseInMemoryDatabase("Services_Shell"));
-            }
-            else
-            {
-                var connectionString = configuration.GetConnectionString("ServicesDatabase")
-                    ?? "Server=localhost;Database=BusinessAsUsual_Services;Trusted_Connection=True;TrustServerCertificate=True;";
-                services.AddDbContext<global::Services.Infrastructure.Data.ServicesDbContext>(options =>
-                    options.UseSqlServer(connectionString));
-            }
-
-            services.AddScoped<global::Services.Domain.Interfaces.IServiceRepository, global::Services.Infrastructure.Repositories.ServiceRepository>();
-            services.AddScoped<global::Services.Application.Services.IServiceService, global::Services.Application.Services.ServiceCatalogService>();
-        }
-
-        /// <summary>
-        /// Registers Platform module services for embedded Platform.Web components.
-        /// Uses real repository-backed services against PlatformDbContext.
-        /// </summary>
-        private static void RegisterPlatformModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            // Register Platform infrastructure services (import, schema introspection, etc.)
-            services.AddInfrastructure(configuration);
-
-            // Register HR tables for import functionality
-            ImportServiceExtensions.RegisterHRTablesForImport();
-
-            // Register Platform tenant context adapter (bridges BusinessAsUsual tenant context to Platform interfaces)
-            services.AddScoped<Platform.Application.Interfaces.ITenantContextProvider, BusinessAsUsual.Web.Services.PlatformTenantContextAdapter>();
-
-            // Register Platform application services
-            services.AddScoped<Platform.Application.Interfaces.IUserService, Platform.Application.Services.UserService>();
-            services.AddScoped<Platform.Application.Interfaces.IRoleService, Platform.Application.Services.RoleService>();
-            services.AddScoped<Platform.Application.Interfaces.IPermissionService, Platform.Application.Services.PermissionService>();
-            services.AddScoped<Platform.Application.Interfaces.IUserPermissionService, Platform.Application.Services.UserPermissionService>();
-            services.AddScoped<Platform.Application.Interfaces.IPermissionResolutionService, Platform.Application.Services.PermissionResolutionService>();
-            services.AddScoped<Platform.Application.Interfaces.IAuthService, Platform.Application.Services.AuthService>();
-        }
-
-        /// <summary>
-        /// Registers Sales module services for embedded Sales.Web components.
-        /// Uses real repository-backed services so seeded quotes/orders surface in the shell.
-        /// </summary>
-        private static void RegisterSalesModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            // Database configuration - SQLite for demo persistence (default), SQL Server for production
-            Sales.Infrastructure.Persistence.SalesDbContextRegistration.AddSalesDbContext(services, configuration);
-
-            services.AddScoped<Sales.Domain.Repositories.IOrderRepository, Sales.Infrastructure.Repositories.OrderRepository>();
-            services.AddScoped<Sales.Domain.Repositories.IQuoteRepository, Sales.Infrastructure.Repositories.QuoteRepository>();
-
-            services.AddScoped<Sales.Application.Services.IOrderService, Sales.Application.Services.OrderService>();
-            services.AddScoped<Sales.Application.Services.IQuoteService, Sales.Application.Services.QuoteService>();
-        }
-
-        /// <summary>
-        /// Registers Inventory module services for embedded Inventory.Web components.
-        /// Uses real repository-backed services so seeded products/warehouses/etc. surface in the shell.
-        /// </summary>
-        private static void RegisterInventoryModuleServices(IServiceCollection services, IConfiguration configuration)
-        {
-            // Database configuration - SQLite for demo persistence (default), SQL Server for production
-            Inventory.Infrastructure.Persistence.InventoryDbContextRegistration.AddInventoryDbContext(services, configuration);
-
-            services.AddScoped<Inventory.Domain.Interfaces.IProductRepository, Inventory.Infrastructure.Repositories.ProductRepository>();
-            services.AddScoped<Inventory.Domain.Interfaces.IStockItemRepository, Inventory.Infrastructure.Repositories.StockItemRepository>();
-            services.AddScoped<Inventory.Domain.Interfaces.IWarehouseRepository, Inventory.Infrastructure.Repositories.WarehouseRepository>();
-            services.AddScoped<Inventory.Domain.Interfaces.ISupplierRepository, Inventory.Infrastructure.Repositories.SupplierRepository>();
-            services.AddScoped<Inventory.Domain.Interfaces.IPurchaseOrderRepository, Inventory.Infrastructure.Repositories.PurchaseOrderRepository>();
-            services.AddScoped<Inventory.Domain.Interfaces.IInventoryTransactionRepository, Inventory.Infrastructure.Repositories.InventoryTransactionRepository>();
-
-            services.AddScoped<Inventory.Application.Services.IInventoryService, Inventory.Application.Services.InventoryService>();
-        }
-
-        /// <summary>
-        /// Seeds sample HR data in development mode.
-        /// </summary>
-#pragma warning disable CS0618 // Type or member is obsolete - intentionally using legacy fields for seed data
-        internal static async Task SeedHRDataAsync(IServiceProvider services)
+        #if false
+        internal static async Task SeedHRDataAsync_REMOVED(IServiceProvider services)
         {
             using var scope = services.CreateScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<HR.Infrastructure.Persistence.HRDbContext>();
@@ -1406,5 +1169,17 @@ namespace BusinessAsUsual.Web
             var dbContext = scope.ServiceProvider.GetRequiredService<CRM.Infrastructure.Persistence.CrmDbContext>();
             await new CRM.Infrastructure.Persistence.CrmSeeder(dbContext).SeedAsync();
         }
+
+        /// <summary>
+        /// Seeds sample Mining data (extraction sites, equipment, material extractions, safety
+        /// incidents) in development via the shared MiningSeeder.
+        /// </summary>
+        internal static async Task SeedMiningDataAsync_REMOVED(IServiceProvider services)
+        {
+            using var scope = services.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<Mining.Infrastructure.Persistence.MiningDbContext>();
+            await new Mining.API.Seeding.MiningSeeder(dbContext).SeedAsync();
+        }
+#endif
     }
 }

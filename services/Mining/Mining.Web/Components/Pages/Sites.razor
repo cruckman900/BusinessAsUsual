@@ -1,0 +1,198 @@
+@page "/mining/sites"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IExtractionSiteService SiteService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Extraction Sites</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Add Site
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Terrain" Class="mr-2" />
+            Extraction Sites
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Manage mines, quarries, and extraction site operations
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="ExtractionSiteDto"
+                                Items="@_sites"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search sites by name, code, or location..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.Name" Title="Name" T="ExtractionSiteDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Code" Title="Code" T="ExtractionSiteDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.SiteType" Title="Type" T="ExtractionSiteDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Location" Title="Location" T="ExtractionSiteDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.PrimaryMaterial" Title="Primary Material" T="ExtractionSiteDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="ExtractionSiteDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@(context.Item.Status == "Active" ? Color.Success : Color.Default)">@context.Item.Status</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.OpenIncidentCount" Title="Open Incidents" T="ExtractionSiteDto" TProperty="int" />
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="ExtractionSiteDto">
+                            <CellTemplate>
+                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary" OnClick="@(() => OpenEditDialog(context.Item))" title="Edit" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteSite(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_sites.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No extraction sites found. Add your first site to get started.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Extraction Sites");
+
+    private bool _loading = true;
+    private List<ExtractionSiteDto> _sites = new();
+
+    protected override async Task OnInitializedAsync() => await LoadSites();
+
+    private async Task LoadSites()
+    {
+        _loading = true;
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var parameters = new DialogParameters<ExtractionSiteForm> { { x => x.Model, new() }, { x => x.IsEdit, false } };
+        var dialog = await DialogService.ShowAsync<ExtractionSiteForm>("Add Extraction Site", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: ExtractionSiteForm.ExtractionSiteFormModel model })
+        {
+            try
+            {
+                await SiteService.CreateAsync(new CreateExtractionSiteRequest
+                {
+                    Name = model.Name,
+                    Code = model.Code,
+                    SiteType = model.SiteType,
+                    Status = model.Status,
+                    Location = model.Location,
+                    Region = model.Region,
+                    PrimaryMaterial = model.PrimaryMaterial,
+                    EstimatedReserveTons = model.EstimatedReserveTons
+                });
+                Snackbar.Add("Extraction site created", Severity.Success);
+                await LoadSites();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task OpenEditDialog(ExtractionSiteDto site)
+    {
+        var model = new ExtractionSiteForm.ExtractionSiteFormModel
+        {
+            Id = site.Id,
+            Name = site.Name,
+            Code = site.Code,
+            SiteType = site.SiteType,
+            Status = site.Status,
+            Location = site.Location,
+            Region = site.Region,
+            PrimaryMaterial = site.PrimaryMaterial,
+            EstimatedReserveTons = site.EstimatedReserveTons
+        };
+        var parameters = new DialogParameters<ExtractionSiteForm> { { x => x.Model, model }, { x => x.IsEdit, true } };
+        var dialog = await DialogService.ShowAsync<ExtractionSiteForm>("Edit Extraction Site", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: ExtractionSiteForm.ExtractionSiteFormModel updated })
+        {
+            try
+            {
+                await SiteService.UpdateAsync(site.Id, new UpdateExtractionSiteRequest
+                {
+                    Name = updated.Name,
+                    Code = updated.Code,
+                    SiteType = updated.SiteType,
+                    Status = updated.Status,
+                    Location = updated.Location,
+                    Region = updated.Region,
+                    PrimaryMaterial = updated.PrimaryMaterial,
+                    EstimatedReserveTons = updated.EstimatedReserveTons
+                });
+                Snackbar.Add("Extraction site updated", Severity.Success);
+                await LoadSites();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteSite(ExtractionSiteDto site)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Extraction Site",
+            $"Are you sure you want to delete '{site.Name}'?",
+            yesText: "Delete", cancelText: "Cancel");
+
+        if (confirmed == true)
+        {
+            try
+            {
+                await SiteService.DeleteAsync(site.Id);
+                Snackbar.Add("Extraction site deleted", Severity.Success);
+                await LoadSites();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+}

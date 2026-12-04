@@ -3,6 +3,8 @@
 @using MudBlazor
 @using Inventory.Web.Components.Shared
 @using Inventory.Application.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using PurchaseOrderDto = Inventory.Application.DTOs.PurchaseOrderDto
 @using SupplierDto = Inventory.Application.DTOs.SupplierDto
 @inject IInventoryService InventoryService
@@ -12,27 +14,22 @@
 <PageTitle>Purchase Orders</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Purchase Orders</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Create Purchase Order
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Class="mr-2" />
-                Purchase Orders
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Create and track purchase orders to suppliers
-            </MudText>
-        </div>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
-            Create Purchase Order
-        </MudButton>
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Class="mr-2" />
+            Purchase Orders
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Create and track purchase orders to suppliers
+        </MudText>
     </div>
 
     @if (_loading)
@@ -187,6 +184,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(InventoryModuleRegistry.Definition, "Purchase Orders");
+
     private bool _loading = true;
     private List<PurchaseOrderDto> _orders = new();
     private List<SupplierDto> _suppliers = new();

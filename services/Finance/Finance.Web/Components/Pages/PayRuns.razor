@@ -2,50 +2,46 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Pay Runs</PageTitle>
+<PageTitle>@Localizer["PayRuns_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/payroll">Payroll</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Pay Runs</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.PlayArrow"
+                       Disabled="_running"
+                       OnClick="RunPayroll">
+                @(_running ? Localizer["PayRuns_Running"] : Localizer["PayRuns_RunPayroll"])
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.PlaylistAddCheck" Class="mr-2" />
-                Pay Runs
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Process and review payroll cycles</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.PlayArrow"
-                   Disabled="_running"
-                   OnClick="RunPayroll">
-            @(_running ? "Running..." : "Run Payroll")
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.PlaylistAddCheck" Class="mr-2" />
+        @Localizer["PayRuns_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["PayRuns_Subtitle"]</MudText>
 
     <MudGrid Spacing="3">
         <MudItem xs="12" md="5">
             <MudPaper Class="pa-4" Elevation="1">
                 <MudText Typo="Typo.h6" GutterBottom="true">
-                    Pending Timesheets
+                    @Localizer["PayRuns_PendingTimesheets"]
                     <MudChip T="string" Size="Size.Small" Color="Color.Warning" Class="ml-2">@_pending.Count</MudChip>
                 </MudText>
                 @if (_pending.Count == 0)
                 {
                     <MudText Typo="Typo.body2" Color="Color.Secondary">
-                        No timesheets waiting. When employees clock out for the day, their timesheets land here.
+                        @Localizer["PayRuns_NoTimesheets"]
                     </MudText>
                 }
                 else
@@ -53,9 +49,10 @@
                     <MudSimpleTable Dense="true" Hover="true">
                         <thead>
                             <tr>
-                                <th>Employee</th>
-                                <th>Work Date</th>
-                                <th style="text-align:right">Hours</th>
+                                <th>@Localizer["PayRuns_Column_Employee"]</th>
+                                <th>@Localizer["PayRuns_Column_WorkDate"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_Hours"]</th>
+                                <th style="text-align:right"></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -65,6 +62,13 @@
                                     <td>@t.EmployeeName</td>
                                     <td>@t.WorkDate.ToShortDateString()</td>
                                     <td style="text-align:right">@t.TotalWorkedHours.ToString("0.00")</td>
+                                    <td style="text-align:right">
+                                        <MudIconButton Icon="@Icons.Material.Filled.DeleteOutline"
+                                                       Size="Size.Small"
+                                                       Color="Color.Error"
+                                                       Title="Remove this stray pending timesheet"
+                                                       OnClick="@(() => DeletePending(t))" />
+                                    </td>
                                 </tr>
                             }
                         </tbody>
@@ -75,23 +79,23 @@
 
         <MudItem xs="12" md="7">
             <MudPaper Class="pa-4" Elevation="1">
-                <MudText Typo="Typo.h6" GutterBottom="true">Recent Pay Runs</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["PayRuns_RecentPayRuns"]</MudText>
                 @if (_payRuns.Count == 0)
                 {
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">No pay runs yet.</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["PayRuns_NoPayRuns"]</MudText>
                 }
                 else
                 {
                     <MudSimpleTable Dense="true" Hover="true">
                         <thead>
                             <tr>
-                                <th>Run Date</th>
-                                <th style="text-align:right">Employees</th>
-                                <th style="text-align:right">Hours</th>
-                                <th style="text-align:right">Gross Pay</th>
-                                <th style="text-align:right">Taxes</th>
-                                <th style="text-align:right">Deductions</th>
-                                <th style="text-align:right">Net Pay</th>
+                                <th>@Localizer["PayRuns_Column_RunDate"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_Employees"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_Hours"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_GrossPay"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_Taxes"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_Deductions"]</th>
+                                <th style="text-align:right">@Localizer["PayRuns_Column_NetPay"]</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -116,6 +120,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Payroll", "/finance/payroll", "Pay Runs");
+
     private List<PendingTimesheetDto> _pending = new();
     private List<PayRunDto> _payRuns = new();
     private bool _running;
@@ -132,7 +139,30 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load payroll data: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["PayRuns_Error_LoadData", ex.Message].Value, Severity.Error);
+        }
+    }
+
+    private async Task DeletePending(PendingTimesheetDto t)
+    {
+        try
+        {
+            var http = HttpClientFactory.CreateClient("FinanceApi");
+            var response = await http.DeleteAsync($"api/finance/payroll/pending/{t.Id}");
+            if (response.IsSuccessStatusCode)
+            {
+                _pending.Remove(t);
+                Snackbar.Add($"Removed pending timesheet for {t.EmployeeName} ({t.WorkDate:d}).", Severity.Success);
+            }
+            else
+            {
+                var body = await response.Content.ReadAsStringAsync();
+                Snackbar.Add($"Could not remove timesheet: {body}", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Could not remove timesheet: {ex.Message}", Severity.Error);
         }
     }
 
@@ -145,17 +175,17 @@
             var response = await http.PostAsync("api/finance/payroll/run", null);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Payroll run completed.", Severity.Success);
+                Snackbar.Add(Localizer["PayRuns_Success_Completed"], Severity.Success);
                 await LoadAsync();
             }
             else
             {
-                Snackbar.Add($"Run payroll failed: {response.StatusCode}", Severity.Error);
+                Snackbar.Add(Localizer["PayRuns_Error_RunFailed", response.StatusCode.ToString()].Value, Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Run payroll failed: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["PayRuns_Error_RunException", ex.Message].Value, Severity.Error);
         }
         finally
         {

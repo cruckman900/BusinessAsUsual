@@ -2,28 +2,38 @@ using System.Net;
 using System.Net.Http.Json;
 using CRM.Application.DTOs;
 using CRM.Domain.Enums;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace CRM.Tests.Functional;
 
 /// <summary>
 /// Functional tests that exercise the CRM API HTTP surface end-to-end through the
-/// in-memory <see cref="WebApplicationFactory{TEntryPoint}"/> host (mock services).
+/// in-memory <see cref="CrmApiFactory"/> host (mock services, fake test authentication,
+/// and tenant headers so TenantResolutionMiddleware resolves a tenant context).
 /// </summary>
-public class LeadsApiTests : IClassFixture<WebApplicationFactory<Program>>
+public class LeadsApiTests : IClassFixture<CrmApiFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly CrmApiFactory _factory;
+    private static readonly Guid TestCompanyId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+    private const string TestTenantDb = "TestTenant";
 
-    public LeadsApiTests(WebApplicationFactory<Program> factory)
+    public LeadsApiTests(CrmApiFactory factory)
     {
         _factory = factory;
+    }
+
+    private HttpClient CreateClientWithTenantHeaders()
+    {
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Company-Id", TestCompanyId.ToString());
+        client.DefaultRequestHeaders.Add("X-Tenant-Db", TestTenantDb);
+        return client;
     }
 
     [Trait("Category", "Functional")]
     [Fact]
     public async Task GetAll_ReturnsOkAndLeads()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var response = await client.GetAsync("/api/leads");
 
@@ -37,7 +47,7 @@ public class LeadsApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task GetById_ReturnsNotFound_ForMissingLead()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var response = await client.GetAsync($"/api/leads/{Guid.NewGuid():N}");
 
@@ -48,7 +58,7 @@ public class LeadsApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task Create_ThenGet_RoundTripsLead()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var create = await client.PostAsJsonAsync("/api/leads", new CreateLeadRequest
         {
@@ -73,7 +83,7 @@ public class LeadsApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task Delete_ReturnsNoContent()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
         var create = await client.PostAsJsonAsync("/api/leads", new CreateLeadRequest
         {
             FirstName = "Delete",
@@ -88,3 +98,4 @@ public class LeadsApiTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
     }
 }
+

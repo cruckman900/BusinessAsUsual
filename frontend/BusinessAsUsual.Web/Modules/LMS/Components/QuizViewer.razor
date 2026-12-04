@@ -198,14 +198,14 @@
                                         <strong>Question @(answer.Question.OrderIndex + 1):</strong> @answer.Question.QuestionText
                                     </MudText>
 
-                                    <MudChip T="string" Size="Size.Small" Color="@(answer.IsCorrect ? Color.Success : Color.Error)">
-                                        @(answer.IsCorrect ? "Correct" : "Incorrect") - @answer.PointsEarned / @answer.Question.Points points
+                                    <MudChip T="string" Size="Size.Small" Color="@(answer.IsCorrect == true ? Color.Success : (answer.IsCorrect == false ? Color.Error : Color.Warning))">
+                                        @(answer.IsCorrect == true ? "Correct" : (answer.IsCorrect == false ? "Incorrect" : "Pending Review")) - @answer.PointsEarned / @answer.Question.Points points
                                     </MudChip>
 
                                     @if (answer.Question.Type == QuestionType.MultipleChoice || answer.Question.Type == QuestionType.TrueFalse)
                                     {
                                         <MudText><strong>Your Answer:</strong> @answer.SelectedOption?.OptionText</MudText>
-                                        @if (!answer.IsCorrect)
+                                        @if (answer.IsCorrect == false)
                                         {
                                             var correctOption = answer.Question.Options.FirstOrDefault(o => o.IsCorrect);
                                             <MudText Color="Color.Success"><strong>Correct Answer:</strong> @correctOption?.OptionText</MudText>
@@ -219,7 +219,7 @@
                                             var option = answer.Question.Options.FirstOrDefault(o => o.Id == optionId);
                                             <MudText>• @option?.OptionText</MudText>
                                         }
-                                        @if (!answer.IsCorrect)
+                                        @if (answer.IsCorrect == false)
                                         {
                                             <MudText Color="Color.Success"><strong>Correct Answers:</strong></MudText>
                                             @foreach (var option in answer.Question.Options.Where(o => o.IsCorrect))
@@ -231,6 +231,10 @@
                                     else if (answer.Question.Type == QuestionType.ShortAnswer)
                                     {
                                         <MudText><strong>Your Answer:</strong> @answer.TextAnswer</MudText>
+                                        @if (answer.IsCorrect == null)
+                                        {
+                                            <MudAlert Severity="Severity.Warning" Dense="true">Pending manual review</MudAlert>
+                                        }
                                     }
 
                                     @if (!string.IsNullOrEmpty(answer.Question.Explanation))
@@ -457,6 +461,10 @@
                     answer.IsCorrect = true;
                     answer.PointsEarned = answer.Question.Points;
                     earnedPoints += answer.Question.Points;
+                }
+                else
+                {
+                    answer.IsCorrect = false;
                 }
             }
             else if (answer.Question.Type == QuestionType.MultipleSelect)

@@ -1,0 +1,448 @@
+@page "/admin/analytics/quiz/{QuizId:guid}"
+@page "/lms/admin/analytics/quiz/{QuizId:guid}"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.Analytics.Queries
+@using LMS.Application.Services
+@using LMS.Domain.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQueryHandler<GetQuizAnalyticsQuery, Result<QuizAnalyticsDto>> QuizAnalyticsHandler
+@inject IReportGenerationService ReportService
+@inject ISnackbar Snackbar
+@inject NavigationManager Navigation
+@inject IJSRuntime JSRuntime
+
+<PageTitle>Quiz Analytics</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    @if (_loading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+        <MudText Class="mt-2">Loading analytics...</MudText>
+    }
+    else if (_analytics == null)
+    {
+        <MudAlert Severity="Severity.Error">Failed to load analytics data</MudAlert>
+    }
+    else
+    {
+        <!-- Header -->
+        <MudPaper Elevation="2" Class="pa-4 mb-4">
+            <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="MudBlazor.AlignItems.Center">
+                <div>
+                    <MudText Typo="Typo.h4">📊 Quiz Analytics</MudText>
+                    <MudText Typo="Typo.h6" Color="Color.Secondary">@_analytics.QuizTitle</MudText>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info">@_analytics.QuizType</MudChip>
+                </div>
+                <MudStack>
+                    <MudButton Variant="Variant.Filled"
+                              Color="Color.Primary"
+                              StartIcon="@Icons.Material.Filled.Download"
+                              OnClick="ExportAnalytics">
+                        Export Report
+                    </MudButton>
+                    <MudButton Variant="Variant.Outlined"
+                              StartIcon="@Icons.Material.Filled.ArrowBack"
+                              Href="/lms/admin/analytics">
+                        Back to Analytics
+                    </MudButton>
+                </MudStack>
+            </MudStack>
+        </MudPaper>
+
+        <!-- Key Metrics Cards -->
+        <MudGrid Class="mb-4">
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2">
+                    <MudCardContent>
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Total Attempts</MudText>
+                            <MudText Typo="Typo.h4">@_analytics.TotalAttempts</MudText>
+                            <MudText Typo="Typo.caption">@_analytics.UniqueLearnersAttempted unique learners</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2">
+                    <MudCardContent>
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Average Score</MudText>
+                            <MudText Typo="Typo.h4" Color="@GetScoreColor(_analytics.AverageScore)">
+                                @_analytics.AverageScore%
+                            </MudText>
+                            <MudText Typo="Typo.caption">Median: @_analytics.MedianScore%</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2">
+                    <MudCardContent>
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Pass Rate</MudText>
+                            <MudText Typo="Typo.h4" Color="@GetPassRateColor(_analytics.PassRate)">
+                                @_analytics.PassRate%
+                            </MudText>
+                            <MudText Typo="Typo.caption">@_analytics.PassCount / @_analytics.CompletedAttempts</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2">
+                    <MudCardContent>
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Avg Completion Time</MudText>
+                            <MudText Typo="Typo.h4">@Math.Round(_analytics.AverageCompletionTimeMinutes, 1)m</MudText>
+                            <MudText Typo="Typo.caption">Range: @Math.Round(_analytics.FastestCompletionTimeMinutes, 1)m - @Math.Round(_analytics.SlowestCompletionTimeMinutes, 1)m</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+
+        <!-- Status Distribution -->
+        <MudPaper Elevation="2" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h6" Class="mb-3">Attempt Status Distribution</MudText>
+            <MudGrid>
+                <MudItem xs="12" md="4">
+                    <MudProgressLinear Color="Color.Success" Size="Size.Large" Value="@GetPercentage(_analytics.CompletedAttempts, _analytics.TotalAttempts)" />
+                    <MudText Typo="Typo.body2" Class="mt-1">Completed: @_analytics.CompletedAttempts (@GetPercentage(_analytics.CompletedAttempts, _analytics.TotalAttempts)%)</MudText>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudProgressLinear Color="Color.Warning" Size="Size.Large" Value="@GetPercentage(_analytics.InProgressAttempts, _analytics.TotalAttempts)" />
+                    <MudText Typo="Typo.body2" Class="mt-1">In Progress: @_analytics.InProgressAttempts (@GetPercentage(_analytics.InProgressAttempts, _analytics.TotalAttempts)%)</MudText>
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudProgressLinear Color="Color.Error" Size="Size.Large" Value="@GetPercentage(_analytics.AbandonedAttempts, _analytics.TotalAttempts)" />
+                    <MudText Typo="Typo.body2" Class="mt-1">Abandoned: @_analytics.AbandonedAttempts (@GetPercentage(_analytics.AbandonedAttempts, _analytics.TotalAttempts)%)</MudText>
+                </MudItem>
+            </MudGrid>
+        </MudPaper>
+
+        <!-- First Attempt Success -->
+        <MudPaper Elevation="2" Class="pa-4 mb-4">
+            <MudText Typo="Typo.h6" Class="mb-2">First Attempt Success Rate</MudText>
+            <MudProgressLinear Color="@GetPassRateColor(_analytics.FirstAttemptPassRate)"
+                              Size="Size.Large"
+                              Value="@((double)_analytics.FirstAttemptPassRate)" />
+            <MudText Typo="Typo.body1" Class="mt-2">
+                @_analytics.FirstAttemptPassCount learners passed on their first attempt (@_analytics.FirstAttemptPassRate%)
+            </MudText>
+        </MudPaper>
+
+        <!-- Attempt Distribution -->
+        @if (_analytics.AttemptDistribution.Any())
+        {
+            <MudPaper Elevation="2" Class="pa-4 mb-4">
+                <MudText Typo="Typo.h6" Class="mb-3">Attempt Number Distribution</MudText>
+                <MudSimpleTable Dense="true">
+                    <thead>
+                        <tr>
+                            <th>Attempt #</th>
+                            <th>Count</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var kvp in _analytics.AttemptDistribution.OrderBy(k => k.Key))
+                        {
+                            <tr>
+                                <td>@kvp.Key</td>
+                                <td>@kvp.Value</td>
+                            </tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+            </MudPaper>
+        }
+
+        <!-- Daily Metrics -->
+        @if (_analytics.DailyMetrics.Any())
+        {
+            <MudPaper Elevation="2" Class="pa-4 mb-4">
+                <MudText Typo="Typo.h6" Class="mb-3">Daily Trend</MudText>
+                <MudSimpleTable Dense="true">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Attempts</th>
+                            <th>Completed</th>
+                            <th>Avg Score</th>
+                            <th>Pass Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var day in _analytics.DailyMetrics.OrderByDescending(d => d.Date).Take(30))
+                        {
+                            <tr>
+                                <td>@day.Date.ToString("MMM dd, yyyy")</td>
+                                <td>@day.AttemptCount</td>
+                                <td>@day.CompletedCount</td>
+                                <td>@day.AverageScore%</td>
+                                <td>@day.PassRate%</td>
+                            </tr>
+                        }
+                    </tbody>
+                </MudSimpleTable>
+            </MudPaper>
+        }
+
+        <!-- Question-Level Metrics -->
+        <MudPaper Elevation="2" Class="pa-4 mb-4">
+            <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="MudBlazor.AlignItems.Center" Class="mb-3">
+                <MudText Typo="Typo.h6">Question-Level Metrics</MudText>
+                <MudButton Variant="Variant.Text"
+                          Color="Color.Primary"
+                          StartIcon="@Icons.Material.Filled.Download"
+                          OnClick="ExportQuestionMetrics">
+                    Export Questions
+                </MudButton>
+            </MudStack>
+            @if (_analytics.QuestionMetrics.Any())
+            {
+                @foreach (var question in _analytics.QuestionMetrics.OrderBy(q => q.OrderIndex))
+                {
+                    <MudPaper Elevation="0" Class="pa-3 mb-2" Style="border: 1px solid var(--mud-palette-lines-default);">
+                        <MudGrid>
+                            <MudItem xs="12" sm="1">
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">#@(question.OrderIndex + 1)</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="5">
+                                <MudText Typo="Typo.body1">@question.QuestionText</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@question.QuestionType</MudText>
+                            </MudItem>
+                            <MudItem xs="6" sm="2">
+                                <MudChip T="string" Size="Size.Small" Color="@GetScoreColor(question.SuccessRate)">
+                                    @question.SuccessRate% (@question.CorrectAnswers/@question.TotalAnswers)
+                                </MudChip>
+                            </MudItem>
+                            <MudItem xs="6" sm="2">
+                                <MudText Typo="Typo.body2">@question.AveragePointsEarned / @question.MaxPoints pts</MudText>
+                            </MudItem>
+                            <MudItem xs="12" sm="1">
+                                <MudChip T="string" Size="Size.Small" Color="@GetDifficultyColor(question.PerceivedDifficulty)">
+                                    @question.PerceivedDifficulty
+                                </MudChip>
+                            </MudItem>
+                            <MudItem xs="12" sm="1">
+                                <MudIconButton Icon="@Icons.Material.Filled.Info"
+                                              Size="Size.Small"
+                                              OnClick="@(() => ShowQuestionDetails(question))" />
+                            </MudItem>
+                        </MudGrid>
+                        @if (question.CommonWrongAnswers.Any())
+                        {
+                            <MudText Typo="Typo.body2" Class="mt-2 mb-1">Common Wrong Answers:</MudText>
+                            <MudList T="string" Dense="true">
+                                @foreach (var wrong in question.CommonWrongAnswers)
+                                {
+                                    <MudListItem T="string">
+                                        @wrong.OptionText — @wrong.SelectionCount selections (@wrong.SelectionRate%)
+                                    </MudListItem>
+                                }
+                            </MudList>
+                        }
+                    </MudPaper>
+                }
+            }
+            else
+            {
+                <MudAlert Severity="Severity.Info">No question metrics available yet.</MudAlert>
+            }
+        </MudPaper>
+    }
+</MudContainer>
+
+<!-- Question Details Dialog -->
+<MudDialog @bind-Visible="_showQuestionDialog" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">Question Details</MudText>
+    </TitleContent>
+    <DialogContent>
+        @if (_selectedQuestion != null)
+        {
+            <MudStack Spacing="3">
+                <div>
+                    <MudText Typo="Typo.subtitle2" Color="Color.Secondary">Question</MudText>
+                    <MudText Typo="Typo.body1">@_selectedQuestion.QuestionText</MudText>
+                </div>
+
+                <MudGrid>
+                    <MudItem xs="6">
+                        <MudText Typo="Typo.subtitle2" Color="Color.Secondary">Type</MudText>
+                        <MudText>@_selectedQuestion.QuestionType</MudText>
+                    </MudItem>
+                    <MudItem xs="6">
+                        <MudText Typo="Typo.subtitle2" Color="Color.Secondary">Difficulty</MudText>
+                        <MudChip T="string" Color="@GetDifficultyColor(_selectedQuestion.PerceivedDifficulty)">
+                            @_selectedQuestion.PerceivedDifficulty
+                        </MudChip>
+                    </MudItem>
+                </MudGrid>
+
+                <MudDivider />
+
+                <div>
+                    <MudText Typo="Typo.subtitle2" Color="Color.Secondary">Performance</MudText>
+                    <MudGrid>
+                        <MudItem xs="4">
+                            <MudText Typo="Typo.caption">Total Answers</MudText>
+                            <MudText Typo="Typo.h6">@_selectedQuestion.TotalAnswers</MudText>
+                        </MudItem>
+                        <MudItem xs="4">
+                            <MudText Typo="Typo.caption" Color="Color.Success">Correct</MudText>
+                            <MudText Typo="Typo.h6" Color="Color.Success">@_selectedQuestion.CorrectAnswers</MudText>
+                        </MudItem>
+                        <MudItem xs="4">
+                            <MudText Typo="Typo.caption" Color="Color.Error">Incorrect</MudText>
+                            <MudText Typo="Typo.h6" Color="Color.Error">@_selectedQuestion.IncorrectAnswers</MudText>
+                        </MudItem>
+                    </MudGrid>
+                </div>
+
+                @if (_selectedQuestion.CommonWrongAnswers.Any())
+                {
+                    <div>
+                        <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">Common Wrong Answers</MudText>
+                        @foreach (var wrong in _selectedQuestion.CommonWrongAnswers)
+                        {
+                            <MudPaper Elevation="1" Class="pa-2 mb-2">
+                                <MudText Typo="Typo.body2">@wrong.OptionText</MudText>
+                                <MudStack Row="true" Spacing="2">
+                                    <MudText Typo="Typo.caption">Selected @wrong.SelectionCount times</MudText>
+                                    <MudText Typo="Typo.caption">(@wrong.SelectionRate% of wrong answers)</MudText>
+                                </MudStack>
+                            </MudPaper>
+                        }
+                    </div>
+                }
+            </MudStack>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showQuestionDialog = false)">Close</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(LMSModuleRegistry.Definition, "Quiz Analytics", "/lms/admin/analytics", _analytics?.QuizTitle ?? "Quiz Details");
+
+    [Parameter]
+    public Guid QuizId { get; set; }
+
+    private bool _loading = true;
+    private QuizAnalyticsDto? _analytics;
+    private QuestionMetricsDto? _selectedQuestion;
+    private bool _showQuestionDialog = false;
+    private DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Medium, FullWidth = true };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        _loading = true;
+        var result = await QuizAnalyticsHandler.HandleAsync(new GetQuizAnalyticsQuery(QuizId));
+        if (result.Success)
+        {
+            _analytics = result.Data;
+        }
+        else
+        {
+            Snackbar.Add($"Failed to load quiz analytics: {result.ErrorMessage}", Severity.Error);
+        }
+        _loading = false;
+    }
+
+    private async Task ExportAnalytics()
+    {
+        if (_analytics == null)
+        {
+            return;
+        }
+
+        try
+        {
+            var csvBytes = await ReportService.GenerateQuizAnalyticsReportAsync(_analytics);
+            var fileName = $"quiz-analytics-{_analytics.QuizTitle.Replace(" ", "-")}-{DateTime.UtcNow:yyyyMMdd}.csv";
+            await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(csvBytes), "text/csv");
+            Snackbar.Add("Downloading analytics report...", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error exporting analytics: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task ExportQuestionMetrics()
+    {
+        if (_analytics == null)
+        {
+            return;
+        }
+
+        try
+        {
+            var csvBytes = await ReportService.GenerateQuestionMetricsReportAsync(_analytics.QuestionMetrics, _analytics.QuizTitle);
+            var fileName = $"question-metrics-{_analytics.QuizTitle.Replace(" ", "-")}-{DateTime.UtcNow:yyyyMMdd}.csv";
+            await JSRuntime.InvokeVoidAsync("downloadFile", fileName, Convert.ToBase64String(csvBytes), "text/csv");
+            Snackbar.Add("Downloading question metrics report...", Severity.Success);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error exporting question metrics: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private void ShowQuestionDetails(QuestionMetricsDto question)
+    {
+        _selectedQuestion = question;
+        _showQuestionDialog = true;
+    }
+
+    private Color GetScoreColor(decimal score)
+    {
+        return score switch
+        {
+            >= 90 => Color.Success,
+            >= 70 => Color.Info,
+            >= 50 => Color.Warning,
+            _ => Color.Error
+        };
+    }
+
+    private Color GetPassRateColor(decimal passRate)
+    {
+        return passRate switch
+        {
+            >= 80 => Color.Success,
+            >= 60 => Color.Warning,
+            _ => Color.Error
+        };
+    }
+
+    private Color GetDifficultyColor(DifficultyLevel difficulty)
+    {
+        return difficulty switch
+        {
+            DifficultyLevel.VeryEasy => Color.Success,
+            DifficultyLevel.Easy => Color.Info,
+            DifficultyLevel.Moderate => Color.Warning,
+            DifficultyLevel.Hard => Color.Error,
+            DifficultyLevel.VeryHard => Color.Error,
+            _ => Color.Default
+        };
+    }
+
+    private double GetPercentage(int part, int total)
+    {
+        return total > 0 ? Math.Round((double)part / total * 100, 1) : 0;
+    }
+}

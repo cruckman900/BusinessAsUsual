@@ -1,6 +1,8 @@
 @page "/crm/activities"
 @using CRM.Application.Interfaces
 @using CRM.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject IActivityService ActivityService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -9,25 +11,22 @@
 <PageTitle>Activities</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Activities_Breadcrumb_Activities"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="AddActivity">
+                @Localizer["Activities_AddButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
         <MudText Typo="Typo.h4" Class="flex-grow-1">
             <MudIcon Icon="@Icons.Material.Filled.Event" Class="mr-2" />
             @Localizer["Activities_Title"]
         </MudText>
-        <MudButton Variant="Variant.Filled" 
-                   Color="Color.Primary" 
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="AddActivity">
-            @Localizer["Activities_AddButton"]
-        </MudButton>
     </MudStack>
 
     @if (_loading)
@@ -250,6 +249,8 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["Activities_Title"].Value);
+
     private bool _loading = true;
     private List<ActivityDto> _allActivities = new();
     private List<ActivityDto> _filteredActivities = new();

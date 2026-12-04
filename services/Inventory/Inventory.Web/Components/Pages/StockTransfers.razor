@@ -3,6 +3,8 @@
 @using MudBlazor
 @using Inventory.Web.Components.Shared
 @using Inventory.Application.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using InventoryTransactionDto = Inventory.Application.DTOs.InventoryTransactionDto
 @using WarehouseDto = Inventory.Application.DTOs.WarehouseDto
 @using ProductDto = Inventory.Application.DTOs.ProductDto
@@ -13,29 +15,22 @@
 <PageTitle>Stock Transfers</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory/stock">Stock Management</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Stock Transfers</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenTransferDialog">
+                New Transfer
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.SwapHoriz" Class="mr-2" />
-                Stock Transfers
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Move inventory between warehouses and track transfer history
-            </MudText>
-        </div>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenTransferDialog">
-            New Transfer
-        </MudButton>
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.SwapHoriz" Class="mr-2" />
+            Stock Transfers
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Move inventory between warehouses and track transfer history
+        </MudText>
     </div>
 
     @if (_loading)
@@ -164,10 +159,12 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(InventoryModuleRegistry.Definition, "Stock Management", "/inventory/stock", "Stock Transfers");
     private bool _loading = true;
     private List<InventoryTransactionDto> _transfers = new();
     private List<WarehouseDto> _warehouses = new();
-    private List<ProductOption> _products = new();
+    private List<ProductDto> _products = new();
     private Guid? _warehouseFilter = null;
     private string? _directionFilter = null;
     private string? _errorMessage;
@@ -212,7 +209,7 @@
             var warehouseResult = await InventoryService.GetAllWarehousesAsync();
             _warehouses = warehouseResult.ToList();
             var products = await InventoryService.GetAllProductsAsync();
-            _products = products.Select(p => new ProductOption { Id = p.Id, Name = p.Name, SKU = p.SKU }).ToList();
+            _products = products.ToList();
         }
         catch (Exception ex)
         {
@@ -227,22 +224,14 @@
 
     private async Task OpenTransferDialog()
     {
-        var warehouseOptions = _warehouses.Select(w => new StockTransferDialog.WarehouseOption { Id = w.Id, Name = w.Name }).ToList();
         var parameters = new DialogParameters 
         { 
             { "Products", _products }, 
-            { "Warehouses", warehouseOptions } 
+            { "Warehouses", _warehouses } 
         };
         var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
         var dialog = await DialogService.ShowAsync<StockTransferDialog>("Create Stock Transfer", parameters, options);
         var result = await dialog.Result;
         if (result != null && !result.Canceled) await LoadData();
-    }
-
-    public class ProductOption
-    {
-        public Guid Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public string SKU { get; set; } = string.Empty;
     }
 }

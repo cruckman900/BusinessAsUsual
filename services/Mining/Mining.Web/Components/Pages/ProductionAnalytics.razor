@@ -1,0 +1,343 @@
+@page "/mining/production-analytics"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IProductionTargetService ProductionTargetService
+@inject IShiftProductionLogService ShiftLogService
+@inject IExtractionSiteService SiteService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Production Analytics</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Insights" Class="mr-2" />
+            Production Analytics
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Targets vs. actuals, grade/quality trends, shift production logs, and yield/recovery rates
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <!-- Summary KPI Cards -->
+        <MudGrid Class="mb-4" Spacing="3">
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2" Style="height: 100%;">
+                    <MudCardContent Class="pa-4">
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Avg Yield/Recovery</MudText>
+                            <MudText Typo="Typo.h5" Color="Color.Primary">@(_avgYieldRecoveryPercent?.ToString("F1") ?? "N/A")%</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2" Style="height: 100%;">
+                    <MudCardContent Class="pa-4">
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Targets On Track</MudText>
+                            <MudText Typo="Typo.h5" Color="Color.Success">@_targetsOnTrack / @_targets.Count()</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2" Style="height: 100%;">
+                    <MudCardContent Class="pa-4">
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Shift Logs</MudText>
+                            <MudText Typo="Typo.h5" Color="Color.Info">@_shiftLogs.Count()</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Elevation="2" Style="height: 100%;">
+                    <MudCardContent Class="pa-4">
+                        <MudStack Spacing="1">
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">Total Saleable Tons</MudText>
+                            <MudText Typo="Typo.h5" Color="Color.Warning">@_totalSaleableTons.ToString("N0")</MudText>
+                        </MudStack>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+
+        <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true">
+            <MudTabPanel Text="Targets vs. Actuals">
+                <MudCard Class="mt-3">
+                    <MudCardHeader>
+                        <CardHeaderActions>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateTargetDialog">
+                                Add Target
+                            </MudButton>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <CustomDataGrid TItem="ProductionTargetDto" Items="@_targets" RowsPerPage="25" Striped="true" Filterable="true">
+                            <ChildContent>
+                                <PropertyColumn Property="x => x.SiteName" Title="Site" T="ProductionTargetDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.MaterialType" Title="Material" T="ProductionTargetDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.PeriodType" Title="Period" T="ProductionTargetDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.PeriodStartUtc" Title="Period Start" T="ProductionTargetDto" TProperty="DateTime" Format="d" />
+                                <PropertyColumn Property="x => x.TargetTons" Title="Target (t)" T="ProductionTargetDto" TProperty="double" Format="N0" />
+                                <PropertyColumn Property="x => x.ActualTons" Title="Actual (t)" T="ProductionTargetDto" TProperty="double" Format="N0" />
+                                <TemplateColumn Title="Variance" Sortable="false" Filterable="false" T="ProductionTargetDto">
+                                    <CellTemplate>
+                                        <MudChip T="string" Size="Size.Small"
+                                                 Color="@(context.Item.VarianceTons >= 0 ? Color.Success : Color.Error)">
+                                            @(context.Item.VarianceTons >= 0 ? "+" : "")@context.Item.VarianceTons.ToString("N0") t
+                                            (@(context.Item.VariancePercent?.ToString("F1") ?? "N/A")%)
+                                        </MudChip>
+                                    </CellTemplate>
+                                </TemplateColumn>
+                                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="ProductionTargetDto">
+                                    <CellTemplate>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteTarget(context.Item))" title="Delete" />
+                                    </CellTemplate>
+                                </TemplateColumn>
+                            </ChildContent>
+                        </CustomDataGrid>
+                        @if (!_targets.Any())
+                        {
+                            <MudAlert Severity="Severity.Info" Class="mt-4">No production targets yet.</MudAlert>
+                        }
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Grade/Quality Trend">
+                <MudPaper Class="pa-4 mt-3" Elevation="2" Style="min-height: 420px;">
+                    <MudText Typo="Typo.h6" Class="mb-3">
+                        <MudIcon Icon="@Icons.Material.Filled.ShowChart" Class="mr-2" />
+                        Shift Production Tons Over Time
+                    </MudText>
+                    @if (_gradeTrendData.Any())
+                    {
+                        <ApexCharts.ApexChart TItem="ShiftTrendPoint" Title="Tons by Shift Date" Height="350">
+                            <ApexCharts.ApexPointSeries TItem="ShiftTrendPoint"
+                                             Items="_gradeTrendData"
+                                             Name="Raw Tons"
+                                             SeriesType="ApexCharts.SeriesType.Line"
+                                             XValue="@(e => e.ShiftDateLabel)"
+                                             YValue="@(e => (decimal)e.QuantityTons)" />
+                            <ApexCharts.ApexPointSeries TItem="ShiftTrendPoint"
+                                             Items="_gradeTrendData"
+                                             Name="Saleable Tons"
+                                             SeriesType="ApexCharts.SeriesType.Line"
+                                             XValue="@(e => e.ShiftDateLabel)"
+                                             YValue="@(e => (decimal)(e.SaleableTons ?? 0))" />
+                        </ApexCharts.ApexChart>
+                    }
+                    else
+                    {
+                        <MudAlert Severity="Severity.Info">No shift production data yet.</MudAlert>
+                    }
+                </MudPaper>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Shift Production Logs">
+                <MudCard Class="mt-3">
+                    <MudCardHeader>
+                        <CardHeaderActions>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateShiftLogDialog">
+                                Log Shift
+                            </MudButton>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <CustomDataGrid TItem="ShiftProductionLogDto" Items="@_shiftLogs" RowsPerPage="25" Striped="true" Filterable="true">
+                            <ChildContent>
+                                <PropertyColumn Property="x => x.SiteName" Title="Site" T="ShiftProductionLogDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.ShiftDate" Title="Date" T="ShiftProductionLogDto" TProperty="DateTime" Format="d" />
+                                <PropertyColumn Property="x => x.ShiftType" Title="Shift" T="ShiftProductionLogDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.CrewName" Title="Crew" T="ShiftProductionLogDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.MaterialType" Title="Material" T="ShiftProductionLogDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.QuantityTons" Title="Raw (t)" T="ShiftProductionLogDto" TProperty="double" Format="N0" />
+                                <PropertyColumn Property="x => x.SaleableTons" Title="Saleable (t)" T="ShiftProductionLogDto" TProperty="double?" Format="N0" />
+                                <PropertyColumn Property="x => x.GradeQuality" Title="Grade" T="ShiftProductionLogDto" TProperty="string" />
+                                <TemplateColumn Title="Yield/Recovery" Sortable="false" Filterable="false" T="ShiftProductionLogDto">
+                                    <CellTemplate>
+                                        @(context.Item.YieldRecoveryRatePercent?.ToString("F1") ?? "N/A")%
+                                    </CellTemplate>
+                                </TemplateColumn>
+                                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="ShiftProductionLogDto">
+                                    <CellTemplate>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteShiftLog(context.Item))" title="Delete" />
+                                    </CellTemplate>
+                                </TemplateColumn>
+                            </ChildContent>
+                        </CustomDataGrid>
+                        @if (!_shiftLogs.Any())
+                        {
+                            <MudAlert Severity="Severity.Info" Class="mt-4">No shift production logs yet.</MudAlert>
+                        }
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+        </MudTabs>
+    }
+</MudContainer>
+
+@code {
+    private bool _loading = true;
+    private IEnumerable<ProductionTargetDto> _targets = Enumerable.Empty<ProductionTargetDto>();
+    private IEnumerable<ShiftProductionLogDto> _shiftLogs = Enumerable.Empty<ShiftProductionLogDto>();
+    private List<ShiftTrendPoint> _gradeTrendData = new();
+    private List<Mining.Application.DTOs.ExtractionSiteDto> _sites = new();
+
+    private double? _avgYieldRecoveryPercent;
+    private int _targetsOnTrack;
+    private double _totalSaleableTons;
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Production Analytics");
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadDataAsync();
+    }
+
+    private async Task LoadDataAsync()
+    {
+        _loading = true;
+        try
+        {
+            _targets = (await ProductionTargetService.GetAllAsync()).ToList();
+            _shiftLogs = (await ShiftLogService.GetAllAsync()).ToList();
+            _sites = (await SiteService.GetAllAsync()).ToList();
+
+            _gradeTrendData = _shiftLogs
+                .GroupBy(s => s.ShiftDate.Date)
+                .OrderBy(g => g.Key)
+                .Select(g => new ShiftTrendPoint(g.Key, g.Sum(s => s.QuantityTons), g.Sum(s => s.SaleableTons ?? 0)))
+                .ToList();
+
+            var yieldRates = _shiftLogs.Where(s => s.YieldRecoveryRatePercent.HasValue)
+                .Select(s => s.YieldRecoveryRatePercent!.Value)
+                .ToList();
+            _avgYieldRecoveryPercent = yieldRates.Any() ? yieldRates.Average() : null;
+
+            _targetsOnTrack = _targets.Count(t => t.VarianceTons >= 0);
+            _totalSaleableTons = _shiftLogs.Sum(s => s.SaleableTons ?? 0);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Failed to load production analytics: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OpenCreateTargetDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            ["Model"] = new ProductionTargetDialog.ProductionTargetFormModel(),
+            ["Sites"] = _sites
+        };
+        var dialog = await DialogService.ShowAsync<ProductionTargetDialog>("Add Production Target", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false } && result.Data is ProductionTargetDialog.ProductionTargetFormModel model)
+        {
+            try
+            {
+                await ProductionTargetService.CreateAsync(new CreateProductionTargetRequest
+                {
+                    ExtractionSiteId = model.ExtractionSiteId,
+                    MaterialType = model.MaterialType,
+                    PeriodType = model.PeriodType,
+                    PeriodStartUtc = model.PeriodStartDate ?? DateTime.UtcNow.Date,
+                    TargetTons = model.TargetTons
+                });
+                Snackbar.Add("Production target created", Severity.Success);
+                await LoadDataAsync();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Failed to create target: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteTarget(ProductionTargetDto target)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Target", $"Delete this {target.PeriodType} target for {target.SiteName}?", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed == true)
+        {
+            await ProductionTargetService.DeleteAsync(target.Id);
+            Snackbar.Add("Production target deleted", Severity.Success);
+            await LoadDataAsync();
+        }
+    }
+
+    private async Task OpenCreateShiftLogDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            ["Model"] = new ShiftProductionLogDialog.ShiftProductionLogFormModel(),
+            ["Sites"] = _sites
+        };
+        var dialog = await DialogService.ShowAsync<ShiftProductionLogDialog>("Log Shift Production", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false } && result.Data is ShiftProductionLogDialog.ShiftProductionLogFormModel model)
+        {
+            try
+            {
+                await ShiftLogService.CreateAsync(new CreateShiftProductionLogRequest
+                {
+                    ExtractionSiteId = model.ExtractionSiteId,
+                    ShiftDate = model.ShiftDateValue ?? DateTime.UtcNow.Date,
+                    ShiftType = model.ShiftType,
+                    CrewName = model.CrewName,
+                    MaterialType = model.MaterialType,
+                    QuantityTons = model.QuantityTons,
+                    ProcessedTons = model.ProcessedTons,
+                    SaleableTons = model.SaleableTons,
+                    GradeQuality = model.GradeQuality,
+                    Notes = model.Notes
+                });
+                Snackbar.Add("Shift production logged", Severity.Success);
+                await LoadDataAsync();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Failed to log shift production: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteShiftLog(ShiftProductionLogDto log)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Shift Log", $"Delete the {log.ShiftType} shift log for {log.SiteName} on {log.ShiftDate:d}?", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed == true)
+        {
+            await ShiftLogService.DeleteAsync(log.Id);
+            Snackbar.Add("Shift production log deleted", Severity.Success);
+            await LoadDataAsync();
+        }
+    }
+
+    private record ShiftTrendPoint(DateTime ShiftDate, double QuantityTons, double? SaleableTons)
+    {
+        public string ShiftDateLabel => ShiftDate.ToString("MM/dd");
+    }
+}

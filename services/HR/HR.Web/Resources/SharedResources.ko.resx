@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common -->
+  <data name="Common_Dashboard" xml:space="preserve"><value>대시보드</value></data>
+  <data name="Common_HR" xml:space="preserve"><value>인사</value></data>
+  <data name="Common_Employees" xml:space="preserve"><value>직원</value></data>
+  <data name="Common_NotAssigned" xml:space="preserve"><value>미지정</value></data>
+  <data name="Common_NotProvided" xml:space="preserve"><value>제공되지 않음</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="Common_Export" xml:space="preserve"><value>내보내기</value></data>
+  <data name="Common_ExportToCsv" xml:space="preserve"><value>CSV로 내보내기</value></data>
+  <data name="Common_ExportToPdf" xml:space="preserve"><value>PDF로 내보내기</value></data>
+  <data name="Common_ExportToExcel" xml:space="preserve"><value>Excel로 내보내기</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>인쇄</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="Common_EmploymentType_FullTime" xml:space="preserve"><value>정규직</value></data>
+  <data name="Common_EmploymentType_PartTime" xml:space="preserve"><value>시간제</value></data>
+  <data name="Common_EmploymentType_Contract" xml:space="preserve"><value>계약직</value></data>
+  <data name="Common_EmploymentType_Temporary" xml:space="preserve"><value>임시직</value></data>
+  <data name="Common_EmploymentType_Intern" xml:space="preserve"><value>인턴</value></data>
+  <data name="Common_EmploymentType_Unspecified" xml:space="preserve"><value>지정되지 않음</value></data>
+  <data name="Common_Status_Active" xml:space="preserve"><value>재직중</value></data>
+  <data name="Common_Status_OnLeave" xml:space="preserve"><value>휴직중</value></data>
+  <data name="Common_Status_Terminated" xml:space="preserve"><value>퇴사</value></data>
+
+  <!-- EmployeeList -->
+  <data name="EmployeeList_PageTitle" xml:space="preserve"><value>직원 - 인사</value></data>
+  <data name="EmployeeList_Title" xml:space="preserve"><value>직원</value></data>
+  <data name="EmployeeList_Subtitle" xml:space="preserve"><value>조직의 인력을 관리하세요</value></data>
+  <data name="EmployeeList_AddEmployee" xml:space="preserve"><value>직원 추가</value></data>
+  <data name="EmployeeList_NoEmployees" xml:space="preserve"><value>직원을 찾을 수 없습니다. "직원 추가"를 클릭하여 첫 번째 직원 기록을 생성하세요.</value></data>
+  <data name="EmployeeList_SearchPlaceholder" xml:space="preserve"><value>직원 검색...</value></data>
+  <data name="EmployeeList_Column_EmployeeId" xml:space="preserve"><value>직원 ID</value></data>
+  <data name="EmployeeList_Column_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="EmployeeList_Column_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="EmployeeList_Column_Department" xml:space="preserve"><value>부서</value></data>
+  <data name="EmployeeList_Column_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="EmployeeList_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="EmployeeList_ViewDetails" xml:space="preserve"><value>상세 보기</value></data>
+  <data name="EmployeeList_EditEmployee" xml:space="preserve"><value>직원 편집</value></data>
+  <data name="EmployeeList_ExportedToCsv" xml:space="preserve"><value>직원 {0}명을 CSV로 내보냈습니다</value></data>
+  <data name="EmployeeList_PdfComingSoon" xml:space="preserve"><value>PDF 내보내기는 곧 제공됩니다</value></data>
+  <data name="EmployeeList_ExcelComingSoon" xml:space="preserve"><value>Excel 내보내기는 곧 제공됩니다</value></data>
+  <data name="EmployeeList_PrintComingSoon" xml:space="preserve"><value>인쇄 보기는 곧 제공됩니다</value></data>
+
+  <!-- EmployeeForm -->
+  <data name="EmployeeForm_PageTitle_Edit" xml:space="preserve"><value>직원 편집 - 인사</value></data>
+  <data name="EmployeeForm_PageTitle_Create" xml:space="preserve"><value>직원 생성 - 인사</value></data>
+  <data name="EmployeeForm_Header_Edit" xml:space="preserve"><value>직원 편집</value></data>
+  <data name="EmployeeForm_Header_Create" xml:space="preserve"><value>새 직원 생성</value></data>
+  <data name="EmployeeForm_Subtitle_Edit" xml:space="preserve"><value>아래에서 직원 정보를 업데이트하세요</value></data>
+  <data name="EmployeeForm_Subtitle_Create" xml:space="preserve"><value>새 기록을 생성하려면 직원 세부 정보를 입력하세요</value></data>
+  <data name="EmployeeForm_Section_PersonalInformation" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="EmployeeForm_Field_FirstName" xml:space="preserve"><value>이름</value></data>
+  <data name="EmployeeForm_Field_LastName" xml:space="preserve"><value>성</value></data>
+  <data name="EmployeeForm_Field_WorkEmail" xml:space="preserve"><value>업무 이메일</value></data>
+  <data name="EmployeeForm_Field_PersonalEmail" xml:space="preserve"><value>개인 이메일</value></data>
+  <data name="EmployeeForm_Field_PhoneNumber" xml:space="preserve"><value>전화번호</value></data>
+  <data name="EmployeeForm_Field_DateOfBirth" xml:space="preserve"><value>생년월일</value></data>
+  <data name="EmployeeForm_Section_AddressInformation" xml:space="preserve"><value>주소 정보</value></data>
+  <data name="EmployeeForm_Field_AddressLine1" xml:space="preserve"><value>주소 1</value></data>
+  <data name="EmployeeForm_Field_AddressLine2" xml:space="preserve"><value>주소 2</value></data>
+  <data name="EmployeeForm_Field_City" xml:space="preserve"><value>시/도</value></data>
+  <data name="EmployeeForm_Field_State" xml:space="preserve"><value>주/도</value></data>
+  <data name="EmployeeForm_Field_PostalCode" xml:space="preserve"><value>우편번호</value></data>
+  <data name="EmployeeForm_Field_Country" xml:space="preserve"><value>국가</value></data>
+  <data name="EmployeeForm_Section_EmergencyContact" xml:space="preserve"><value>비상 연락처</value></data>
+  <data name="EmployeeForm_Field_ContactName" xml:space="preserve"><value>연락처 이름</value></data>
+  <data name="EmployeeForm_Field_ContactPhone" xml:space="preserve"><value>연락처 전화번호</value></data>
+  <data name="EmployeeForm_Field_Relationship" xml:space="preserve"><value>관계</value></data>
+  <data name="EmployeeForm_Section_EmploymentDetails" xml:space="preserve"><value>고용 세부 정보</value></data>
+  <data name="EmployeeForm_Field_JobTitle" xml:space="preserve"><value>직책</value></data>
+  <data name="EmployeeForm_Field_EmploymentType" xml:space="preserve"><value>고용 형태</value></data>
+  <data name="EmployeeForm_Field_PrimaryDepartment" xml:space="preserve"><value>주요 부서</value></data>
+  <data name="EmployeeForm_SelectDepartment" xml:space="preserve"><value>-- 부서 선택 --</value></data>
+  <data name="EmployeeForm_Field_WorkLocation" xml:space="preserve"><value>근무지</value></data>
+  <data name="EmployeeForm_Field_HireDate" xml:space="preserve"><value>입사일</value></data>
+  <data name="EmployeeForm_Field_EmploymentStatus" xml:space="preserve"><value>고용 상태</value></data>
+  <data name="EmployeeForm_Field_SalaryGrade" xml:space="preserve"><value>급여 등급</value></data>
+  <data name="EmployeeForm_Field_ReportsTo" xml:space="preserve"><value>보고 대상(관리자)</value></data>
+  <data name="EmployeeForm_NoManager" xml:space="preserve"><value>-- 관리자 없음 --</value></data>
+  <data name="EmployeeForm_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="EmployeeForm_Save" xml:space="preserve"><value>직원 저장</value></data>
+  <data name="EmployeeForm_Saving" xml:space="preserve"><value>저장 중...</value></data>
+  <data name="EmployeeForm_Validation_FirstNameRequired" xml:space="preserve"><value>이름은 필수입니다</value></data>
+  <data name="EmployeeForm_Validation_FirstNameLength" xml:space="preserve"><value>이름은 50자를 초과할 수 없습니다</value></data>
+  <data name="EmployeeForm_Validation_LastNameRequired" xml:space="preserve"><value>성은 필수입니다</value></data>
+  <data name="EmployeeForm_Validation_LastNameLength" xml:space="preserve"><value>성은 50자를 초과할 수 없습니다</value></data>
+  <data name="EmployeeForm_Validation_EmailRequired" xml:space="preserve"><value>이메일은 필수입니다</value></data>
+  <data name="EmployeeForm_Validation_EmailInvalid" xml:space="preserve"><value>유효하지 않은 이메일 주소입니다</value></data>
+  <data name="EmployeeForm_Validation_PersonalEmailInvalid" xml:space="preserve"><value>유효하지 않은 개인 이메일 주소입니다</value></data>
+  <data name="EmployeeForm_Validation_PhoneInvalid" xml:space="preserve"><value>유효하지 않은 전화번호입니다</value></data>
+  <data name="EmployeeForm_Validation_JobTitleRequired" xml:space="preserve"><value>직책은 필수입니다</value></data>
+  <data name="EmployeeForm_Validation_StatusRequired" xml:space="preserve"><value>상태는 필수입니다</value></data>
+  <data name="EmployeeForm_Error_LoadingDepartments" xml:space="preserve"><value>부서 로드 오류: {0}</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployees" xml:space="preserve"><value>직원 로드 오류: {0}</value></data>
+  <data name="EmployeeForm_Error_EmployeeNotFound" xml:space="preserve"><value>직원을 찾을 수 없습니다</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployee" xml:space="preserve"><value>직원 로드 오류: {0}</value></data>
+  <data name="EmployeeForm_Error_SavingEmployee" xml:space="preserve"><value>직원 저장 오류: {0}</value></data>
+  <data name="EmployeeForm_Success_Updated" xml:space="preserve"><value>직원이 성공적으로 업데이트되었습니다</value></data>
+  <data name="EmployeeForm_Success_Created" xml:space="preserve"><value>직원이 성공적으로 생성되었습니다</value></data>
+  <data name="EmployeeForm_Breadcrumb_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="EmployeeForm_Breadcrumb_Create" xml:space="preserve"><value>생성</value></data>
+  <data name="EmployeeForm_KeyboardShortcuts" xml:space="preserve"><value>키보드 단축키</value></data>
+
+  <!-- Departments -->
+  <data name="Departments_PageTitle" xml:space="preserve"><value>부서 - 인사</value></data>
+  <data name="Departments_Title" xml:space="preserve"><value>부서</value></data>
+  <data name="Departments_Subtitle" xml:space="preserve"><value>회사 조직 구조를 정리하세요</value></data>
+  <data name="Departments_AddDepartment" xml:space="preserve"><value>부서 추가</value></data>
+  <data name="Departments_AddDepartmentTooltip" xml:space="preserve"><value>새 부서 생성</value></data>
+  <data name="Departments_CheckConsole" xml:space="preserve"><value>자세한 내용은 브라우저 콘솔을 확인하세요.</value></data>
+  <data name="Departments_NoDepartments" xml:space="preserve"><value>부서를 찾을 수 없습니다. "부서 추가"를 클릭하여 첫 번째 부서를 생성하세요.</value></data>
+  <data name="Departments_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="Departments_Inactive" xml:space="preserve"><value>비활성</value></data>
+  <data name="Departments_Employee_Singular" xml:space="preserve"><value>직원</value></data>
+  <data name="Departments_Employee_Plural" xml:space="preserve"><value>직원</value></data>
+  <data name="Departments_SubDepartment_Singular" xml:space="preserve"><value>하위 부서</value></data>
+  <data name="Departments_SubDepartment_Plural" xml:space="preserve"><value>하위 부서</value></data>
+  <data name="Departments_PartOf" xml:space="preserve"><value>{0}의 일부</value></data>
+  <data name="Departments_Management" xml:space="preserve"><value>관리자:</value></data>
+  <data name="Departments_MoreManagers" xml:space="preserve"><value>관리자 {0}명 더보기{1}</value></data>
+  <data name="Departments_NoManagers" xml:space="preserve"><value>지정된 관리자가 없습니다</value></data>
+  <data name="Departments_ViewTooltip" xml:space="preserve"><value>부서 상세 정보 보기</value></data>
+  <data name="Departments_View" xml:space="preserve"><value>보기</value></data>
+  <data name="Departments_EditTooltip" xml:space="preserve"><value>부서 정보 편집</value></data>
+  <data name="Departments_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="Departments_ShowingCount" xml:space="preserve"><value>{0}개 부서 표시 중</value></data>
+  <data name="Departments_Breadcrumb" xml:space="preserve"><value>부서</value></data>
+  <data name="Departments_Error_Loading" xml:space="preserve"><value>부서 로드 오류: {0}</value></data>
+  <data name="Departments_KeyboardShortcuts" xml:space="preserve"><value>키보드 단축키</value></data>
+  <data name="Departments_ExportedToCsv" xml:space="preserve"><value>부서 {0}개를 CSV로 내보냈습니다</value></data>
+
+  <!-- DepartmentDetail -->
+  <data name="DepartmentDetail_PageTitle" xml:space="preserve"><value>부서 상세 정보 - 인사</value></data>
+  <data name="DepartmentDetail_NotFound" xml:space="preserve"><value>부서를 찾을 수 없습니다</value></data>
+  <data name="DepartmentDetail_EditDepartment" xml:space="preserve"><value>부서 편집</value></data>
+  <data name="DepartmentDetail_SubDepartmentOf" xml:space="preserve"><value>{0}의 하위 부서</value></data>
+  <data name="DepartmentDetail_Overview" xml:space="preserve"><value>부서 개요</value></data>
+  <data name="DepartmentDetail_DepartmentName" xml:space="preserve"><value>부서명</value></data>
+  <data name="DepartmentDetail_DepartmentCode" xml:space="preserve"><value>부서 코드</value></data>
+  <data name="DepartmentDetail_Location" xml:space="preserve"><value>위치</value></data>
+  <data name="DepartmentDetail_CostCenter" xml:space="preserve"><value>코스트 센터</value></data>
+  <data name="DepartmentDetail_EmployeeCount" xml:space="preserve"><value>직원 수</value></data>
+  <data name="DepartmentDetail_SubDepartments" xml:space="preserve"><value>하위 부서</value></data>
+  <data name="DepartmentDetail_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="DepartmentDetail_Active" xml:space="preserve"><value>활성</value></data>
+  <data name="DepartmentDetail_Inactive" xml:space="preserve"><value>비활성</value></data>
+  <data name="DepartmentDetail_ManagementTeam" xml:space="preserve"><value>관리 팀</value></data>
+  <data name="DepartmentDetail_SinceDate" xml:space="preserve"><value>{0}부터</value></data>
+  <data name="DepartmentDetail_NoManagers" xml:space="preserve"><value>지정된 관리자가 없습니다</value></data>
+  <data name="DepartmentDetail_AssignManager" xml:space="preserve"><value>관리자 지정</value></data>
+  <data name="DepartmentDetail_QuickStatistics" xml:space="preserve"><value>빠른 통계</value></data>
+  <data name="DepartmentDetail_TotalEmployees" xml:space="preserve"><value>총 직원 수</value></data>
+  <data name="DepartmentDetail_Active_Stat" xml:space="preserve"><value>재직중</value></data>
+  <data name="DepartmentDetail_OnLeave" xml:space="preserve"><value>휴직중</value></data>
+  <data name="DepartmentDetail_AvgTenure" xml:space="preserve"><value>평균 근속 기간</value></data>
+  <data name="DepartmentDetail_Managers" xml:space="preserve"><value>관리자</value></data>
+  <data name="DepartmentDetail_DepartmentEmployees" xml:space="preserve"><value>부서 직원</value></data>
+  <data name="DepartmentDetail_AddEmployee" xml:space="preserve"><value>직원 추가</value></data>
+  <data name="DepartmentDetail_Column_Name" xml:space="preserve"><value>이름</value></data>
+  <data name="DepartmentDetail_Column_JobTitle" xml:space="preserve"><value>직책</value></data>
+  <data name="DepartmentDetail_Column_Email" xml:space="preserve"><value>이메일</value></data>
+  <data name="DepartmentDetail_Column_HireDate" xml:space="preserve"><value>입사일</value></data>
+  <data name="DepartmentDetail_Column_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="DepartmentDetail_Column_Actions" xml:space="preserve"><value>작업</value></data>
+  <data name="DepartmentDetail_NoEmployeesFound" xml:space="preserve"><value>이 부서에 직원이 없습니다</value></data>
+  <data name="DepartmentDetail_BackToDepartments" xml:space="preserve"><value>부서 목록으로 돌아가기</value></data>
+  <data name="DepartmentDetail_Breadcrumb_Detail" xml:space="preserve"><value>상세 정보</value></data>
+  <data name="DepartmentDetail_Tenure_NA" xml:space="preserve"><value>해당 없음</value></data>
+  <data name="DepartmentDetail_Tenure_YearsMonths" xml:space="preserve"><value>{0}년 {1}개월</value></data>
+  <data name="DepartmentDetail_Tenure_Months" xml:space="preserve"><value>{0}개월</value></data>
+  <data name="DepartmentDetail_Tenure_Days" xml:space="preserve"><value>{0}일</value></data>
+  <data name="DepartmentDetail_KeyboardShortcuts" xml:space="preserve"><value>키보드 단축키</value></data>
+
+  <!-- DepartmentForm -->
+  <data name="DepartmentForm_PageTitle_Edit" xml:space="preserve"><value>부서 편집</value></data>
+  <data name="DepartmentForm_PageTitle_Create" xml:space="preserve"><value>부서 생성</value></data>
+  <data name="DepartmentForm_Header_Edit" xml:space="preserve"><value>부서 편집</value></data>
+  <data name="DepartmentForm_Header_Create" xml:space="preserve"><value>새 부서 생성</value></data>
+  <data name="DepartmentForm_Subtitle_Edit" xml:space="preserve"><value>아래에서 부서 정보를 업데이트하세요</value></data>
+  <data name="DepartmentForm_Subtitle_Create" xml:space="preserve"><value>새 기록을 생성하려면 부서 세부 정보를 입력하세요</value></data>
+  <data name="DepartmentForm_DepartmentInformation" xml:space="preserve"><value>부서 정보</value></data>
+  <data name="DepartmentForm_Name" xml:space="preserve"><value>부서명</value></data>
+  <data name="DepartmentForm_Name_Helper" xml:space="preserve"><value>고유한 부서명을 입력하세요</value></data>
+  <data name="DepartmentForm_Code" xml:space="preserve"><value>부서 코드</value></data>
+  <data name="DepartmentForm_Code_Helper" xml:space="preserve"><value>짧은 코드(예: ENG, SALES)</value></data>
+  <data name="DepartmentForm_Description" xml:space="preserve"><value>설명</value></data>
+  <data name="DepartmentForm_Description_Helper" xml:space="preserve"><value>부서에 대한 간단한 설명을 입력하세요</value></data>
+  <data name="DepartmentForm_Location" xml:space="preserve"><value>위치</value></data>
+  <data name="DepartmentForm_Location_Helper" xml:space="preserve"><value>실제 위치 또는 사무실</value></data>
+  <data name="DepartmentForm_CostCenter" xml:space="preserve"><value>코스트 센터</value></data>
+  <data name="DepartmentForm_CostCenter_Helper" xml:space="preserve"><value>재무 코스트 센터 코드</value></data>
+  <data name="DepartmentForm_IsActive" xml:space="preserve"><value>부서가 활성 상태입니다</value></data>
+  <data name="DepartmentForm_Hierarchy" xml:space="preserve"><value>계층 구조</value></data>
+  <data name="DepartmentForm_ParentDepartment" xml:space="preserve"><value>상위 부서</value></data>
+  <data name="DepartmentForm_ParentDepartment_Helper" xml:space="preserve"><value>하위 부서를 생성하려면 상위 부서를 선택하세요</value></data>
+  <data name="DepartmentForm_NoParent" xml:space="preserve"><value>-- 상위 부서 없음(최상위 부서) --</value></data>
+  <data name="DepartmentForm_Management" xml:space="preserve"><value>관리</value></data>
+  <data name="DepartmentForm_Managers" xml:space="preserve"><value>부서 관리자</value></data>
+  <data name="DepartmentForm_Managers_Helper" xml:space="preserve"><value>이 부서의 관리자를 한 명 이상 선택하세요</value></data>
+  <data name="DepartmentForm_PrimaryManagerNote" xml:space="preserve"><value>처음 선택한 관리자가 주 관리자로 지정됩니다</value></data>
+  <data name="DepartmentForm_Cancel" xml:space="preserve"><value>취소</value></data>
+  <data name="DepartmentForm_Save" xml:space="preserve"><value>부서 저장</value></data>
+  <data name="DepartmentForm_Saving" xml:space="preserve"><value>저장 중...</value></data>
+  <data name="DepartmentForm_Error_LoadingEmployees" xml:space="preserve"><value>직원 로드 오류: {0}</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartments" xml:space="preserve"><value>부서 로드 오류: {0}</value></data>
+  <data name="DepartmentForm_Error_DepartmentNotFound" xml:space="preserve"><value>부서를 찾을 수 없습니다</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartment" xml:space="preserve"><value>부서 로드 오류: {0}</value></data>
+  <data name="DepartmentForm_Success_Updated" xml:space="preserve"><value>부서가 성공적으로 업데이트되었습니다</value></data>
+  <data name="DepartmentForm_Success_Created" xml:space="preserve"><value>부서가 성공적으로 생성되었습니다</value></data>
+  <data name="DepartmentForm_Error_Saving" xml:space="preserve"><value>부서 저장 오류: {0}</value></data>
+  <data name="DepartmentForm_Breadcrumb_Edit" xml:space="preserve"><value>편집</value></data>
+  <data name="DepartmentForm_Breadcrumb_Create" xml:space="preserve"><value>생성</value></data>
+  <data name="DepartmentForm_Validation_NameRequired" xml:space="preserve"><value>부서명은 필수입니다</value></data>
+  <data name="DepartmentForm_Validation_NameLength" xml:space="preserve"><value>부서명은 100자를 초과할 수 없습니다</value></data>
+  <data name="DepartmentForm_Validation_DescriptionLength" xml:space="preserve"><value>설명은 500자를 초과할 수 없습니다</value></data>
+  <data name="DepartmentForm_Validation_CodeLength" xml:space="preserve"><value>코드는 20자를 초과할 수 없습니다</value></data>
+  <data name="DepartmentForm_Validation_LocationLength" xml:space="preserve"><value>위치는 100자를 초과할 수 없습니다</value></data>
+  <data name="DepartmentForm_Validation_CostCenterLength" xml:space="preserve"><value>코스트 센터는 50자를 초과할 수 없습니다</value></data>
+
+  <!-- EmployeeDirectory -->
+  <data name="EmployeeDirectory_PageTitle" xml:space="preserve"><value>직원 주소록 - 인사</value></data>
+  <data name="EmployeeDirectory_Title" xml:space="preserve"><value>직원 주소록</value></data>
+  <data name="EmployeeDirectory_Subtitle" xml:space="preserve"><value>조직을 위한 빠른 참조용 연락처 정보</value></data>
+  <data name="EmployeeDirectory_SortByFirstName" xml:space="preserve"><value>이름순 정렬</value></data>
+  <data name="EmployeeDirectory_SortByLastName" xml:space="preserve"><value>성씨순 정렬</value></data>
+  <data name="EmployeeDirectory_NoEmployees" xml:space="preserve"><value>직원을 찾을 수 없습니다.</value></data>
+  <data name="EmployeeDirectory_FullProfile" xml:space="preserve"><value>전체 프로필</value></data>
+  <data name="EmployeeDirectory_Breadcrumb" xml:space="preserve"><value>직원 주소록</value></data>
+
+  <!-- EmployeeDetail -->
+  <data name="EmployeeDetail_PageTitle" xml:space="preserve"><value>직원 상세 정보 - 인사</value></data>
+  <data name="EmployeeDetail_NotFound" xml:space="preserve"><value>직원을 찾을 수 없습니다</value></data>
+  <data name="EmployeeDetail_EditEmployee" xml:space="preserve"><value>직원 편집</value></data>
+  <data name="EmployeeDetail_Card_PersonalInformation" xml:space="preserve"><value>개인 정보</value></data>
+  <data name="EmployeeDetail_Card_EmploymentInformation" xml:space="preserve"><value>고용 정보</value></data>
+  <data name="EmployeeDetail_Card_AddressInformation" xml:space="preserve"><value>주소 정보</value></data>
+  <data name="EmployeeDetail_Card_EmergencyContact" xml:space="preserve"><value>비상 연락처</value></data>
+  <data name="EmployeeDetail_Card_DepartmentMemberships" xml:space="preserve"><value>부서 소속</value></data>
+  <data name="EmployeeDetail_Card_ManagedDepartments" xml:space="preserve"><value>관리 부서</value></data>
+  <data name="EmployeeDetail_Card_TrainingHistory" xml:space="preserve"><value>교육 이력</value></data>
+  <data name="EmployeeDetail_Card_AdditionalInformation" xml:space="preserve"><value>추가 정보</value></data>
+  <data name="EmployeeDetail_Card_QuickActions" xml:space="preserve"><value>빠른 작업</value></data>
+  <data name="EmployeeDetail_Field_FullName" xml:space="preserve"><value>전체 이름</value></data>
+  <data name="EmployeeDetail_Field_WorkEmail" xml:space="preserve"><value>업무 이메일</value></data>
+  <data name="EmployeeDetail_Field_PersonalEmail" xml:space="preserve"><value>개인 이메일</value></data>
+  <data name="EmployeeDetail_Field_PhoneNumber" xml:space="preserve"><value>전화번호</value></data>
+  <data name="EmployeeDetail_Field_DateOfBirth" xml:space="preserve"><value>생년월일</value></data>
+  <data name="EmployeeDetail_Field_EmployeeId" xml:space="preserve"><value>직원 ID</value></data>
+  <data name="EmployeeDetail_Field_JobTitle" xml:space="preserve"><value>직책</value></data>
+  <data name="EmployeeDetail_Field_EmploymentType" xml:space="preserve"><value>고용 형태</value></data>
+  <data name="EmployeeDetail_Field_PrimaryDepartment" xml:space="preserve"><value>주요 부서</value></data>
+  <data name="EmployeeDetail_Field_WorkLocation" xml:space="preserve"><value>근무지</value></data>
+  <data name="EmployeeDetail_Field_ReportsTo" xml:space="preserve"><value>보고 대상</value></data>
+  <data name="EmployeeDetail_Field_HireDate" xml:space="preserve"><value>입사일</value></data>
+  <data name="EmployeeDetail_Field_Tenure" xml:space="preserve"><value>근속 기간</value></data>
+  <data name="EmployeeDetail_Field_Status" xml:space="preserve"><value>상태</value></data>
+  <data name="EmployeeDetail_Field_SalaryGrade" xml:space="preserve"><value>급여 등급</value></data>
+  <data name="EmployeeDetail_Field_Address" xml:space="preserve"><value>주소</value></data>
+  <data name="EmployeeDetail_Field_City" xml:space="preserve"><value>시/도</value></data>
+  <data name="EmployeeDetail_Field_State" xml:space="preserve"><value>주/도</value></data>
+  <data name="EmployeeDetail_Field_PostalCode" xml:space="preserve"><value>우편번호</value></data>
+  <data name="EmployeeDetail_Field_Country" xml:space="preserve"><value>국가</value></data>
+  <data name="EmployeeDetail_Field_ContactName" xml:space="preserve"><value>연락처 이름</value></data>
+  <data name="EmployeeDetail_Field_ContactPhone" xml:space="preserve"><value>연락처 전화번호</value></data>
+  <data name="EmployeeDetail_Field_Relationship" xml:space="preserve"><value>관계</value></data>
+  <data name="EmployeeDetail_Primary" xml:space="preserve"><value>주요</value></data>
+  <data name="EmployeeDetail_Allocation" xml:space="preserve"><value>배정 비율: {0}%</value></data>
+  <data name="EmployeeDetail_Since" xml:space="preserve"><value>시작일: {0}</value></data>
+  <data name="EmployeeDetail_Table_Course" xml:space="preserve"><value>과정</value></data>
+  <data name="EmployeeDetail_Table_Completed" xml:space="preserve"><value>완료일</value></data>
+  <data name="EmployeeDetail_Table_Score" xml:space="preserve"><value>점수</value></data>
+  <data name="EmployeeDetail_Table_TimeSpent" xml:space="preserve"><value>소요 시간</value></data>
+  <data name="EmployeeDetail_Table_Certificate" xml:space="preserve"><value>수료증</value></data>
+  <data name="EmployeeDetail_NotApplicable" xml:space="preserve"><value>해당 없음</value></data>
+  <data name="EmployeeDetail_DaysEmployed" xml:space="preserve"><value>재직 일수</value></data>
+  <data name="EmployeeDetail_DaysCount" xml:space="preserve"><value>{0}일</value></data>
+  <data name="EmployeeDetail_Age" xml:space="preserve"><value>나이</value></data>
+  <data name="EmployeeDetail_YearsCount" xml:space="preserve"><value>{0}세</value></data>
+  <data name="EmployeeDetail_RecordStatus" xml:space="preserve"><value>기록 상태</value></data>
+  <data name="EmployeeDetail_ActiveRecord" xml:space="preserve"><value>활성 기록</value></data>
+  <data name="EmployeeDetail_SendEmail" xml:space="preserve"><value>이메일 보내기</value></data>
+  <data name="EmployeeDetail_CallEmployee" xml:space="preserve"><value>직원에게 전화</value></data>
+  <data name="EmployeeDetail_ViewDocuments" xml:space="preserve"><value>문서 보기</value></data>
+  <data name="EmployeeDetail_ViewSchedule" xml:space="preserve"><value>일정 보기</value></data>
+  <data name="EmployeeDetail_PerformanceReviews" xml:space="preserve"><value>성과 평가</value></data>
+  <data name="EmployeeDetail_BackToEmployees" xml:space="preserve"><value>직원 목록으로 돌아가기</value></data>
+  <data name="EmployeeDetail_Breadcrumb_Detail" xml:space="preserve"><value>상세 정보</value></data>
+  <data name="EmployeeDetail_Tenure_Years" xml:space="preserve"><value>{0}년 {1} {2}개월 {3}</value></data>
+  <data name="EmployeeDetail_Tenure_Months" xml:space="preserve"><value>{0}개월 {1}</value></data>
+  <data name="EmployeeDetail_Tenure_Days" xml:space="preserve"><value>{0}일 {1}</value></data>
+  <data name="EmployeeDetail_TimeSpent_Minutes" xml:space="preserve"><value>{0}분</value></data>
+  <data name="EmployeeDetail_TimeSpent_Hours" xml:space="preserve"><value>{0}시간</value></data>
+  <data name="EmployeeDetail_TimeSpent_HoursMinutes" xml:space="preserve"><value>{0}시간 {1}분</value></data>
+
+</root>

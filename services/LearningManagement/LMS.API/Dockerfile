@@ -11,6 +11,9 @@ COPY services/LearningManagement/LMS.Infrastructure/LMS.Infrastructure.csproj se
 COPY services/LearningManagement/LMS.Contracts/LMS.Contracts.csproj services/LearningManagement/LMS.Contracts/
 COPY services/LearningManagement/LMS.Domain/LMS.Domain.csproj services/LearningManagement/LMS.Domain/
 COPY BusinessAsUsual.Core/BusinessAsUsual.Core.csproj BusinessAsUsual.Core/
+COPY backend/BusinessAsUsual.Domain/BusinessAsUsual.Domain.csproj backend/BusinessAsUsual.Domain/
+COPY backend/BusinessAsUsual.Application/BusinessAsUsual.Application.csproj backend/BusinessAsUsual.Application/
+COPY backend/BusinessAsUsual.Infrastructure/BusinessAsUsual.Infrastructure.csproj backend/BusinessAsUsual.Infrastructure/
 
 # Restore
 # Retry the isolated restore to survive transient NuGet connectivity on small
@@ -28,6 +31,9 @@ COPY services/LearningManagement/LMS.Infrastructure services/LearningManagement/
 COPY services/LearningManagement/LMS.Contracts services/LearningManagement/LMS.Contracts
 COPY services/LearningManagement/LMS.Domain services/LearningManagement/LMS.Domain
 COPY BusinessAsUsual.Core BusinessAsUsual.Core
+COPY backend/BusinessAsUsual.Domain backend/BusinessAsUsual.Domain
+COPY backend/BusinessAsUsual.Application backend/BusinessAsUsual.Application
+COPY backend/BusinessAsUsual.Infrastructure backend/BusinessAsUsual.Infrastructure
 
 # Publish
 RUN dotnet publish services/LearningManagement/LMS.API/LMS.API.csproj -c Release -o /app/publish

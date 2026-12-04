@@ -17,7 +17,7 @@ public class MediaController : ControllerBase
     }
 
     [HttpPost("upload")]
-    public async Task<IActionResult> UploadMedia([FromForm] IFormFile file)
+    public async Task<IActionResult> UploadMedia(IFormFile file)
     {
         if (file == null || file.Length == 0)
             return BadRequest("No file provided");

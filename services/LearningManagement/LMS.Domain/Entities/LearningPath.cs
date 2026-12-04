@@ -11,7 +11,6 @@ public class LearningPath : BaseEntity
     public CourseDifficulty Difficulty { get; set; }
     public int EstimatedHours { get; set; }
     public bool IsPublished { get; set; }
-    public string CreatedBy { get; set; } = string.Empty;
 
     // Navigation
     public List<LearningPathCourse> Courses { get; set; } = new();

@@ -28,8 +28,10 @@
   <ItemGroup>
     <Folder Include="Modules\Accounting\Components\" />
     <Folder Include="Modules\Accounting\Pages\" />
+    <Folder Include="Modules\HR\" />
     <Folder Include="Modules\Inventory\Components\" />
     <Folder Include="Modules\Inventory\Pages\" />
+    <Folder Include="Modules\LMS\Pages\Admin\" />
     <Folder Include="Modules\Orders\Components\" />
     <Folder Include="Modules\Orders\Pages\" />
     <Folder Include="Modules\Timekeeping\Components\" />
@@ -55,6 +57,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\shared\BusinessAsUsual.Shared.UI\BusinessAsUsual.Shared.UI.csproj" />
+    <ProjectReference Include="..\..\shared\BusinessAsUsual.Shared.Auth\BusinessAsUsual.Shared.Auth.csproj" />
     <ProjectReference Include="..\..\BusinessAsUsual.Core\BusinessAsUsual.Core.csproj" />
     <ProjectReference Include="..\..\backend\BusinessAsUsual.Infrastructure\BusinessAsUsual.Infrastructure.csproj" />
     <ProjectReference Include="..\..\services\HR\HR.Application\HR.Application.csproj" />
@@ -66,6 +69,9 @@
     <ProjectReference Include="..\..\services\Finance\Finance.Web\Finance.Web.csproj" />
     <ProjectReference Include="..\..\services\Inventory\Inventory.Web\Inventory.Web.csproj" />
     <ProjectReference Include="..\..\services\Inventory\Inventory.Infrastructure\Inventory.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\services\Mining\Mining.Web\Mining.Web.csproj" />
+    <ProjectReference Include="..\..\services\Mining\Mining.Infrastructure\Mining.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\services\Mining\Mining.API\Mining.API.csproj" />
     <ProjectReference Include="..\..\services\Sales\Sales.Web\Sales.Web.csproj" />
     <ProjectReference Include="..\..\services\Sales\Sales.Infrastructure\Sales.Infrastructure.csproj" />
     <ProjectReference Include="..\..\services\Services\Services.Web\Services.Web.csproj" />
@@ -76,25 +82,27 @@
     <ProjectReference Include="..\..\services\LearningManagement\LMS.Infrastructure\LMS.Infrastructure.csproj" />
     <ProjectReference Include="..\..\services\LearningManagement\LMS.Application\LMS.Application.csproj" />
     <ProjectReference Include="..\..\services\LearningManagement\LMS.Domain\LMS.Domain.csproj" />
+    <ProjectReference Include="..\..\services\LearningManagement\LMS.Web\LMS.Web.csproj" />
   </ItemGroup>
 
-  <!-- This app references HR.Web and CRM.Web only to load their Razor component
-       assemblies (see App.razor). Those projects are standalone Web SDK apps that
-       each ship their own appsettings*.json and wwwroot template assets (bootstrap,
-       etc.) at the same relative paths, which collide during publish (NETSDK1152).
-       The host app provides its own appsettings and static assets, and referenced
-       component scoped CSS is bundled into this app's .styles.css automatically, so
-       drop the duplicate content that originates from the referenced web projects. -->
+  <!-- This app references HR.Web, CRM.Web, Mining.Web, Mining.API, and LMS.Web only to
+       load their Razor component assemblies (see App.razor). Those projects are
+       standalone Web/API SDK apps that each ship their own appsettings*.json and, for
+       the Web projects, wwwroot template assets (bootstrap, etc.) at the same relative
+       paths, which collide during publish (NETSDK1152). The host app provides its own
+       appsettings and static assets, and referenced component scoped CSS is bundled
+       into this app's .styles.css automatically, so drop the duplicate content that
+       originates from the referenced web/API projects. -->
   <Target Name="RemoveDuplicateReferencedWebContent" AfterTargets="ComputeFilesToPublish">
     <ItemGroup>
-      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="( $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/HR.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/CRM.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Finance.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Inventory.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Sales.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Services.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Platform.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/LMS.API/')) )&#xD;&#xA;                   And ( $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/wwwroot/'))&#xD;&#xA;                         Or $([System.String]::Copy('%(Filename)').StartsWith('appsettings')) )" />
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="( $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/HR.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/CRM.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Finance.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Inventory.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Sales.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Services.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Platform.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Mining.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/Mining.API/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/LMS.Web/'))&#xD;&#xA;                     Or $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/LMS.API/')) )&#xD;&#xA;                   And ( $([System.String]::Copy('%(FullPath)').Replace('\','/').Contains('/wwwroot/'))&#xD;&#xA;                         Or $([System.String]::Copy('%(Filename)').StartsWith('appsettings')) )" />
     </ItemGroup>
   </Target>
 
   <!-- Also remove duplicate static web assets during build -->
   <Target Name="RemoveDuplicateStaticWebAssets" BeforeTargets="GenerateStaticWebAssetsManifest">
     <ItemGroup>
-      <StaticWebAsset Remove="@(StaticWebAsset)" Condition="( $([System.String]::Copy('%(SourceId)').Equals('HR.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('CRM.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Finance.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Inventory.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Sales.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Services.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Platform.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('LMS.API')) )&#xD;&#xA;                   And ( $([System.String]::Copy('%(RelativePath)').StartsWith('lib/'))&#xD;&#xA;                         Or $([System.String]::Copy('%(OriginalItemSpec)').Contains('appsettings')) )" />
+      <StaticWebAsset Remove="@(StaticWebAsset)" Condition="( $([System.String]::Copy('%(SourceId)').Equals('HR.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('CRM.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Finance.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Inventory.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Sales.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Services.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Platform.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Mining.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('Mining.API'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('LMS.Web'))&#xD;&#xA;                     Or $([System.String]::Copy('%(SourceId)').Equals('LMS.API')) )&#xD;&#xA;                   And ( $([System.String]::Copy('%(RelativePath)').StartsWith('lib/'))&#xD;&#xA;                         Or $([System.String]::Copy('%(OriginalItemSpec)').Contains('appsettings')) )" />
     </ItemGroup>
   </Target>
 

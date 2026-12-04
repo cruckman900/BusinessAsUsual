@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard_Card_Receivables_Title" xml:space="preserve"><value>应收账款</value></data>
+  <data name="Dashboard_Card_Receivables_Description" xml:space="preserve"><value>管理客户发票和收款。</value></data>
+  <data name="Dashboard_Card_Receivables_Button" xml:space="preserve"><value>管理应收账款</value></data>
+  <data name="Dashboard_Card_Receivables_StatSuffix" xml:space="preserve"><value>未结清</value></data>
+  <data name="Dashboard_Card_Payables_Title" xml:space="preserve"><value>应付账款</value></data>
+  <data name="Dashboard_Card_Payables_Description" xml:space="preserve"><value>跟踪供应商账单和对外付款。</value></data>
+  <data name="Dashboard_Card_Payables_Button" xml:space="preserve"><value>管理应付账款</value></data>
+  <data name="Dashboard_Card_Payables_StatSuffix" xml:space="preserve"><value>逾期</value></data>
+  <data name="Dashboard_Card_Payments_Title" xml:space="preserve"><value>付款</value></data>
+  <data name="Dashboard_Card_Payments_Description" xml:space="preserve"><value>记录并核对收到的付款。</value></data>
+  <data name="Dashboard_Card_Payments_Button" xml:space="preserve"><value>查看付款</value></data>
+  <data name="Dashboard_Card_Payments_StatSuffix" xml:space="preserve"><value>本月</value></data>
+  <data name="Dashboard_Card_Payroll_Title" xml:space="preserve"><value>薪资</value></data>
+  <data name="Dashboard_Card_Payroll_Description" xml:space="preserve"><value>运行薪资周期并管理扣款。</value></data>
+  <data name="Dashboard_Card_Payroll_Button" xml:space="preserve"><value>管理薪资</value></data>
+  <data name="Dashboard_Card_Banking_Title" xml:space="preserve"><value>银行业务</value></data>
+  <data name="Dashboard_Card_Banking_Description" xml:space="preserve"><value>银行账户、交易、对账。</value></data>
+  <data name="Dashboard_Card_Banking_Button" xml:space="preserve"><value>管理银行业务</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Title" xml:space="preserve"><value>总账</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Description" xml:space="preserve"><value>会计科目表、日记账分录、试算表。</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Button" xml:space="preserve"><value>管理总账</value></data>
+  <data name="Dashboard_Card_Reports_Title" xml:space="preserve"><value>报表与分析</value></data>
+  <data name="Dashboard_Card_Reports_Description" xml:space="preserve"><value>收入趋势和财务报表。</value></data>
+  <data name="Dashboard_Card_Reports_Button" xml:space="preserve"><value>查看报表</value></data>
+  <data name="Dashboard_PageTitle" xml:space="preserve"><value>财务</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>财务</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>管理应收账款、应付账款、薪资并跟踪收入</value></data>
+  <data name="Dashboard_CardButton_ViewFeature" xml:space="preserve"><value>查看{0} →</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>快速统计</value></data>
+  <data name="Dashboard_QuickStats_Outstanding" xml:space="preserve"><value>未结清</value></data>
+  <data name="Dashboard_QuickStats_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="Dashboard_QuickStats_PaidThisMonth" xml:space="preserve"><value>本月已付款</value></data>
+  <data name="Dashboard_QuickStats_OverdueInvoices" xml:space="preserve"><value>逾期发票</value></data>
+  <data name="Dashboard_LoadSummaryError" xml:space="preserve"><value>加载财务摘要失败：{0}</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>关于财务模块</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>财务模块提供全面的财务管理功能，包括：</value></data>
+  <data name="Dashboard_About_Receivables_Title" xml:space="preserve"><value>应收账款</value></data>
+  <data name="Dashboard_About_Receivables_Description" xml:space="preserve"><value>管理客户发票和收款</value></data>
+  <data name="Dashboard_About_Payables_Title" xml:space="preserve"><value>应付账款</value></data>
+  <data name="Dashboard_About_Payables_Description" xml:space="preserve"><value>跟踪供应商账单和对外付款</value></data>
+  <data name="Dashboard_About_Invoicing_Title" xml:space="preserve"><value>发票开具</value></data>
+  <data name="Dashboard_About_Invoicing_Description" xml:space="preserve"><value>创建、发送和跟踪客户发票</value></data>
+  <data name="Dashboard_About_Payments_Title" xml:space="preserve"><value>付款</value></data>
+  <data name="Dashboard_About_Payments_Description" xml:space="preserve"><value>记录并核对收到的付款</value></data>
+  <data name="Dashboard_About_Payroll_Title" xml:space="preserve"><value>薪资</value></data>
+  <data name="Dashboard_About_Payroll_Description" xml:space="preserve"><value>运行薪资周期并管理扣款</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>报表与分析</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>收入趋势和财务报表</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>此模块通过模块注册服务动态加载，并提供 Web UI 和移动 API 的契约。</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>模块信息</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>模块 ID</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>API 端口</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>Web UI 端口</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>移动支持</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport_Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Dashboard_ModuleInfo_Status_Active" xml:space="preserve"><value>已激活</value></data>
+  <data name="Banking_PageTitle" xml:space="preserve"><value>银行业务</value></data>
+  <data name="Banking_Title" xml:space="preserve"><value>银行业务</value></data>
+  <data name="Banking_Subtitle" xml:space="preserve"><value>管理银行账户和交易</value></data>
+  <data name="Banking_AddBankAccount" xml:space="preserve"><value>添加银行账户</value></data>
+  <data name="Banking_Status_Active" xml:space="preserve"><value>活跃</value></data>
+  <data name="Banking_Status_Inactive" xml:space="preserve"><value>未激活</value></data>
+  <data name="Banking_Available" xml:space="preserve"><value>可用：{0}</value></data>
+  <data name="Banking_LastReconciled" xml:space="preserve"><value>上次对账：{0}</value></data>
+  <data name="Banking_ViewTransactions" xml:space="preserve"><value>查看交易</value></data>
+  <data name="Banking_AddTransaction" xml:space="preserve"><value>添加交易</value></data>
+  <data name="Banking_TransactionsFor" xml:space="preserve"><value>交易 - {0}</value></data>
+  <data name="Banking_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Banking_Column_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Banking_Column_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="Banking_Column_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="Banking_Column_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Banking_Column_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="Banking_Column_Balance" xml:space="preserve"><value>余额</value></data>
+  <data name="Banking_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Banking_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Banking_Status_Reconciled" xml:space="preserve"><value>已对账</value></data>
+  <data name="Banking_Status_Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Banking_Reconcile" xml:space="preserve"><value>对账</value></data>
+  <data name="Banking_NoTransactions" xml:space="preserve"><value>未找到此账户的交易。</value></data>
+  <data name="Banking_NoAccounts" xml:space="preserve"><value>未找到银行账户。添加您的第一个银行账户以开始使用。</value></data>
+  <data name="Banking_Dialog_AddAccount_Title" xml:space="preserve"><value>添加银行账户</value></data>
+  <data name="Banking_Dialog_AccountName" xml:space="preserve"><value>账户名称</value></data>
+  <data name="Banking_Dialog_BankName" xml:space="preserve"><value>银行名称</value></data>
+  <data name="Banking_Dialog_AccountNumber" xml:space="preserve"><value>账户号码</value></data>
+  <data name="Banking_Dialog_AccountType" xml:space="preserve"><value>账户类型</value></data>
+  <data name="Banking_Dialog_AccountType_Checking" xml:space="preserve"><value>支票账户</value></data>
+  <data name="Banking_Dialog_AccountType_Savings" xml:space="preserve"><value>储蓄账户</value></data>
+  <data name="Banking_Dialog_AccountType_CreditCard" xml:space="preserve"><value>信用卡</value></data>
+  <data name="Banking_Dialog_AccountType_LineOfCredit" xml:space="preserve"><value>授信额度</value></data>
+  <data name="Banking_Dialog_OpeningBalance" xml:space="preserve"><value>期初余额</value></data>
+  <data name="Banking_Dialog_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Banking_Dialog_CreateAccount" xml:space="preserve"><value>创建账户</value></data>
+  <data name="Banking_Dialog_Creating" xml:space="preserve"><value>正在创建...</value></data>
+  <data name="Banking_Dialog_AddTransaction_Title" xml:space="preserve"><value>添加交易</value></data>
+  <data name="Banking_Dialog_TransactionDate" xml:space="preserve"><value>交易日期</value></data>
+  <data name="Banking_Dialog_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Banking_Dialog_Type_Deposit" xml:space="preserve"><value>存款（贷方）</value></data>
+  <data name="Banking_Dialog_Type_Withdrawal" xml:space="preserve"><value>取款（借方）</value></data>
+  <data name="Banking_Dialog_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="Banking_Dialog_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="Banking_Dialog_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="Banking_Dialog_Category" xml:space="preserve"><value>类别</value></data>
+  <data name="Banking_Dialog_Category_Placeholder" xml:space="preserve"><value>例如：客户付款、供应商付款、薪资...</value></data>
+  <data name="Banking_Dialog_Adding" xml:space="preserve"><value>正在添加...</value></data>
+  <data name="Banking_Error_AccountNameRequired" xml:space="preserve"><value>账户名称为必填项。</value></data>
+  <data name="Banking_Error_DescriptionRequired" xml:space="preserve"><value>描述为必填项。</value></data>
+  <data name="Banking_Error_LoadAccounts" xml:space="preserve"><value>加载银行账户失败：{0}</value></data>
+  <data name="Banking_Error_LoadTransactions" xml:space="preserve"><value>加载交易失败：{0}</value></data>
+  <data name="Banking_Error_CreateAccount" xml:space="preserve"><value>创建账户失败：{0}</value></data>
+  <data name="Banking_Error_CreateTransaction" xml:space="preserve"><value>添加交易失败：{0}</value></data>
+  <data name="Banking_Error_Generic" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Banking_Success_AccountCreated" xml:space="preserve"><value>银行账户创建成功</value></data>
+  <data name="Banking_Success_TransactionAdded" xml:space="preserve"><value>交易添加成功</value></data>
+  <data name="Banking_Success_TransactionReconciled" xml:space="preserve"><value>交易已对账</value></data>
+  <data name="Banking_Error_ReconcileTransaction" xml:space="preserve"><value>交易对账失败</value></data>
+  <data name="Banking_Success_TransactionDeleted" xml:space="preserve"><value>交易已删除</value></data>
+  <data name="Banking_Error_DeleteTransaction" xml:space="preserve"><value>删除交易失败</value></data>
+  <data name="BillCreate_PageTitle" xml:space="preserve"><value>创建账单</value></data>
+  <data name="BillCreate_Title" xml:space="preserve"><value>创建账单</value></data>
+  <data name="BillCreate_VendorInformation" xml:space="preserve"><value>供应商信息</value></data>
+  <data name="BillCreate_VendorName" xml:space="preserve"><value>供应商名称</value></data>
+  <data name="BillCreate_VendorEmail" xml:space="preserve"><value>供应商邮箱</value></data>
+  <data name="BillCreate_BillDetails" xml:space="preserve"><value>账单详情</value></data>
+  <data name="BillCreate_Currency" xml:space="preserve"><value>货币</value></data>
+  <data name="BillCreate_Currency_USD" xml:space="preserve"><value>USD - 美元</value></data>
+  <data name="BillCreate_Currency_EUR" xml:space="preserve"><value>EUR - 欧元</value></data>
+  <data name="BillCreate_Currency_GBP" xml:space="preserve"><value>GBP - 英镑</value></data>
+  <data name="BillCreate_Currency_CAD" xml:space="preserve"><value>CAD - 加元</value></data>
+  <data name="BillCreate_DueDate" xml:space="preserve"><value>到期日</value></data>
+  <data name="BillCreate_AssignedTo" xml:space="preserve"><value>指派给（员工 ID）</value></data>
+  <data name="BillCreate_LineItems" xml:space="preserve"><value>明细项目</value></data>
+  <data name="BillCreate_AddItem" xml:space="preserve"><value>添加项目</value></data>
+  <data name="BillCreate_LineItem_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="BillCreate_LineItem_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="BillCreate_LineItem_UnitPrice" xml:space="preserve"><value>单价</value></data>
+  <data name="BillCreate_LineItem_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="BillCreate_NoLineItems" xml:space="preserve"><value>请至少添加一个明细项目以创建账单。</value></data>
+  <data name="BillCreate_Subtotal" xml:space="preserve"><value>小计：</value></data>
+  <data name="BillCreate_Tax" xml:space="preserve"><value>税额：</value></data>
+  <data name="BillCreate_Total" xml:space="preserve"><value>总计：</value></data>
+  <data name="BillCreate_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="BillCreate_PaymentTerms" xml:space="preserve"><value>付款条款</value></data>
+  <data name="BillCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>例如：Net 30，收到后付款...</value></data>
+  <data name="BillCreate_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="BillCreate_Creating" xml:space="preserve"><value>正在创建...</value></data>
+  <data name="BillCreate_CreateBill" xml:space="preserve"><value>创建账单</value></data>
+  <data name="BillCreate_Error_VendorNameRequired" xml:space="preserve"><value>供应商名称为必填项。</value></data>
+  <data name="BillCreate_Error_LineItemRequired" xml:space="preserve"><value>请至少添加一个带描述的明细项目。</value></data>
+  <data name="BillCreate_Success_Created" xml:space="preserve"><value>账单创建成功</value></data>
+  <data name="BillCreate_Error_Create" xml:space="preserve"><value>创建账单失败：{0}</value></data>
+  <data name="BillCreate_Error_Generic" xml:space="preserve"><value>创建账单时出错：{0}</value></data>
+  <data name="BillEdit_PageTitle" xml:space="preserve"><value>编辑账单</value></data>
+  <data name="BillEdit_NotFound" xml:space="preserve"><value>未找到账单。</value></data>
+  <data name="BillEdit_Title" xml:space="preserve"><value>编辑账单 {0}</value></data>
+  <data name="BillEdit_VendorInformation" xml:space="preserve"><value>供应商信息</value></data>
+  <data name="BillEdit_VendorName" xml:space="preserve"><value>供应商名称</value></data>
+  <data name="BillEdit_VendorEmail" xml:space="preserve"><value>供应商邮箱</value></data>
+  <data name="BillEdit_BillDetails" xml:space="preserve"><value>账单详情</value></data>
+  <data name="BillEdit_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="BillEdit_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="BillEdit_Status_Received" xml:space="preserve"><value>已收到</value></data>
+  <data name="BillEdit_Status_PartiallyPaid" xml:space="preserve"><value>部分已付</value></data>
+  <data name="BillEdit_Status_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="BillEdit_Status_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="BillEdit_Status_Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="BillEdit_Currency" xml:space="preserve"><value>货币</value></data>
+  <data name="BillEdit_DueDate" xml:space="preserve"><value>到期日</value></data>
+  <data name="BillEdit_AssignedTo" xml:space="preserve"><value>指派给（员工 ID）</value></data>
+  <data name="BillEdit_LineItems" xml:space="preserve"><value>明细项目</value></data>
+  <data name="BillEdit_AddItem" xml:space="preserve"><value>添加项目</value></data>
+  <data name="BillEdit_LineItem_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="BillEdit_LineItem_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="BillEdit_LineItem_UnitPrice" xml:space="preserve"><value>单价</value></data>
+  <data name="BillEdit_LineItem_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="BillEdit_Subtotal" xml:space="preserve"><value>小计：</value></data>
+  <data name="BillEdit_Tax" xml:space="preserve"><value>税额：</value></data>
+  <data name="BillEdit_Total" xml:space="preserve"><value>总计：</value></data>
+  <data name="BillEdit_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="BillEdit_PaymentTerms" xml:space="preserve"><value>付款条款</value></data>
+  <data name="BillEdit_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="BillEdit_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="BillEdit_Saving" xml:space="preserve"><value>正在保存...</value></data>
+  <data name="BillEdit_SaveChanges" xml:space="preserve"><value>保存更改</value></data>
+  <data name="BillEdit_Error_LoadBill" xml:space="preserve"><value>加载账单失败：{0}</value></data>
+  <data name="BillEdit_Error_VendorNameRequired" xml:space="preserve"><value>供应商名称为必填项。</value></data>
+  <data name="BillEdit_Error_LineItemRequired" xml:space="preserve"><value>请至少添加一个明细项目。</value></data>
+  <data name="BillEdit_Success_Updated" xml:space="preserve"><value>账单更新成功</value></data>
+  <data name="BillEdit_Error_Update" xml:space="preserve"><value>更新账单失败：{0}</value></data>
+  <data name="BillEdit_Error_Generic" xml:space="preserve"><value>更新账单时出错：{0}</value></data>
+  <data name="BillEdit_Success_Deleted" xml:space="preserve"><value>账单删除成功</value></data>
+  <data name="BillEdit_Error_Delete" xml:space="preserve"><value>删除账单失败：{0}</value></data>
+  <data name="BillEdit_Error_DeleteGeneric" xml:space="preserve"><value>删除账单时出错：{0}</value></data>
+  <data name="Bills_PageTitle" xml:space="preserve"><value>账单</value></data>
+  <data name="Bills_Title" xml:space="preserve"><value>账单</value></data>
+  <data name="Bills_Subtitle" xml:space="preserve"><value>记录和管理供应商账单</value></data>
+  <data name="Bills_CreateBill" xml:space="preserve"><value>创建账单</value></data>
+  <data name="Bills_Grid_Title" xml:space="preserve"><value>账单</value></data>
+  <data name="Bills_Grid_SearchPlaceholder" xml:space="preserve"><value>搜索账单...</value></data>
+  <data name="Bills_Column_BillNumber" xml:space="preserve"><value>账单编号</value></data>
+  <data name="Bills_Column_Vendor" xml:space="preserve"><value>供应商</value></data>
+  <data name="Bills_Column_Total" xml:space="preserve"><value>总计</value></data>
+  <data name="Bills_Column_BalanceDue" xml:space="preserve"><value>应付余额</value></data>
+  <data name="Bills_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Bills_Column_DueDate" xml:space="preserve"><value>到期日</value></data>
+  <data name="Bills_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Bills_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Bills_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="Bills_Status_Received" xml:space="preserve"><value>已收到</value></data>
+  <data name="Bills_Status_PartiallyPaid" xml:space="preserve"><value>部分已付</value></data>
+  <data name="Bills_Status_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="Bills_Status_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="Bills_Status_Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Bills_NoBills" xml:space="preserve"><value>未找到账单。创建您的第一个账单以开始使用。</value></data>
+  <data name="Bills_Error_Load" xml:space="preserve"><value>加载账单失败：{0}</value></data>
+  <data name="ChartOfAccounts_PageTitle" xml:space="preserve"><value>会计科目表 - 财务</value></data>
+  <data name="ChartOfAccounts_AddAccount" xml:space="preserve"><value>添加科目</value></data>
+  <data name="ChartOfAccounts_Title" xml:space="preserve"><value>会计科目表</value></data>
+  <data name="ChartOfAccounts_Subtitle" xml:space="preserve"><value>管理科目层级和结构</value></data>
+  <data name="ChartOfAccounts_FilterType" xml:space="preserve"><value>按类型筛选</value></data>
+  <data name="ChartOfAccounts_Search" xml:space="preserve"><value>搜索</value></data>
+  <data name="ChartOfAccounts_SearchPlaceholder" xml:space="preserve"><value>科目编号或名称...</value></data>
+  <data name="ChartOfAccounts_Column_Number" xml:space="preserve"><value>编号</value></data>
+  <data name="ChartOfAccounts_Column_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="ChartOfAccounts_Column_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="ChartOfAccounts_Column_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="ChartOfAccounts_Column_Balance" xml:space="preserve"><value>余额</value></data>
+  <data name="ChartOfAccounts_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="ChartOfAccounts_Dialog_CreateTitle" xml:space="preserve"><value>创建科目</value></data>
+  <data name="ChartOfAccounts_Dialog_EditTitle" xml:space="preserve"><value>编辑科目</value></data>
+  <data name="ChartOfAccounts_Field_AccountNumber" xml:space="preserve"><value>科目编号 *</value></data>
+  <data name="ChartOfAccounts_Field_AccountType" xml:space="preserve"><value>科目类型 *</value></data>
+  <data name="ChartOfAccounts_Field_AccountName" xml:space="preserve"><value>科目名称 *</value></data>
+  <data name="ChartOfAccounts_Field_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="ChartOfAccounts_Field_Active" xml:space="preserve"><value>启用</value></data>
+  <data name="ChartOfAccounts_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="ChartOfAccounts_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="ChartOfAccounts_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="ChartOfAccounts_Error_Load" xml:space="preserve"><value>加载科目失败：{0}</value></data>
+  <data name="ChartOfAccounts_Success_Created" xml:space="preserve"><value>科目创建成功</value></data>
+  <data name="ChartOfAccounts_Success_Updated" xml:space="preserve"><value>科目更新成功</value></data>
+  <data name="ChartOfAccounts_Error_Save" xml:space="preserve"><value>保存科目失败：{0}</value></data>
+  <data name="ChartOfAccounts_Success_Deleted" xml:space="preserve"><value>科目已删除</value></data>
+  <data name="ChartOfAccounts_Error_Delete" xml:space="preserve"><value>删除科目失败：{0}</value></data>
+  <data name="ChartOfAccounts_HistoryComingSoon" xml:space="preserve"><value>科目历史记录即将推出</value></data>
+  <data name="ChartOfAccounts_Type_Asset" xml:space="preserve"><value>资产</value></data>
+  <data name="ChartOfAccounts_Type_Liability" xml:space="preserve"><value>负债</value></data>
+  <data name="ChartOfAccounts_Type_Equity" xml:space="preserve"><value>权益</value></data>
+  <data name="ChartOfAccounts_Type_Revenue" xml:space="preserve"><value>收入</value></data>
+  <data name="ChartOfAccounts_Type_Expense" xml:space="preserve"><value>费用</value></data>
+  <data name="Collections_PageTitle" xml:space="preserve"><value>催收</value></data>
+  <data name="Collections_LogActivity" xml:space="preserve"><value>记录活动</value></data>
+  <data name="Collections_Title" xml:space="preserve"><value>催收</value></data>
+  <data name="Collections_Subtitle" xml:space="preserve"><value>跟进逾期应收账款</value></data>
+  <data name="Collections_Tab_AgingReport" xml:space="preserve"><value>账龄报表</value></data>
+  <data name="Collections_Tab_Activities" xml:space="preserve"><value>活动</value></data>
+  <data name="Collections_AgingSummary" xml:space="preserve"><value>截至 {0} 的应收账款账龄摘要</value></data>
+  <data name="Collections_Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Collections_Days30" xml:space="preserve"><value>1-30 天</value></data>
+  <data name="Collections_Days60" xml:space="preserve"><value>31-60 天</value></data>
+  <data name="Collections_Days90" xml:space="preserve"><value>61-90 天</value></data>
+  <data name="Collections_Days120Plus" xml:space="preserve"><value>90+ 天</value></data>
+  <data name="Collections_Total" xml:space="preserve"><value>总计</value></data>
+  <data name="Collections_Column_Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="Collections_Column_Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Collections_Column_30" xml:space="preserve"><value>1-30</value></data>
+  <data name="Collections_Column_60" xml:space="preserve"><value>31-60</value></data>
+  <data name="Collections_Column_90" xml:space="preserve"><value>61-90</value></data>
+  <data name="Collections_Column_120Plus" xml:space="preserve"><value>90+</value></data>
+  <data name="Collections_Column_Total" xml:space="preserve"><value>总计</value></data>
+  <data name="Collections_Column_Invoices" xml:space="preserve"><value>发票</value></data>
+  <data name="Collections_Column_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Collections_Column_Invoice" xml:space="preserve"><value>发票</value></data>
+  <data name="Collections_Column_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="Collections_Column_Contact" xml:space="preserve"><value>联系人</value></data>
+  <data name="Collections_Column_Outcome" xml:space="preserve"><value>结果</value></data>
+  <data name="Collections_Column_Promised" xml:space="preserve"><value>承诺</value></data>
+  <data name="Collections_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Collections_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Collections_EditActivity" xml:space="preserve"><value>编辑活动</value></data>
+  <data name="Collections_DeleteActivity" xml:space="preserve"><value>删除活动</value></data>
+  <data name="Collections_NoActivities" xml:space="preserve"><value>尚未记录任何催收活动。</value></data>
+  <data name="Collections_Dialog_LogTitle" xml:space="preserve"><value>记录催收活动</value></data>
+  <data name="Collections_Dialog_EditTitle" xml:space="preserve"><value>编辑催收活动</value></data>
+  <data name="Collections_Field_InvoiceId" xml:space="preserve"><value>发票 ID</value></data>
+  <data name="Collections_Field_ActivityType" xml:space="preserve"><value>活动类型</value></data>
+  <data name="Collections_Field_ContactPerson" xml:space="preserve"><value>联系人</value></data>
+  <data name="Collections_Field_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Collections_Field_Outcome" xml:space="preserve"><value>结果</value></data>
+  <data name="Collections_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Collections_Field_PromisedPaymentDate" xml:space="preserve"><value>承诺付款日期</value></data>
+  <data name="Collections_Field_PromisedAmount" xml:space="preserve"><value>承诺金额</value></data>
+  <data name="Collections_ActivityType_PhoneCall" xml:space="preserve"><value>电话</value></data>
+  <data name="Collections_ActivityType_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="Collections_ActivityType_Letter" xml:space="preserve"><value>信函</value></data>
+  <data name="Collections_ActivityType_Meeting" xml:space="preserve"><value>会议</value></data>
+  <data name="Collections_ActivityType_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Collections_Outcome_PaymentPromised" xml:space="preserve"><value>已承诺付款</value></data>
+  <data name="Collections_Outcome_DisputeRaised" xml:space="preserve"><value>提出争议</value></data>
+  <data name="Collections_Outcome_NoResponse" xml:space="preserve"><value>无回应</value></data>
+  <data name="Collections_Outcome_PaymentPlanAgreed" xml:space="preserve"><value>已同意付款计划</value></data>
+  <data name="Collections_Outcome_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="Collections_Outcome_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Collections_Status_Open" xml:space="preserve"><value>未结</value></data>
+  <data name="Collections_Status_Closed" xml:space="preserve"><value>已结</value></data>
+  <data name="Collections_Status_FollowUpRequired" xml:space="preserve"><value>需跟进</value></data>
+  <data name="Collections_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Collections_Logging" xml:space="preserve"><value>正在记录...</value></data>
+  <data name="Collections_Updating" xml:space="preserve"><value>正在更新...</value></data>
+  <data name="Collections_UpdateActivity" xml:space="preserve"><value>更新活动</value></data>
+  <data name="Collections_Error_InvoiceIdRequired" xml:space="preserve"><value>发票 ID 为必填项。</value></data>
+  <data name="Collections_Error_LoadReport" xml:space="preserve"><value>加载账龄报表失败：{0}</value></data>
+  <data name="Collections_Error_LoadActivities" xml:space="preserve"><value>加载活动失败：{0}</value></data>
+  <data name="Collections_Success_Logged" xml:space="preserve"><value>活动记录成功</value></data>
+  <data name="Collections_Error_LogActivity" xml:space="preserve"><value>记录活动失败：{0}</value></data>
+  <data name="Collections_Error_Generic" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Collections_Success_Deleted" xml:space="preserve"><value>活动已删除</value></data>
+  <data name="Collections_Error_DeleteActivity" xml:space="preserve"><value>删除活动失败</value></data>
+  <data name="Collections_Success_Updated" xml:space="preserve"><value>活动更新成功</value></data>
+  <data name="Collections_Error_UpdateActivity" xml:space="preserve"><value>更新活动失败：{0}</value></data>
+  <data name="Deductions_PageTitle" xml:space="preserve"><value>扣款</value></data>
+  <data name="Deductions_ConfigureRates" xml:space="preserve"><value>配置费率</value></data>
+  <data name="Deductions_Title" xml:space="preserve"><value>薪资扣款</value></data>
+  <data name="Deductions_Subtitle" xml:space="preserve"><value>查看和管理税务及福利扣款率</value></data>
+  <data name="Deductions_CurrentRates" xml:space="preserve"><value>当前扣款率</value></data>
+  <data name="Deductions_TaxWithholding" xml:space="preserve"><value>预扣税</value></data>
+  <data name="Deductions_TaxWithholding_Description" xml:space="preserve"><value>联邦、州和地方税</value></data>
+  <data name="Deductions_OtherDeductions" xml:space="preserve"><value>其他扣款</value></data>
+  <data name="Deductions_OtherDeductions_Description" xml:space="preserve"><value>福利、退休金、保险</value></data>
+  <data name="Deductions_ExampleCalculation" xml:space="preserve"><value>计算示例</value></data>
+  <data name="Deductions_ExampleFor" xml:space="preserve"><value>按 {0} 小时、每小时 {1} 计算：</value></data>
+  <data name="Deductions_GrossPay" xml:space="preserve"><value>税前工资：</value></data>
+  <data name="Deductions_MinusTaxes" xml:space="preserve"><value>- 税款：</value></data>
+  <data name="Deductions_MinusDeductions" xml:space="preserve"><value>- 扣款：</value></data>
+  <data name="Deductions_NetPay" xml:space="preserve"><value>净工资：</value></data>
+  <data name="Deductions_Categories" xml:space="preserve"><value>扣款类别</value></data>
+  <data name="Deductions_FederalIncomeTax" xml:space="preserve"><value>联邦所得税</value></data>
+  <data name="Deductions_IncludedInTaxRate" xml:space="preserve"><value>已包含在预扣税率中</value></data>
+  <data name="Deductions_StateLocalTax" xml:space="preserve"><value>州及地方税</value></data>
+  <data name="Deductions_HealthInsurance" xml:space="preserve"><value>医疗保险</value></data>
+  <data name="Deductions_IncludedInOtherDeductions" xml:space="preserve"><value>已包含在其他扣款中</value></data>
+  <data name="Deductions_RetirementContributions" xml:space="preserve"><value>退休金缴款</value></data>
+  <data name="Deductions_RetirementDescription" xml:space="preserve"><value>401(k)、IRA 等 - 已包含在其他扣款中</value></data>
+  <data name="Deductions_SimplifiedNotice" xml:space="preserve"><value>此页面目前使用简化的固定税率扣款。未来的改进将支持单独的扣款项目、税级和员工个人福利选择。</value></data>
+  <data name="Deductions_ImpactSummary" xml:space="preserve"><value>扣款影响摘要</value></data>
+  <data name="Deductions_NoPayRuns" xml:space="preserve"><value>暂无可用的薪资运行记录。运行薪资以查看扣款影响。</value></data>
+  <data name="Deductions_Column_PayRunDate" xml:space="preserve"><value>薪资运行日期</value></data>
+  <data name="Deductions_Column_Employees" xml:space="preserve"><value>员工</value></data>
+  <data name="Deductions_Column_GrossPay" xml:space="preserve"><value>税前工资</value></data>
+  <data name="Deductions_Column_TotalTaxes" xml:space="preserve"><value>税款总额</value></data>
+  <data name="Deductions_Column_TotalDeductions" xml:space="preserve"><value>扣款总额</value></data>
+  <data name="Deductions_Column_NetPay" xml:space="preserve"><value>净工资</value></data>
+  <data name="Deductions_Column_TakeHomePercent" xml:space="preserve"><value>实得百分比</value></data>
+  <data name="Deductions_Error_Load" xml:space="preserve"><value>加载扣款数据失败：{0}</value></data>
+  <data name="GeneralLedger_PageTitle" xml:space="preserve"><value>总账 - 财务</value></data>
+  <data name="GeneralLedger_Title" xml:space="preserve"><value>总账</value></data>
+  <data name="GeneralLedger_Subtitle" xml:space="preserve"><value>管理会计科目表、日记账分录和财务报表</value></data>
+  <data name="GeneralLedger_ChartOfAccounts" xml:space="preserve"><value>会计科目表</value></data>
+  <data name="GeneralLedger_ChartOfAccounts_Description" xml:space="preserve"><value>管理科目层级和结构</value></data>
+  <data name="GeneralLedger_ManageAccounts" xml:space="preserve"><value>管理科目</value></data>
+  <data name="GeneralLedger_JournalEntries" xml:space="preserve"><value>日记账分录</value></data>
+  <data name="GeneralLedger_JournalEntries_Description" xml:space="preserve"><value>记录手动分录和调整</value></data>
+  <data name="GeneralLedger_ViewEntries" xml:space="preserve"><value>查看分录</value></data>
+  <data name="GeneralLedger_TrialBalance" xml:space="preserve"><value>试算表</value></data>
+  <data name="GeneralLedger_TrialBalance_Description" xml:space="preserve"><value>验证总账余额的完整性</value></data>
+  <data name="GeneralLedger_ViewReport" xml:space="preserve"><value>查看报表</value></data>
+  <data name="GeneralLedger_AccountHistory" xml:space="preserve"><value>科目历史</value></data>
+  <data name="GeneralLedger_AccountHistory_Description" xml:space="preserve"><value>查看任何科目的详细交易历史</value></data>
+  <data name="GeneralLedger_ViewHistory" xml:space="preserve"><value>查看历史</value></data>
+  <data name="GeneralLedger_FinancialStatements" xml:space="preserve"><value>财务报表</value></data>
+  <data name="GeneralLedger_FinancialStatements_Description" xml:space="preserve"><value>损益表、资产负债表和现金流量表</value></data>
+  <data name="GeneralLedger_ViewStatements" xml:space="preserve"><value>查看报表</value></data>
+  <data name="GeneralLedger_Budgets" xml:space="preserve"><value>预算</value></data>
+  <data name="GeneralLedger_Budgets_Description" xml:space="preserve"><value>预算规划和差异分析</value></data>
+  <data name="GeneralLedger_ManageBudgets" xml:space="preserve"><value>管理预算</value></data>
+  <data name="GeneralLedger_Live" xml:space="preserve"><value>✓ 已上线</value></data>
+  <data name="GeneralLedger_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="GeneralLedger_About" xml:space="preserve"><value>关于总账</value></data>
+  <data name="GeneralLedger_About_Description" xml:space="preserve"><value>总账是您会计系统的核心，提供所有财务交易的完整记录。</value></data>
+  <data name="GeneralLedger_About_ChartOfAccounts" xml:space="preserve"><value>会计科目表 - 定义并组织您在五种科目类型（资产、负债、权益、收入、费用）中的科目结构</value></data>
+  <data name="GeneralLedger_About_JournalEntries" xml:space="preserve"><value>日记账分录 - 通过完整的借贷验证记录手动分录、调整和更正</value></data>
+  <data name="GeneralLedger_About_TrialBalance" xml:space="preserve"><value>试算表 - 通过实时借贷合计验证您的账目是否平衡</value></data>
+  <data name="GeneralLedger_About_AccountHistory" xml:space="preserve"><value>科目历史 - 深入了解任何科目以查看详细交易历史（即将推出）</value></data>
+  <data name="GeneralLedger_About_FinancialStatements" xml:space="preserve"><value>财务报表 - 生成损益表、资产负债表和现金流量表（即将推出）</value></data>
+  <data name="GeneralLedger_About_Budgets" xml:space="preserve"><value>预算 - 创建预算并跟踪实际与预算的对比表现（即将推出）</value></data>
+  <data name="GeneralLedger_KeyFeatures" xml:space="preserve"><value>主要功能：</value></data>
+  <data name="GeneralLedger_Feature_DoubleEntry" xml:space="preserve"><value>复式记账 - 每笔交易都保持基本的会计等式</value></data>
+  <data name="GeneralLedger_Feature_AutoPosting" xml:space="preserve"><value>自动过账 - 发票、账单和付款会自动创建日记账分录</value></data>
+  <data name="GeneralLedger_Feature_RealTimeBalances" xml:space="preserve"><value>实时余额 - 科目余额在分录过账后立即更新</value></data>
+  <data name="GeneralLedger_Feature_AuditTrail" xml:space="preserve"><value>审计跟踪 - 所有分录的完整历史记录，含来源追踪和作废能力</value></data>
+  <data name="InvoiceCreate_PageTitle" xml:space="preserve"><value>创建发票</value></data>
+  <data name="InvoiceCreate_Title" xml:space="preserve"><value>创建发票</value></data>
+  <data name="InvoiceCreate_CustomerInformation" xml:space="preserve"><value>客户信息</value></data>
+  <data name="InvoiceCreate_CustomerName" xml:space="preserve"><value>客户名称</value></data>
+  <data name="InvoiceCreate_CustomerEmail" xml:space="preserve"><value>客户邮箱</value></data>
+  <data name="InvoiceCreate_InvoiceDetails" xml:space="preserve"><value>发票详情</value></data>
+  <data name="InvoiceCreate_Currency" xml:space="preserve"><value>货币</value></data>
+  <data name="InvoiceCreate_Currency_USD" xml:space="preserve"><value>USD - 美元</value></data>
+  <data name="InvoiceCreate_Currency_EUR" xml:space="preserve"><value>EUR - 欧元</value></data>
+  <data name="InvoiceCreate_Currency_GBP" xml:space="preserve"><value>GBP - 英镑</value></data>
+  <data name="InvoiceCreate_Currency_CAD" xml:space="preserve"><value>CAD - 加元</value></data>
+  <data name="InvoiceCreate_DueDate" xml:space="preserve"><value>到期日</value></data>
+  <data name="InvoiceCreate_AssignedTo" xml:space="preserve"><value>指派给（员工 ID）</value></data>
+  <data name="InvoiceCreate_LineItems" xml:space="preserve"><value>明细项目</value></data>
+  <data name="InvoiceCreate_AddItem" xml:space="preserve"><value>添加项目</value></data>
+  <data name="InvoiceCreate_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="InvoiceCreate_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="InvoiceCreate_UnitPrice" xml:space="preserve"><value>单价</value></data>
+  <data name="InvoiceCreate_DiscPercent" xml:space="preserve"><value>折扣 %</value></data>
+  <data name="InvoiceCreate_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="InvoiceCreate_AddLineItemPrompt" xml:space="preserve"><value>请至少添加一个明细项目以创建发票。</value></data>
+  <data name="InvoiceCreate_Subtotal" xml:space="preserve"><value>小计：</value></data>
+  <data name="InvoiceCreate_Discount" xml:space="preserve"><value>折扣：</value></data>
+  <data name="InvoiceCreate_Tax" xml:space="preserve"><value>税额：</value></data>
+  <data name="InvoiceCreate_Total" xml:space="preserve"><value>总计：</value></data>
+  <data name="InvoiceCreate_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="InvoiceCreate_PaymentTerms" xml:space="preserve"><value>付款条款</value></data>
+  <data name="InvoiceCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>例如：Net 30，收到后付款...</value></data>
+  <data name="InvoiceCreate_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="InvoiceCreate_Creating" xml:space="preserve"><value>正在创建...</value></data>
+  <data name="InvoiceCreate_CreateInvoice" xml:space="preserve"><value>创建发票</value></data>
+  <data name="InvoiceCreate_Error_CustomerNameRequired" xml:space="preserve"><value>客户名称为必填项。</value></data>
+  <data name="InvoiceCreate_Error_LineItemRequired" xml:space="preserve"><value>请至少添加一个带描述的明细项目。</value></data>
+  <data name="InvoiceCreate_Success_Created" xml:space="preserve"><value>发票创建成功</value></data>
+  <data name="InvoiceCreate_Error_Create" xml:space="preserve"><value>创建发票失败：{0}</value></data>
+  <data name="InvoiceCreate_Error_Generic" xml:space="preserve"><value>创建发票时出错：{0}</value></data>
+  <data name="InvoiceEdit_PageTitle" xml:space="preserve"><value>编辑发票</value></data>
+  <data name="InvoiceEdit_NotFound" xml:space="preserve"><value>未找到发票。</value></data>
+  <data name="InvoiceEdit_Title" xml:space="preserve"><value>编辑发票 {0}</value></data>
+  <data name="InvoiceEdit_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="InvoiceEdit_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="InvoiceEdit_Status_Sent" xml:space="preserve"><value>已发送</value></data>
+  <data name="InvoiceEdit_Status_PartiallyPaid" xml:space="preserve"><value>部分已付</value></data>
+  <data name="InvoiceEdit_Status_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="InvoiceEdit_Status_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="InvoiceEdit_Status_Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="InvoiceEdit_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="InvoiceEdit_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="InvoiceEdit_Saving" xml:space="preserve"><value>正在保存...</value></data>
+  <data name="InvoiceEdit_SaveChanges" xml:space="preserve"><value>保存更改</value></data>
+  <data name="InvoiceEdit_Error_Load" xml:space="preserve"><value>加载发票失败：{0}</value></data>
+  <data name="InvoiceEdit_Error_CustomerNameRequired" xml:space="preserve"><value>客户名称为必填项。</value></data>
+  <data name="InvoiceEdit_Error_LineItemRequired" xml:space="preserve"><value>请至少添加一个带描述的明细项目。</value></data>
+  <data name="InvoiceEdit_Success_Updated" xml:space="preserve"><value>发票更新成功</value></data>
+  <data name="InvoiceEdit_Error_Update" xml:space="preserve"><value>更新发票失败：{0}</value></data>
+  <data name="InvoiceEdit_Error_Generic" xml:space="preserve"><value>更新发票时出错：{0}</value></data>
+  <data name="InvoiceEdit_Success_Deleted" xml:space="preserve"><value>发票删除成功</value></data>
+  <data name="InvoiceEdit_Error_Delete" xml:space="preserve"><value>删除发票失败：{0}</value></data>
+  <data name="InvoiceEdit_Error_DeleteGeneric" xml:space="preserve"><value>删除发票时出错：{0}</value></data>
+  <data name="Invoices_PageTitle" xml:space="preserve"><value>发票</value></data>
+  <data name="Invoices_CreateInvoice" xml:space="preserve"><value>创建发票</value></data>
+  <data name="Invoices_Title" xml:space="preserve"><value>发票</value></data>
+  <data name="Invoices_Subtitle" xml:space="preserve"><value>创建和管理客户发票</value></data>
+  <data name="Invoices_Grid_Title" xml:space="preserve"><value>发票</value></data>
+  <data name="Invoices_Grid_SearchPlaceholder" xml:space="preserve"><value>搜索发票...</value></data>
+  <data name="Invoices_Column_InvoiceNumber" xml:space="preserve"><value>发票号</value></data>
+  <data name="Invoices_Column_Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="Invoices_Column_Total" xml:space="preserve"><value>总计</value></data>
+  <data name="Invoices_Column_Balance" xml:space="preserve"><value>余额</value></data>
+  <data name="Invoices_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Invoices_Column_Due" xml:space="preserve"><value>到期</value></data>
+  <data name="Invoices_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Invoices_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Invoices_Send" xml:space="preserve"><value>发送</value></data>
+  <data name="Invoices_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="Invoices_Status_Sent" xml:space="preserve"><value>已发送</value></data>
+  <data name="Invoices_Status_PartiallyPaid" xml:space="preserve"><value>部分已付</value></data>
+  <data name="Invoices_Status_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="Invoices_Status_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="Invoices_Error_Load" xml:space="preserve"><value>加载发票失败：{0}</value></data>
+  <data name="Invoices_Success_Sent" xml:space="preserve"><value>发票已发送</value></data>
+  <data name="Invoices_Error_Send" xml:space="preserve"><value>发送发票失败</value></data>
+  <data name="JournalEntries_PageTitle" xml:space="preserve"><value>日记账分录 - 财务</value></data>
+  <data name="JournalEntries_NewEntry" xml:space="preserve"><value>新建分录</value></data>
+  <data name="JournalEntries_Title" xml:space="preserve"><value>日记账分录</value></data>
+  <data name="JournalEntries_Subtitle" xml:space="preserve"><value>记录和管理总账交易</value></data>
+  <data name="JournalEntries_TotalEntries" xml:space="preserve"><value>分录总数</value></data>
+  <data name="JournalEntries_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="JournalEntries_Posted" xml:space="preserve"><value>已过账</value></data>
+  <data name="JournalEntries_Column_EntryNumber" xml:space="preserve"><value>分录号</value></data>
+  <data name="JournalEntries_Column_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="JournalEntries_Column_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="JournalEntries_Column_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="JournalEntries_Column_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="JournalEntries_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="JournalEntries_Column_Debits" xml:space="preserve"><value>借方</value></data>
+  <data name="JournalEntries_Column_Credits" xml:space="preserve"><value>贷方</value></data>
+  <data name="JournalEntries_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="JournalEntries_PostEntry" xml:space="preserve"><value>过账</value></data>
+  <data name="JournalEntries_DeleteDraft" xml:space="preserve"><value>删除草稿</value></data>
+  <data name="JournalEntries_VoidEntry" xml:space="preserve"><value>作废分录</value></data>
+  <data name="JournalEntries_ViewDetails" xml:space="preserve"><value>查看详情</value></data>
+  <data name="JournalEntries_Dialog_CreateTitle" xml:space="preserve"><value>创建日记账分录</value></data>
+  <data name="JournalEntries_Field_EntryDate" xml:space="preserve"><value>分录日期 *</value></data>
+  <data name="JournalEntries_Field_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="JournalEntries_Field_Description" xml:space="preserve"><value>描述 *</value></data>
+  <data name="JournalEntries_Lines" xml:space="preserve"><value>行项目</value></data>
+  <data name="JournalEntries_Field_Account" xml:space="preserve"><value>科目 *</value></data>
+  <data name="JournalEntries_Field_Debit" xml:space="preserve"><value>借方</value></data>
+  <data name="JournalEntries_Field_Credit" xml:space="preserve"><value>贷方</value></data>
+  <data name="JournalEntries_Field_LineDescription" xml:space="preserve"><value>行描述</value></data>
+  <data name="JournalEntries_AddLine" xml:space="preserve"><value>添加行</value></data>
+  <data name="JournalEntries_TotalDebits" xml:space="preserve"><value>借方合计：{0}</value></data>
+  <data name="JournalEntries_TotalCredits" xml:space="preserve"><value>贷方合计：{0}</value></data>
+  <data name="JournalEntries_BalanceWarning" xml:space="preserve"><value>借方和贷方金额必须相等！</value></data>
+  <data name="JournalEntries_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="JournalEntries_CreateEntry" xml:space="preserve"><value>创建分录</value></data>
+  <data name="JournalEntries_ViewDialog_Date" xml:space="preserve"><value>日期：</value></data>
+  <data name="JournalEntries_ViewDialog_Description" xml:space="preserve"><value>描述：</value></data>
+  <data name="JournalEntries_ViewDialog_Reference" xml:space="preserve"><value>参考号：</value></data>
+  <data name="JournalEntries_ViewDialog_Status" xml:space="preserve"><value>状态：</value></data>
+  <data name="JournalEntries_Column_Account" xml:space="preserve"><value>科目</value></data>
+  <data name="JournalEntries_ViewDialog_TotalDebits" xml:space="preserve"><value>借方合计：</value></data>
+  <data name="JournalEntries_ViewDialog_TotalCredits" xml:space="preserve"><value>贷方合计：</value></data>
+  <data name="JournalEntries_Close" xml:space="preserve"><value>关闭</value></data>
+  <data name="Payables_PageTitle" xml:space="preserve"><value>应付账款</value></data>
+  <data name="Payables_Title" xml:space="preserve"><value>应付账款</value></data>
+  <data name="Payables_Subtitle" xml:space="preserve"><value>跟踪供应商账单和对外付款</value></data>
+  <data name="Payables_Bills_Title" xml:space="preserve"><value>账单</value></data>
+  <data name="Payables_Bills_Description" xml:space="preserve"><value>记录和管理供应商账单</value></data>
+  <data name="Payables_Bills_ViewButton" xml:space="preserve"><value>查看账单</value></data>
+  <data name="Payables_VendorPayments_Title" xml:space="preserve"><value>供应商付款</value></data>
+  <data name="Payables_VendorPayments_Description" xml:space="preserve"><value>安排并执行对供应商的付款</value></data>
+  <data name="Payables_VendorPayments_ViewButton" xml:space="preserve"><value>查看供应商付款</value></data>
+  <data name="Payments_PageTitle" xml:space="preserve"><value>付款</value></data>
+  <data name="Payments_Title" xml:space="preserve"><value>付款</value></data>
+  <data name="Payments_Subtitle" xml:space="preserve"><value>记录并核对收到的付款</value></data>
+  <data name="Payments_RecordPayment" xml:space="preserve"><value>记录付款</value></data>
+  <data name="Payments_Column_InvoiceNumber" xml:space="preserve"><value>发票号</value></data>
+  <data name="Payments_Column_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="Payments_Column_Method" xml:space="preserve"><value>方式</value></data>
+  <data name="Payments_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Payments_Column_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="Payments_Column_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="Payments_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Payments_Empty" xml:space="preserve"><value>尚未记录任何付款。记录您的第一笔付款以开始使用。</value></data>
+  <data name="Payments_Dialog_Title" xml:space="preserve"><value>记录付款</value></data>
+  <data name="Payments_Field_InvoiceId" xml:space="preserve"><value>发票 ID（可选）</value></data>
+  <data name="Payments_Field_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="Payments_Field_Method" xml:space="preserve"><value>付款方式</value></data>
+  <data name="Payments_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Payments_Field_PaymentDate" xml:space="preserve"><value>付款日期</value></data>
+  <data name="Payments_Field_TransactionReference" xml:space="preserve"><value>交易参考号</value></data>
+  <data name="Payments_Field_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="Payments_Method_CreditCard" xml:space="preserve"><value>信用卡</value></data>
+  <data name="Payments_Method_BankTransfer" xml:space="preserve"><value>银行转账</value></data>
+  <data name="Payments_Method_Cash" xml:space="preserve"><value>现金</value></data>
+  <data name="Payments_Method_Check" xml:space="preserve"><value>支票</value></data>
+  <data name="Payments_Method_PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Payments_Method_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Payments_Status_Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Payments_Status_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Payments_Status_Failed" xml:space="preserve"><value>失败</value></data>
+  <data name="Payments_Status_Refunded" xml:space="preserve"><value>已退款</value></data>
+  <data name="Payments_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Payments_Recording" xml:space="preserve"><value>正在记录...</value></data>
+  <data name="Payments_Error_AmountRequired" xml:space="preserve"><value>金额必须大于零。</value></data>
+  <data name="Payments_Error_LoadPayments" xml:space="preserve"><value>加载付款失败：{0}</value></data>
+  <data name="Payments_Success_Recorded" xml:space="preserve"><value>付款记录成功</value></data>
+  <data name="Payments_Error_Record" xml:space="preserve"><value>记录付款失败：{0}</value></data>
+  <data name="Payments_Error_RecordException" xml:space="preserve"><value>记录付款时出错：{0}</value></data>
+  <data name="Payments_Success_Deleted" xml:space="preserve"><value>付款已删除</value></data>
+  <data name="Payments_Error_Delete" xml:space="preserve"><value>删除付款失败</value></data>
+  <data name="Payments_Error_Generic" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Payroll_PageTitle" xml:space="preserve"><value>薪资</value></data>
+  <data name="Payroll_Title" xml:space="preserve"><value>薪资</value></data>
+  <data name="Payroll_Subtitle" xml:space="preserve"><value>运行薪资周期并管理扣款</value></data>
+  <data name="Payroll_PayRuns_Title" xml:space="preserve"><value>薪资运行</value></data>
+  <data name="Payroll_PayRuns_Description" xml:space="preserve"><value>处理和审核薪资周期</value></data>
+  <data name="Payroll_PayRuns_ViewButton" xml:space="preserve"><value>查看薪资运行</value></data>
+  <data name="Payroll_Deductions_Title" xml:space="preserve"><value>扣款</value></data>
+  <data name="Payroll_Deductions_Description" xml:space="preserve"><value>管理税款、福利和代扣</value></data>
+  <data name="Payroll_Deductions_ViewButton" xml:space="preserve"><value>查看扣款</value></data>
+  <data name="Payroll_Configuration_Title" xml:space="preserve"><value>配置</value></data>
+  <data name="Payroll_Configuration_Description" xml:space="preserve"><value>管理员工工资、税率和扣款</value></data>
+  <data name="Payroll_Configuration_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="Payroll_Configuration_Button" xml:space="preserve"><value>配置薪资</value></data>
+  <data name="PayrollConfig_PageTitle" xml:space="preserve"><value>薪资配置</value></data>
+  <data name="PayrollConfig_Title" xml:space="preserve"><value>薪资配置</value></data>
+  <data name="PayrollConfig_Subtitle" xml:space="preserve"><value>管理员工工资、税率和扣款率</value></data>
+  <data name="PayrollConfig_GlobalRates_Title" xml:space="preserve"><value>全局费率</value></data>
+  <data name="PayrollConfig_Field_DefaultRate" xml:space="preserve"><value>默认时薪</value></data>
+  <data name="PayrollConfig_Field_TaxRate" xml:space="preserve"><value>税率（%）</value></data>
+  <data name="PayrollConfig_Field_DeductionRate" xml:space="preserve"><value>其他扣款（%）</value></data>
+  <data name="PayrollConfig_Saving" xml:space="preserve"><value>正在保存...</value></data>
+  <data name="PayrollConfig_SaveGlobalRates" xml:space="preserve"><value>保存全局费率</value></data>
+  <data name="PayrollConfig_EmployeeWages_Title" xml:space="preserve"><value>员工工资</value></data>
+  <data name="PayrollConfig_AddEmployee" xml:space="preserve"><value>添加员工</value></data>
+  <data name="PayrollConfig_NoWages" xml:space="preserve"><value>未配置员工特定工资。员工将使用默认费率。</value></data>
+  <data name="PayrollConfig_HourlyRateSuffix" xml:space="preserve"><value>{0}/小时</value></data>
+  <data name="PayrollConfig_Dialog_AddTitle" xml:space="preserve"><value>添加员工工资</value></data>
+  <data name="PayrollConfig_Dialog_EditTitle" xml:space="preserve"><value>编辑员工工资</value></data>
+  <data name="PayrollConfig_LookupEmployee" xml:space="preserve"><value>查找员工</value></data>
+  <data name="PayrollConfig_EnterEmployeeId" xml:space="preserve"><value>输入员工 ID</value></data>
+  <data name="PayrollConfig_Field_SelectEmployee" xml:space="preserve"><value>选择员工</value></data>
+  <data name="PayrollConfig_Field_EmployeeId" xml:space="preserve"><value>员工 ID</value></data>
+  <data name="PayrollConfig_Field_HourlyRate" xml:space="preserve"><value>时薪</value></data>
+  <data name="PayrollConfig_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="PayrollConfig_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="PayrollConfig_Error_LoadConfiguration" xml:space="preserve"><value>加载配置失败：{0}</value></data>
+  <data name="PayrollConfig_Success_RatesUpdated" xml:space="preserve"><value>全局费率更新成功</value></data>
+  <data name="PayrollConfig_Error_UpdateRates" xml:space="preserve"><value>更新费率失败：{0}</value></data>
+  <data name="PayrollConfig_Error_SaveRates" xml:space="preserve"><value>保存费率时出错：{0}</value></data>
+  <data name="PayrollConfig_Warning_SelectEmployee" xml:space="preserve"><value>请选择一名员工</value></data>
+  <data name="PayrollConfig_Warning_EmployeeIdRequired" xml:space="preserve"><value>员工 ID 为必填项</value></data>
+  <data name="PayrollConfig_Success_WageUpdated" xml:space="preserve"><value>{0} 的工资更新成功</value></data>
+  <data name="PayrollConfig_Error_UpdateWage" xml:space="preserve"><value>更新工资失败：{0}</value></data>
+  <data name="PayrollConfig_Error_SaveWage" xml:space="preserve"><value>保存工资时出错：{0}</value></data>
+  <data name="PayRuns_PageTitle" xml:space="preserve"><value>薪资运行</value></data>
+  <data name="PayRuns_Title" xml:space="preserve"><value>薪资运行</value></data>
+  <data name="PayRuns_Subtitle" xml:space="preserve"><value>处理和审核薪资周期</value></data>
+  <data name="PayRuns_Running" xml:space="preserve"><value>正在运行...</value></data>
+  <data name="PayRuns_RunPayroll" xml:space="preserve"><value>运行薪资</value></data>
+  <data name="PayRuns_PendingTimesheets" xml:space="preserve"><value>待处理的工时表</value></data>
+  <data name="PayRuns_NoTimesheets" xml:space="preserve"><value>没有等待处理的工时表。当员工当天打卡下班后，其工时表将显示在此处。</value></data>
+  <data name="PayRuns_Column_Employee" xml:space="preserve"><value>员工</value></data>
+  <data name="PayRuns_Column_WorkDate" xml:space="preserve"><value>工作日期</value></data>
+  <data name="PayRuns_Column_Hours" xml:space="preserve"><value>工时</value></data>
+  <data name="PayRuns_RecentPayRuns" xml:space="preserve"><value>最近的薪资运行</value></data>
+  <data name="PayRuns_NoPayRuns" xml:space="preserve"><value>暂无薪资运行记录。</value></data>
+  <data name="PayRuns_Column_RunDate" xml:space="preserve"><value>运行日期</value></data>
+  <data name="PayRuns_Column_Employees" xml:space="preserve"><value>员工</value></data>
+  <data name="PayRuns_Column_GrossPay" xml:space="preserve"><value>税前工资</value></data>
+  <data name="PayRuns_Column_Taxes" xml:space="preserve"><value>税款</value></data>
+  <data name="PayRuns_Column_Deductions" xml:space="preserve"><value>扣款</value></data>
+  <data name="PayRuns_Column_NetPay" xml:space="preserve"><value>净工资</value></data>
+  <data name="PayRuns_Error_LoadData" xml:space="preserve"><value>加载薪资数据失败：{0}</value></data>
+  <data name="PayRuns_Success_Completed" xml:space="preserve"><value>薪资运行已完成。</value></data>
+  <data name="PayRuns_Error_RunFailed" xml:space="preserve"><value>运行薪资失败：{0}</value></data>
+  <data name="PayRuns_Error_RunException" xml:space="preserve"><value>运行薪资失败：{0}</value></data>
+  <data name="Receivables_PageTitle" xml:space="preserve"><value>应收账款</value></data>
+  <data name="Receivables_Title" xml:space="preserve"><value>应收账款</value></data>
+  <data name="Receivables_Subtitle" xml:space="preserve"><value>管理客户发票和收款</value></data>
+  <data name="Receivables_Invoices_Title" xml:space="preserve"><value>发票</value></data>
+  <data name="Receivables_Invoices_Description" xml:space="preserve"><value>创建和跟踪客户发票</value></data>
+  <data name="Receivables_Invoices_ViewButton" xml:space="preserve"><value>查看发票</value></data>
+  <data name="Receivables_Collections_Title" xml:space="preserve"><value>催收</value></data>
+  <data name="Receivables_Collections_Description" xml:space="preserve"><value>跟进逾期应收账款</value></data>
+  <data name="Receivables_Collections_ViewButton" xml:space="preserve"><value>查看催收</value></data>
+  <data name="Reports_PageTitle" xml:space="preserve"><value>财务报表</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>财务分析</value></data>
+  <data name="Reports_Subtitle" xml:space="preserve"><value>收入趋势和财务报表</value></data>
+  <data name="Reports_Revenue_Title" xml:space="preserve"><value>收入（最近 6 个月）</value></data>
+  <data name="Reports_Column_Month" xml:space="preserve"><value>月份</value></data>
+  <data name="Reports_Column_Revenue" xml:space="preserve"><value>收入</value></data>
+  <data name="Reports_InvoicesByStatus_Title" xml:space="preserve"><value>按状态划分的发票</value></data>
+  <data name="Reports_Error_LoadReports" xml:space="preserve"><value>加载财务报表失败：{0}</value></data>
+  <data name="TrialBalance_PageTitle" xml:space="preserve"><value>试算表 - 财务</value></data>
+  <data name="TrialBalance_AsOfDate" xml:space="preserve"><value>截至日期</value></data>
+  <data name="TrialBalance_Title" xml:space="preserve"><value>试算表</value></data>
+  <data name="TrialBalance_Subtitle" xml:space="preserve"><value>验证总账余额的完整性</value></data>
+  <data name="TrialBalance_TotalDebits" xml:space="preserve"><value>借方总计</value></data>
+  <data name="TrialBalance_TotalCredits" xml:space="preserve"><value>贷方总计</value></data>
+  <data name="TrialBalance_InBalance" xml:space="preserve"><value>试算表平衡！借方等于贷方。</value></data>
+  <data name="TrialBalance_OutOfBalance_Label" xml:space="preserve"><value>不平衡！</value></data>
+  <data name="TrialBalance_OutOfBalance_Difference" xml:space="preserve"><value>差额：{0}</value></data>
+  <data name="TrialBalance_Column_AccountNumber" xml:space="preserve"><value>科目编号</value></data>
+  <data name="TrialBalance_Column_AccountName" xml:space="preserve"><value>科目名称</value></data>
+  <data name="TrialBalance_Column_Type" xml:space="preserve"><value>类型</value></data>
+  <data name="TrialBalance_Column_Debit" xml:space="preserve"><value>借方</value></data>
+  <data name="TrialBalance_Column_Credit" xml:space="preserve"><value>贷方</value></data>
+  <data name="TrialBalance_Footer_TotalDebits" xml:space="preserve"><value>借方总计：{0}</value></data>
+  <data name="TrialBalance_Footer_TotalCredits" xml:space="preserve"><value>贷方总计：{0}</value></data>
+  <data name="TrialBalance_AccountCount" xml:space="preserve"><value>{0} 个科目</value></data>
+  <data name="TrialBalance_Breakdown_Debit" xml:space="preserve"><value>借方：{0}</value></data>
+  <data name="TrialBalance_Breakdown_Credit" xml:space="preserve"><value>贷方：{0}</value></data>
+  <data name="TrialBalance_Error_LoadTrialBalance" xml:space="preserve"><value>加载试算表失败：{0}</value></data>
+  <data name="TrialBalance_Type_Asset" xml:space="preserve"><value>资产</value></data>
+  <data name="TrialBalance_Type_Liability" xml:space="preserve"><value>负债</value></data>
+  <data name="TrialBalance_Type_Equity" xml:space="preserve"><value>权益</value></data>
+  <data name="TrialBalance_Type_Revenue" xml:space="preserve"><value>收入</value></data>
+  <data name="TrialBalance_Type_Expense" xml:space="preserve"><value>费用</value></data>
+  <data name="VendorPayments_PageTitle" xml:space="preserve"><value>供应商付款</value></data>
+  <data name="VendorPayments_RecordPayment" xml:space="preserve"><value>记录供应商付款</value></data>
+  <data name="VendorPayments_Title" xml:space="preserve"><value>供应商付款</value></data>
+  <data name="VendorPayments_Subtitle" xml:space="preserve"><value>安排并执行对供应商的付款</value></data>
+  <data name="VendorPayments_Column_Vendor" xml:space="preserve"><value>供应商</value></data>
+  <data name="VendorPayments_Column_BillNumber" xml:space="preserve"><value>账单号</value></data>
+  <data name="VendorPayments_Column_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="VendorPayments_Column_Method" xml:space="preserve"><value>方式</value></data>
+  <data name="VendorPayments_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="VendorPayments_Column_Date" xml:space="preserve"><value>日期</value></data>
+  <data name="VendorPayments_Column_Reference" xml:space="preserve"><value>参考号</value></data>
+  <data name="VendorPayments_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="VendorPayments_Empty" xml:space="preserve"><value>尚未记录任何供应商付款。记录您的第一笔付款以开始使用。</value></data>
+  <data name="VendorPayments_Dialog_Title" xml:space="preserve"><value>记录供应商付款</value></data>
+  <data name="VendorPayments_Field_BillId" xml:space="preserve"><value>账单 ID（可选）</value></data>
+  <data name="VendorPayments_Field_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="VendorPayments_Field_Method" xml:space="preserve"><value>付款方式</value></data>
+  <data name="VendorPayments_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="VendorPayments_Field_PaymentDate" xml:space="preserve"><value>付款日期</value></data>
+  <data name="VendorPayments_Field_TransactionReference" xml:space="preserve"><value>交易参考号</value></data>
+  <data name="VendorPayments_Field_Notes" xml:space="preserve"><value>备注</value></data>
+  <data name="VendorPayments_Method_CreditCard" xml:space="preserve"><value>信用卡</value></data>
+  <data name="VendorPayments_Method_BankTransfer" xml:space="preserve"><value>银行转账</value></data>
+  <data name="VendorPayments_Method_Cash" xml:space="preserve"><value>现金</value></data>
+  <data name="VendorPayments_Method_Check" xml:space="preserve"><value>支票</value></data>
+  <data name="VendorPayments_Method_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="VendorPayments_Status_Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="VendorPayments_Status_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="VendorPayments_Status_Failed" xml:space="preserve"><value>失败</value></data>
+  <data name="VendorPayments_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="VendorPayments_Recording" xml:space="preserve"><value>正在记录...</value></data>
+  <data name="VendorPayments_Error_AmountRequired" xml:space="preserve"><value>金额必须大于零。</value></data>
+  <data name="VendorPayments_Error_LoadPayments" xml:space="preserve"><value>加载供应商付款失败：{0}</value></data>
+  <data name="VendorPayments_Success_Recorded" xml:space="preserve"><value>供应商付款记录成功</value></data>
+  <data name="VendorPayments_Error_Record" xml:space="preserve"><value>记录付款失败：{0}</value></data>
+  <data name="VendorPayments_Error_RecordException" xml:space="preserve"><value>记录付款时出错：{0}</value></data>
+  <data name="VendorPayments_Success_Deleted" xml:space="preserve"><value>供应商付款已删除</value></data>
+  <data name="VendorPayments_Error_Delete" xml:space="preserve"><value>删除付款失败</value></data>
+  <data name="VendorPayments_Error_Generic" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Reports_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="Reports_Status_Sent" xml:space="preserve"><value>已发送</value></data>
+  <data name="Reports_Status_PartiallyPaid" xml:space="preserve"><value>部分已付</value></data>
+  <data name="Reports_Status_Paid" xml:space="preserve"><value>已付款</value></data>
+  <data name="Reports_Status_Overdue" xml:space="preserve"><value>逾期</value></data>
+  <data name="Reports_Status_Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="Reports_InvoiceCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="JournalEntries_Status_Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="JournalEntries_Status_Posted" xml:space="preserve"><value>已过账</value></data>
+  <data name="JournalEntries_Status_Void" xml:space="preserve"><value>已作废</value></data>
+  <data name="JournalEntries_Error_LoadEntries" xml:space="preserve"><value>加载分录失败：{0}</value></data>
+  <data name="JournalEntries_Error_LoadAccounts" xml:space="preserve"><value>加载科目失败：{0}</value></data>
+  <data name="JournalEntries_Success_Created" xml:space="preserve"><value>日记账分录已创建</value></data>
+  <data name="JournalEntries_Error_Create" xml:space="preserve"><value>创建分录失败：{0}</value></data>
+  <data name="JournalEntries_Success_Posted" xml:space="preserve"><value>分录过账成功</value></data>
+  <data name="JournalEntries_Error_Post" xml:space="preserve"><value>过账失败：{0}</value></data>
+  <data name="JournalEntries_Success_Voided" xml:space="preserve"><value>分录已作废</value></data>
+  <data name="JournalEntries_Error_Void" xml:space="preserve"><value>作废分录失败：{0}</value></data>
+</root>

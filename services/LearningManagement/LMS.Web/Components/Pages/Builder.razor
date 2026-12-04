@@ -1,15 +1,28 @@
 @page "/builder/{courseId:guid}"
+@page "/lms/builder/{courseId:guid}"
 @rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.Courses.Commands
 @using LMS.Domain.Repositories
 @using LMS.Domain.Entities
 @using LMS.Web.Components.Shared
+@using Platform.Web.Components.Dialogs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ICourseRepository CourseRepository
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IDialogService DialogService
+@inject ICommandHandler<PublishCourseCommand, Result> PublishCourseCommandHandler
+@inject ICommandHandler<UnpublishCourseCommand, Result> UnpublishCourseCommandHandler
 
 <PageTitle>Course Builder</PageTitle>
 
+<NavigationLock ConfirmExternalNavigation="@_hasUnsavedChanges" OnBeforeInternalNavigation="OnBeforeInternalNavigation" />
+
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
     @if (course == null)
     {
         <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
@@ -18,22 +31,88 @@
     else
     {
         <MudPaper Elevation="2" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h4" Class="mb-2">
-                🎨 Course Builder: @course.Title
-            </MudText>
-            <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(course.Status)">
-                @course.Status.ToString()
-            </MudChip>
-            <MudChip T="string" Size="Size.Small" Color="Color.Info">
-                @course.Difficulty.ToString()
-            </MudChip>
+            <div class="d-flex justify-space-between align-start flex-wrap gap-2">
+                <div>
+                    <MudText Typo="Typo.h4" Class="mb-2">
+                        🎨 Course Builder: @course.Title
+                    </MudText>
+                    <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(course.Status)">
+                        @course.Status.ToString()
+                    </MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Info">
+                        @course.Difficulty.ToString()
+                    </MudChip>
+                </div>
+                <MudStack Row="true" Spacing="2">
+                    @if (course.Status == CourseStatus.Published)
+                    {
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Warning"
+                                   StartIcon="@Icons.Material.Filled.Unpublished"
+                                   Disabled="@_isPublishBusy"
+                                   OnClick="@UnpublishCourseAsync">
+                            Unpublish
+                        </MudButton>
+                    }
+                    else
+                    {
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Success"
+                                   StartIcon="@Icons.Material.Filled.Publish"
+                                   Disabled="@(_isPublishBusy || !course.Modules.Any())"
+                                   OnClick="@PublishCourseAsync">
+                            Publish
+                        </MudButton>
+                    }
+                </MudStack>
+            </div>
+            @if (course.Status != CourseStatus.Published && !course.Modules.Any())
+            {
+                <MudAlert Severity="Severity.Warning" Class="mt-3" Dense="true">
+                    Add at least one module before publishing this course.
+                </MudAlert>
+            }
+        </MudPaper>
+
+        <!-- Always-visible course structure stepper, ending in a highlighted Final Test step.
+             This is intentionally shown above the scrollable panels below so it can never be
+             missed/scrolled past, unlike the old "Add Final Test" link buried at the bottom of
+             the left panel's module/lesson list. -->
+        <MudPaper Elevation="3" Class="pa-3 mb-4" Style="overflow-x: auto;">
+            <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center" Wrap="Wrap.NoWrap">
+                @{ var moduleIndex = 0; }
+                @foreach (var module in course.Modules.OrderBy(m => m.OrderIndex))
+                {
+                    moduleIndex++;
+                    var currentModuleIndex = moduleIndex;
+                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Outlined">
+                        @currentModuleIndex. @module.Title
+                    </MudChip>
+                    <MudIcon Icon="@Icons.Material.Filled.ArrowForward" Size="Size.Small" Color="Color.Secondary" />
+                }
+                <MudChip T="string" Size="Size.Medium"
+                         Color="@(course.Quizzes.Any() ? Color.Success : Color.Warning)"
+                         Variant="Variant.Filled"
+                         Icon="@Icons.Material.Filled.EmojiEvents"
+                         OnClick="@SelectFinalTest"
+                         Style="cursor: pointer; font-weight: bold;">
+                    🏁 Final Test (Course Assessment) — @(course.Quizzes.Any() ? "Configured" : "Not Added Yet — Click to Add")
+                </MudChip>
+            </MudStack>
         </MudPaper>
 
         <MudGrid>
             <!-- Left Panel - Course Structure -->
             <MudItem xs="12" md="4">
                 <MudPaper Elevation="2" Class="pa-4" Style="height: 70vh; overflow-y: auto;">
-                    <MudText Typo="Typo.h6" Class="mb-3">📋 Course Structure</MudText>
+                    <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-3">
+                        <MudText Typo="Typo.h6">📋 Course Structure</MudText>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                                   StartIcon="@Icons.Material.Filled.Add"
+                                   OnClick="@ShowAddModuleDialog">
+                            Add Module
+                        </MudButton>
+                    </MudStack>
                     <MudText Typo="Typo.body2" Class="mb-2" Color="Color.Secondary">
                         @course.Modules.Count modules
                     </MudText>
@@ -43,11 +122,21 @@
                         @foreach (var module in course.Modules.OrderBy(m => m.OrderIndex))
                         {
                             <MudPaper Elevation="1" Class="pa-3 mb-3">
-                                <MudText Typo="Typo.h6">@module.Title</MudText>
-                                <MudText Typo="Typo.body2" Class="mb-2">@module.Description</MudText>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">
-                                    Order: @module.OrderIndex
-                                </MudText>
+                                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start">
+                                    <div style="flex: 1;">
+                                        <MudText Typo="Typo.h6">@module.Title</MudText>
+                                        <MudText Typo="Typo.body2" Class="mb-2">@module.Description</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">
+                                            Order: @module.OrderIndex
+                                        </MudText>
+                                    </div>
+                                    <MudStack Row="true" Spacing="1">
+                                        <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary"
+                                                       OnClick="@(() => ShowEditModuleDialog(module))" />
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                                                       OnClick="@(() => DeleteModule(module))" />
+                                    </MudStack>
+                                </MudStack>
 
                                 @if (module.Lessons?.Any() == true)
                                 {
@@ -57,13 +146,27 @@
                                     </MudText>
                                     @foreach (var lesson in module.Lessons.OrderBy(l => l.OrderIndex))
                                     {
-                                        <MudButton Variant="Variant.Text" Size="Size.Small" 
-                                                   OnClick="@(() => SelectLesson(lesson))"
-                                                   FullWidth="true" Class="mt-1">
-                                            @lesson.Title
-                                        </MudButton>
+                                        <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mt-1">
+                                            <MudButton Variant="Variant.Text" Size="Size.Small"
+                                                       OnClick="@(() => SelectLesson(lesson))"
+                                                       Style="flex: 1; justify-content: flex-start;"
+                                                       Color="@(selectedLesson?.Id == lesson.Id ? Color.Primary : Color.Default)">
+                                                @lesson.Title
+                                            </MudButton>
+                                            <MudStack Row="true" Spacing="0">
+                                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary"
+                                                               OnClick="@(() => ShowEditLessonDialog(lesson))" />
+                                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error"
+                                                               OnClick="@(() => DeleteLesson(module, lesson))" />
+                                            </MudStack>
+                                        </MudStack>
                                     }
                                 }
+                                <MudButton Variant="Variant.Text" Color="Color.Success" Size="Size.Small"
+                                           StartIcon="@Icons.Material.Filled.Add" FullWidth="true" Class="mt-2"
+                                           OnClick="@(() => ShowAddLessonDialog(module))">
+                                    Add Lesson
+                                </MudButton>
                             </MudPaper>
                         }
                     }
@@ -79,7 +182,38 @@
             <!-- Right Panel - Content Viewer -->
             <MudItem xs="12" md="8">
                 <MudPaper Elevation="2" Class="pa-4" Style="height: 70vh; overflow-y: auto;">
-                    @if (selectedLesson != null)
+                    @if (_showFinalTest)
+                    {
+                        <MudText Typo="Typo.h5" Class="mb-3">🏁 Final Test</MudText>
+                        <MudText Typo="Typo.body2" Class="mb-3" Color="Color.Secondary">
+                            This quiz covers the whole course and is used as the end-of-course assessment.
+                        </MudText>
+                        <MudDivider Class="my-3" />
+
+                        @if (course.Quizzes.Any())
+                        {
+                            @foreach (var quiz in course.Quizzes)
+                            {
+                                <QuizEditor @key="quiz.Id"
+                                           Quiz="quiz"
+                                           OnDelete="@(() => DeleteCourseQuiz(quiz))"
+                                           OnChange="@MarkUnsaved" />
+                            }
+                        }
+                        else
+                        {
+                            <MudAlert Severity="Severity.Info" Class="mb-3">
+                                No final test yet. Add one to require learners to pass an assessment covering the entire course.
+                            </MudAlert>
+                            <MudButton Variant="Variant.Filled"
+                                      Color="Color.Primary"
+                                      StartIcon="@Icons.Material.Filled.Add"
+                                      OnClick="@AddCourseQuiz">
+                                Add Final Test
+                            </MudButton>
+                        }
+                    }
+                    else if (selectedLesson != null)
                     {
                         <MudText Typo="Typo.h5" Class="mb-3">
                             ✏️ @selectedLesson.Title
@@ -95,10 +229,31 @@
 
                             @foreach (var block in selectedLesson.ContentBlocks.OrderBy(b => b.OrderIndex))
                             {
-                                <ContentBlockEditor BlockType="@block.BlockType"
+                                <ContentBlockEditor @key="block.Id"
+                                                   BlockType="@block.BlockType"
                                                    JsonContent="@block.JsonContent"
                                                    OnDelete="@(() => DeleteBlock(block))"
                                                    OnContentChanged="@((json) => UpdateBlockContent(block, json))" />
+                            }
+
+                            <MudDivider Class="my-3" />
+                            <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-2">
+                                <MudText Typo="Typo.subtitle1">📝 Lesson Quiz</MudText>
+                                <MudButton Variant="Variant.Text" Size="Size.Small"
+                                          StartIcon="@Icons.Material.Filled.Add"
+                                          OnClick="@AddLessonQuiz">
+                                    Add Quiz
+                                </MudButton>
+                            </MudStack>
+                            @if (selectedLesson.Quizzes?.Any() == true)
+                            {
+                                @foreach (var quiz in selectedLesson.Quizzes)
+                                {
+                                    <QuizEditor @key="quiz.Id"
+                                               Quiz="quiz"
+                                               OnDelete="@(() => DeleteLessonQuiz(quiz))"
+                                               OnChange="@MarkUnsaved" />
+                                }
                             }
 
                             <MudStack Row="true" Spacing="2" Class="mt-3">
@@ -122,6 +277,30 @@
                                           Style="flex: 1;"
                                           OnClick="@(() => AddBlock(ContentBlockType.Callout))">
                                     Add Callout
+                                </MudButton>
+                            </MudStack>
+
+                            <MudStack Row="true" Spacing="2" Class="mt-2">
+                                <MudButton Variant="Variant.Outlined"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.Image"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.Image))">
+                                    Add Image
+                                </MudButton>
+                                <MudButton Variant="Variant.Outlined"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.VideoLibrary"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.Video))">
+                                    Add Video
+                                </MudButton>
+                                <MudButton Variant="Variant.Outlined"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.AttachFile"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.File))">
+                                    Add File
                                 </MudButton>
                             </MudStack>
                         }
@@ -152,6 +331,30 @@
                                           Style="flex: 1;"
                                           OnClick="@(() => AddBlock(ContentBlockType.Callout))">
                                     Add Callout
+                                </MudButton>
+                            </MudStack>
+
+                            <MudStack Row="true" Spacing="2" Class="mt-2">
+                                <MudButton Variant="Variant.Filled"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.Image"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.Image))">
+                                    Add Image
+                                </MudButton>
+                                <MudButton Variant="Variant.Filled"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.VideoLibrary"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.Video))">
+                                    Add Video
+                                </MudButton>
+                                <MudButton Variant="Variant.Filled"
+                                          Color="Color.Secondary"
+                                          StartIcon="@Icons.Material.Filled.AttachFile"
+                                          Style="flex: 1;"
+                                          OnClick="@(() => AddBlock(ContentBlockType.File))">
+                                    Add File
                                 </MudButton>
                             </MudStack>
                         }
@@ -190,13 +393,189 @@
     }
 </MudContainer>
 
+<!-- Module Dialog -->
+<MudDialog @bind-Visible="_showModuleDialog" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            @(_editingModule == null ? "Add Module" : "Edit Module")
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_moduleTitle"
+                      Label="Module Title"
+                      Required="true"
+                      HelperText="Enter a descriptive title for this module"
+                      Variant="Variant.Outlined" />
+        <MudTextField @bind-Value="_moduleDescription"
+                      Label="Description"
+                      Lines="3"
+                      HelperText="Provide a brief overview of what this module covers"
+                      Variant="Variant.Outlined"
+                      Class="mt-3" />
+        <MudNumericField @bind-Value="_moduleOrderIndex"
+                         Label="Order Index"
+                         HelperText="Position of this module in the course (0-based)"
+                         Variant="Variant.Outlined"
+                         Min="0"
+                         Class="mt-3" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showModuleDialog = false)">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveModule">
+            @(_editingModule == null ? "Add Module" : "Save Changes")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+<!-- Lesson Dialog -->
+<MudDialog @bind-Visible="_showLessonDialog" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            @(_editingLesson == null ? "Add Lesson" : "Edit Lesson")
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_lessonTitle"
+                      Label="Lesson Title"
+                      Required="true"
+                      HelperText="Enter a descriptive title for this lesson"
+                      Variant="Variant.Outlined" />
+        <MudTextField @bind-Value="_lessonDescription"
+                      Label="Description"
+                      Lines="3"
+                      HelperText="Provide a brief overview of what this lesson teaches"
+                      Variant="Variant.Outlined"
+                      Class="mt-3" />
+        <MudNumericField @bind-Value="_lessonOrderIndex"
+                         Label="Order Index"
+                         HelperText="Position of this lesson in the module (0-based)"
+                         Variant="Variant.Outlined"
+                         Min="0"
+                         Class="mt-3" />
+        <MudNumericField @bind-Value="_lessonDuration"
+                         Label="Estimated Duration (minutes)"
+                         HelperText="How long should this lesson take to complete?"
+                         Variant="Variant.Outlined"
+                         Min="1"
+                         Class="mt-3" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showLessonDialog = false)">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="SaveLesson">
+            @(_editingLesson == null ? "Add Lesson" : "Save Changes")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
 @code {
+    private bool _isPublishBusy;
+
+    private async Task PublishCourseAsync()
+    {
+        if (course == null)
+        {
+            return;
+        }
+
+        _isPublishBusy = true;
+        try
+        {
+            var result = await PublishCourseCommandHandler.HandleAsync(
+                new PublishCourseCommand { CourseId = course.Id, PublishedBy = "admin" },
+                CancellationToken.None);
+
+            if (result.Success)
+            {
+                Snackbar.Add("✅ Course published!", Severity.Success);
+                course.Status = CourseStatus.Published;
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _isPublishBusy = false;
+        }
+    }
+
+    private async Task UnpublishCourseAsync()
+    {
+        if (course == null)
+        {
+            return;
+        }
+
+        _isPublishBusy = true;
+        try
+        {
+            var result = await UnpublishCourseCommandHandler.HandleAsync(
+                new UnpublishCourseCommand { CourseId = course.Id, ModifiedBy = "admin" },
+                CancellationToken.None);
+
+            if (result.Success)
+            {
+                Snackbar.Add("Course unpublished.", Severity.Info);
+                course.Status = CourseStatus.Draft;
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _isPublishBusy = false;
+        }
+    }
+
     [Parameter]
     public Guid CourseId { get; set; }
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(LMSModuleRegistry.Definition, "Course Management", "/lms/admin/courses", course?.Title ?? "Course Builder");
 
     private Course? course;
     private Lesson? selectedLesson;
     private bool _hasUnsavedChanges = false;
+    private bool _showFinalTest = false;
+
+    private DialogOptions _dialogOptions = new()
+    {
+        MaxWidth = MaxWidth.Small,
+        FullWidth = true,
+        CloseButton = true,
+        CloseOnEscapeKey = true
+    };
+
+    private async Task OnBeforeInternalNavigation(LocationChangingContext context)
+    {
+        // Browser refresh/close is handled by NavigationLock's ConfirmExternalNavigation
+        // (native "leave site?" prompt). For in-app navigation (e.g. clicking
+        // "Back to Catalog") we explicitly confirm so unsaved quiz/content edits are never
+        // silently discarded or mistaken for saved state elsewhere (e.g. when this course
+        // is subsequently reloaded on the learner preview page). Returning an incomplete
+        // Task here is sufficient to make Blazor await this handler before navigating;
+        // LocationChangingContext has no DeferNavigation API.
+        if (!_hasUnsavedChanges)
+        {
+            return;
+        }
+
+        var parameters = new DialogParameters<ConfirmDialog>
+        {
+            { x => x.Message, "You have unsaved changes in the Course Builder. If you leave now, they will be lost. Leave anyway?" }
+        };
+
+        var dialog = await DialogService.ShowAsync<ConfirmDialog>("Unsaved Changes", parameters);
+        var result = await dialog.Result;
+
+        if (result is null || result.Canceled)
+        {
+            context.PreventNavigation();
+        }
+    }
 
     protected override async Task OnInitializedAsync()
     {
@@ -210,9 +589,239 @@
         }
     }
 
+    // Module Management
+    private Module? _editingModule;
+    private bool _showModuleDialog = false;
+    private string _moduleTitle = "";
+    private string _moduleDescription = "";
+    private int _moduleOrderIndex = 0;
+
+    private void ShowAddModuleDialog()
+    {
+        _editingModule = null;
+        _moduleTitle = "";
+        _moduleDescription = "";
+        _moduleOrderIndex = course?.Modules?.Count ?? 0;
+        _showModuleDialog = true;
+        StateHasChanged();
+    }
+
+    private void ShowEditModuleDialog(Module module)
+    {
+        _editingModule = module;
+        _moduleTitle = module.Title;
+        _moduleDescription = module.Description ?? "";
+        _moduleOrderIndex = module.OrderIndex;
+        _showModuleDialog = true;
+        StateHasChanged();
+    }
+
+    private void SaveModule()
+    {
+        if (string.IsNullOrWhiteSpace(_moduleTitle))
+        {
+            Snackbar.Add("Module title is required", Severity.Warning);
+            return;
+        }
+
+        if (_editingModule != null)
+        {
+            _editingModule.Title = _moduleTitle;
+            _editingModule.Description = _moduleDescription;
+            _editingModule.OrderIndex = _moduleOrderIndex;
+        }
+        else if (course != null)
+        {
+            var newModule = new Module
+            {
+                Id = Guid.NewGuid(),
+                CourseId = course.Id,
+                Course = course,
+                Title = _moduleTitle,
+                Description = _moduleDescription,
+                OrderIndex = _moduleOrderIndex,
+                Lessons = new List<Lesson>(),
+                CreatedAt = DateTime.UtcNow,
+                CreatedBy = "admin" // TODO: Get from auth context
+            };
+
+            course.Modules.Add(newModule);
+        }
+
+        _hasUnsavedChanges = true;
+        _showModuleDialog = false;
+        StateHasChanged();
+    }
+
+    private void DeleteModule(Module module)
+    {
+        if (course == null) return;
+
+        course.Modules.Remove(module);
+
+        if (selectedLesson != null && module.Lessons.Contains(selectedLesson))
+        {
+            selectedLesson = null;
+        }
+
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
+    // Lesson Management
+    private Module? _parentModule;
+    private Lesson? _editingLesson;
+    private bool _showLessonDialog = false;
+    private string _lessonTitle = "";
+    private string _lessonDescription = "";
+    private int _lessonOrderIndex = 0;
+    private int _lessonDuration = 15;
+
+    private void ShowAddLessonDialog(Module module)
+    {
+        _parentModule = module;
+        _editingLesson = null;
+        _lessonTitle = "";
+        _lessonDescription = "";
+        _lessonOrderIndex = module.Lessons?.Count ?? 0;
+        _lessonDuration = 15;
+        _showLessonDialog = true;
+        StateHasChanged();
+    }
+
+    private void ShowEditLessonDialog(Lesson lesson)
+    {
+        _parentModule = course?.Modules?.FirstOrDefault(m => m.Id == lesson.ModuleId);
+        _editingLesson = lesson;
+        _lessonTitle = lesson.Title;
+        _lessonDescription = lesson.Description ?? "";
+        _lessonOrderIndex = lesson.OrderIndex;
+        _lessonDuration = lesson.EstimatedDurationMinutes;
+        _showLessonDialog = true;
+        StateHasChanged();
+    }
+
+    private void SaveLesson()
+    {
+        if (string.IsNullOrWhiteSpace(_lessonTitle))
+        {
+            Snackbar.Add("Lesson title is required", Severity.Warning);
+            return;
+        }
+
+        if (_editingLesson != null)
+        {
+            _editingLesson.Title = _lessonTitle;
+            _editingLesson.Description = _lessonDescription;
+            _editingLesson.OrderIndex = _lessonOrderIndex;
+            _editingLesson.EstimatedDurationMinutes = _lessonDuration;
+        }
+        else if (_parentModule != null)
+        {
+            var newLesson = new Lesson
+            {
+                Id = Guid.NewGuid(),
+                ModuleId = _parentModule.Id,
+                Module = _parentModule,
+                Title = _lessonTitle,
+                Description = _lessonDescription,
+                OrderIndex = _lessonOrderIndex,
+                EstimatedDurationMinutes = _lessonDuration,
+                ContentBlocks = new List<ContentBlock>(),
+                Quizzes = new List<Quiz>(),
+                CreatedAt = DateTime.UtcNow,
+                CreatedBy = "admin" // TODO: Get from auth context
+            };
+
+            _parentModule.Lessons.Add(newLesson);
+        }
+
+        _hasUnsavedChanges = true;
+        _showLessonDialog = false;
+        StateHasChanged();
+    }
+
+    private void DeleteLesson(Module module, Lesson lesson)
+    {
+        module.Lessons.Remove(lesson);
+
+        if (selectedLesson == lesson)
+        {
+            selectedLesson = null;
+        }
+
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
     private void SelectLesson(Lesson lesson)
     {
         selectedLesson = lesson;
+        _showFinalTest = false;
+        StateHasChanged();
+    }
+
+    private void SelectFinalTest()
+    {
+        selectedLesson = null;
+        _showFinalTest = true;
+        StateHasChanged();
+    }
+
+    private void MarkUnsaved()
+    {
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
+    private void AddLessonQuiz()
+    {
+        if (selectedLesson == null) return;
+
+        var newQuiz = new Quiz
+        {
+            Id = Guid.NewGuid(),
+            Title = "New Quiz",
+            LessonId = selectedLesson.Id,
+            Lesson = selectedLesson,
+            QuizType = QuizType.Practice
+        };
+
+        selectedLesson.Quizzes ??= new List<Quiz>();
+        selectedLesson.Quizzes.Add(newQuiz);
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
+    private void DeleteLessonQuiz(Quiz quiz)
+    {
+        selectedLesson?.Quizzes?.Remove(quiz);
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
+    private void AddCourseQuiz()
+    {
+        if (course == null) return;
+
+        var newQuiz = new Quiz
+        {
+            Id = Guid.NewGuid(),
+            Title = "Final Test",
+            CourseId = course.Id,
+            Course = course,
+            QuizType = QuizType.Assessment
+        };
+
+        course.Quizzes.Add(newQuiz);
+        _hasUnsavedChanges = true;
+        StateHasChanged();
+    }
+
+    private void DeleteCourseQuiz(Quiz quiz)
+    {
+        course?.Quizzes.Remove(quiz);
+        _hasUnsavedChanges = true;
         StateHasChanged();
     }
 
@@ -224,6 +833,9 @@
         {
             ContentBlockType.Heading => """{"content": "<h2>Your Heading Here</h2>"}""",
             ContentBlockType.Callout => """{"content": "<p>💡 Important information or tip...</p>"}""",
+            ContentBlockType.Image => """{"url": "", "alt": "Image description", "caption": ""}""",
+            ContentBlockType.Video => """{"url": "", "caption": ""}""",
+            ContentBlockType.File => """{"url": "", "filename": "", "caption": ""}""",
             _ => """{"content": "<p>Start typing your content here...</p>"}"""
         };
 

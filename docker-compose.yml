@@ -1,6 +1,23 @@
 version: "3.8"
 
 services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5672:5672"   # AMQP - services connect here (EventBus:RabbitMq:Host=localhost)
+      - "15672:15672" # Management UI - http://localhost:15672 (guest/guest)
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   web:
     build:
       context: .
@@ -12,6 +29,17 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=CI
       - API_URL=http://backend:80
+      # Internal Compose DNS overrides for module API clients used by embedded
+      # module components (e.g. Finance.Web's Dashboard.razor resolves the named
+      # "FinanceApi" HttpClient from FinanceService:Url). Without these, the
+      # appsettings.json defaults (http://localhost:<port>) are used, which are
+      # unreachable from inside the web container and cause "Connection refused".
+      - FinanceService__Url=http://finance:80
+      - HrService__Url=http://hr:80
+      - ServicesApi__Url=http://services-api:80
+      - AiService__Url=http://ai:80
+      - ModuleRegistry__Url=http://moduleregistry:80
+      - LMS__ApiUrl=http://lms:80
     depends_on:
       - backend
       - admin
@@ -45,6 +73,255 @@ services:
     depends_on:
       db:
         condition: service_healthy
+
+  # ------------------------------------------------------------------
+  # Service APIs
+  #
+  # Each API connects to the shared 'db' SQL Server container (hostname
+  # 'db' only resolves inside this compose network) and shares one
+  # JWT_SIGNING_KEY so tokens issued by Platform validate everywhere.
+  # Ports below mirror each project's launchSettings.json HTTP port so
+  # local muscle memory (https://localhost:<port>/swagger) still works.
+  # ------------------------------------------------------------------
+
+  moduleregistry:
+    build:
+      context: .
+      dockerfile: services/ModuleRegistry/ModuleRegistry.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5100:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - MRS_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_ModuleRegistry;Encrypt=True;TrustServerCertificate=true;
+    depends_on:
+      db:
+        condition: service_healthy
+
+  platform:
+    build:
+      context: .
+      dockerfile: services/Platform/Platform.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "7400:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - ConnectionStrings__PlatformDb=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Platform;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  hr:
+    build:
+      context: .
+      dockerfile: services/HR/HR.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5041:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - HR_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_HR;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  sales:
+    build:
+      context: .
+      dockerfile: services/Sales/Sales.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5143:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - SALES_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Sales;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - Inventory__ApiBaseUrl=http://inventory:80
+      - Crm__ApiBaseUrl=http://crm:80
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  inventory:
+    build:
+      context: .
+      dockerfile: services/Inventory/Inventory.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5142:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - INVENTORY_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Inventory;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  services-api:
+    build:
+      context: .
+      dockerfile: services/Services/Services.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "7286:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - ConnectionStrings__Services=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Services;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  crm:
+    build:
+      context: .
+      dockerfile: services/CRM/CRM.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5004:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - CRM_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_CRM;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  finance:
+    build:
+      context: .
+      dockerfile: services/Finance/Finance.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5007:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - FINANCE_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Finance;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  mining:
+    build:
+      context: .
+      dockerfile: services/Mining/Mining.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "7410:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - MINING_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_Mining;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  ai:
+    build:
+      context: .
+      dockerfile: services/AI/AI.Api/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5300:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - AWS_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
+
+  lms:
+    build:
+      context: .
+      dockerfile: services/LearningManagement/LMS.API/Dockerfile
+    networks:
+      - BusinessAsUsual
+    ports:
+      - "5420:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=CI
+      - UseDemoDatabase=false
+      - LMS_SQL_CONNECTION_STRING=Server=db;User Id=sa;Password=YourStrong!Password123;Database=BusinessAsUsual_LMS;Encrypt=True;TrustServerCertificate=true;
+      - Jwt__Key=${JWT_SIGNING_KEY:-LOCAL_DEV_ONLY_SET_JWT_SIGNING_KEY_ENV_VAR_IN_PRODUCTION}
+      - EventBus__RabbitMq__Host=rabbitmq
+      - ModuleRegistry__Url=http://moduleregistry:80
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      moduleregistry:
+        condition: service_started
 
   db:
     build:

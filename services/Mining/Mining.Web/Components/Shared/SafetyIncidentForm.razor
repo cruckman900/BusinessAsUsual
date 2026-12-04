@@ -1,0 +1,104 @@
+@using MudBlazor
+@using Mining.Application.DTOs
+
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="@_isValid">
+            <MudGrid>
+                <MudItem xs="12">
+                    <MudSelect @bind-Value="Model.ExtractionSiteId" Label="Extraction Site" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" T="Guid">
+                        @foreach (var site in Sites)
+                        {
+                            <MudSelectItem Value="@site.Id">@site.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudSelect @bind-Value="Model.EquipmentId" Label="Equipment (optional)" Variant="Variant.Outlined" Margin="Margin.Dense" T="Guid?">
+                        <MudSelectItem Value="@((Guid?)null)">None</MudSelectItem>
+                        @foreach (var eq in Equipment)
+                        {
+                            <MudSelectItem Value="@((Guid?)eq.Id)">@eq.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="Model.Title" Label="Title" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="Model.Description" Label="Description" Lines="3" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudSelect @bind-Value="Model.Severity" Label="Severity" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem Value="@("Low")">Low</MudSelectItem>
+                        <MudSelectItem Value="@("Medium")">Medium</MudSelectItem>
+                        <MudSelectItem Value="@("High")">High</MudSelectItem>
+                        <MudSelectItem Value="@("Critical")">Critical</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudSelect @bind-Value="Model.RegulatoryClassification" Label="Regulatory Classification" Variant="Variant.Outlined" Margin="Margin.Dense">
+                        <MudSelectItem Value="@("NonReportable")">Non-Reportable</MudSelectItem>
+                        <MudSelectItem Value="@("Reportable")">Reportable</MudSelectItem>
+                        <MudSelectItem Value="@("LostTimeInjury")">Lost Time Injury</MudSelectItem>
+                        <MudSelectItem Value="@("Fatality")">Fatality</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudCheckBox @bind-Value="Model.IsLostTimeInjury" Label="Lost-Time Injury" />
+                </MudItem>
+                @if (Model.IsLostTimeInjury)
+                {
+                    <MudItem xs="12" md="6">
+                        <MudNumericField @bind-Value="Model.LostTimeDays" Label="Lost Time (days)" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                    </MudItem>
+                }
+                <MudItem xs="12" md="6">
+                    <MudTextField @bind-Value="Model.RegulatoryReportNumber" Label="Regulatory Report # (optional)" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+            </MudGrid>
+            @if (Model.Severity is "High" or "Critical")
+            {
+                <MudAlert Severity="Severity.Warning" Class="mt-2" Dense="true">
+                    This will automatically notify Logistics for recall / priority shipment handling.
+                </MudAlert>
+            }
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit" Disabled="@(!_isValid)">Report Incident</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter] public SafetyIncidentFormModel Model { get; set; } = new();
+    [Parameter] public List<ExtractionSiteDto> Sites { get; set; } = new();
+    [Parameter] public List<EquipmentDto> Equipment { get; set; } = new();
+
+    private MudForm _form = null!;
+    private bool _isValid;
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+        if (!_isValid) return;
+        MudDialog.Close(DialogResult.Ok(Model));
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    public class SafetyIncidentFormModel
+    {
+        public Guid ExtractionSiteId { get; set; }
+        public Guid? EquipmentId { get; set; }
+        public string Title { get; set; } = string.Empty;
+        public string? Description { get; set; }
+        public string Severity { get; set; } = "Low";
+        public string RegulatoryClassification { get; set; } = "NonReportable";
+        public bool IsLostTimeInjury { get; set; }
+        public int? LostTimeDays { get; set; }
+        public string? RegulatoryReportNumber { get; set; }
+    }
+}

@@ -1,5 +1,7 @@
 @page "/crm"
 @page "/crm/home"
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ILeadService LeadService
 @inject IOpportunityService OpportunityService
 @inject ICustomerService CustomerService
@@ -9,11 +11,7 @@
 <PageTitle>CRM</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Dashboard_Breadcrumb_Crm"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.Handshake" Class="mr-2" />
@@ -29,140 +27,40 @@
     }
     else
     {
-        <!-- Main Module Cards Grid -->
+        <!-- Main Module Cards Grid (driven by CrmModuleRegistry, text/stats from @Localizer) -->
         <MudGrid Spacing="3" Class="mb-6">
-            <!-- Leads -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.PersonSearch" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Leads_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Leads_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Text">@Localizer["Dashboard_Leads_ActiveChip", _totalLeads]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/leads-hub">
-                            @Localizer["Dashboard_Leads_ManageButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
+            @foreach (var feature in CrmModuleRegistry.Definition.Features.Where(f => f.ShowOnDashboard))
+            {
+                var card = GetCardInfo(feature.Key);
+                var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+                    ?? feature.Actions.FirstOrDefault(a => a.Kind == BusinessAsUsual.Core.Modules.ModuleActionKind.View)
+                    ?? feature.Actions.FirstOrDefault();
 
-            <!-- Opportunities -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.Handshake" Size="Size.Large" Color="Color.Success" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Opportunities_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Opportunities_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_Opportunities_ActiveChip", _activeOpportunities]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/opportunities-hub">
-                            @Localizer["Dashboard_Opportunities_ManageButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
-
-            <!-- Customers -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Large" Color="Color.Info" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Customers_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Customers_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Text">@Localizer["Dashboard_Customers_TotalChip", _totalCustomers]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/customers">
-                            @Localizer["Dashboard_Customers_ViewButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
-
-            <!-- Activities -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.Event" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Activities_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Activities_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/activities">
-                            @Localizer["Dashboard_Activities_ViewButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
-
-            <!-- Email Templates -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_EmailTemplates_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_EmailTemplates_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/email-templates">
-                            @Localizer["Dashboard_EmailTemplates_ManageButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
-
-            <!-- Reports -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Color="Color.Tertiary" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Reports_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Reports_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["Dashboard_LiveChip"]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/reports">
-                            @Localizer["Dashboard_Reports_ViewButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
-
-            <!-- Settings -->
-            <MudItem xs="12" sm="6" md="4" lg="3">
-                <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
-                    <MudCardContent Class="text-center pa-6 flex-grow-1">
-                        <MudIcon Icon="@Icons.Material.Filled.Settings" Size="Size.Large" Color="Color.Dark" Class="mb-4" />
-                        <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Dashboard_Settings_Title"]</MudText>
-                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                            @Localizer["Dashboard_Settings_Description"]
-                        </MudText>
-                        <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@Localizer["Dashboard_Settings_ComingSoonChip"]</MudChip>
-                    </MudCardContent>
-                    <MudCardActions>
-                        <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/crm/settings">
-                            @Localizer["Dashboard_Settings_ConfigureButton"]
-                        </MudButton>
-                    </MudCardActions>
-                </MudCard>
-            </MudItem>
+                <MudItem xs="12" sm="6" md="4" lg="3">
+                    <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                        <MudCardContent Class="text-center pa-6 flex-grow-1">
+                            <MudIcon Icon="@(feature.Icon ?? CrmModuleRegistry.Definition.Icon)" Size="Size.Large" Color="@feature.CardColor" Class="mb-4" />
+                            <MudText Typo="Typo.h6" GutterBottom="true">@Localizer[card.TitleKey]</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                @Localizer[card.DescriptionKey]
+                            </MudText>
+                            @if (card.ChipArg is not null)
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@Localizer[card.ChipKey, card.ChipArg]</MudChip>
+                            }
+                            else
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@Localizer[card.ChipKey]</MudChip>
+                            }
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="@(primaryAction?.Route ?? feature.Key)">
+                                @Localizer[card.ButtonKey]
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+            }
         </MudGrid>
 
         <!-- Quick Stats Row -->
@@ -295,6 +193,28 @@
     private int _activeOpportunities;
     private int _totalCustomers;
     private decimal _pipelineValue;
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition);
+
+    /// <summary>
+    /// Maps a CrmModuleRegistry feature key to the existing @Localizer resource keys and live stat value
+    /// used on that feature's dashboard card. Keeps dashboard text fully localized while the registry
+    /// remains the single source of truth for routes/icons/colors/nav/breadcrumbs.
+    /// </summary>
+    private CardInfo GetCardInfo(string featureKey) => featureKey switch
+    {
+        "leads" => new CardInfo("Dashboard_Leads_Title", "Dashboard_Leads_Description", "Dashboard_Leads_ActiveChip", _totalLeads, "Dashboard_Leads_ManageButton"),
+        "opportunities" => new CardInfo("Dashboard_Opportunities_Title", "Dashboard_Opportunities_Description", "Dashboard_Opportunities_ActiveChip", _activeOpportunities, "Dashboard_Opportunities_ManageButton"),
+        "customers" => new CardInfo("Dashboard_Customers_Title", "Dashboard_Customers_Description", "Dashboard_Customers_TotalChip", _totalCustomers, "Dashboard_Customers_ViewButton"),
+        "activities" => new CardInfo("Dashboard_Activities_Title", "Dashboard_Activities_Description", "Dashboard_LiveChip", null, "Dashboard_Activities_ViewButton"),
+        "email-templates" => new CardInfo("Dashboard_EmailTemplates_Title", "Dashboard_EmailTemplates_Description", "Dashboard_LiveChip", null, "Dashboard_EmailTemplates_ManageButton"),
+        "reports" => new CardInfo("Dashboard_Reports_Title", "Dashboard_Reports_Description", "Dashboard_LiveChip", null, "Dashboard_Reports_ViewButton"),
+        "settings" => new CardInfo("Dashboard_Settings_Title", "Dashboard_Settings_Description", "Dashboard_Settings_ComingSoonChip", null, "Dashboard_Settings_ConfigureButton"),
+        _ => new CardInfo(featureKey, featureKey, featureKey, null, featureKey)
+    };
+
+    private record CardInfo(string TitleKey, string DescriptionKey, string ChipKey, object? ChipArg, string ButtonKey);
 
     protected override async Task OnInitializedAsync()
     {

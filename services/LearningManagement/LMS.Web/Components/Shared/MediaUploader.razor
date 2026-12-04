@@ -1,0 +1,245 @@
+@using LMS.Application.Common
+@using LMS.Application.Features.Media.Commands
+@using LMS.Domain.Entities
+@using LMS.Infrastructure.Services
+@using Microsoft.AspNetCore.Components.Forms
+@inject IMediaStorageService MediaStorageService
+@inject ICommandHandler<UploadMediaCommand, Result<Guid>> UploadMediaHandler
+@inject ISnackbar Snackbar
+
+<MudPaper Class="pa-4" Outlined="true">
+    <MudStack Spacing="3">
+        <MudText Typo="Typo.h6">@Title</MudText>
+
+        @if (!string.IsNullOrWhiteSpace(Description))
+        {
+            <MudText Typo="Typo.body2" Color="Color.Secondary">@Description</MudText>
+        }
+
+        <MudPaper Class="upload-dropzone pa-6 d-flex flex-column align-center justify-center"
+                  Style="border: 2px dashed var(--mud-palette-divider); min-height: 200px;">
+
+            @if (_isUploading)
+            {
+                <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+                <MudText Typo="Typo.body1" Class="mt-3">Uploading...</MudText>
+            }
+            else if (!string.IsNullOrWhiteSpace(_uploadedFileUrl))
+            {
+                <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Color="Color.Success" Size="Size.Large" />
+                <MudText Typo="Typo.body1" Class="mt-2">File uploaded successfully!</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary">@_uploadedFileName</MudText>
+                <MudButton Variant="Variant.Text" Color="Color.Primary" OnClick="ClearUpload" Class="mt-2">
+                    Upload Another
+                </MudButton>
+            }
+            else
+            {
+                <MudIcon Icon="@Icons.Material.Filled.CloudUpload" Size="Size.Large" Color="Color.Primary" />
+                <MudText Typo="Typo.body1" Class="mt-2">Select @AssetTypeLabel to upload</MudText>
+                <InputFile id="@_inputId" OnChange="HandleFileSelected" hidden accept="@AcceptedTypes" />
+                <MudButton HtmlTag="label" for="@_inputId" Variant="Variant.Filled" Color="Color.Primary"
+                           StartIcon="@Icons.Material.Filled.AttachFile" Class="mt-2">
+                    Browse Files
+                </MudButton>
+
+                @if (!string.IsNullOrWhiteSpace(AllowedExtensions))
+                {
+                    <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-3">
+                        Allowed: @AllowedExtensions
+                    </MudText>
+                }
+                @if (MaxFileSizeMB > 0)
+                {
+                    <MudText Typo="Typo.caption" Color="Color.Secondary">
+                        Max size: @MaxFileSizeMB MB
+                    </MudText>
+                }
+            }
+        </MudPaper>
+
+        @if (!string.IsNullOrWhiteSpace(_validationMessage))
+        {
+            <MudAlert Severity="Severity.Error" Dense="true">@_validationMessage</MudAlert>
+        }
+    </MudStack>
+</MudPaper>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Upload File";
+    [Parameter] public string Description { get; set; } = "";
+    [Parameter] public string AssetType { get; set; } = "Image"; // Image, Video, Audio, Document, Archive, Other
+    [Parameter] public Guid? CourseId { get; set; }
+    [Parameter] public string? AltText { get; set; }
+    [Parameter] public string? Caption { get; set; }
+    [Parameter] public EventCallback<UploadResult> OnUploadComplete { get; set; }
+    [Parameter] public int MaxFileSizeMB { get; set; } = 50;
+    [Parameter] public string AllowedExtensions { get; set; } = "";
+    [Parameter] public string AcceptedTypes { get; set; } = "*/*";
+
+    private readonly string _inputId = $"file-input-{Guid.NewGuid()}";
+    private bool _isUploading;
+    private string? _validationMessage;
+    private string? _uploadedFileUrl;
+    private string? _uploadedFileName;
+
+    private string AssetTypeLabel => AssetType.ToLowerInvariant() switch
+    {
+        "image" => "an image",
+        "video" => "a video",
+        "audio" => "an audio file",
+        "document" => "a document",
+        "archive" => "an archive",
+        _ => "a file"
+    };
+
+    private async Task HandleFileSelected(InputFileChangeEventArgs e)
+    {
+        // Guard against double-submission: the hidden <InputFile> is paired with a <label>
+        // button, and rapid/duplicate events (e.g. double-click, or a stray repeat of the
+        // OnChange event) could otherwise trigger UploadFileAsync twice concurrently for the
+        // same circuit, racing on the same upload pipeline.
+        if (_isUploading)
+        {
+            return;
+        }
+
+        var file = e.File;
+        if (file == null)
+        {
+            return;
+        }
+
+        _validationMessage = null;
+
+        var maxBytes = MaxFileSizeMB * 1024 * 1024;
+        if (file.Size > maxBytes)
+        {
+            _validationMessage = $"File size exceeds maximum of {MaxFileSizeMB} MB";
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(AllowedExtensions))
+        {
+            var extension = Path.GetExtension(file.Name).ToLowerInvariant();
+            var allowed = AllowedExtensions.Split(',').Select(x => x.Trim().ToLowerInvariant()).ToList();
+            if (!allowed.Contains(extension))
+            {
+                _validationMessage = $"File type {extension} is not allowed";
+                return;
+            }
+        }
+
+        await UploadFileAsync(file);
+    }
+
+    private async Task UploadFileAsync(IBrowserFile file)
+    {
+        _validationMessage = null;
+
+        if (!Enum.TryParse<MediaAssetType>(AssetType, true, out var mediaAssetType))
+        {
+            _validationMessage = "Invalid asset type";
+            return;
+        }
+
+        try
+        {
+            // Fully read the browser file into memory BEFORE flipping _isUploading/calling
+            // StateHasChanged. Re-rendering removes the <InputFile> element from the DOM
+            // (switching to the "_isUploading" branch), which tears down the JS-side file
+            // reference (_blazorFilesById) backing this IBrowserFile. The actual JS interop file
+            // read happens lazily as the stream is read, so we must finish reading the file
+            // while the element is still mounted, rather than just opening the stream early.
+            var maxFileSize = MaxFileSizeMB * 1024 * 1024;
+            var memoryStream = new MemoryStream();
+            await using (var browserStream = file.OpenReadStream(maxAllowedSize: maxFileSize))
+            {
+                await browserStream.CopyToAsync(memoryStream);
+            }
+            memoryStream.Position = 0;
+
+            _isUploading = true;
+            StateHasChanged();
+
+            // Save the physical file directly via the in-process storage service (LMS.Web hosts
+            // its own DI container, so no HTTP round-trip to a separate API is required).
+            var (success, filePath, errorMessage) = await MediaStorageService.SaveFileAsync(
+                memoryStream, file.Name, mediaAssetType);
+
+            if (!success || string.IsNullOrEmpty(filePath))
+            {
+                _validationMessage = errorMessage ?? "Failed to save file";
+                Snackbar.Add("Upload failed", Severity.Error);
+                return;
+            }
+
+            var command = new UploadMediaCommand
+            {
+                FileStream = Stream.Null, // File already saved to disk above
+                OriginalFileName = file.Name,
+                StoragePath = filePath,
+                ContentType = file.ContentType,
+                FileSizeBytes = file.Size,
+                AssetType = mediaAssetType,
+                CourseId = CourseId,
+                AltText = AltText,
+                Caption = Caption,
+                UploadedBy = "admin" // TODO: Get from auth context
+            };
+
+            var result = await UploadMediaHandler.HandleAsync(command);
+
+            if (!result.Success)
+            {
+                _validationMessage = result.ErrorMessage ?? "Failed to save media record";
+                Snackbar.Add("Upload failed", Severity.Error);
+                return;
+            }
+
+            _uploadedFileUrl = filePath;
+            _uploadedFileName = file.Name;
+
+            Snackbar.Add($"File uploaded: {file.Name}", Severity.Success);
+
+            if (OnUploadComplete.HasDelegate)
+            {
+                await OnUploadComplete.InvokeAsync(new UploadResult
+                {
+                    MediaId = result.Data,
+                    Url = filePath,
+                    FileName = file.Name,
+                    ContentType = file.ContentType,
+                    Size = file.Size
+                });
+            }
+        }
+        catch (Exception ex)
+        {
+            _validationMessage = $"Error: {ex.Message}";
+            Snackbar.Add($"Upload error: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _isUploading = false;
+            StateHasChanged();
+        }
+    }
+
+    private void ClearUpload()
+    {
+        _uploadedFileUrl = null;
+        _uploadedFileName = null;
+        _validationMessage = null;
+        StateHasChanged();
+    }
+
+    public class UploadResult
+    {
+        public Guid MediaId { get; set; }
+        public string Url { get; set; } = "";
+        public string FileName { get; set; } = "";
+        public string ContentType { get; set; } = "";
+        public long Size { get; set; }
+    }
+}

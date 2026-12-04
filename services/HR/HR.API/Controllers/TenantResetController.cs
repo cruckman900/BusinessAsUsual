@@ -1,5 +1,6 @@
 using HR.Infrastructure.Data;
 using HR.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,6 +13,7 @@ namespace HR.API.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/hr/tenant-reset")]
+[AllowAnonymous]
 public class TenantResetController : ControllerBase
 {
     private readonly HRDbContext _context;

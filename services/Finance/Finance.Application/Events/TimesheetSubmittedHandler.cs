@@ -26,6 +26,7 @@ public sealed class TimesheetSubmittedHandler : IIntegrationEventHandler<Timeshe
         var workDate = DateTime.TryParse(@event.WorkDate, out var parsed) ? parsed : @event.SubmittedAtUtc.Date;
 
         await _payrollService.IngestTimesheetAsync(
+            @event.CompanyId,
             @event.TimesheetId,
             @event.EmployeeId,
             @event.EmployeeName,

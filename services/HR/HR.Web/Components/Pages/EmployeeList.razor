@@ -11,35 +11,36 @@
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject ToastService Toast
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Employees - HR</PageTitle>
+<PageTitle>@Localizer["EmployeeList_PageTitle"]</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <PageBreadcrumb Items="_breadcrumbItems">
         <Actions>
             <MudMenu Icon="@Icons.Material.Filled.FileDownload" 
-                     Label="Export" 
+                     Label="@Localizer["Common_Export"]" 
                      Variant="Variant.Outlined" 
                      Color="Color.Default" 
                      Size="Size.Small"
                      EndIcon="@Icons.Material.Filled.ArrowDropDown">
                 <MudMenuItem Icon="@Icons.Material.Filled.TableView" OnClick="@(() => ExportToCsv())">
-                    Export to CSV
+                    @Localizer["Common_ExportToCsv"]
                 </MudMenuItem>
                 <MudMenuItem Icon="@Icons.Material.Filled.PictureAsPdf" OnClick="@(() => ExportToPdf())">
-                    Export to PDF
+                    @Localizer["Common_ExportToPdf"]
                 </MudMenuItem>
                 <MudMenuItem Icon="@Icons.Material.Filled.Description" OnClick="@(() => ExportToExcel())">
-                    Export to Excel
+                    @Localizer["Common_ExportToExcel"]
                 </MudMenuItem>
                 <MudDivider />
                 <MudMenuItem Icon="@Icons.Material.Filled.Print" OnClick="@(() => Print())">
-                    Print
+                    @Localizer["Common_Print"]
                 </MudMenuItem>
             </MudMenu>
             <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="NavigateToCreate">
-                Add Employee
+                @Localizer["EmployeeList_AddEmployee"]
             </MudButton>
         </Actions>
     </PageBreadcrumb>
@@ -48,9 +49,9 @@
         <div>
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.People" Class="mr-2" />
-                Employees
+                @Localizer["EmployeeList_Title"]
             </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Manage your organization's workforce</MudText>
+            <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["EmployeeList_Subtitle"]</MudText>
         </div>
     </div>
 
@@ -63,7 +64,7 @@
     else if (employees == null || !employees.Any())
     {
         <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Icon="@Icons.Material.Filled.Info">
-            No employees found. Click "Add Employee" to create your first employee record.
+            @Localizer["EmployeeList_NoEmployees"]
         </MudAlert>
     }
     else
@@ -84,7 +85,7 @@
                      Elevation="1">
             <ToolBarContent>
                 <MudTextField @bind-Value="searchString"
-                              Placeholder="Search employees..."
+                              Placeholder="@Localizer["EmployeeList_SearchPlaceholder"]"
                               Adornment="Adornment.Start"
                               AdornmentIcon="@Icons.Material.Filled.Search"
                               IconSize="Size.Medium"
@@ -94,14 +95,14 @@
                 <MudSpacer />
             </ToolBarContent>
             <Columns>
-                <PropertyColumn Property="x => x.Id" Title="Employee ID">
+                <PropertyColumn Property="x => x.Id" Title="@Localizer["EmployeeList_Column_EmployeeId"]">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Variant="Variant.Text">
                             @context.Item.Id.ToString().Substring(0, 8)
                         </MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <TemplateColumn Title="Name" Sortable="true" SortBy="@(x => x.FirstName + " " + x.LastName)">
+                <TemplateColumn Title="@Localizer["EmployeeList_Column_Name"]" Sortable="true" SortBy="@(x => x.FirstName + " " + x.LastName)">
                     <CellTemplate>
                         <div class="d-flex align-center">
                             <MudAvatar Color="Color.Primary" Size="Size.Small" Class="mr-2">
@@ -111,8 +112,8 @@
                         </div>
                     </CellTemplate>
                 </TemplateColumn>
-                <PropertyColumn Property="x => x.Email" Title="Email" />
-                <TemplateColumn Title="Department" Sortable="false" Filterable="true">
+                <PropertyColumn Property="x => x.Email" Title="@Localizer["EmployeeList_Column_Email"]" />
+                <TemplateColumn Title="@Localizer["EmployeeList_Column_Department"]" Sortable="false" Filterable="true">
                     <CellTemplate>
                         @if (!string.IsNullOrEmpty(context.Item.Department))
                         {
@@ -122,32 +123,32 @@
                         }
                         else
                         {
-                            <MudText Typo="Typo.body2" Color="Color.Secondary">Not assigned</MudText>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Common_NotAssigned"]</MudText>
                         }
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn Title="Status" Sortable="true" SortBy="@(x => x.Status)">
+                <TemplateColumn Title="@Localizer["EmployeeList_Column_Status"]" Sortable="true" SortBy="@(x => x.Status)">
                     <CellTemplate>
                         @if (context.Item.Status == nameof(HR.Domain.Entities.EmploymentStatus.Active))
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">@Localizer["Common_Status_Active"]</MudChip>
                         }
                         else
                         {
-                            <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">@context.Item.Status</MudChip>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">@GetLocalizedStatus(context.Item.Status)</MudChip>
                         }
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn Title="Actions" Sortable="false" Filterable="false">
+                <TemplateColumn Title="@Localizer["EmployeeList_Column_Actions"]" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudButtonGroup Variant="Variant.Outlined" Size="Size.Small">
-                            <MudTooltip Text="View Details">
+                            <MudTooltip Text="@Localizer["EmployeeList_ViewDetails"]">
                                 <MudIconButton Icon="@Icons.Material.Filled.Visibility" 
                                                Color="Color.Primary" 
                                                Size="Size.Small" 
                                                OnClick="() => NavigateToDetail(context.Item.Id)" />
                             </MudTooltip>
-                            <MudTooltip Text="Edit Employee">
+                            <MudTooltip Text="@Localizer["EmployeeList_EditEmployee"]">
                                 <MudIconButton Icon="@Icons.Material.Filled.Edit" 
                                                Color="Color.Secondary" 
                                                Size="Size.Small" 
@@ -234,6 +235,14 @@
         return $"{first}{last}";
     }
 
+    private string GetLocalizedStatus(string? status) => status switch
+    {
+        nameof(HR.Domain.Entities.EmploymentStatus.Active) => Localizer["Common_Status_Active"],
+        nameof(HR.Domain.Entities.EmploymentStatus.OnLeave) => Localizer["Common_Status_OnLeave"],
+        nameof(HR.Domain.Entities.EmploymentStatus.Terminated) => Localizer["Common_Status_Terminated"],
+        _ => status ?? string.Empty
+    };
+
     private void NavigateToCreate()
     {
         Navigation.NavigateTo("/hr/employees/create");
@@ -246,7 +255,7 @@
 
     private void NavigateToEdit(Guid id)
     {
-        Navigation.NavigateTo($"/hr/employees/edit/{id}");
+        Navigation.NavigateTo($"/hr/employees/{id}/edit");
     }
 
     private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
@@ -287,21 +296,21 @@
         var (base64Content, fileName) = ExportService.GenerateEmployeeCsv(employeesToExport);
 
         await JS.InvokeVoidAsync("downloadFile", fileName, base64Content, "text/csv");
-        Toast.Success($"Exported {employeesToExport.Count()} employee(s) to CSV");
+        Toast.Success(Localizer["EmployeeList_ExportedToCsv", employeesToExport.Count()].Value);
     }
 
     private void ExportToPdf()
     {
-        Toast.Info("PDF export coming soon");
+        Toast.Info(Localizer["EmployeeList_PdfComingSoon"]);
     }
 
     private void ExportToExcel()
     {
-        Toast.Info("Excel export coming soon");
+        Toast.Info(Localizer["EmployeeList_ExcelComingSoon"]);
     }
 
     private void Print()
     {
-        Toast.Info("Print view coming soon");
+        Toast.Info(Localizer["EmployeeList_PrintComingSoon"]);
     }
 }

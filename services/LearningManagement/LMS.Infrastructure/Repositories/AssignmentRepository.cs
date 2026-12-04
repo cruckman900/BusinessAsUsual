@@ -21,6 +21,15 @@ public class AssignmentRepository : IAssignmentRepository
             .FirstOrDefaultAsync(a => a.Id == id && !a.IsDeleted, cancellationToken);
     }
 
+    public async Task<IEnumerable<Assignment>> GetAllAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.Assignments
+            .Include(a => a.Course)
+            .Where(a => !a.IsDeleted)
+            .OrderByDescending(a => a.AssignedDate)
+            .ToListAsync(cancellationToken);
+    }
+
     public async Task<IEnumerable<Assignment>> GetByEmployeeIdAsync(string employeeId, CancellationToken cancellationToken = default)
     {
         return await _context.Assignments

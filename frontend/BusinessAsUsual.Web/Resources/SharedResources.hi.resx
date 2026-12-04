@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="MainLayout_SkipToMainContent" xml:space="preserve">
+    <value>मुख्य सामग्री पर जाएं</value>
+  </data>
+  <data name="Shell_BrandName" xml:space="preserve">
+    <value>Business As Usual</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>डैशबोर्ड</value>
+  </data>
+  <data name="MainTopBar_CloseMenuAriaLabel" xml:space="preserve">
+    <value>मेनू बंद करें</value>
+  </data>
+  <data name="AppBottomBar_CopyrightText" xml:space="preserve">
+    <value>© {0} Business As Usual</value>
+  </data>
+  <data name="AppBottomBar_PoweredByText" xml:space="preserve">
+    <value>LinearDescent द्वारा संचालित</value>
+  </data>
+  <data name="Sidebar_NoNavigationItems" xml:space="preserve">
+    <value>कोई नेविगेशन आइटम उपलब्ध नहीं है</value>
+  </data>
+  <data name="UserMenu_UserMenuTitle" xml:space="preserve">
+    <value>उपयोगकर्ता मेनू</value>
+  </data>
+  <data name="UserMenu_MyProfile" xml:space="preserve">
+    <value>मेरी प्रोफ़ाइल</value>
+  </data>
+  <data name="UserMenu_CustomThemes" xml:space="preserve">
+    <value>कस्टम थीम</value>
+  </data>
+  <data name="UserMenu_Notifications" xml:space="preserve">
+    <value>सूचनाएं ({0})</value>
+  </data>
+  <data name="UserMenu_HelpAndSupport" xml:space="preserve">
+    <value>सहायता और समर्थन</value>
+  </data>
+  <data name="UserMenu_Logout" xml:space="preserve">
+    <value>लॉगआउट</value>
+  </data>
+  <data name="UserMenu_Login" xml:space="preserve">
+    <value>लॉगिन</value>
+  </data>
+  <data name="TimeClock_PunchFailedTooltip" xml:space="preserve">
+    <value>आपकी अंतिम टाइम-क्लॉक पंच सहेजी नहीं जा सकी। कृपया पुनः प्रयास करें या एचआर से संपर्क करें।</value>
+  </data>
+  <data name="ThemeChooser_ThemeLabel" xml:space="preserve">
+    <value>थीम</value>
+  </data>
+  <data name="ThemeChooser_DarkModeLabel" xml:space="preserve">
+    <value>डार्क मोड</value>
+  </data>
+  <data name="ThemeChooser_Theme_light" xml:space="preserve">
+    <value>लाइट</value>
+  </data>
+  <data name="ThemeChooser_Theme_hazard" xml:space="preserve">
+    <value>हैज़र्ड</value>
+  </data>
+  <data name="ThemeChooser_Theme_midnight" xml:space="preserve">
+    <value>मिडनाइट</value>
+  </data>
+  <data name="ThemeChooser_Theme_brownstone" xml:space="preserve">
+    <value>ब्राउनस्टोन</value>
+  </data>
+  <data name="ThemeChooser_Theme_slate" xml:space="preserve">
+    <value>स्लेट</value>
+  </data>
+  <data name="ThemeChooser_Theme_purple" xml:space="preserve">
+    <value>बैंगनी</value>
+  </data>
+  <data name="ThemeChooser_Theme_pink" xml:space="preserve">
+    <value>गुलाबी</value>
+  </data>
+  <data name="ThemeChooser_Theme_emerald" xml:space="preserve">
+    <value>पन्ना</value>
+  </data>
+  <data name="ThemeChooser_Theme_ocean" xml:space="preserve">
+    <value>महासागर</value>
+  </data>
+  <data name="ThemeChooser_Theme_sunset" xml:space="preserve">
+    <value>सूर्यास्त</value>
+  </data>
+  <data name="ThemeChooser_Theme_steel" xml:space="preserve">
+    <value>स्टील</value>
+  </data>
+  <data name="ThemeChooser_Theme_forest" xml:space="preserve">
+    <value>वन</value>
+  </data>
+  <data name="ThemeChooser_Theme_ice" xml:space="preserve">
+    <value>बर्फ</value>
+  </data>
+  <data name="ThemeChooser_Theme_crimson" xml:space="preserve">
+    <value>गहरा लाल</value>
+  </data>
+  <data name="ThemeChooser_Theme_gold" xml:space="preserve">
+    <value>सोना</value>
+  </data>
+  <data name="ThemeChooser_Theme_teal" xml:space="preserve">
+    <value>टील</value>
+  </data>
+  <data name="ThemeChooser_Theme_copper" xml:space="preserve">
+    <value>तांबा</value>
+  </data>
+  <data name="ThemeChooser_Theme_indigo" xml:space="preserve">
+    <value>नील</value>
+  </data>
+  <data name="ThemeChooser_Theme_ruby" xml:space="preserve">
+    <value>माणिक</value>
+  </data>
+  <data name="ThemeChooser_Theme_sky" xml:space="preserve">
+    <value>आकाश</value>
+  </data>
+  <data name="ThemeChooser_Theme_amber" xml:space="preserve">
+    <value>एम्बर</value>
+  </data>
+  <data name="ThemeChooser_Theme_jade" xml:space="preserve">
+    <value>जेड</value>
+  </data>
+  <data name="TimeClock_TooltipClockIn" xml:space="preserve">
+    <value>क्लॉक इन करें</value>
+  </data>
+  <data name="TimeClock_TooltipClockOut" xml:space="preserve">
+    <value>क्लॉक आउट करें</value>
+  </data>
+  <data name="TimeClock_ButtonClockIn" xml:space="preserve">
+    <value>क्लॉक इन</value>
+  </data>
+  <data name="TimeClock_ButtonClockOut" xml:space="preserve">
+    <value>क्लॉक आउट</value>
+  </data>
+  <data name="TimeClock_CancelButton" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="TimeClock_StatusNotStarted" xml:space="preserve">
+    <value>शुरू नहीं हुआ</value>
+  </data>
+  <data name="TimeClock_StatusClockedIn" xml:space="preserve">
+    <value>क्लॉक इन किया गया</value>
+  </data>
+  <data name="TimeClock_StatusOnBreak" xml:space="preserve">
+    <value>ब्रेक पर</value>
+  </data>
+  <data name="TimeClock_StatusAtLunch" xml:space="preserve">
+    <value>लंच पर</value>
+  </data>
+  <data name="TimeClock_StatusDayEnded" xml:space="preserve">
+    <value>दिन समाप्त</value>
+  </data>
+  <data name="TimeClock_StatusExtraHours" xml:space="preserve">
+    <value>अतिरिक्त घंटे</value>
+  </data>
+  <data name="TimeClock_StatusClockedOut" xml:space="preserve">
+    <value>क्लॉक आउट किया गया</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockIn" xml:space="preserve">
+    <value>आप किस लिए क्लॉक इन कर रहे हैं?</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockOut" xml:space="preserve">
+    <value>आप किस लिए क्लॉक आउट कर रहे हैं?</value>
+  </data>
+  <data name="TimeClock_LimitReachedTooltip" xml:space="preserve">
+    <value>आपने आज 8 घंटे पूरे कर लिए हैं</value>
+  </data>
+  <data name="TimeClock_LimitApproachingTooltip" xml:space="preserve">
+    <value>8 घंटे के करीब पहुंच रहे हैं ({0} शेष)</value>
+  </data>
+  <data name="TimeClock_Action_StartOfDay" xml:space="preserve">
+    <value>दिन की शुरुआत</value>
+  </data>
+  <data name="TimeClock_Action_BackFromBreak" xml:space="preserve">
+    <value>ब्रेक से वापस</value>
+  </data>
+  <data name="TimeClock_Action_BackFromLunch" xml:space="preserve">
+    <value>लंच से वापस</value>
+  </data>
+  <data name="TimeClock_Action_StartExtraHours" xml:space="preserve">
+    <value>अतिरिक्त घंटे शुरू करें</value>
+  </data>
+  <data name="TimeClock_Action_TakeABreak" xml:space="preserve">
+    <value>ब्रेक लें</value>
+  </data>
+  <data name="TimeClock_Action_GoToLunch" xml:space="preserve">
+    <value>लंच पर जाएं</value>
+  </data>
+  <data name="TimeClock_Action_ClockOutForDay" xml:space="preserve">
+    <value>दिन के लिए क्लॉक आउट करें</value>
+  </data>
+  <data name="NotificationCard_ImportantChip" xml:space="preserve">
+    <value>महत्वपूर्ण</value>
+  </data>
+  <data name="NotificationCard_NewChip" xml:space="preserve">
+    <value>नया</value>
+  </data>
+  <data name="NotificationCard_MarkAsReadButton" xml:space="preserve">
+    <value>पढ़ा हुआ चिह्नित करें</value>
+  </data>
+  <data name="NotificationCard_DeleteButton" xml:space="preserve">
+    <value>हटाएं</value>
+  </data>
+  <data name="NotificationCard_TimeAgoJustNow" xml:space="preserve">
+    <value>अभी-अभी</value>
+  </data>
+  <data name="NotificationCard_TimeAgoMinutes" xml:space="preserve">
+    <value>{0} मिनट पहले</value>
+  </data>
+  <data name="NotificationCard_TimeAgoHours" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="NotificationCard_TimeAgoDays" xml:space="preserve">
+    <value>{0} दिन पहले</value>
+  </data>
+  <data name="NotificationBell_Title" xml:space="preserve">
+    <value>सूचनाएं</value>
+  </data>
+  <data name="NotificationBell_MarkAllReadButton" xml:space="preserve">
+    <value>सभी को पढ़ा हुआ चिह्नित करें</value>
+  </data>
+  <data name="NotificationBell_NoNotifications" xml:space="preserve">
+    <value>अभी तक कोई सूचना नहीं</value>
+  </data>
+  <data name="NotificationBell_TimeAgoJustNow" xml:space="preserve">
+    <value>अभी-अभी</value>
+  </data>
+  <data name="NotificationBell_TimeAgoMinutes" xml:space="preserve">
+    <value>{0} मिनट पहले</value>
+  </data>
+  <data name="NotificationBell_TimeAgoHours" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="NotificationBell_TimeAgoDays" xml:space="preserve">
+    <value>{0} दिन पहले</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyTitle" xml:space="preserve">
+    <value>कंपनी बदलें</value>
+  </data>
+  <data name="TenantDisplay_SelectCompanyPlaceholder" xml:space="preserve">
+    <value>कंपनी चुनें</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyHeading" xml:space="preserve">
+    <value>कंपनी बदलें</value>
+  </data>
+  <data name="TenantDisplay_CancelButton" xml:space="preserve">
+    <value>रद्द करें</value>
+  </data>
+  <data name="TenantDisplay_SwitchButton" xml:space="preserve">
+    <value>बदलें</value>
+  </data>
+  <data name="TenantDisplay_SwitchedToMessage" xml:space="preserve">
+    <value>{0} में बदल दिया गया</value>
+  </data>
+  <data name="CompanyPicker_CompanyLabel" xml:space="preserve">
+    <value>कंपनी</value>
+  </data>
+  <data name="CompanyPicker_SearchPlaceholder" xml:space="preserve">
+    <value>अपनी कंपनी खोजें...</value>
+  </data>
+  <data name="CompanyPicker_NoMatchingCompanies" xml:space="preserve">
+    <value>कोई मेल खाती कंपनी नहीं मिली।</value>
+  </data>
+  <data name="AiAssistant_ToggleTitle" xml:space="preserve">
+    <value>एआई सहायक</value>
+  </data>
+  <data name="AiAssistant_ToggleAriaLabel" xml:space="preserve">
+    <value>एआई सहायक टॉगल करें</value>
+  </data>
+  <data name="AiAssistant_Title" xml:space="preserve">
+    <value>एआई सहायक</value>
+  </data>
+  <data name="AiAssistant_Online" xml:space="preserve">
+    <value>ऑनलाइन</value>
+  </data>
+  <data name="AiAssistant_CloseAriaLabel" xml:space="preserve">
+    <value>बंद करें</value>
+  </data>
+  <data name="AiAssistant_HowCanIHelp" xml:space="preserve">
+    <value>मैं आपकी कैसे मदद कर सकता हूं?</value>
+  </data>
+  <data name="AiAssistant_EmptyHint" xml:space="preserve">
+    <value>लीड्स, ग्राहकों या ऐप में किसी भी चीज़ के बारे में मुझसे पूछें।</value>
+  </data>
+  <data name="CustomThemes_PageHeading" xml:space="preserve">
+    <value>कस्टम थीम</value>
+  </data>
+  <data name="CustomThemes_PageSubtitle" xml:space="preserve">
+    <value>अपने कार्यक्षेत्र का रूप और अनुभव निजीकृत करें। एक प्रारंभिक थीम चुनें, फिर रंग चक्र का उपयोग करके या Hex/RGB/HSL मान टाइप करके नीचे दिए गए प्रत्येक रंग को ठीक करें। अपने पैलेट से संतुष्ट होने के बाद कंट्रास्ट ऑडिट टूल से पठनीयता सत्यापित करें।</value>
+  </data>
+  <data name="CustomThemes_StartingPointHeading" xml:space="preserve">
+    <value>प्रारंभिक बिंदु</value>
+  </data>
+  <data name="CustomThemes_BaseThemeLabel" xml:space="preserve">
+    <value>आधार थीम</value>
+  </data>
+  <data name="CustomThemes_PreviewDarkModeLabel" xml:space="preserve">
+    <value>डार्क मोड पूर्वावलोकन करें</value>
+  </data>
+  <data name="CustomThemes_ThemeNameLabel" xml:space="preserve">
+    <value>थीम नाम</value>
+  </data>
+  <data name="CustomThemes_PaletteColorsHeading" xml:space="preserve">
+    <value>पैलेट रंग</value>
+  </data>
+  <data name="CustomThemes_TextInputFormatLabel" xml:space="preserve">
+    <value>टेक्स्ट इनपुट प्रारूप:</value>
+  </data>
+  <data name="CustomThemes_HexButton" xml:space="preserve">
+    <value>हेक्स</value>
+  </data>
+  <data name="CustomThemes_RgbButton" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="CustomThemes_HslButton" xml:space="preserve">
+    <value>HSL</value>
+  </data>
+  <data name="CustomThemes_SaveThemeButton" xml:space="preserve">
+    <value>थीम सहेजें</value>
+  </data>
+  <data name="CustomThemes_PreviewButton" xml:space="preserve">
+    <value>पूर्वावलोकन</value>
+  </data>
+  <data name="CustomThemes_OpenContrastAuditButton" xml:space="preserve">
+    <value>कंट्रास्ट ऑडिट खोलें</value>
+  </data>
+  <data name="CustomThemes_InvalidColorValueMessage" xml:space="preserve">
+    <value>{1} के लिए अमान्य {0} रंग मान।</value>
+  </data>
+  <data name="CustomThemes_PreviewAppliedMessage" xml:space="preserve">
+    <value>पूर्वावलोकन लागू किया गया।</value>
+  </data>
+  <data name="CustomThemes_ThemeSavedMessage" xml:space="preserve">
+    <value>थीम सहेजी गई।</value>
+  </data>
+  <data name="CustomThemes_FailedToSaveThemeMessage" xml:space="preserve">
+    <value>थीम सहेजने में विफल: {0}</value>
+  </data>
+  <data name="ContrastAudit_BackButton" xml:space="preserve">
+    <value>वापस</value>
+  </data>
+  <data name="ContrastAudit_PageHeading" xml:space="preserve">
+    <value>कंट्रास्ट ऑडिट पृष्ठ</value>
+  </data>
+  <data name="ContrastAudit_AppbarExampleHeading" xml:space="preserve">
+    <value>ऐपबार उदाहरण</value>
+  </data>
+  <data name="ContrastAudit_ActionButton" xml:space="preserve">
+    <value>कार्रवाई</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemA" xml:space="preserve">
+    <value>ड्रॉअर आइटम A</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemB" xml:space="preserve">
+    <value>ड्रॉअर आइटम B</value>
+  </data>
+  <data name="ContrastAudit_ButtonsHeading" xml:space="preserve">
+    <value>बटन</value>
+  </data>
+  <data name="ContrastAudit_PrimaryButton" xml:space="preserve">
+    <value>प्राथमिक</value>
+  </data>
+  <data name="ContrastAudit_OutlinedButton" xml:space="preserve">
+    <value>आउटलाइन</value>
+  </data>
+  <data name="ContrastAudit_TextButton" xml:space="preserve">
+    <value>टेक्स्ट</value>
+  </data>
+  <data name="ContrastAudit_TabA" xml:space="preserve">
+    <value>टैब A</value>
+  </data>
+  <data name="ContrastAudit_TabB" xml:space="preserve">
+    <value>टैब B</value>
+  </data>
+  <data name="ContrastAudit_ContentA" xml:space="preserve">
+    <value>सामग्री A</value>
+  </data>
+  <data name="ContrastAudit_ContentB" xml:space="preserve">
+    <value>सामग्री B</value>
+  </data>
+  <data name="ContrastAudit_TenantLabel" xml:space="preserve">
+    <value>टेनेंट</value>
+  </data>
+  <data name="ContrastAudit_TenantA" xml:space="preserve">
+    <value>टेनेंट A</value>
+  </data>
+  <data name="ContrastAudit_TenantB" xml:space="preserve">
+    <value>टेनेंट B</value>
+  </data>
+  <data name="ContrastAudit_ChipA" xml:space="preserve">
+    <value>चिप A</value>
+  </data>
+  <data name="ContrastAudit_ChipB" xml:space="preserve">
+    <value>चिप B</value>
+  </data>
+  <data name="ContrastAudit_CardHeaderHeading" xml:space="preserve">
+    <value>कार्ड हेडर</value>
+  </data>
+  <data name="ContrastAudit_CardSubtitle" xml:space="preserve">
+    <value>उपशीर्षक</value>
+  </data>
+  <data name="ContrastAudit_CardBodyText" xml:space="preserve">
+    <value>कार्ड का मुख्य पाठ यहां जाता है।</value>
+  </data>
+  <data name="ContrastAudit_HeadingExample" xml:space="preserve">
+    <value>शीर्षक उदाहरण</value>
+  </data>
+  <data name="ContrastAudit_BodyTextExample" xml:space="preserve">
+    <value>मुख्य पाठ उदाहरण</value>
+  </data>
+  <data name="ContrastAudit_CaptionExample" xml:space="preserve">
+    <value>कैप्शन उदाहरण</value>
+  </data>
+  <data name="ContrastAudit_NameLabel" xml:space="preserve">
+    <value>नाम</value>
+  </data>
+  <data name="ContrastAudit_EmailLabel" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="ContrastAudit_ItemA" xml:space="preserve">
+    <value>आइटम A</value>
+  </data>
+  <data name="ContrastAudit_ItemB" xml:space="preserve">
+    <value>आइटम B</value>
+  </data>
+  <data name="Notifications_PageTitle" xml:space="preserve">
+    <value>सूचनाएं - Business As Usual</value>
+  </data>
+  <data name="Notifications_BreadcrumbCurrent" xml:space="preserve">
+    <value>सूचनाएं</value>
+  </data>
+  <data name="Notifications_PageHeading" xml:space="preserve">
+    <value>सूचनाएं</value>
+  </data>
+  <data name="Notifications_PageSubtitle" xml:space="preserve">
+    <value>अपनी हाल की गतिविधि से अपडेट रहें</value>
+  </data>
+  <data name="Notifications_MarkAllAsReadButton" xml:space="preserve">
+    <value>सभी को पढ़ा हुआ चिह्नित करें</value>
+  </data>
+  <data name="Notifications_ClearAllButton" xml:space="preserve">
+    <value>सभी साफ़ करें</value>
+  </data>
+  <data name="Notifications_TabAll" xml:space="preserve">
+    <value>सभी</value>
+  </data>
+  <data name="Notifications_TabUnread" xml:space="preserve">
+    <value>अपठित</value>
+  </data>
+  <data name="Notifications_TabImportant" xml:space="preserve">
+    <value>महत्वपूर्ण</value>
+  </data>
+  <data name="Notifications_NoUnreadNotifications" xml:space="preserve">
+    <value>कोई अपठित सूचना नहीं</value>
+  </data>
+  <data name="Notifications_NoImportantNotifications" xml:space="preserve">
+    <value>कोई महत्वपूर्ण सूचना नहीं</value>
+  </data>
+  <data name="Notifications_NotLoggedInWarning" xml:space="preserve">
+    <value>इस पृष्ठ को देखने के लिए आपको लॉग इन करना होगा।</value>
+  </data>
+  <data name="Notifications_GoToLoginButton" xml:space="preserve">
+    <value>लॉगिन पर जाएं</value>
+  </data>
+  <data name="Notifications_MarkedAsReadMessage" xml:space="preserve">
+    <value>पढ़ा हुआ चिह्नित किया गया</value>
+  </data>
+  <data name="Notifications_NotificationDeletedMessage" xml:space="preserve">
+    <value>सूचना हटाई गई</value>
+  </data>
+  <data name="Notifications_AllMarkedAsReadMessage" xml:space="preserve">
+    <value>सभी सूचनाएं पढ़ा हुआ चिह्नित की गईं</value>
+  </data>
+  <data name="Notifications_AllClearedMessage" xml:space="preserve">
+    <value>सभी सूचनाएं साफ़ की गईं</value>
+  </data>
+  <data name="Notifications_TimeJustNow" xml:space="preserve">
+    <value>अभी-अभी</value>
+  </data>
+  <data name="Notifications_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} मिनट पहले</value>
+  </data>
+  <data name="Notifications_TimeHoursAgo" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="Notifications_TimeDaysAgo" xml:space="preserve">
+    <value>{0} दिन पहले</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedTitle" xml:space="preserve">
+    <value>नया चालान बनाया गया</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedMessage" xml:space="preserve">
+    <value>Acme Corp के लिए चालान #INV-2024-001 बनाया गया है</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedTitle" xml:space="preserve">
+    <value>भुगतान प्राप्त हुआ</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedMessage" xml:space="preserve">
+    <value>Tech Solutions Inc. से $5,000 का भुगतान प्राप्त हुआ</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedTitle" xml:space="preserve">
+    <value>टाइमशीट स्वीकृत</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedMessage" xml:space="preserve">
+    <value>15 जनवरी के सप्ताह के लिए आपकी टाइमशीट स्वीकृत कर दी गई है</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledTitle" xml:space="preserve">
+    <value>सिस्टम रखरखाव निर्धारित</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledMessage" xml:space="preserve">
+    <value>रखरखाव के लिए सिस्टम रविवार को सुबह 2 बजे से 4 बजे तक बंद रहेगा</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedTitle" xml:space="preserve">
+    <value>नई लीड सौंपी गई</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedMessage" xml:space="preserve">
+    <value>लीड 'Enterprise Solutions Co.' आपको सौंपी गई है</value>
+  </data>
+  <data name="Help_PageTitle" xml:space="preserve">
+    <value>सहायता और समर्थन - Business As Usual</value>
+  </data>
+  <data name="Help_BreadcrumbCurrent" xml:space="preserve">
+    <value>सहायता और समर्थन</value>
+  </data>
+  <data name="Help_PageHeading" xml:space="preserve">
+    <value>सहायता और समर्थन</value>
+  </data>
+  <data name="Help_PageSubtitle" xml:space="preserve">
+    <value>उत्तर, ट्यूटोरियल खोजें और समर्थन से संपर्क करें</value>
+  </data>
+  <data name="Help_DocumentationHeading" xml:space="preserve">
+    <value>दस्तावेज़ीकरण</value>
+  </data>
+  <data name="Help_DocumentationDescription" xml:space="preserve">
+    <value>हमारी व्यापक गाइड और ट्यूटोरियल ब्राउज़ करें</value>
+  </data>
+  <data name="Help_ViewDocsButton" xml:space="preserve">
+    <value>दस्तावेज़ देखें</value>
+  </data>
+  <data name="Help_VideoTutorialsHeading" xml:space="preserve">
+    <value>वीडियो ट्यूटोरियल</value>
+  </data>
+  <data name="Help_VideoTutorialsDescription" xml:space="preserve">
+    <value>चरण-दर-चरण वीडियो गाइड देखें</value>
+  </data>
+  <data name="Help_WatchVideosButton" xml:space="preserve">
+    <value>वीडियो देखें</value>
+  </data>
+  <data name="Help_CommunityForumHeading" xml:space="preserve">
+    <value>सामुदायिक मंच</value>
+  </data>
+  <data name="Help_CommunityForumDescription" xml:space="preserve">
+    <value>अन्य उपयोगकर्ताओं से जुड़ें और सुझाव साझा करें</value>
+  </data>
+  <data name="Help_JoinForumButton" xml:space="preserve">
+    <value>मंच से जुड़ें</value>
+  </data>
+  <data name="Help_FaqHeading" xml:space="preserve">
+    <value>अक्सर पूछे जाने वाले प्रश्न</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceQuestion" xml:space="preserve">
+    <value>मैं नया चालान कैसे बनाऊं?</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceAnswer" xml:space="preserve">
+    <value>वित्त &gt; प्राप्य खाते &gt; चालान पर जाएं और "चालान बनाएं" बटन पर क्लिक करें। ग्राहक विवरण, लाइन आइटम और भुगतान शर्तें भरें, फिर सहेजें।</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsQuestion" xml:space="preserve">
+    <value>मैं कर्मचारी टाइमशीट कैसे प्रबंधित करूं?</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsAnswer" xml:space="preserve">
+    <value>कर्मचारी टाइमशीट देखने और स्वीकृत करने के लिए एचआर &gt; टाइम ट्रैकिंग पर जाएं। टाइमशीट स्वीकृत होने के बाद आप पेरोल अनुभाग से पेरोल भी चला सकते हैं।</value>
+  </data>
+  <data name="Help_FaqGenerateReportsQuestion" xml:space="preserve">
+    <value>मैं वित्तीय रिपोर्ट कैसे जनरेट करूं?</value>
+  </data>
+  <data name="Help_FaqGenerateReportsAnswer" xml:space="preserve">
+    <value>वित्त &gt; सामान्य खाता बही &gt; परीक्षण शेष या वित्तीय विवरण तक पहुंचें। अपनी तिथि सीमा चुनें और "रिपोर्ट जनरेट करें" पर क्लिक करें। आप Excel या PDF में निर्यात कर सकते हैं।</value>
+  </data>
+  <data name="Help_FaqAddUsersQuestion" xml:space="preserve">
+    <value>मैं सिस्टम में नए उपयोगकर्ता कैसे जोड़ूं?</value>
+  </data>
+  <data name="Help_FaqAddUsersAnswer" xml:space="preserve">
+    <value>प्रशासक सेटिंग्स &gt; उपयोगकर्ता प्रबंधन से उपयोगकर्ता जोड़ सकते हैं। उपयोगकर्ता का विवरण दर्ज करें, भूमिकाएं और अनुमतियां असाइन करें, फिर उन्हें एक आमंत्रण ईमेल भेजें।</value>
+  </data>
+  <data name="Help_FaqChangePasswordQuestion" xml:space="preserve">
+    <value>मैं अपना पासवर्ड कैसे बदलूं?</value>
+  </data>
+  <data name="Help_FaqChangePasswordAnswer" xml:space="preserve">
+    <value>ऊपरी दाएं कोने में अपने प्रोफ़ाइल आइकन पर क्लिक करें, मेरी प्रोफ़ाइल पर जाएं, फिर सुरक्षा टैब चुनें। अपना वर्तमान पासवर्ड और नया पासवर्ड दर्ज करें, फिर "पासवर्ड अपडेट करें" पर क्लिक करें।</value>
+  </data>
+  <data name="Help_ContactSupportHeading" xml:space="preserve">
+    <value>समर्थन से संपर्क करें</value>
+  </data>
+  <data name="Help_ContactSupportSubtitle" xml:space="preserve">
+    <value>जो खोज रहे हैं वह नहीं मिला? हमारी समर्थन टीम मदद के लिए यहां है।</value>
+  </data>
+  <data name="Help_EmailSupportLabel" xml:space="preserve">
+    <value>ईमेल समर्थन</value>
+  </data>
+  <data name="Help_PhoneSupportLabel" xml:space="preserve">
+    <value>फोन समर्थन</value>
+  </data>
+  <data name="Help_StartLiveChatButton" xml:space="preserve">
+    <value>लाइव चैट शुरू करें</value>
+  </data>
+  <data name="Help_SystemStatusHeading" xml:space="preserve">
+    <value>सिस्टम स्थिति</value>
+  </data>
+  <data name="Help_AllSystemsOperational" xml:space="preserve">
+    <value>सभी सिस्टम चालू</value>
+  </data>
+  <data name="Help_LastUpdatedLabel" xml:space="preserve">
+    <value>अंतिम अपडेट: {0}</value>
+  </data>
+  <data name="Help_VersionInformationHeading" xml:space="preserve">
+    <value>संस्करण जानकारी</value>
+  </data>
+  <data name="Help_VersionLabel" xml:space="preserve">
+    <value>संस्करण: {0}</value>
+  </data>
+  <data name="Help_BuildLabel" xml:space="preserve">
+    <value>बिल्ड: {0}</value>
+  </data>
+  <data name="Help_ReleasedLabel" xml:space="preserve">
+    <value>रिलीज़ दिनांक: {0}</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>BusinessAsUsual के बारे में</value>
+  </data>
+  <data name="About_MetaDescription" xml:space="preserve">
+    <value>BusinessAsUsual के बारे में जानें, एक ग्राहक-सामना करने वाले एपीआई सुइट के साथ एंड-टू-एंड व्यवसाय प्रबंधन समाधान।</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>BusinessAsUsual के बारे में</value>
+  </data>
+  <data name="About_Subtitle" xml:space="preserve">
+    <value>BusinessAsUsual आपका फुल-स्टैक व्यवसाय प्रबंधन समाधान है—मॉड्यूलर, स्केलेबल और योगदानकर्ता-अनुकूल।</value>
+  </data>
+  <data name="About_WhatMakesItDifferentHeading" xml:space="preserve">
+    <value>🚀 इसे अलग क्या बनाता है</value>
+  </data>
+  <data name="About_DashboardFeatureTitle" xml:space="preserve">
+    <value>एक नज़र में डैशबोर्ड:</value>
+  </data>
+  <data name="About_DashboardFeatureDescription" xml:space="preserve">
+    <value>ऑर्डर, कर्मचारियों, इन्वेंट्री और सेवाओं में वास्तविक समय की जानकारी।</value>
+  </data>
+  <data name="About_ModularSuiteFeatureTitle" xml:space="preserve">
+    <value>मॉड्यूलर प्रबंधन सुइट:</value>
+  </data>
+  <data name="About_ModularSuiteFeatureDescription" xml:space="preserve">
+    <value>कर्मचारी ऑनबोर्डिंग, इन्वेंट्री ट्रैकिंग, उत्पाद कैटलॉग और ऑर्डर लाइफसाइकिल नियंत्रण।</value>
+  </data>
+  <data name="About_ApiSuiteFeatureTitle" xml:space="preserve">
+    <value>ग्राहक-सामना करने वाला एपीआई सुइट:</value>
+  </data>
+  <data name="About_ApiSuiteFeatureDescription" xml:space="preserve">
+    <value>अपने ग्राहकों को सीधे अपने बैकएंड के साथ एकीकृत करने दें—उन्हें अपना खुद का बनाने की आवश्यकता नहीं है।</value>
+  </data>
+  <data name="About_BuiltForContributorsHeading" xml:space="preserve">
+    <value>🧠 योगदानकर्ताओं के लिए निर्मित</value>
+  </data>
+  <data name="About_BuiltForContributorsIntro" xml:space="preserve">
+    <value>BusinessAsUsual को ऑनबोर्डिंग स्पष्टता और लीगेसी-ग्रेड दस्तावेज़ीकरण के साथ डिज़ाइन किया गया है:</value>
+  </data>
+  <data name="About_XmlDocumentedServices" xml:space="preserve">
+    <value>XML-दस्तावेज़ित सेवाएं और संस्थाएं</value>
+  </data>
+  <data name="About_SmartCommitTagging" xml:space="preserve">
+    <value>वर्कफ़्लो पारदर्शिता के लिए स्मार्ट कमिट टैगिंग</value>
+  </data>
+  <data name="About_ModularArchitecture" xml:space="preserve">
+    <value>भविष्य के सशक्तिकरण के लिए मॉड्यूलर आर्किटेक्चर</value>
+  </data>
+  <data name="About_WhoItsForHeading" xml:space="preserve">
+    <value>🌐 यह किसके लिए है</value>
+  </data>
+  <data name="About_WhoItsForIntro" xml:space="preserve">
+    <value>यह प्लेटफ़ॉर्म निम्न के लिए बनाया गया है:</value>
+  </data>
+  <data name="About_SmallBusinesses" xml:space="preserve">
+    <value>जटिलता बढ़ाए बिना संचालन का विस्तार करने वाले छोटे व्यवसाय</value>
+  </data>
+  <data name="About_EnterpriseTeams" xml:space="preserve">
+    <value>स्पष्टता और नियंत्रण चाहने वाली एंटरप्राइज़ टीमें</value>
+  </data>
+  <data name="About_Developers" xml:space="preserve">
+    <value>डेवलपर्स जो बैकएंड को फिर से आविष्कार किए बिना निर्माण करना चाहते हैं</value>
+  </data>
+  <data name="About_Visionaries" xml:space="preserve">
+    <value>अभिव्यंजक बुनियादी ढांचे और शिक्षाप्रद जीत को महत्व देने वाले दूरदर्शी</value>
+  </data>
+  <data name="AppDownload_PlatformAppSuffix" xml:space="preserve">
+    <value>{0} ऐप</value>
+  </data>
+  <data name="AppDownload_VersionLabel" xml:space="preserve">
+    <value>संस्करण</value>
+  </data>
+  <data name="AppDownload_RequiresLabel" xml:space="preserve">
+    <value>आवश्यकता</value>
+  </data>
+  <data name="AppDownload_SizeLabel" xml:space="preserve">
+    <value>आकार</value>
+  </data>
+  <data name="AppDownload_DescriptionText" xml:space="preserve">
+    <value>Business As Usual को अपने साथ ले जाएं। अपने {0} डिवाइस से वेब पर उपयोग किए जाने वाले समान वास्तविक समय मॉड्यूल के साथ एचआर, सीआरएम और अधिक प्रबंधित करें।</value>
+  </data>
+  <data name="AppDownload_DownloadAndInstallButton" xml:space="preserve">
+    <value>डाउनलोड और इंस्टॉल करें</value>
+  </data>
+  <data name="AppDownload_QrCaption" xml:space="preserve">
+    <value>या अपने डिवाइस पर इंस्टॉल करने के लिए स्कैन करें</value>
+  </data>
+  <data name="AppDownload_QrAltText" xml:space="preserve">
+    <value>ऐप इंस्टॉल करने के लिए क्यूआर कोड</value>
+  </data>
+  <data name="AppDownload_ComingSoonMessage" xml:space="preserve">
+    <value>{0} ऐप जल्द आ रहा है। कृपया शीघ्र ही फिर से देखें!</value>
+  </data>
+  <data name="NotFound_PageTitle" xml:space="preserve">
+    <value>404 - पृष्ठ नहीं मिला</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>उफ़! पृष्ठ नहीं मिला</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>आप जिस पृष्ठ की तलाश कर रहे हैं वह डिजिटल शून्य में खो गया प्रतीत होता है। चिंता न करें, हम आपको वापस पटरी पर लाने में मदद करेंगे!</value>
+  </data>
+  <data name="NotFound_SuggestionsHeading" xml:space="preserve">
+    <value>यहां कुछ सहायक सुझाव दिए गए हैं:</value>
+  </data>
+  <data name="NotFound_GoToDashboardButton" xml:space="preserve">
+    <value>डैशबोर्ड पर जाएं</value>
+  </data>
+  <data name="NotFound_GoBackButton" xml:space="preserve">
+    <value>वापस जाएं</value>
+  </data>
+  <data name="NotFound_ExploreModulesHeading" xml:space="preserve">
+    <value>या हमारे लोकप्रिय मॉड्यूल देखें:</value>
+  </data>
+  <data name="NotFound_PlatformModule" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म</value>
+  </data>
+  <data name="NotFound_HrModule" xml:space="preserve">
+    <value>एचआर</value>
+  </data>
+  <data name="NotFound_FinanceModule" xml:space="preserve">
+    <value>वित्त</value>
+  </data>
+  <data name="NotFound_InventoryModule" xml:space="preserve">
+    <value>इन्वेंट्री</value>
+  </data>
+  <data name="AiAssistant_SuggestionSummarizeLeads" xml:space="preserve">
+    <value>मेरी खुली लीड्स का सारांश दें</value>
+  </data>
+  <data name="AiAssistant_SuggestionTopCustomers" xml:space="preserve">
+    <value>मेरे शीर्ष ग्राहक कौन हैं?</value>
+  </data>
+  <data name="AiAssistant_SuggestionWhatCanYouDo" xml:space="preserve">
+    <value>आप क्या कर सकते हैं?</value>
+  </data>
+  <data name="AiAssistant_InputPlaceholder" xml:space="preserve">
+    <value>मुझसे कुछ भी पूछें...</value>
+  </data>
+  <data name="AiAssistant_SendAriaLabel" xml:space="preserve">
+    <value>भेजें</value>
+  </data>
+  <data name="AiAssistant_RateLimited" xml:space="preserve">
+    <value>⏳ आप बहुत तेज़ी से संदेश भेज रहे हैं। कृपया थोड़ा इंतज़ार करें और पुनः प्रयास करें।</value>
+  </data>
+  <data name="AiAssistant_ServiceUnavailable" xml:space="preserve">
+    <value>⚠️ एआई सेवा अनुपलब्ध है ({0})। कृपया बाद में पुनः प्रयास करें।</value>
+  </data>
+  <data name="AiAssistant_NoAnswerReturned" xml:space="preserve">
+    <value>कोई उत्तर नहीं मिला।</value>
+  </data>
+  <data name="AiAssistant_ServiceOffline" xml:space="preserve">
+    <value>⚠️ एआई सेवा अभी ऑफ़लाइन है। AI.Api शुरू करें या बाद में पुनः प्रयास करें।</value>
+  </data>
+  <data name="AiAssistant_UnexpectedError" xml:space="preserve">
+    <value>⚠️ एआई सेवा से संपर्क करने में कुछ गलत हो गया।</value>
+  </data>
+  <data name="LanguageSelector_LanguageLabel" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Home_HeroTagline" xml:space="preserve">
+    <value>एंटरप्राइज़ प्रबंधन, सरलीकृत</value>
+  </data>
+  <data name="Home_HeroDescription" xml:space="preserve">
+    <value>आधुनिक व्यवसायों के लिए ऑल-इन-वन प्लेटफ़ॉर्म। बुद्धिमान वर्कफ़्लो और वास्तविक समय की जानकारी के साथ एचआर, वित्त, सीआरएम और अधिक प्रबंधित करें।</value>
+  </data>
+  <data name="Home_StartFreeTrial" xml:space="preserve">
+    <value>निःशुल्क परीक्षण शुरू करें</value>
+  </data>
+  <data name="Home_WatchDemo" xml:space="preserve">
+    <value>डेमो देखें</value>
+  </data>
+  <data name="Home_GetAndroidApp" xml:space="preserve">
+    <value>Android ऐप प्राप्त करें</value>
+  </data>
+  <data name="Home_GetIosApp" xml:space="preserve">
+    <value>iOS ऐप प्राप्त करें</value>
+  </data>
+  <data name="Home_StatCompanies" xml:space="preserve">
+    <value>कंपनियां</value>
+  </data>
+  <data name="Home_StatActiveUsers" xml:space="preserve">
+    <value>सक्रिय उपयोगकर्ता</value>
+  </data>
+  <data name="Home_StatUptime" xml:space="preserve">
+    <value>अपटाइम</value>
+  </data>
+  <data name="Home_SignIn" xml:space="preserve">
+    <value>साइन इन करें</value>
+  </data>
+  <data name="Home_UsernameLabel" xml:space="preserve">
+    <value>उपयोगकर्ता नाम</value>
+  </data>
+  <data name="Home_PasswordLabel" xml:space="preserve">
+    <value>पासवर्ड</value>
+  </data>
+  <data name="Home_InvalidCredentials" xml:space="preserve">
+    <value>अमान्य उपयोगकर्ता नाम या पासवर्ड</value>
+  </data>
+  <data name="Home_SigningInText" xml:space="preserve">
+    <value>साइन इन हो रहा है...</value>
+  </data>
+  <data name="Home_SignUpPrompt" xml:space="preserve">
+    <value>खाता नहीं है?</value>
+  </data>
+  <data name="Home_SignUpForFree" xml:space="preserve">
+    <value>मुफ्त में साइन अप करें</value>
+  </data>
+  <data name="Home_FeaturesSectionTitle" xml:space="preserve">
+    <value>आपके व्यवसाय को जो कुछ भी चाहिए</value>
+  </data>
+  <data name="Home_FeaturesSectionSubtitle" xml:space="preserve">
+    <value>शक्तिशाली मॉड्यूल जो साथ में निर्बाध रूप से काम करते हैं</value>
+  </data>
+  <data name="Home_FeatureHrTitle" xml:space="preserve">
+    <value>मानव संसाधन</value>
+  </data>
+  <data name="Home_FeatureHrDescription" xml:space="preserve">
+    <value>एक ही स्थान पर कर्मचारियों, भर्ती, ऑनबोर्डिंग, प्रदर्शन समीक्षा और लाभों को प्रबंधित करें।</value>
+  </data>
+  <data name="Home_FeatureFinanceTitle" xml:space="preserve">
+    <value>वित्त और लेखांकन</value>
+  </data>
+  <data name="Home_FeatureFinanceDescription" xml:space="preserve">
+    <value>खर्चों को ट्रैक करें, चालानों का प्रबंधन करें, खातों का मिलान करें और आसानी से वित्तीय रिपोर्ट जनरेट करें।</value>
+  </data>
+  <data name="Home_FeatureCrmTitle" xml:space="preserve">
+    <value>सीआरएम</value>
+  </data>
+  <data name="Home_FeatureCrmDescription" xml:space="preserve">
+    <value>व्यापक संपर्क प्रबंधन और बिक्री ट्रैकिंग के साथ मजबूत ग्राहक संबंध बनाएं।</value>
+  </data>
+  <data name="Home_FeatureOperationsTitle" xml:space="preserve">
+    <value>संचालन</value>
+  </data>
+  <data name="Home_FeatureOperationsDescription" xml:space="preserve">
+    <value>वर्कफ़्लो को सुव्यवस्थित करें, परियोजनाओं का प्रबंधन करें, संपत्तियों को ट्रैक करें और व्यावसायिक प्रक्रियाओं को अनुकूलित करें।</value>
+  </data>
+  <data name="Home_FeatureAnalyticsTitle" xml:space="preserve">
+    <value>विश्लेषण</value>
+  </data>
+  <data name="Home_FeatureAnalyticsDescription" xml:space="preserve">
+    <value>वास्तविक समय के डैशबोर्ड, कस्टम रिपोर्ट और भविष्यसूचक जानकारी के साथ डेटा-संचालित निर्णय लें।</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>सुरक्षा और अनुपालन</value>
+  </data>
+  <data name="Home_FeatureSecurityDescription" xml:space="preserve">
+    <value>भूमिका-आधारित पहुंच, ऑडिट ट्रेल्स और अनुपालन प्रबंधन के साथ एंटरप्राइज़-ग्रेड सुरक्षा।</value>
+  </data>
+  <data name="Home_CtaTitle" xml:space="preserve">
+    <value>अपने व्यवसाय को बदलने के लिए तैयार हैं?</value>
+  </data>
+  <data name="Home_CtaSubtitle" xml:space="preserve">
+    <value>सैकड़ों कंपनियों से जुड़ें जो पहले से ही अपने संचालन को सुव्यवस्थित कर रही हैं</value>
+  </data>
+  <data name="Home_CtaButton" xml:space="preserve">
+    <value>मुफ्त में शुरू करें</value>
+  </data>
+  <data name="Home_FooterCopyright" xml:space="preserve">
+    <value>© {0} Business As Usual। LinearDescent द्वारा संचालित। सर्वाधिकार सुरक्षित।</value>
+  </data>
+  <data name="Signup_PageTitle" xml:space="preserve">
+    <value>अपना खाता बनाएं</value>
+  </data>
+  <data name="Signup_PageSubtitle" xml:space="preserve">
+    <value>कुछ ही चरणों में Business As Usual के साथ शुरुआत करें</value>
+  </data>
+  <data name="Signup_Step1Title" xml:space="preserve">
+    <value>कंपनी की जानकारी</value>
+  </data>
+  <data name="Signup_Step1Heading" xml:space="preserve">
+    <value>हमें अपनी कंपनी के बारे में बताएं</value>
+  </data>
+  <data name="Signup_CompanyNameLabel" xml:space="preserve">
+    <value>कंपनी का नाम</value>
+  </data>
+  <data name="Signup_IndustryLabel" xml:space="preserve">
+    <value>उद्योग</value>
+  </data>
+  <data name="Signup_CompanySizeLabel" xml:space="preserve">
+    <value>कंपनी का आकार</value>
+  </data>
+  <data name="Signup_CompanySize1To10" xml:space="preserve">
+    <value>1-10 कर्मचारी</value>
+  </data>
+  <data name="Signup_CompanySize11To50" xml:space="preserve">
+    <value>11-50 कर्मचारी</value>
+  </data>
+  <data name="Signup_CompanySize51To200" xml:space="preserve">
+    <value>51-200 कर्मचारी</value>
+  </data>
+  <data name="Signup_CompanySize201To500" xml:space="preserve">
+    <value>201-500 कर्मचारी</value>
+  </data>
+  <data name="Signup_CompanySize500Plus" xml:space="preserve">
+    <value>500+ कर्मचारी</value>
+  </data>
+  <data name="Signup_WebsiteOptionalLabel" xml:space="preserve">
+    <value>वेबसाइट (वैकल्पिक)</value>
+  </data>
+  <data name="Signup_Step2Title" xml:space="preserve">
+    <value>व्यवस्थापक खाता</value>
+  </data>
+  <data name="Signup_Step2Heading" xml:space="preserve">
+    <value>अपना व्यवस्थापक खाता बनाएं</value>
+  </data>
+  <data name="Signup_FirstNameLabel" xml:space="preserve">
+    <value>पहला नाम</value>
+  </data>
+  <data name="Signup_LastNameLabel" xml:space="preserve">
+    <value>अंतिम नाम</value>
+  </data>
+  <data name="Signup_EmailLabel" xml:space="preserve">
+    <value>ईमेल</value>
+  </data>
+  <data name="Signup_PasswordLabel" xml:space="preserve">
+    <value>पासवर्ड</value>
+  </data>
+  <data name="Signup_ConfirmPasswordLabel" xml:space="preserve">
+    <value>पासवर्ड की पुष्टि करें</value>
+  </data>
+  <data name="Signup_PasswordMismatch" xml:space="preserve">
+    <value>पासवर्ड मेल नहीं खाते</value>
+  </data>
+  <data name="Signup_Step3Title" xml:space="preserve">
+    <value>मॉड्यूल चुनें</value>
+  </data>
+  <data name="Signup_Step3Heading" xml:space="preserve">
+    <value>आपको जिन मॉड्यूल की आवश्यकता है उन्हें चुनें</value>
+  </data>
+  <data name="Signup_Step3Subtitle" xml:space="preserve">
+    <value>वे सुविधाएं चुनें जो आपकी व्यावसायिक आवश्यकताओं के अनुकूल हों। आप बाद में हमेशा और जोड़ सकते हैं।</value>
+  </data>
+  <data name="Signup_SelectAtLeastOneModule" xml:space="preserve">
+    <value>जारी रखने के लिए कृपया कम से कम एक मॉड्यूल चुनें</value>
+  </data>
+  <data name="Signup_Step4Title" xml:space="preserve">
+    <value>समीक्षा करें और पुष्टि करें</value>
+  </data>
+  <data name="Signup_Step4Heading" xml:space="preserve">
+    <value>अपनी जानकारी की समीक्षा करें</value>
+  </data>
+  <data name="Signup_CompanyInformationHeading" xml:space="preserve">
+    <value>कंपनी की जानकारी</value>
+  </data>
+  <data name="Signup_CompanyNameRowLabel" xml:space="preserve">
+    <value>कंपनी का नाम:</value>
+  </data>
+  <data name="Signup_IndustryRowLabel" xml:space="preserve">
+    <value>उद्योग:</value>
+  </data>
+  <data name="Signup_CompanySizeRowLabel" xml:space="preserve">
+    <value>कंपनी का आकार:</value>
+  </data>
+  <data name="Signup_WebsiteRowLabel" xml:space="preserve">
+    <value>वेबसाइट:</value>
+  </data>
+  <data name="Signup_AdminAccountHeading" xml:space="preserve">
+    <value>व्यवस्थापक खाता</value>
+  </data>
+  <data name="Signup_NameRowLabel" xml:space="preserve">
+    <value>नाम:</value>
+  </data>
+  <data name="Signup_EmailRowLabel" xml:space="preserve">
+    <value>ईमेल:</value>
+  </data>
+  <data name="Signup_SelectedModulesHeading" xml:space="preserve">
+    <value>चयनित मॉड्यूल ({0})</value>
+  </data>
+  <data name="Signup_AgreeToTermsLabel" xml:space="preserve">
+    <value>मैं सेवा की शर्तों और गोपनीयता नीति से सहमत हूं</value>
+  </data>
+  <data name="Signup_CreateMyAccountButton" xml:space="preserve">
+    <value>मेरा खाता बनाएं</value>
+  </data>
+  <data name="Signup_FallbackModuleHrName" xml:space="preserve">
+    <value>एचआर</value>
+  </data>
+  <data name="Signup_FallbackModuleHrDescription" xml:space="preserve">
+    <value>कर्मचारियों, ऑनबोर्डिंग और लाभों का प्रबंधन करें</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceName" xml:space="preserve">
+    <value>वित्त</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceDescription" xml:space="preserve">
+    <value>खर्चों को ट्रैक करें और चालानों का प्रबंधन करें</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmName" xml:space="preserve">
+    <value>सीआरएम</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmDescription" xml:space="preserve">
+    <value>ग्राहक संबंध बनाएं</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsName" xml:space="preserve">
+    <value>संचालन</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsDescription" xml:space="preserve">
+    <value>वर्कफ़्लो और परियोजनाओं को सुव्यवस्थित करें</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsName" xml:space="preserve">
+    <value>विश्लेषण</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsDescription" xml:space="preserve">
+    <value>डेटा-संचालित जानकारी</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityName" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityDescription" xml:space="preserve">
+    <value>एंटरप्राइज़-ग्रेड सुरक्षा</value>
+  </data>
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>डैशबोर्ड - BusinessAsUsual</value>
+  </data>
+  <data name="Dashboard_WelcomeHeading" xml:space="preserve">
+    <value>Business As Usual में आपका स्वागत है</value>
+  </data>
+  <data name="Dashboard_WelcomeSubheading" xml:space="preserve">
+    <value>आपका एंटरप्राइज़ प्रबंधन प्लेटफ़ॉर्म</value>
+  </data>
+  <data name="Dashboard_ActiveModulesLabel" xml:space="preserve">
+    <value>सक्रिय मॉड्यूल</value>
+  </data>
+  <data name="Dashboard_AllSystemsOperational" xml:space="preserve">
+    <value>सभी सिस्टम चालू</value>
+  </data>
+  <data name="Dashboard_RecentActivityLabel" xml:space="preserve">
+    <value>हाल की गतिविधि</value>
+  </data>
+  <data name="Dashboard_Last24Hours" xml:space="preserve">
+    <value>पिछले 24 घंटे</value>
+  </data>
+  <data name="Dashboard_SystemHealthLabel" xml:space="preserve">
+    <value>सिस्टम स्वास्थ्य</value>
+  </data>
+  <data name="Dashboard_Excellent" xml:space="preserve">
+    <value>उत्कृष्ट</value>
+  </data>
+  <data name="Dashboard_QuickActionsLabel" xml:space="preserve">
+    <value>त्वरित कार्रवाई</value>
+  </data>
+  <data name="Dashboard_Available" xml:space="preserve">
+    <value>उपलब्ध</value>
+  </data>
+  <data name="Dashboard_LoadingModules" xml:space="preserve">
+    <value>मॉड्यूल लोड हो रहे हैं...</value>
+  </data>
+  <data name="Dashboard_AvailableModulesHeading" xml:space="preserve">
+    <value>उपलब्ध मॉड्यूल</value>
+  </data>
+  <data name="Dashboard_OpenModuleButton" xml:space="preserve">
+    <value>मॉड्यूल खोलें</value>
+  </data>
+  <data name="Dashboard_NoModulesAvailable" xml:space="preserve">
+    <value>वर्तमान में कोई मॉड्यूल उपलब्ध नहीं है।</value>
+  </data>
+  <data name="Dashboard_NoModulesHint" xml:space="preserve">
+    <value>कृपया सुनिश्चित करें कि मॉड्यूल रजिस्ट्री सेवा चल रही है या अपना कॉन्फ़िगरेशन जांचें।</value>
+  </data>
+  <data name="Dashboard_SystemStatusHeading" xml:space="preserve">
+    <value>सिस्टम स्थिति</value>
+  </data>
+  <data name="Dashboard_PlatformInfoHeading" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म जानकारी</value>
+  </data>
+  <data name="Dashboard_VersionLabel" xml:space="preserve">
+    <value>संस्करण</value>
+  </data>
+  <data name="Dashboard_EnvironmentLabel" xml:space="preserve">
+    <value>वातावरण</value>
+  </data>
+  <data name="Dashboard_EnvironmentDevelopment" xml:space="preserve">
+    <value>विकास</value>
+  </data>
+  <data name="Dashboard_FrameworkLabel" xml:space="preserve">
+    <value>फ्रेमवर्क</value>
+  </data>
+  <data name="Dashboard_LastUpdatedLabel" xml:space="preserve">
+    <value>अंतिम अपडेट</value>
+  </data>
+  <data name="Dashboard_GreetingMorning" xml:space="preserve">
+    <value>सुप्रभात</value>
+  </data>
+  <data name="Dashboard_GreetingAfternoon" xml:space="preserve">
+    <value>नमस्कार</value>
+  </data>
+  <data name="Dashboard_GreetingEvening" xml:space="preserve">
+    <value>शुभ संध्या</value>
+  </data>
+  <data name="Dashboard_GreetingWelcome" xml:space="preserve">
+    <value>स्वागत है</value>
+  </data>
+  <data name="Dashboard_GreetingSuffix" xml:space="preserve">
+    <value>{0}! काम पूरा करने के लिए तैयार हैं?</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportTitle" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म SQL आयात</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportDescription" xml:space="preserve">
+    <value>SQL स्क्रिप्ट के माध्यम से डेटा आयात करें</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeTitle" xml:space="preserve">
+    <value>कर्मचारी जोड़ें</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeDescription" xml:space="preserve">
+    <value>जल्दी से एक नया कर्मचारी जोड़ें</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderTitle" xml:space="preserve">
+    <value>नया बिक्री आदेश</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderDescription" xml:space="preserve">
+    <value>एक नया ग्राहक आदेश बनाएं</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementTitle" xml:space="preserve">
+    <value>स्टॉक प्रबंधन</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementDescription" xml:space="preserve">
+    <value>इन्वेंट्री स्टॉक देखें और समायोजित करें</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesTitle" xml:space="preserve">
+    <value>बिक्री उद्धरण</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesDescription" xml:space="preserve">
+    <value>उद्धरण बनाएं और प्रबंधित करें</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineTitle" xml:space="preserve">
+    <value>सीआरएम पाइपलाइन</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineDescription" xml:space="preserve">
+    <value>बिक्री के अवसरों को ट्रैक करें</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsTitle" xml:space="preserve">
+    <value>विभाग</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsDescription" xml:space="preserve">
+    <value>विभागों का प्रबंधन करें</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesTitle" xml:space="preserve">
+    <value>शिक्षण पाठ्यक्रम</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesDescription" xml:space="preserve">
+    <value>प्रशिक्षण पाठ्यक्रम ब्राउज़ करें</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersTitle" xml:space="preserve">
+    <value>खरीद आदेश</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersDescription" xml:space="preserve">
+    <value>आपूर्तिकर्ता खरीद आदेशों का प्रबंधन करें</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesTitle" xml:space="preserve">
+    <value>प्राप्य</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesDescription" xml:space="preserve">
+    <value>प्राप्य खाते देखें</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersTitle" xml:space="preserve">
+    <value>उपयोगकर्ताओं का प्रबंधन करें</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersDescription" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म उपयोगकर्ता प्रशासन</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryTitle" xml:space="preserve">
+    <value>आयात इतिहास</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryDescription" xml:space="preserve">
+    <value>पिछले डेटा आयात की समीक्षा करें</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedTitle" xml:space="preserve">
+    <value>कर्मचारी जोड़ा गया</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedDescription" xml:space="preserve">
+    <value>John Smith इंजीनियरिंग में शामिल हुए</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedTitle" xml:space="preserve">
+    <value>रिपोर्ट जनरेट की गई</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedDescription" xml:space="preserve">
+    <value>मासिक एचआर विश्लेषण पूरा हुआ</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateTitle" xml:space="preserve">
+    <value>सिस्टम अपडेट</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateDescription" xml:space="preserve">
+    <value>प्लेटफ़ॉर्म को v1.0.0 में अपडेट किया गया</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedTitle" xml:space="preserve">
+    <value>विभाग बनाया गया</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedDescription" xml:space="preserve">
+    <value>नया विपणन विभाग</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledTitle" xml:space="preserve">
+    <value>लाभों में नामांकित</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledDescription" xml:space="preserve">
+    <value>3 कर्मचारी स्वास्थ्य योजना में नामांकित</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedTitle" xml:space="preserve">
+    <value>समीक्षा पूर्ण</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedDescription" xml:space="preserve">
+    <value>चौथी तिमाही का प्रदर्शन मूल्यांकन अंतिम रूप दिया गया</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledTitle" xml:space="preserve">
+    <value>प्रशिक्षण निर्धारित</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledDescription" xml:space="preserve">
+    <value>नेतृत्व कार्यशाला निर्धारित</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedTitle" xml:space="preserve">
+    <value>मॉड्यूल तैनात किया गया</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedDescription" xml:space="preserve">
+    <value>एचआर मॉड्यूल v2.0 तैनात किया गया</value>
+  </data>
+  <data name="Dashboard_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} मिनट पहले</value>
+  </data>
+  <data name="Dashboard_TimeHourAgo" xml:space="preserve">
+    <value>1 घंटा पहले</value>
+  </data>
+  <data name="Dashboard_TimeHoursAgo" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="Dashboard_TimeYesterday" xml:space="preserve">
+    <value>कल</value>
+  </data>
+  <data name="Dashboard_ServiceHrName" xml:space="preserve">
+    <value>एचआर सेवा</value>
+  </data>
+  <data name="Dashboard_ServiceModuleRegistryName" xml:space="preserve">
+    <value>मॉड्यूल रजिस्ट्री</value>
+  </data>
+  <data name="Dashboard_ServiceAuthenticationName" xml:space="preserve">
+    <value>प्रमाणीकरण</value>
+  </data>
+  <data name="Dashboard_ServiceDatabaseName" xml:space="preserve">
+    <value>डेटाबेस</value>
+  </data>
+  <data name="Dashboard_ServiceApiGatewayName" xml:space="preserve">
+    <value>एपीआई गेटवे</value>
+  </data>
+  <data name="Dashboard_ServiceStatusOnline" xml:space="preserve">
+    <value>ऑनलाइन</value>
+  </data>
+  <data name="Breadcrumb_Dashboard" xml:space="preserve">
+    <value>डैशबोर्ड</value>
+  </data>
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>सेटिंग्स - Business As Usual</value>
+  </data>
+  <data name="Settings_BreadcrumbCurrent" xml:space="preserve">
+    <value>सेटिंग्स</value>
+  </data>
+  <data name="Settings_PageHeading" xml:space="preserve">
+    <value>एप्लिकेशन सेटिंग्स</value>
+  </data>
+  <data name="Settings_PageSubtitle" xml:space="preserve">
+    <value>अपने एप्लिकेशन अनुभव को कॉन्फ़िगर करें</value>
+  </data>
+  <data name="Settings_DisplaySettingsHeading" xml:space="preserve">
+    <value>डिस्प्ले सेटिंग्स</value>
+  </data>
+  <data name="Settings_CompactModeLabel" xml:space="preserve">
+    <value>कॉम्पैक्ट मोड</value>
+  </data>
+  <data name="Settings_EnableAnimationsLabel" xml:space="preserve">
+    <value>एनिमेशन सक्षम करें</value>
+  </data>
+  <data name="Settings_HighContrastModeLabel" xml:space="preserve">
+    <value>उच्च कंट्रास्ट मोड</value>
+  </data>
+  <data name="Settings_FontSizeLabel" xml:space="preserve">
+    <value>फ़ॉन्ट आकार: {0} px</value>
+  </data>
+  <data name="Settings_DashboardSettingsHeading" xml:space="preserve">
+    <value>डैशबोर्ड सेटिंग्स</value>
+  </data>
+  <data name="Settings_ShowDashboardWidgetsLabel" xml:space="preserve">
+    <value>डैशबोर्ड विजेट दिखाएं</value>
+  </data>
+  <data name="Settings_AutoRefreshDataLabel" xml:space="preserve">
+    <value>डेटा स्वतः-रिफ्रेश करें</value>
+  </data>
+  <data name="Settings_RefreshIntervalLabel" xml:space="preserve">
+    <value>रिफ्रेश अंतराल (सेकंड)</value>
+  </data>
+  <data name="Settings_PrivacySettingsHeading" xml:space="preserve">
+    <value>गोपनीयता सेटिंग्स</value>
+  </data>
+  <data name="Settings_ShareAnalyticsLabel" xml:space="preserve">
+    <value>अनाम विश्लेषण साझा करें</value>
+  </data>
+  <data name="Settings_AllowTrackingLabel" xml:space="preserve">
+    <value>गतिविधि ट्रैकिंग की अनुमति दें</value>
+  </data>
+  <data name="Settings_ShowOnlineStatusLabel" xml:space="preserve">
+    <value>ऑनलाइन स्थिति दिखाएं</value>
+  </data>
+  <data name="Settings_CommunicationSettingsHeading" xml:space="preserve">
+    <value>संचार सेटिंग्स</value>
+  </data>
+  <data name="Settings_DailyEmailDigestLabel" xml:space="preserve">
+    <value>दैनिक ईमेल डाइजेस्ट</value>
+  </data>
+  <data name="Settings_WeeklySummaryReportLabel" xml:space="preserve">
+    <value>साप्ताहिक सारांश रिपोर्ट</value>
+  </data>
+  <data name="Settings_InstantAlertsLabel" xml:space="preserve">
+    <value>महत्वपूर्ण वस्तुओं के लिए तत्काल अलर्ट</value>
+  </data>
+  <data name="Settings_IntegrationsHeading" xml:space="preserve">
+    <value>एकीकरण</value>
+  </data>
+  <data name="Settings_IntegrationsSubtitle" xml:space="preserve">
+    <value>बाहरी सेवाओं और अनुप्रयोगों को कनेक्ट करें</value>
+  </data>
+  <data name="Settings_Microsoft365Label" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="Settings_NotConnectedLabel" xml:space="preserve">
+    <value>कनेक्ट नहीं है</value>
+  </data>
+  <data name="Settings_ConnectButton" xml:space="preserve">
+    <value>कनेक्ट करें</value>
+  </data>
+  <data name="Settings_GoogleWorkspaceLabel" xml:space="preserve">
+    <value>Google Workspace</value>
+  </data>
+  <data name="Settings_CalendarSyncLabel" xml:space="preserve">
+    <value>कैलेंडर सिंक</value>
+  </data>
+  <data name="Settings_ConnectedLabel" xml:space="preserve">
+    <value>कनेक्टेड</value>
+  </data>
+  <data name="Settings_DisconnectButton" xml:space="preserve">
+    <value>डिस्कनेक्ट करें</value>
+  </data>
+  <data name="Settings_AdvancedSettingsHeading" xml:space="preserve">
+    <value>उन्नत सेटिंग्स</value>
+  </data>
+  <data name="Settings_DeveloperModeLabel" xml:space="preserve">
+    <value>डेवलपर मोड</value>
+  </data>
+  <data name="Settings_DebugLoggingLabel" xml:space="preserve">
+    <value>डीबग लॉगिंग सक्षम करें</value>
+  </data>
+  <data name="Settings_DataManagementLabel" xml:space="preserve">
+    <value>डेटा प्रबंधन</value>
+  </data>
+  <data name="Settings_ExportMyDataButton" xml:space="preserve">
+    <value>मेरा डेटा निर्यात करें</value>
+  </data>
+  <data name="Settings_ClearCacheButton" xml:space="preserve">
+    <value>कैश साफ़ करें</value>
+  </data>
+  <data name="Settings_SaveChangesPrompt" xml:space="preserve">
+    <value>अपनी सेटिंग्स परिवर्तन सहेजें</value>
+  </data>
+  <data name="Settings_LastSavedLabel" xml:space="preserve">
+    <value>अंतिम सहेजा गया: {0}</value>
+  </data>
+  <data name="Settings_ResetToDefaultsButton" xml:space="preserve">
+    <value>डिफ़ॉल्ट पर रीसेट करें</value>
+  </data>
+  <data name="Settings_SaveAllSettingsButton" xml:space="preserve">
+    <value>सभी सेटिंग्स सहेजें</value>
+  </data>
+  <data name="Settings_NotLoggedInWarning" xml:space="preserve">
+    <value>इस पृष्ठ को देखने के लिए आपको लॉग इन करना होगा।</value>
+  </data>
+  <data name="Settings_GoToLoginButton" xml:space="preserve">
+    <value>लॉगिन पर जाएं</value>
+  </data>
+  <data name="Settings_SavedSuccessMessage" xml:space="preserve">
+    <value>सभी सेटिंग्स सफलतापूर्वक सहेजी गईं</value>
+  </data>
+  <data name="Settings_ResetToDefaultsMessage" xml:space="preserve">
+    <value>सेटिंग्स डिफ़ॉल्ट पर रीसेट की गईं</value>
+  </data>
+  <data name="Settings_ExportDataMessage" xml:space="preserve">
+    <value>डेटा निर्यात जल्द ही शुरू होगा</value>
+  </data>
+  <data name="Settings_ClearCacheMessage" xml:space="preserve">
+    <value>कैश सफलतापूर्वक साफ़ किया गया</value>
+  </data>
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>उपयोगकर्ता प्रोफ़ाइल - Business As Usual</value>
+  </data>
+  <data name="Profile_BreadcrumbCurrent" xml:space="preserve">
+    <value>उपयोगकर्ता प्रोफ़ाइल</value>
+  </data>
+  <data name="Profile_PageHeading" xml:space="preserve">
+    <value>उपयोगकर्ता प्रोफ़ाइल</value>
+  </data>
+  <data name="Profile_PageSubtitle" xml:space="preserve">
+    <value>अपनी खाता सेटिंग्स और प्राथमिकताओं का प्रबंधन करें</value>
+  </data>
+  <data name="Profile_TabPersonalInformation" xml:space="preserve">
+    <value>व्यक्तिगत जानकारी</value>
+  </data>
+  <data name="Profile_ActiveStatus" xml:space="preserve">
+    <value>● सक्रिय</value>
+  </data>
+  <data name="Profile_PersonalDetailsHeading" xml:space="preserve">
+    <value>व्यक्तिगत विवरण</value>
+  </data>
+  <data name="Profile_FullNameLabel" xml:space="preserve">
+    <value>पूरा नाम</value>
+  </data>
+  <data name="Profile_EmailAddressLabel" xml:space="preserve">
+    <value>ईमेल पता</value>
+  </data>
+  <data name="Profile_PhoneNumberLabel" xml:space="preserve">
+    <value>फ़ोन नंबर</value>
+  </data>
+  <data name="Profile_UsernameLabel" xml:space="preserve">
+    <value>उपयोगकर्ता नाम</value>
+  </data>
+  <data name="Profile_JobTitleLabel" xml:space="preserve">
+    <value>पद का नाम</value>
+  </data>
+  <data name="Profile_DepartmentLabel" xml:space="preserve">
+    <value>विभाग</value>
+  </data>
+  <data name="Profile_SaveChangesButton" xml:space="preserve">
+    <value>परिवर्तन सहेजें</value>
+  </data>
+  <data name="Profile_TabPreferences" xml:space="preserve">
+    <value>प्राथमिकताएं</value>
+  </data>
+  <data name="Profile_UserPreferencesHeading" xml:space="preserve">
+    <value>उपयोगकर्ता प्राथमिकताएं</value>
+  </data>
+  <data name="Profile_LanguageLabel" xml:space="preserve">
+    <value>भाषा</value>
+  </data>
+  <data name="Profile_TimeZoneLabel" xml:space="preserve">
+    <value>समय क्षेत्र</value>
+  </data>
+  <data name="Profile_TimeZoneUtc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Profile_TimeZoneEastern" xml:space="preserve">
+    <value>पूर्वी समय</value>
+  </data>
+  <data name="Profile_TimeZoneCentral" xml:space="preserve">
+    <value>मध्य समय</value>
+  </data>
+  <data name="Profile_TimeZoneMountain" xml:space="preserve">
+    <value>माउंटेन समय</value>
+  </data>
+  <data name="Profile_TimeZonePacific" xml:space="preserve">
+    <value>प्रशांत समय</value>
+  </data>
+  <data name="Profile_TimeZoneLondon" xml:space="preserve">
+    <value>लंदन</value>
+  </data>
+  <data name="Profile_TimeZoneParis" xml:space="preserve">
+    <value>पेरिस</value>
+  </data>
+  <data name="Profile_TimeZoneTokyo" xml:space="preserve">
+    <value>टोक्यो</value>
+  </data>
+  <data name="Profile_DateFormatLabel" xml:space="preserve">
+    <value>दिनांक प्रारूप</value>
+  </data>
+  <data name="Profile_TimeFormatLabel" xml:space="preserve">
+    <value>समय प्रारूप</value>
+  </data>
+  <data name="Profile_TimeFormat12Hour" xml:space="preserve">
+    <value>12 घंटे (पूर्वाह्न/अपराह्न)</value>
+  </data>
+  <data name="Profile_TimeFormat24Hour" xml:space="preserve">
+    <value>24 घंटे</value>
+  </data>
+  <data name="Profile_ItemsPerPageLabel" xml:space="preserve">
+    <value>प्रति पृष्ठ आइटम</value>
+  </data>
+  <data name="Profile_NotificationSettingsHeading" xml:space="preserve">
+    <value>सूचना सेटिंग्स</value>
+  </data>
+  <data name="Profile_EmailNotificationsLabel" xml:space="preserve">
+    <value>ईमेल सूचनाएं</value>
+  </data>
+  <data name="Profile_PushNotificationsLabel" xml:space="preserve">
+    <value>पुश सूचनाएं</value>
+  </data>
+  <data name="Profile_SavePreferencesButton" xml:space="preserve">
+    <value>प्राथमिकताएं सहेजें</value>
+  </data>
+  <data name="Profile_TabSecurity" xml:space="preserve">
+    <value>सुरक्षा</value>
+  </data>
+  <data name="Profile_SecuritySettingsHeading" xml:space="preserve">
+    <value>सुरक्षा सेटिंग्स</value>
+  </data>
+  <data name="Profile_ChangePasswordHeading" xml:space="preserve">
+    <value>पासवर्ड बदलें</value>
+  </data>
+  <data name="Profile_ChangePasswordSubtitle" xml:space="preserve">
+    <value>अपने खाते को सुरक्षित रखने के लिए अपना पासवर्ड अपडेट करें</value>
+  </data>
+  <data name="Profile_CurrentPasswordLabel" xml:space="preserve">
+    <value>वर्तमान पासवर्ड</value>
+  </data>
+  <data name="Profile_NewPasswordLabel" xml:space="preserve">
+    <value>नया पासवर्ड</value>
+  </data>
+  <data name="Profile_ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>नए पासवर्ड की पुष्टि करें</value>
+  </data>
+  <data name="Profile_UpdatePasswordButton" xml:space="preserve">
+    <value>पासवर्ड अपडेट करें</value>
+  </data>
+  <data name="Profile_TwoFactorAuthHeading" xml:space="preserve">
+    <value>दो-कारक प्रमाणीकरण</value>
+  </data>
+  <data name="Profile_TwoFactorAuthSubtitle" xml:space="preserve">
+    <value>अपने खाते में सुरक्षा की एक अतिरिक्त परत जोड़ें</value>
+  </data>
+  <data name="Profile_EnableTwoFactorAuthLabel" xml:space="preserve">
+    <value>दो-कारक प्रमाणीकरण सक्षम करें</value>
+  </data>
+  <data name="Profile_ActiveSessionsHeading" xml:space="preserve">
+    <value>सक्रिय सत्र</value>
+  </data>
+  <data name="Profile_LoggedInSinceLabel" xml:space="preserve">
+    <value>लॉग इन समय: {0}</value>
+  </data>
+  <data name="Profile_LogoutAllOtherSessionsButton" xml:space="preserve">
+    <value>अन्य सभी सत्रों से लॉगआउट करें</value>
+  </data>
+  <data name="Profile_TabActivity" xml:space="preserve">
+    <value>गतिविधि</value>
+  </data>
+  <data name="Profile_RecentActivityHeading" xml:space="preserve">
+    <value>हाल की गतिविधि</value>
+  </data>
+  <data name="Profile_ActivityLoggedInChrome" xml:space="preserve">
+    <value>Windows पर Chrome से लॉग इन किया</value>
+  </data>
+  <data name="Profile_ActivityIpAddressLabel" xml:space="preserve">
+    <value>IP: {0}</value>
+  </data>
+  <data name="Profile_ActivityUpdatedProfile" xml:space="preserve">
+    <value>प्रोफ़ाइल जानकारी अपडेट की गई</value>
+  </data>
+  <data name="Profile_ActivityPasswordChanged" xml:space="preserve">
+    <value>पासवर्ड सफलतापूर्वक बदला गया</value>
+  </data>
+  <data name="Profile_ActivityLoggedInMobile" xml:space="preserve">
+    <value>मोबाइल ऐप से लॉग इन किया</value>
+  </data>
+  <data name="Profile_TimeHoursAgo" xml:space="preserve">
+    <value>{0} घंटे पहले</value>
+  </data>
+  <data name="Profile_TimeDayAgo" xml:space="preserve">
+    <value>1 दिन पहले</value>
+  </data>
+  <data name="Profile_TimeDaysAgo" xml:space="preserve">
+    <value>{0} दिन पहले</value>
+  </data>
+  <data name="Profile_NotLoggedInWarning" xml:space="preserve">
+    <value>इस पृष्ठ को देखने के लिए आपको लॉग इन करना होगा।</value>
+  </data>
+  <data name="Profile_GoToLoginButton" xml:space="preserve">
+    <value>लॉगिन पर जाएं</value>
+  </data>
+  <data name="Profile_PersonalInfoUpdatedMessage" xml:space="preserve">
+    <value>व्यक्तिगत जानकारी सफलतापूर्वक अपडेट की गई</value>
+  </data>
+  <data name="Profile_PreferencesSavedMessage" xml:space="preserve">
+    <value>प्राथमिकताएं सफलतापूर्वक सहेजी गईं</value>
+  </data>
+  <data name="Profile_FillAllPasswordFieldsMessage" xml:space="preserve">
+    <value>कृपया सभी पासवर्ड फ़ील्ड भरें</value>
+  </data>
+  <data name="Profile_PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>नए पासवर्ड मेल नहीं खाते</value>
+  </data>
+  <data name="Profile_PasswordTooShortMessage" xml:space="preserve">
+    <value>पासवर्ड कम से कम 8 वर्णों का होना चाहिए</value>
+  </data>
+  <data name="Profile_PasswordChangedMessage" xml:space="preserve">
+    <value>पासवर्ड सफलतापूर्वक बदला गया</value>
+  </data>
+  <data name="Profile_AllOtherSessionsLoggedOutMessage" xml:space="preserve">
+    <value>अन्य सभी सत्रों से लॉगआउट कर दिया गया है</value>
+  </data>
+</root>

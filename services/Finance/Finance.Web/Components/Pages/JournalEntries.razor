@@ -3,37 +3,33 @@
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Journal Entries - Finance</PageTitle>
+<PageTitle>@Localizer["JournalEntries_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/gl">General Ledger</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Journal Entries</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => OpenCreateDialog())">
+                @Localizer["JournalEntries_NewEntry"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Receipt" Class="mr-2" />
-                Journal Entries
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Record and manage general ledger transactions</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => OpenCreateDialog())">
-            New Entry
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.Receipt" Class="mr-2" />
+        @Localizer["JournalEntries_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["JournalEntries_Subtitle"]</MudText>
 
     @if (_loading)
     {
@@ -46,7 +42,7 @@
             <MudItem xs="12" sm="4">
                 <MudCard>
                     <MudCardContent Class="pa-3">
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Total Entries</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["JournalEntries_TotalEntries"]</MudText>
                         <MudText Typo="Typo.h5">@_journalEntries.Count</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -54,7 +50,7 @@
             <MudItem xs="12" sm="4">
                 <MudCard>
                     <MudCardContent Class="pa-3">
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Draft</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["JournalEntries_Draft"]</MudText>
                         <MudText Typo="Typo.h5">@_journalEntries.Count(e => e.Status == JournalEntryStatus.Draft)</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -62,7 +58,7 @@
             <MudItem xs="12" sm="4">
                 <MudCard>
                     <MudCardContent Class="pa-3">
-                        <MudText Typo="Typo.caption" Color="Color.Secondary">Posted</MudText>
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["JournalEntries_Posted"]</MudText>
                         <MudText Typo="Typo.h5">@_journalEntries.Count(e => e.Status == JournalEntryStatus.Posted)</MudText>
                     </MudCardContent>
                 </MudCard>
@@ -79,42 +75,42 @@
                         ShowToolbar="false"
                         ShowSearch="false">
             <ChildContent>
-                <PropertyColumn Property="x => x.EntryNumber" Title="Entry #" T="JournalEntryDto" TProperty="string">
+                <PropertyColumn Property="x => x.EntryNumber" Title="@Localizer["JournalEntries_Column_EntryNumber"]" T="JournalEntryDto" TProperty="string">
                     <CellTemplate>
                         <MudText Typo="Typo.body2" Style="font-weight: bold">@context.Item.EntryNumber</MudText>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn Property="x => x.EntryDate" Title="Date" Format="MMM dd, yyyy" T="JournalEntryDto" TProperty="DateTime" />
-                <PropertyColumn Property="x => x.Description" Title="Description" T="JournalEntryDto" TProperty="string" />
-                <PropertyColumn Property="x => x.Reference" Title="Reference" T="JournalEntryDto" TProperty="string" />
-                <PropertyColumn Property="x => x.Source" Title="Source" T="JournalEntryDto" TProperty="JournalEntrySource">
+                <PropertyColumn Property="x => x.EntryDate" Title="@Localizer["JournalEntries_Column_Date"]" Format="MMM dd, yyyy" T="JournalEntryDto" TProperty="DateTime" />
+                <PropertyColumn Property="x => x.Description" Title="@Localizer["JournalEntries_Column_Description"]" T="JournalEntryDto" TProperty="string" />
+                <PropertyColumn Property="x => x.Reference" Title="@Localizer["JournalEntries_Column_Reference"]" T="JournalEntryDto" TProperty="string" />
+                <PropertyColumn Property="x => x.Source" Title="@Localizer["JournalEntries_Column_Source"]" T="JournalEntryDto" TProperty="JournalEntrySource">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small">@context.Item.Source</MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn Property="x => x.Status" Title="Status" T="JournalEntryDto" TProperty="JournalEntryStatus">
+                <PropertyColumn Property="x => x.Status" Title="@Localizer["JournalEntries_Column_Status"]" T="JournalEntryDto" TProperty="JournalEntryStatus">
                     <CellTemplate>
-                        <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Item.Status)">@Localizer[StatusKey(context.Item.Status)]</MudChip>
                     </CellTemplate>
                 </PropertyColumn>
-                <PropertyColumn Property="x => x.TotalDebits" Title="Debits" Format="C2" T="JournalEntryDto" TProperty="decimal" />
-                <PropertyColumn Property="x => x.TotalCredits" Title="Credits" Format="C2" T="JournalEntryDto" TProperty="decimal" />
-                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="JournalEntryDto">
+                <PropertyColumn Property="x => x.TotalDebits" Title="@Localizer["JournalEntries_Column_Debits"]" Format="C2" T="JournalEntryDto" TProperty="decimal" />
+                <PropertyColumn Property="x => x.TotalCredits" Title="@Localizer["JournalEntries_Column_Credits"]" Format="C2" T="JournalEntryDto" TProperty="decimal" />
+                <TemplateColumn Title="@Localizer["JournalEntries_Column_Actions"]" Sortable="false" Filterable="false" T="JournalEntryDto">
                     <CellTemplate>
                         @if (context.Item.Status == JournalEntryStatus.Draft)
                         {
                             <MudIconButton Icon="@Icons.Material.Filled.Check" Color="Color.Success" Size="Size.Small"
-                                           OnClick="@(() => PostEntry(context.Item.Id))" title="Post Entry" />
+                                           OnClick="@(() => PostEntry(context.Item.Id))" title="@Localizer["JournalEntries_PostEntry"]" />
                             <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
-                                           OnClick="@(() => VoidEntry(context.Item.Id))" title="Delete Draft" />
+                                           OnClick="@(() => VoidEntry(context.Item.Id))" title="@Localizer["JournalEntries_DeleteDraft"]" />
                         }
                         else if (context.Item.Status == JournalEntryStatus.Posted)
                         {
                             <MudIconButton Icon="@Icons.Material.Filled.Block" Color="Color.Warning" Size="Size.Small"
-                                           OnClick="@(() => VoidEntry(context.Item.Id))" title="Void Entry" />
+                                           OnClick="@(() => VoidEntry(context.Item.Id))" title="@Localizer["JournalEntries_VoidEntry"]" />
                         }
                         <MudIconButton Icon="@Icons.Material.Filled.Visibility" Color="Color.Info" Size="Size.Small"
-                                       OnClick="@(() => ViewEntry(context.Item))" title="View Details" />
+                                       OnClick="@(() => ViewEntry(context.Item))" title="@Localizer["JournalEntries_ViewDetails"]" />
                     </CellTemplate>
                 </TemplateColumn>
             </ChildContent>
@@ -125,21 +121,21 @@
 <!-- Create Entry Dialog -->
 <MudDialog @bind-Visible="_createDialogVisible" Options="new DialogOptions { MaxWidth = MaxWidth.Large, FullWidth = true }">
     <DialogContent>
-        <MudText Typo="Typo.h6" Class="mb-4">Create Journal Entry</MudText>
+        <MudText Typo="Typo.h6" Class="mb-4">@Localizer["JournalEntries_Dialog_CreateTitle"]</MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12" md="6">
-                <MudDatePicker @bind-Date="_formEntryDate" Label="Entry Date *" Variant="Variant.Outlined" />
+                <MudDatePicker @bind-Date="_formEntryDate" Label="@Localizer["JournalEntries_Field_EntryDate"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudTextField @bind-Value="_formReference" Label="Reference" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_formReference" Label="@Localizer["JournalEntries_Field_Reference"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_formDescription" Label="Description *" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_formDescription" Label="@Localizer["JournalEntries_Field_Description"]" Variant="Variant.Outlined" />
             </MudItem>
         </MudGrid>
 
         <MudDivider Class="my-4" />
-        <MudText Typo="Typo.h6" Class="mb-2">Lines</MudText>
+        <MudText Typo="Typo.h6" Class="mb-2">@Localizer["JournalEntries_Lines"]</MudText>
 
         @foreach (var line in _formLines)
         {
@@ -147,7 +143,7 @@
             <MudPaper Class="pa-3 mb-2" Elevation="1">
                 <MudGrid Spacing="2">
                     <MudItem xs="12" md="4">
-                        <MudSelect T="int?" @bind-Value="line.AccountId" Label="Account *" Variant="Variant.Outlined">
+                        <MudSelect T="int?" @bind-Value="line.AccountId" Label="@Localizer["JournalEntries_Field_Account"]" Variant="Variant.Outlined">
                             @foreach (var account in _accounts.OrderBy(a => a.AccountNumber))
                             {
                                 <MudSelectItem T="int?" Value="@account.Id">@account.AccountNumber - @account.AccountName</MudSelectItem>
@@ -155,44 +151,44 @@
                         </MudSelect>
                     </MudItem>
                     <MudItem xs="12" md="3">
-                        <MudNumericField @bind-Value="line.DebitAmount" Label="Debit" Variant="Variant.Outlined" Min="0" />
+                        <MudNumericField @bind-Value="line.DebitAmount" Label="@Localizer["JournalEntries_Field_Debit"]" Variant="Variant.Outlined" Min="0" />
                     </MudItem>
                     <MudItem xs="12" md="3">
-                        <MudNumericField @bind-Value="line.CreditAmount" Label="Credit" Variant="Variant.Outlined" Min="0" />
+                        <MudNumericField @bind-Value="line.CreditAmount" Label="@Localizer["JournalEntries_Field_Credit"]" Variant="Variant.Outlined" Min="0" />
                     </MudItem>
                     <MudItem xs="12" md="2" Class="d-flex align-center">
                         <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error"
                                        OnClick="@(() => _formLines.RemoveAt(index))" />
                     </MudItem>
                     <MudItem xs="12">
-                        <MudTextField @bind-Value="line.Description" Label="Line Description" Variant="Variant.Outlined" />
+                        <MudTextField @bind-Value="line.Description" Label="@Localizer["JournalEntries_Field_LineDescription"]" Variant="Variant.Outlined" />
                     </MudItem>
                 </MudGrid>
             </MudPaper>
         }
 
         <MudButton StartIcon="@Icons.Material.Filled.Add" Color="Color.Primary" OnClick="AddLine" Class="mt-2">
-            Add Line
+            @Localizer["JournalEntries_AddLine"]
         </MudButton>
 
         <MudDivider Class="my-4" />
         <MudGrid>
             <MudItem xs="6">
-                <MudText Typo="Typo.h6">Total Debits: @TotalDebits.ToString("C2")</MudText>
+                <MudText Typo="Typo.h6">@Localizer["JournalEntries_TotalDebits", TotalDebits.ToString("C2")]</MudText>
             </MudItem>
             <MudItem xs="6">
-                <MudText Typo="Typo.h6">Total Credits: @TotalCredits.ToString("C2")</MudText>
+                <MudText Typo="Typo.h6">@Localizer["JournalEntries_TotalCredits", TotalCredits.ToString("C2")]</MudText>
             </MudItem>
         </MudGrid>
         @if (!IsBalanced)
         {
-            <MudAlert Severity="Severity.Warning" Class="mt-2">Debits and Credits must be equal!</MudAlert>
+            <MudAlert Severity="Severity.Warning" Class="mt-2">@Localizer["JournalEntries_BalanceWarning"]</MudAlert>
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _createDialogVisible = false)">Cancel</MudButton>
+        <MudButton OnClick="@(() => _createDialogVisible = false)">@Localizer["JournalEntries_Cancel"]</MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="CreateEntry" Disabled="@(!IsBalanced)">
-            Create Entry
+            @Localizer["JournalEntries_CreateEntry"]
         </MudButton>
     </DialogActions>
 </MudDialog>
@@ -206,25 +202,25 @@
             <MudSimpleTable Dense="true">
                 <tbody>
                     <tr>
-                        <td><strong>Date:</strong></td>
+                        <td><strong>@Localizer["JournalEntries_ViewDialog_Date"]</strong></td>
                         <td>@_viewingEntry.EntryDate.ToString("MMM dd, yyyy")</td>
                     </tr>
                     <tr>
-                        <td><strong>Description:</strong></td>
+                        <td><strong>@Localizer["JournalEntries_ViewDialog_Description"]</strong></td>
                         <td>@_viewingEntry.Description</td>
                     </tr>
                     <tr>
-                        <td><strong>Reference:</strong></td>
+                        <td><strong>@Localizer["JournalEntries_ViewDialog_Reference"]</strong></td>
                         <td>@_viewingEntry.Reference</td>
                     </tr>
                     <tr>
-                        <td><strong>Status:</strong></td>
-                        <td><MudChip T="string" Size="Size.Small" Color="@GetStatusColor(_viewingEntry.Status)">@_viewingEntry.Status</MudChip></td>
+                        <td><strong>@Localizer["JournalEntries_ViewDialog_Status"]</strong></td>
+                        <td><MudChip T="string" Size="Size.Small" Color="@GetStatusColor(_viewingEntry.Status)">@Localizer[StatusKey(_viewingEntry.Status)]</MudChip></td>
                     </tr>
                 </tbody>
             </MudSimpleTable>
 
-            <MudText Typo="Typo.h6" Class="mt-4 mb-2">Lines</MudText>
+            <MudText Typo="Typo.h6" Class="mt-4 mb-2">@Localizer["JournalEntries_Lines"]</MudText>
             <CustomDataGrid TItem="JournalLineDto"
                             Items="@_viewingEntry.Lines"
                             Dense="true"
@@ -232,18 +228,18 @@
                             ShowToolbar="false"
                             ShowSearch="false">
                 <ChildContent>
-                    <TemplateColumn Title="Account" Sortable="false" Filterable="false" T="JournalLineDto">
+                    <TemplateColumn Title="@Localizer["JournalEntries_Column_Account"]" Sortable="false" Filterable="false" T="JournalLineDto">
                         <CellTemplate>
                             @context.Item.AccountNumber - @context.Item.AccountName
                         </CellTemplate>
                     </TemplateColumn>
-                    <PropertyColumn Property="x => x.Description" Title="Description" T="JournalLineDto" TProperty="string" />
-                    <TemplateColumn Title="Debit" Sortable="false" Filterable="false" T="JournalLineDto">
+                    <PropertyColumn Property="x => x.Description" Title="@Localizer["JournalEntries_Column_Description"]" T="JournalLineDto" TProperty="string" />
+                    <TemplateColumn Title="@Localizer["JournalEntries_Field_Debit"]" Sortable="false" Filterable="false" T="JournalLineDto">
                         <CellTemplate>
                             @(context.Item.DebitAmount > 0 ? context.Item.DebitAmount.ToString("C2") : "")
                         </CellTemplate>
                     </TemplateColumn>
-                    <TemplateColumn Title="Credit" Sortable="false" Filterable="false" T="JournalLineDto">
+                    <TemplateColumn Title="@Localizer["JournalEntries_Field_Credit"]" Sortable="false" Filterable="false" T="JournalLineDto">
                         <CellTemplate>
                             @(context.Item.CreditAmount > 0 ? context.Item.CreditAmount.ToString("C2") : "")
                         </CellTemplate>
@@ -252,20 +248,22 @@
             </CustomDataGrid>
             <MudPaper Class="pa-2 mt-2" Elevation="0">
                 <MudGrid>
-                    <MudItem xs="6" Style="text-align: right"><strong>Total Debits:</strong></MudItem>
+                    <MudItem xs="6" Style="text-align: right"><strong>@Localizer["JournalEntries_ViewDialog_TotalDebits"]</strong></MudItem>
                     <MudItem xs="6"><strong>@_viewingEntry.TotalDebits.ToString("C2")</strong></MudItem>
-                    <MudItem xs="6" Style="text-align: right"><strong>Total Credits:</strong></MudItem>
+                    <MudItem xs="6" Style="text-align: right"><strong>@Localizer["JournalEntries_ViewDialog_TotalCredits"]</strong></MudItem>
                     <MudItem xs="6"><strong>@_viewingEntry.TotalCredits.ToString("C2")</strong></MudItem>
                 </MudGrid>
             </MudPaper>
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _viewDialogVisible = false)">Close</MudButton>
+        <MudButton OnClick="@(() => _viewDialogVisible = false)">@Localizer["JournalEntries_Close"]</MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "General Ledger", "/finance/gl", "Journal Entries");
     private HttpClient _httpClient = default!;
     private List<JournalEntryDto> _journalEntries = new();
     private List<AccountDto> _accounts = new();
@@ -301,7 +299,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load entries: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["JournalEntries_Error_LoadEntries", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -317,7 +315,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load accounts: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["JournalEntries_Error_LoadAccounts", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -358,13 +356,13 @@
             };
 
             await _httpClient.PostAsJsonAsync("api/generalledger/journal-entries", request);
-            Snackbar.Add("Journal entry created", Severity.Success);
+            Snackbar.Add(Localizer["JournalEntries_Success_Created"], Severity.Success);
             _createDialogVisible = false;
             await LoadEntriesAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to create entry: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["JournalEntries_Error_Create", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -373,12 +371,12 @@
         try
         {
             await _httpClient.PostAsync($"api/generalledger/journal-entries/{id}/post", null);
-            Snackbar.Add("Entry posted successfully", Severity.Success);
+            Snackbar.Add(Localizer["JournalEntries_Success_Posted"], Severity.Success);
             await LoadEntriesAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to post entry: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["JournalEntries_Error_Post", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -387,12 +385,12 @@
         try
         {
             await _httpClient.PostAsync($"api/generalledger/journal-entries/{id}/void", null);
-            Snackbar.Add("Entry voided", Severity.Success);
+            Snackbar.Add(Localizer["JournalEntries_Success_Voided"], Severity.Success);
             await LoadEntriesAsync();
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to void entry: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["JournalEntries_Error_Void", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -408,6 +406,14 @@
         JournalEntryStatus.Posted => Color.Success,
         JournalEntryStatus.Void => Color.Error,
         _ => Color.Default
+    };
+
+    private static string StatusKey(JournalEntryStatus status) => status switch
+    {
+        JournalEntryStatus.Draft => "JournalEntries_Status_Draft",
+        JournalEntryStatus.Posted => "JournalEntries_Status_Posted",
+        JournalEntryStatus.Void => "JournalEntries_Status_Void",
+        _ => "JournalEntries_Status_Draft"
     };
 
     private class JournalLineForm

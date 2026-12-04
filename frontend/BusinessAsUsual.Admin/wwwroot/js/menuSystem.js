@@ -43,6 +43,7 @@ globalThis.resolveSidebarSection = function () {
     if (path.includes("/admin/monitoring")) return "Health & Diagnostics";
     if (path.includes("/admin/logs")) return "Health & Diagnostics";
     if (path.includes("/admin/metrics")) return "Health & Diagnostics";
+    if (path.includes("/admin/dependency")) return "Health & Diagnostics";
     if (path.includes("/admin/settings")) return "Health & Diagnostics";
 
     return "Home";

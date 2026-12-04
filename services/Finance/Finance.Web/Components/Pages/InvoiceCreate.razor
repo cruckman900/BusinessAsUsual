@@ -1,86 +1,82 @@
 @page "/finance/invoices/create"
 @rendermode InteractiveServer
-@using Finance.Application.DTOs
 @using System.Net.Http.Json
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Create Invoice</PageTitle>
+<PageTitle>@Localizer["InvoiceCreate_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-2">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/invoices">Invoices</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Create</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.Receipt" Class="mr-2" />
-        Create Invoice
+        @Localizer["InvoiceCreate_Title"]
     </MudText>
 
     <MudPaper Class="pa-4 mt-4" Elevation="2">
         <MudGrid Spacing="3">
             <!-- Customer Information -->
             <MudItem xs="12">
-                <MudText Typo="Typo.h6" Class="mb-2">Customer Information</MudText>
+                <MudText Typo="Typo.h6" Class="mb-2">@Localizer["InvoiceCreate_CustomerInformation"]</MudText>
             </MudItem>
 
             <MudItem xs="12" md="6">
                 <MudTextField @bind-Value="_customerName"
-                              Label="Customer Name"
+                              Label="@Localizer["InvoiceCreate_CustomerName"]"
                               Required="true"
                               Variant="Variant.Outlined" />
             </MudItem>
 
             <MudItem xs="12" md="6">
                 <MudTextField @bind-Value="_customerEmail"
-                              Label="Customer Email"
+                              Label="@Localizer["InvoiceCreate_CustomerEmail"]"
                               InputType="InputType.Email"
                               Variant="Variant.Outlined" />
             </MudItem>
 
             <!-- Invoice Details -->
             <MudItem xs="12" Class="mt-4">
-                <MudText Typo="Typo.h6" Class="mb-2">Invoice Details</MudText>
+                <MudText Typo="Typo.h6" Class="mb-2">@Localizer["InvoiceCreate_InvoiceDetails"]</MudText>
             </MudItem>
 
             <MudItem xs="12" md="4">
-                <MudSelect T="string" @bind-Value="_currency" Label="Currency" Variant="Variant.Outlined">
-                    <MudSelectItem Value="@("USD")">USD - US Dollar</MudSelectItem>
-                    <MudSelectItem Value="@("EUR")">EUR - Euro</MudSelectItem>
-                    <MudSelectItem Value="@("GBP")">GBP - British Pound</MudSelectItem>
-                    <MudSelectItem Value="@("CAD")">CAD - Canadian Dollar</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_currency" Label="@Localizer["InvoiceCreate_Currency"]" Variant="Variant.Outlined">
+                    <MudSelectItem Value="@("USD")">@Localizer["InvoiceCreate_Currency_USD"]</MudSelectItem>
+                    <MudSelectItem Value="@("EUR")">@Localizer["InvoiceCreate_Currency_EUR"]</MudSelectItem>
+                    <MudSelectItem Value="@("GBP")">@Localizer["InvoiceCreate_Currency_GBP"]</MudSelectItem>
+                    <MudSelectItem Value="@("CAD")">@Localizer["InvoiceCreate_Currency_CAD"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
 
             <MudItem xs="12" md="4">
                 <MudDatePicker @bind-Date="_dueDate"
-                               Label="Due Date"
+                               Label="@Localizer["InvoiceCreate_DueDate"]"
                                Variant="Variant.Outlined" />
             </MudItem>
 
             <MudItem xs="12" md="4">
                 <MudTextField @bind-Value="_assignedToEmployeeId"
-                              Label="Assigned To (Employee ID)"
+                              Label="@Localizer["InvoiceCreate_AssignedTo"]"
                               Variant="Variant.Outlined" />
             </MudItem>
 
             <!-- Line Items -->
             <MudItem xs="12" Class="mt-4">
                 <div class="d-flex justify-space-between align-center mb-2">
-                    <MudText Typo="Typo.h6">Line Items</MudText>
+                    <MudText Typo="Typo.h6">@Localizer["InvoiceCreate_LineItems"]</MudText>
                     <MudButton Variant="Variant.Filled"
                                Color="Color.Primary"
                                Size="Size.Small"
                                StartIcon="@Icons.Material.Filled.Add"
                                OnClick="AddLineItem">
-                        Add Item
+                        @Localizer["InvoiceCreate_AddItem"]
                     </MudButton>
                 </div>
             </MudItem>
@@ -92,27 +88,27 @@
                         <MudGrid Spacing="2">
                             <MudItem xs="12" md="5">
                                 <MudTextField @bind-Value="item.Description"
-                                              Label="Description"
+                                              Label="@Localizer["InvoiceCreate_Description"]"
                                               Required="true"
                                               Variant="Variant.Outlined" />
                             </MudItem>
                             <MudItem xs="6" md="2">
                                 <MudNumericField @bind-Value="item.Quantity"
-                                                 Label="Qty"
+                                                 Label="@Localizer["InvoiceCreate_Qty"]"
                                                  Min="0m"
                                                  Variant="Variant.Outlined"
                                                  Format="N2" />
                             </MudItem>
                             <MudItem xs="6" md="2">
                                 <MudNumericField @bind-Value="item.UnitPrice"
-                                                 Label="Unit Price"
+                                                 Label="@Localizer["InvoiceCreate_UnitPrice"]"
                                                  Min="0m"
                                                  Variant="Variant.Outlined"
                                                  Format="C2" />
                             </MudItem>
                             <MudItem xs="6" md="1">
                                 <MudNumericField @bind-Value="item.DiscountPercent"
-                                                 Label="Disc %"
+                                                 Label="@Localizer["InvoiceCreate_DiscPercent"]"
                                                  Min="0m"
                                                  Max="100m"
                                                  Variant="Variant.Outlined"
@@ -120,7 +116,7 @@
                             </MudItem>
                             <MudItem xs="6" md="1">
                                 <MudNumericField @bind-Value="item.TaxPercent"
-                                                 Label="Tax %"
+                                                 Label="@Localizer["InvoiceCreate_TaxPercent"]"
                                                  Min="0m"
                                                  Variant="Variant.Outlined"
                                                  Format="N1" />
@@ -142,7 +138,7 @@
             {
                 <MudItem xs="12">
                     <MudAlert Severity="Severity.Info" Variant="Variant.Outlined">
-                        Add at least one line item to create the invoice.
+                        @Localizer["InvoiceCreate_AddLineItemPrompt"]
                     </MudAlert>
                 </MudItem>
             }
@@ -152,21 +148,21 @@
                 <MudPaper Class="pa-3" Outlined="true">
                     <MudGrid>
                         <MudItem xs="6" Class="text-right">
-                            <MudText Typo="Typo.body1">Subtotal:</MudText>
+                            <MudText Typo="Typo.body1">@Localizer["InvoiceCreate_Subtotal"]</MudText>
                         </MudItem>
                         <MudItem xs="6" Class="text-right">
                             <MudText Typo="Typo.body1">@_subtotal.ToString("C2")</MudText>
                         </MudItem>
 
                         <MudItem xs="6" Class="text-right">
-                            <MudText Typo="Typo.body1" Color="Color.Warning">Discount:</MudText>
+                            <MudText Typo="Typo.body1" Color="Color.Warning">@Localizer["InvoiceCreate_Discount"]</MudText>
                         </MudItem>
                         <MudItem xs="6" Class="text-right">
                             <MudText Typo="Typo.body1" Color="Color.Warning">-@_totalDiscount.ToString("C2")</MudText>
                         </MudItem>
 
                         <MudItem xs="6" Class="text-right">
-                            <MudText Typo="Typo.body1">Tax:</MudText>
+                            <MudText Typo="Typo.body1">@Localizer["InvoiceCreate_Tax"]</MudText>
                         </MudItem>
                         <MudItem xs="6" Class="text-right">
                             <MudText Typo="Typo.body1">@_totalTax.ToString("C2")</MudText>
@@ -175,7 +171,7 @@
                         <MudItem xs="12"><MudDivider /></MudItem>
 
                         <MudItem xs="6" Class="text-right">
-                            <MudText Typo="Typo.h6">Total:</MudText>
+                            <MudText Typo="Typo.h6">@Localizer["InvoiceCreate_Total"]</MudText>
                         </MudItem>
                         <MudItem xs="6" Class="text-right">
                             <MudText Typo="Typo.h6" Color="Color.Success">@_total.ToString("C2")</MudText>
@@ -187,17 +183,17 @@
             <!-- Notes and Terms -->
             <MudItem xs="12" md="6">
                 <MudTextField @bind-Value="_notes"
-                              Label="Notes"
+                              Label="@Localizer["InvoiceCreate_Notes"]"
                               Lines="3"
                               Variant="Variant.Outlined" />
             </MudItem>
 
             <MudItem xs="12" md="6">
                 <MudTextField @bind-Value="_terms"
-                              Label="Payment Terms"
+                              Label="@Localizer["InvoiceCreate_PaymentTerms"]"
                               Lines="3"
                               Variant="Variant.Outlined"
-                              Placeholder="e.g., Net 30, Due upon receipt..." />
+                              Placeholder="@Localizer["InvoiceCreate_PaymentTerms_Placeholder"]" />
             </MudItem>
         </MudGrid>
     </MudPaper>
@@ -210,19 +206,21 @@
     <div class="d-flex justify-end gap-2 mt-4">
         <MudButton Variant="Variant.Text"
                    OnClick="@(() => Navigation.NavigateTo("/finance/invoices"))">
-            Cancel
+            @Localizer["InvoiceCreate_Cancel"]
         </MudButton>
         <MudButton Variant="Variant.Filled"
                    Color="Color.Primary"
                    StartIcon="@Icons.Material.Filled.Save"
                    Disabled="_submitting"
                    OnClick="SaveAsync">
-            @(_submitting ? "Creating..." : "Create Invoice")
+            @(_submitting ? Localizer["InvoiceCreate_Creating"] : Localizer["InvoiceCreate_CreateInvoice"])
         </MudButton>
     </div>
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Invoices", "/finance/invoices", "Create");
     private string _customerName = "";
     private string _customerEmail = "";
     private string _currency = "USD";
@@ -275,13 +273,13 @@
 
         if (string.IsNullOrWhiteSpace(_customerName))
         {
-            _error = "Customer name is required.";
+            _error = Localizer["InvoiceCreate_Error_CustomerNameRequired"];
             return;
         }
 
         if (_lineItems.Count == 0 || _lineItems.All(i => string.IsNullOrWhiteSpace(i.Description)))
         {
-            _error = "Add at least one line item with a description.";
+            _error = Localizer["InvoiceCreate_Error_LineItemRequired"];
             return;
         }
 
@@ -323,17 +321,17 @@
             var response = await http.PostAsJsonAsync("api/invoices", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Invoice created successfully", Severity.Success);
+                Snackbar.Add(Localizer["InvoiceCreate_Success_Created"], Severity.Success);
                 Navigation.NavigateTo("/finance/invoices");
             }
             else
             {
-                _error = $"Failed to create invoice: {response.StatusCode}";
+                _error = Localizer["InvoiceCreate_Error_Create", response.StatusCode];
             }
         }
         catch (Exception ex)
         {
-            _error = $"Error creating invoice: {ex.Message}";
+            _error = Localizer["InvoiceCreate_Error_Generic", ex.Message];
         }
         finally
         {

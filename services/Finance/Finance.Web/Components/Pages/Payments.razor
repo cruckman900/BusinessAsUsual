@@ -2,37 +2,35 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using System.Net.Http.Json
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Payments</PageTitle>
+<PageTitle>@Localizer["Payments_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Payments</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => _createDialogVisible = true)">
+                @Localizer["Payments_RecordPayment"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Payments" Class="mr-2" />
-                Payments
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Record and reconcile incoming payments</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => _createDialogVisible = true)">
-            Record Payment
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.Payments" Class="mr-2" />
+        @Localizer["Payments_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["Payments_Subtitle"]</MudText>
 
     @if (_loading)
     {
@@ -40,32 +38,32 @@
     }
     else if (_payments.Any())
     {
-        <CustomDataGrid TItem="PaymentDto" Items="@_payments" Title="Payments" 
-                        ShowSearch="true" SearchPlaceholder="Search payments..." 
+        <CustomDataGrid TItem="PaymentDto" Items="@_payments" Title="@Localizer["Payments_Title"]" 
+                        ShowSearch="true" SearchPlaceholder="@Localizer["Payments_Title"]" 
                         Filterable="true" Hideable="true" SortMode="SortMode.Multiple"
                         RowsPerPage="25">
             <ChildContent>
-                <TemplateColumn T="PaymentDto" Title="Invoice #">
+                <TemplateColumn T="PaymentDto" Title="@Localizer["Payments_Column_InvoiceNumber"]">
                     <CellTemplate>
                         @(context.Item.InvoiceNumber ?? "-")
                     </CellTemplate>
                 </TemplateColumn>
-                <PropertyColumn T="PaymentDto" TProperty="decimal" Property="@(x => x.Amount)" Title="Amount" Format="C2" />
-                <PropertyColumn T="PaymentDto" TProperty="string" Property="@(x => x.Method)" Title="Method" />
-                <TemplateColumn T="PaymentDto" Title="Status">
+                <PropertyColumn T="PaymentDto" TProperty="decimal" Property="@(x => x.Amount)" Title="@Localizer["Payments_Column_Amount"]" Format="C2" />
+                <PropertyColumn T="PaymentDto" TProperty="string" Property="@(x => x.Method)" Title="@Localizer["Payments_Column_Method"]" />
+                <TemplateColumn T="PaymentDto" Title="@Localizer["Payments_Column_Status"]">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">
-                            @context.Item.Status
+                            @Localizer[StatusKey(context.Item.Status)]
                         </MudChip>
                     </CellTemplate>
                 </TemplateColumn>
-                <PropertyColumn T="PaymentDto" TProperty="DateTime" Property="@(x => x.PaymentDate)" Title="Date" Format="d" />
-                <TemplateColumn T="PaymentDto" Title="Reference">
+                <PropertyColumn T="PaymentDto" TProperty="DateTime" Property="@(x => x.PaymentDate)" Title="@Localizer["Payments_Column_Date"]" Format="d" />
+                <TemplateColumn T="PaymentDto" Title="@Localizer["Payments_Column_Reference"]">
                     <CellTemplate>
                         @(context.Item.TransactionReference ?? "-")
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="PaymentDto" Title="Actions" Sortable="false" Filterable="false">
+                <TemplateColumn T="PaymentDto" Title="@Localizer["Payments_Column_Actions"]" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudIconButton Icon="@Icons.Material.Filled.Delete"
                                        Color="Color.Error"
@@ -79,47 +77,47 @@
     else
     {
         <MudAlert Severity="Severity.Info" Variant="Variant.Filled">
-            No payments recorded yet. Record your first payment to get started.
+            @Localizer["Payments_Empty"]
         </MudAlert>
     }
 </MudContainer>
 
 <MudDialog @bind-Visible="_createDialogVisible" Options="new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true }">
     <DialogContent>
-        <MudText Typo="Typo.h6" Class="mb-4">Record Payment</MudText>
+        <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Payments_Dialog_Title"]</MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12">
-                <MudTextField @bind-Value="_invoiceId" Label="Invoice ID (optional)" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_invoiceId" Label="@Localizer["Payments_Field_InvoiceId"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudNumericField @bind-Value="_amount" Label="Amount" Min="0m" Variant="Variant.Outlined" Format="C2" />
+                <MudNumericField @bind-Value="_amount" Label="@Localizer["Payments_Field_Amount"]" Min="0m" Variant="Variant.Outlined" Format="C2" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudSelect T="string" @bind-Value="_method" Label="Payment Method" Variant="Variant.Outlined">
-                    <MudSelectItem Value="@("CreditCard")">Credit Card</MudSelectItem>
-                    <MudSelectItem Value="@("BankTransfer")">Bank Transfer</MudSelectItem>
-                    <MudSelectItem Value="@("Cash")">Cash</MudSelectItem>
-                    <MudSelectItem Value="@("Check")">Check</MudSelectItem>
-                    <MudSelectItem Value="@("PayPal")">PayPal</MudSelectItem>
-                    <MudSelectItem Value="@("Other")">Other</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_method" Label="@Localizer["Payments_Field_Method"]" Variant="Variant.Outlined">
+                    <MudSelectItem Value="@("CreditCard")">@Localizer["Payments_Method_CreditCard"]</MudSelectItem>
+                    <MudSelectItem Value="@("BankTransfer")">@Localizer["Payments_Method_BankTransfer"]</MudSelectItem>
+                    <MudSelectItem Value="@("Cash")">@Localizer["Payments_Method_Cash"]</MudSelectItem>
+                    <MudSelectItem Value="@("Check")">@Localizer["Payments_Method_Check"]</MudSelectItem>
+                    <MudSelectItem Value="@("PayPal")">@Localizer["Payments_Method_PayPal"]</MudSelectItem>
+                    <MudSelectItem Value="@("Other")">@Localizer["Payments_Method_Other"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudSelect T="string" @bind-Value="_status" Label="Status" Variant="Variant.Outlined">
-                    <MudSelectItem Value="@("Pending")">Pending</MudSelectItem>
-                    <MudSelectItem Value="@("Completed")">Completed</MudSelectItem>
-                    <MudSelectItem Value="@("Failed")">Failed</MudSelectItem>
-                    <MudSelectItem Value="@("Refunded")">Refunded</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_status" Label="@Localizer["Payments_Field_Status"]" Variant="Variant.Outlined">
+                    <MudSelectItem Value="@("Pending")">@Localizer["Payments_Status_Pending"]</MudSelectItem>
+                    <MudSelectItem Value="@("Completed")">@Localizer["Payments_Status_Completed"]</MudSelectItem>
+                    <MudSelectItem Value="@("Failed")">@Localizer["Payments_Status_Failed"]</MudSelectItem>
+                    <MudSelectItem Value="@("Refunded")">@Localizer["Payments_Status_Refunded"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudDatePicker @bind-Date="_paymentDate" Label="Payment Date" Variant="Variant.Outlined" />
+                <MudDatePicker @bind-Date="_paymentDate" Label="@Localizer["Payments_Field_PaymentDate"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_transactionReference" Label="Transaction Reference" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_transactionReference" Label="@Localizer["Payments_Field_TransactionReference"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_notes" Label="Notes" Lines="2" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_notes" Label="@Localizer["Payments_Field_Notes"]" Lines="2" Variant="Variant.Outlined" />
             </MudItem>
         </MudGrid>
         @if (!string.IsNullOrEmpty(_error))
@@ -128,14 +126,17 @@
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _createDialogVisible = false)">Cancel</MudButton>
+        <MudButton OnClick="@(() => _createDialogVisible = false)">@Localizer["Payments_Cancel"]</MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="RecordPaymentAsync" Disabled="_submitting">
-            @(_submitting ? "Recording..." : "Record Payment")
+            @(_submitting ? Localizer["Payments_Recording"] : Localizer["Payments_RecordPayment"])
         </MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "Payments");
+
     private bool _loading = true;
     private List<PaymentDto> _payments = new();
 
@@ -163,7 +164,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load payments: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Payments_Error_LoadPayments", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -174,7 +175,7 @@
     private async Task RecordPaymentAsync()
     {
         _error = null;
-        if (_amount <= 0) { _error = "Amount must be greater than zero."; return; }
+        if (_amount <= 0) { _error = Localizer["Payments_Error_AmountRequired"]; return; }
 
         _submitting = true;
         try
@@ -195,14 +196,14 @@
             var response = await http.PostAsJsonAsync("api/payments", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Payment recorded successfully", Severity.Success);
+                Snackbar.Add(Localizer["Payments_Success_Recorded"], Severity.Success);
                 _createDialogVisible = false;
                 ResetForm();
                 await LoadAsync();
             }
-            else _error = $"Failed to record payment: {response.StatusCode}";
+            else _error = Localizer["Payments_Error_Record", response.StatusCode.ToString()];
         }
-        catch (Exception ex) { _error = $"Error recording payment: {ex.Message}"; }
+        catch (Exception ex) { _error = Localizer["Payments_Error_RecordException", ex.Message]; }
         finally { _submitting = false; }
     }
 
@@ -214,12 +215,12 @@
             var response = await http.DeleteAsync($"api/payments/{id}");
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Payment deleted", Severity.Success);
+                Snackbar.Add(Localizer["Payments_Success_Deleted"], Severity.Success);
                 await LoadAsync();
             }
-            else Snackbar.Add($"Failed to delete payment", Severity.Error);
+            else Snackbar.Add(Localizer["Payments_Error_Delete"], Severity.Error);
         }
-        catch (Exception ex) { Snackbar.Add($"Error: {ex.Message}", Severity.Error); }
+        catch (Exception ex) { Snackbar.Add(Localizer["Payments_Error_Generic", ex.Message].Value, Severity.Error); }
     }
 
     private void ResetForm()
@@ -240,6 +241,15 @@
         "Failed" => Color.Error,
         "Refunded" => Color.Info,
         _ => Color.Default
+    };
+
+    private static string StatusKey(string status) => status switch
+    {
+        "Pending" => "Payments_Status_Pending",
+        "Completed" => "Payments_Status_Completed",
+        "Failed" => "Payments_Status_Failed",
+        "Refunded" => "Payments_Status_Refunded",
+        _ => "Payments_Status_Pending"
     };
 }
 

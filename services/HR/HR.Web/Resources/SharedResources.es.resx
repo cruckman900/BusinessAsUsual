@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common -->
+  <data name="Common_Dashboard" xml:space="preserve"><value>Panel</value></data>
+  <data name="Common_HR" xml:space="preserve"><value>RR. HH.</value></data>
+  <data name="Common_Employees" xml:space="preserve"><value>Empleados</value></data>
+  <data name="Common_NotAssigned" xml:space="preserve"><value>No asignado</value></data>
+  <data name="Common_NotProvided" xml:space="preserve"><value>No proporcionado</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Common_Export" xml:space="preserve"><value>Exportar</value></data>
+  <data name="Common_ExportToCsv" xml:space="preserve"><value>Exportar a CSV</value></data>
+  <data name="Common_ExportToPdf" xml:space="preserve"><value>Exportar a PDF</value></data>
+  <data name="Common_ExportToExcel" xml:space="preserve"><value>Exportar a Excel</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>Imprimir</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Common_EmploymentType_FullTime" xml:space="preserve"><value>Tiempo completo</value></data>
+  <data name="Common_EmploymentType_PartTime" xml:space="preserve"><value>Tiempo parcial</value></data>
+  <data name="Common_EmploymentType_Contract" xml:space="preserve"><value>Contrato</value></data>
+  <data name="Common_EmploymentType_Temporary" xml:space="preserve"><value>Temporal</value></data>
+  <data name="Common_EmploymentType_Intern" xml:space="preserve"><value>Pasante</value></data>
+  <data name="Common_EmploymentType_Unspecified" xml:space="preserve"><value>No especificado</value></data>
+  <data name="Common_Status_Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Common_Status_OnLeave" xml:space="preserve"><value>De permiso</value></data>
+  <data name="Common_Status_Terminated" xml:space="preserve"><value>Despedido</value></data>
+
+  <!-- EmployeeList -->
+  <data name="EmployeeList_PageTitle" xml:space="preserve"><value>Empleados - RR. HH.</value></data>
+  <data name="EmployeeList_Title" xml:space="preserve"><value>Empleados</value></data>
+  <data name="EmployeeList_Subtitle" xml:space="preserve"><value>Gestione la plantilla de su organización</value></data>
+  <data name="EmployeeList_AddEmployee" xml:space="preserve"><value>Agregar empleado</value></data>
+  <data name="EmployeeList_NoEmployees" xml:space="preserve"><value>No se encontraron empleados. Haga clic en "Agregar empleado" para crear su primer registro de empleado.</value></data>
+  <data name="EmployeeList_SearchPlaceholder" xml:space="preserve"><value>Buscar empleados...</value></data>
+  <data name="EmployeeList_Column_EmployeeId" xml:space="preserve"><value>ID de empleado</value></data>
+  <data name="EmployeeList_Column_Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="EmployeeList_Column_Email" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="EmployeeList_Column_Department" xml:space="preserve"><value>Departamento</value></data>
+  <data name="EmployeeList_Column_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="EmployeeList_Column_Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="EmployeeList_ViewDetails" xml:space="preserve"><value>Ver detalles</value></data>
+  <data name="EmployeeList_EditEmployee" xml:space="preserve"><value>Editar empleado</value></data>
+  <data name="EmployeeList_ExportedToCsv" xml:space="preserve"><value>Se exportaron {0} empleado(s) a CSV</value></data>
+  <data name="EmployeeList_PdfComingSoon" xml:space="preserve"><value>La exportación a PDF estará disponible próximamente</value></data>
+  <data name="EmployeeList_ExcelComingSoon" xml:space="preserve"><value>La exportación a Excel estará disponible próximamente</value></data>
+  <data name="EmployeeList_PrintComingSoon" xml:space="preserve"><value>La vista de impresión estará disponible próximamente</value></data>
+
+  <!-- EmployeeForm -->
+  <data name="EmployeeForm_PageTitle_Edit" xml:space="preserve"><value>Editar empleado - RR. HH.</value></data>
+  <data name="EmployeeForm_PageTitle_Create" xml:space="preserve"><value>Crear empleado - RR. HH.</value></data>
+  <data name="EmployeeForm_Header_Edit" xml:space="preserve"><value>Editar empleado</value></data>
+  <data name="EmployeeForm_Header_Create" xml:space="preserve"><value>Crear nuevo empleado</value></data>
+  <data name="EmployeeForm_Subtitle_Edit" xml:space="preserve"><value>Actualice la información del empleado a continuación</value></data>
+  <data name="EmployeeForm_Subtitle_Create" xml:space="preserve"><value>Ingrese los detalles del empleado para crear un nuevo registro</value></data>
+  <data name="EmployeeForm_Section_PersonalInformation" xml:space="preserve"><value>Información personal</value></data>
+  <data name="EmployeeForm_Field_FirstName" xml:space="preserve"><value>Nombre</value></data>
+  <data name="EmployeeForm_Field_LastName" xml:space="preserve"><value>Apellido</value></data>
+  <data name="EmployeeForm_Field_WorkEmail" xml:space="preserve"><value>Correo electrónico laboral</value></data>
+  <data name="EmployeeForm_Field_PersonalEmail" xml:space="preserve"><value>Correo electrónico personal</value></data>
+  <data name="EmployeeForm_Field_PhoneNumber" xml:space="preserve"><value>Número de teléfono</value></data>
+  <data name="EmployeeForm_Field_DateOfBirth" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="EmployeeForm_Section_AddressInformation" xml:space="preserve"><value>Información de dirección</value></data>
+  <data name="EmployeeForm_Field_AddressLine1" xml:space="preserve"><value>Dirección línea 1</value></data>
+  <data name="EmployeeForm_Field_AddressLine2" xml:space="preserve"><value>Dirección línea 2</value></data>
+  <data name="EmployeeForm_Field_City" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="EmployeeForm_Field_State" xml:space="preserve"><value>Estado/Provincia</value></data>
+  <data name="EmployeeForm_Field_PostalCode" xml:space="preserve"><value>Código postal</value></data>
+  <data name="EmployeeForm_Field_Country" xml:space="preserve"><value>País</value></data>
+  <data name="EmployeeForm_Section_EmergencyContact" xml:space="preserve"><value>Contacto de emergencia</value></data>
+  <data name="EmployeeForm_Field_ContactName" xml:space="preserve"><value>Nombre del contacto</value></data>
+  <data name="EmployeeForm_Field_ContactPhone" xml:space="preserve"><value>Teléfono del contacto</value></data>
+  <data name="EmployeeForm_Field_Relationship" xml:space="preserve"><value>Relación</value></data>
+  <data name="EmployeeForm_Section_EmploymentDetails" xml:space="preserve"><value>Detalles del empleo</value></data>
+  <data name="EmployeeForm_Field_JobTitle" xml:space="preserve"><value>Puesto de trabajo</value></data>
+  <data name="EmployeeForm_Field_EmploymentType" xml:space="preserve"><value>Tipo de empleo</value></data>
+  <data name="EmployeeForm_Field_PrimaryDepartment" xml:space="preserve"><value>Departamento principal</value></data>
+  <data name="EmployeeForm_SelectDepartment" xml:space="preserve"><value>-- Seleccionar departamento --</value></data>
+  <data name="EmployeeForm_Field_WorkLocation" xml:space="preserve"><value>Ubicación de trabajo</value></data>
+  <data name="EmployeeForm_Field_HireDate" xml:space="preserve"><value>Fecha de contratación</value></data>
+  <data name="EmployeeForm_Field_EmploymentStatus" xml:space="preserve"><value>Estado de empleo</value></data>
+  <data name="EmployeeForm_Field_SalaryGrade" xml:space="preserve"><value>Grado salarial</value></data>
+  <data name="EmployeeForm_Field_ReportsTo" xml:space="preserve"><value>Reporta a (Gerente)</value></data>
+  <data name="EmployeeForm_NoManager" xml:space="preserve"><value>-- Sin gerente --</value></data>
+  <data name="EmployeeForm_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="EmployeeForm_Save" xml:space="preserve"><value>Guardar empleado</value></data>
+  <data name="EmployeeForm_Saving" xml:space="preserve"><value>Guardando...</value></data>
+  <data name="EmployeeForm_Validation_FirstNameRequired" xml:space="preserve"><value>El nombre es obligatorio</value></data>
+  <data name="EmployeeForm_Validation_FirstNameLength" xml:space="preserve"><value>El nombre no puede exceder los 50 caracteres</value></data>
+  <data name="EmployeeForm_Validation_LastNameRequired" xml:space="preserve"><value>El apellido es obligatorio</value></data>
+  <data name="EmployeeForm_Validation_LastNameLength" xml:space="preserve"><value>El apellido no puede exceder los 50 caracteres</value></data>
+  <data name="EmployeeForm_Validation_EmailRequired" xml:space="preserve"><value>El correo electrónico es obligatorio</value></data>
+  <data name="EmployeeForm_Validation_EmailInvalid" xml:space="preserve"><value>Dirección de correo electrónico no válida</value></data>
+  <data name="EmployeeForm_Validation_PersonalEmailInvalid" xml:space="preserve"><value>Dirección de correo electrónico personal no válida</value></data>
+  <data name="EmployeeForm_Validation_PhoneInvalid" xml:space="preserve"><value>Número de teléfono no válido</value></data>
+  <data name="EmployeeForm_Validation_JobTitleRequired" xml:space="preserve"><value>El puesto de trabajo es obligatorio</value></data>
+  <data name="EmployeeForm_Validation_StatusRequired" xml:space="preserve"><value>El estado es obligatorio</value></data>
+  <data name="EmployeeForm_Error_LoadingDepartments" xml:space="preserve"><value>Error al cargar los departamentos: {0}</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployees" xml:space="preserve"><value>Error al cargar los empleados: {0}</value></data>
+  <data name="EmployeeForm_Error_EmployeeNotFound" xml:space="preserve"><value>Empleado no encontrado</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployee" xml:space="preserve"><value>Error al cargar el empleado: {0}</value></data>
+  <data name="EmployeeForm_Error_SavingEmployee" xml:space="preserve"><value>Error al guardar el empleado: {0}</value></data>
+  <data name="EmployeeForm_Success_Updated" xml:space="preserve"><value>Empleado actualizado correctamente</value></data>
+  <data name="EmployeeForm_Success_Created" xml:space="preserve"><value>Empleado creado correctamente</value></data>
+  <data name="EmployeeForm_Breadcrumb_Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="EmployeeForm_Breadcrumb_Create" xml:space="preserve"><value>Crear</value></data>
+  <data name="EmployeeForm_KeyboardShortcuts" xml:space="preserve"><value>Atajos de teclado</value></data>
+
+  <!-- Departments -->
+  <data name="Departments_PageTitle" xml:space="preserve"><value>Departamentos - RR. HH.</value></data>
+  <data name="Departments_Title" xml:space="preserve"><value>Departamentos</value></data>
+  <data name="Departments_Subtitle" xml:space="preserve"><value>Organice la estructura de su empresa</value></data>
+  <data name="Departments_AddDepartment" xml:space="preserve"><value>Agregar departamento</value></data>
+  <data name="Departments_AddDepartmentTooltip" xml:space="preserve"><value>Crear un nuevo departamento</value></data>
+  <data name="Departments_CheckConsole" xml:space="preserve"><value>Consulte la consola del navegador para más detalles.</value></data>
+  <data name="Departments_NoDepartments" xml:space="preserve"><value>No se encontraron departamentos. Haga clic en "Agregar departamento" para crear su primer departamento.</value></data>
+  <data name="Departments_Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Departments_Inactive" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="Departments_Employee_Singular" xml:space="preserve"><value>Empleado</value></data>
+  <data name="Departments_Employee_Plural" xml:space="preserve"><value>Empleados</value></data>
+  <data name="Departments_SubDepartment_Singular" xml:space="preserve"><value>Subdepartamento</value></data>
+  <data name="Departments_SubDepartment_Plural" xml:space="preserve"><value>Subdepartamentos</value></data>
+  <data name="Departments_PartOf" xml:space="preserve"><value>Parte de {0}</value></data>
+  <data name="Departments_Management" xml:space="preserve"><value>Gestión:</value></data>
+  <data name="Departments_MoreManagers" xml:space="preserve"><value>+{0} gerente(s) más{1}</value></data>
+  <data name="Departments_NoManagers" xml:space="preserve"><value>No hay gerentes asignados</value></data>
+  <data name="Departments_ViewTooltip" xml:space="preserve"><value>Ver detalles del departamento</value></data>
+  <data name="Departments_View" xml:space="preserve"><value>Ver</value></data>
+  <data name="Departments_EditTooltip" xml:space="preserve"><value>Editar información del departamento</value></data>
+  <data name="Departments_Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="Departments_ShowingCount" xml:space="preserve"><value>Mostrando {0} departamento(s)</value></data>
+  <data name="Departments_Breadcrumb" xml:space="preserve"><value>Departamentos</value></data>
+  <data name="Departments_Error_Loading" xml:space="preserve"><value>Error al cargar los departamentos: {0}</value></data>
+  <data name="Departments_KeyboardShortcuts" xml:space="preserve"><value>Atajos de teclado</value></data>
+  <data name="Departments_ExportedToCsv" xml:space="preserve"><value>Se exportaron {0} departamento(s) a CSV</value></data>
+
+  <!-- DepartmentDetail -->
+  <data name="DepartmentDetail_PageTitle" xml:space="preserve"><value>Detalles del departamento - RR. HH.</value></data>
+  <data name="DepartmentDetail_NotFound" xml:space="preserve"><value>Departamento no encontrado</value></data>
+  <data name="DepartmentDetail_EditDepartment" xml:space="preserve"><value>Editar departamento</value></data>
+  <data name="DepartmentDetail_SubDepartmentOf" xml:space="preserve"><value>Subdepartamento de {0}</value></data>
+  <data name="DepartmentDetail_Overview" xml:space="preserve"><value>Resumen del departamento</value></data>
+  <data name="DepartmentDetail_DepartmentName" xml:space="preserve"><value>Nombre del departamento</value></data>
+  <data name="DepartmentDetail_DepartmentCode" xml:space="preserve"><value>Código del departamento</value></data>
+  <data name="DepartmentDetail_Location" xml:space="preserve"><value>Ubicación</value></data>
+  <data name="DepartmentDetail_CostCenter" xml:space="preserve"><value>Centro de costos</value></data>
+  <data name="DepartmentDetail_EmployeeCount" xml:space="preserve"><value>Número de empleados</value></data>
+  <data name="DepartmentDetail_SubDepartments" xml:space="preserve"><value>Subdepartamentos</value></data>
+  <data name="DepartmentDetail_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="DepartmentDetail_Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="DepartmentDetail_Inactive" xml:space="preserve"><value>Inactivo</value></data>
+  <data name="DepartmentDetail_ManagementTeam" xml:space="preserve"><value>Equipo directivo</value></data>
+  <data name="DepartmentDetail_SinceDate" xml:space="preserve"><value>Desde {0}</value></data>
+  <data name="DepartmentDetail_NoManagers" xml:space="preserve"><value>No hay gerentes asignados</value></data>
+  <data name="DepartmentDetail_AssignManager" xml:space="preserve"><value>Asignar gerente</value></data>
+  <data name="DepartmentDetail_QuickStatistics" xml:space="preserve"><value>Estadísticas rápidas</value></data>
+  <data name="DepartmentDetail_TotalEmployees" xml:space="preserve"><value>Total de empleados</value></data>
+  <data name="DepartmentDetail_Active_Stat" xml:space="preserve"><value>Activo</value></data>
+  <data name="DepartmentDetail_OnLeave" xml:space="preserve"><value>De permiso</value></data>
+  <data name="DepartmentDetail_AvgTenure" xml:space="preserve"><value>Antigüedad promedio</value></data>
+  <data name="DepartmentDetail_Managers" xml:space="preserve"><value>Gerentes</value></data>
+  <data name="DepartmentDetail_DepartmentEmployees" xml:space="preserve"><value>Empleados del departamento</value></data>
+  <data name="DepartmentDetail_AddEmployee" xml:space="preserve"><value>Agregar empleado</value></data>
+  <data name="DepartmentDetail_Column_Name" xml:space="preserve"><value>Nombre</value></data>
+  <data name="DepartmentDetail_Column_JobTitle" xml:space="preserve"><value>Puesto de trabajo</value></data>
+  <data name="DepartmentDetail_Column_Email" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="DepartmentDetail_Column_HireDate" xml:space="preserve"><value>Fecha de contratación</value></data>
+  <data name="DepartmentDetail_Column_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="DepartmentDetail_Column_Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="DepartmentDetail_NoEmployeesFound" xml:space="preserve"><value>No se encontraron empleados en este departamento</value></data>
+  <data name="DepartmentDetail_BackToDepartments" xml:space="preserve"><value>Volver a departamentos</value></data>
+  <data name="DepartmentDetail_Breadcrumb_Detail" xml:space="preserve"><value>Detalle</value></data>
+  <data name="DepartmentDetail_Tenure_NA" xml:space="preserve"><value>N/D</value></data>
+  <data name="DepartmentDetail_Tenure_YearsMonths" xml:space="preserve"><value>{0}a {1}m</value></data>
+  <data name="DepartmentDetail_Tenure_Months" xml:space="preserve"><value>{0} meses</value></data>
+  <data name="DepartmentDetail_Tenure_Days" xml:space="preserve"><value>{0} días</value></data>
+  <data name="DepartmentDetail_KeyboardShortcuts" xml:space="preserve"><value>Atajos de teclado</value></data>
+
+  <!-- DepartmentForm -->
+  <data name="DepartmentForm_PageTitle_Edit" xml:space="preserve"><value>Editar departamento</value></data>
+  <data name="DepartmentForm_PageTitle_Create" xml:space="preserve"><value>Crear departamento</value></data>
+  <data name="DepartmentForm_Header_Edit" xml:space="preserve"><value>Editar departamento</value></data>
+  <data name="DepartmentForm_Header_Create" xml:space="preserve"><value>Crear nuevo departamento</value></data>
+  <data name="DepartmentForm_Subtitle_Edit" xml:space="preserve"><value>Actualice la información del departamento a continuación</value></data>
+  <data name="DepartmentForm_Subtitle_Create" xml:space="preserve"><value>Ingrese los detalles del departamento para crear un nuevo registro</value></data>
+  <data name="DepartmentForm_DepartmentInformation" xml:space="preserve"><value>Información del departamento</value></data>
+  <data name="DepartmentForm_Name" xml:space="preserve"><value>Nombre del departamento</value></data>
+  <data name="DepartmentForm_Name_Helper" xml:space="preserve"><value>Ingrese un nombre de departamento único</value></data>
+  <data name="DepartmentForm_Code" xml:space="preserve"><value>Código del departamento</value></data>
+  <data name="DepartmentForm_Code_Helper" xml:space="preserve"><value>Código corto (p. ej., ENG, VENTAS)</value></data>
+  <data name="DepartmentForm_Description" xml:space="preserve"><value>Descripción</value></data>
+  <data name="DepartmentForm_Description_Helper" xml:space="preserve"><value>Proporcione una breve descripción del departamento</value></data>
+  <data name="DepartmentForm_Location" xml:space="preserve"><value>Ubicación</value></data>
+  <data name="DepartmentForm_Location_Helper" xml:space="preserve"><value>Ubicación física u oficina</value></data>
+  <data name="DepartmentForm_CostCenter" xml:space="preserve"><value>Centro de costos</value></data>
+  <data name="DepartmentForm_CostCenter_Helper" xml:space="preserve"><value>Código del centro de costos financiero</value></data>
+  <data name="DepartmentForm_IsActive" xml:space="preserve"><value>El departamento está activo</value></data>
+  <data name="DepartmentForm_Hierarchy" xml:space="preserve"><value>Jerarquía</value></data>
+  <data name="DepartmentForm_ParentDepartment" xml:space="preserve"><value>Departamento superior</value></data>
+  <data name="DepartmentForm_ParentDepartment_Helper" xml:space="preserve"><value>Seleccione un departamento superior para crear un subdepartamento</value></data>
+  <data name="DepartmentForm_NoParent" xml:space="preserve"><value>-- Sin departamento superior (nivel principal) --</value></data>
+  <data name="DepartmentForm_Management" xml:space="preserve"><value>Gestión</value></data>
+  <data name="DepartmentForm_Managers" xml:space="preserve"><value>Gerentes del departamento</value></data>
+  <data name="DepartmentForm_Managers_Helper" xml:space="preserve"><value>Seleccione uno o más gerentes para este departamento</value></data>
+  <data name="DepartmentForm_PrimaryManagerNote" xml:space="preserve"><value>El primer gerente seleccionado será designado como gerente principal</value></data>
+  <data name="DepartmentForm_Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="DepartmentForm_Save" xml:space="preserve"><value>Guardar departamento</value></data>
+  <data name="DepartmentForm_Saving" xml:space="preserve"><value>Guardando...</value></data>
+  <data name="DepartmentForm_Error_LoadingEmployees" xml:space="preserve"><value>Error al cargar los empleados: {0}</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartments" xml:space="preserve"><value>Error al cargar los departamentos: {0}</value></data>
+  <data name="DepartmentForm_Error_DepartmentNotFound" xml:space="preserve"><value>Departamento no encontrado</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartment" xml:space="preserve"><value>Error al cargar el departamento: {0}</value></data>
+  <data name="DepartmentForm_Success_Updated" xml:space="preserve"><value>Departamento actualizado correctamente</value></data>
+  <data name="DepartmentForm_Success_Created" xml:space="preserve"><value>Departamento creado correctamente</value></data>
+  <data name="DepartmentForm_Error_Saving" xml:space="preserve"><value>Error al guardar el departamento: {0}</value></data>
+  <data name="DepartmentForm_Breadcrumb_Edit" xml:space="preserve"><value>Editar</value></data>
+  <data name="DepartmentForm_Breadcrumb_Create" xml:space="preserve"><value>Crear</value></data>
+  <data name="DepartmentForm_Validation_NameRequired" xml:space="preserve"><value>El nombre del departamento es obligatorio</value></data>
+  <data name="DepartmentForm_Validation_NameLength" xml:space="preserve"><value>El nombre del departamento no puede exceder los 100 caracteres</value></data>
+  <data name="DepartmentForm_Validation_DescriptionLength" xml:space="preserve"><value>La descripción no puede exceder los 500 caracteres</value></data>
+  <data name="DepartmentForm_Validation_CodeLength" xml:space="preserve"><value>El código no puede exceder los 20 caracteres</value></data>
+  <data name="DepartmentForm_Validation_LocationLength" xml:space="preserve"><value>La ubicación no puede exceder los 100 caracteres</value></data>
+  <data name="DepartmentForm_Validation_CostCenterLength" xml:space="preserve"><value>El centro de costos no puede exceder los 50 caracteres</value></data>
+
+  <!-- EmployeeDirectory -->
+  <data name="EmployeeDirectory_PageTitle" xml:space="preserve"><value>Directorio de empleados - RR. HH.</value></data>
+  <data name="EmployeeDirectory_Title" xml:space="preserve"><value>Directorio de empleados</value></data>
+  <data name="EmployeeDirectory_Subtitle" xml:space="preserve"><value>Información de contacto de referencia rápida para su organización</value></data>
+  <data name="EmployeeDirectory_SortByFirstName" xml:space="preserve"><value>Ordenar por nombre</value></data>
+  <data name="EmployeeDirectory_SortByLastName" xml:space="preserve"><value>Ordenar por apellido</value></data>
+  <data name="EmployeeDirectory_NoEmployees" xml:space="preserve"><value>No se encontraron empleados.</value></data>
+  <data name="EmployeeDirectory_FullProfile" xml:space="preserve"><value>Perfil completo</value></data>
+  <data name="EmployeeDirectory_Breadcrumb" xml:space="preserve"><value>Directorio de empleados</value></data>
+
+  <!-- EmployeeDetail -->
+  <data name="EmployeeDetail_PageTitle" xml:space="preserve"><value>Detalles del empleado - RR. HH.</value></data>
+  <data name="EmployeeDetail_NotFound" xml:space="preserve"><value>Empleado no encontrado</value></data>
+  <data name="EmployeeDetail_EditEmployee" xml:space="preserve"><value>Editar empleado</value></data>
+  <data name="EmployeeDetail_Card_PersonalInformation" xml:space="preserve"><value>Información personal</value></data>
+  <data name="EmployeeDetail_Card_EmploymentInformation" xml:space="preserve"><value>Información de empleo</value></data>
+  <data name="EmployeeDetail_Card_AddressInformation" xml:space="preserve"><value>Información de dirección</value></data>
+  <data name="EmployeeDetail_Card_EmergencyContact" xml:space="preserve"><value>Contacto de emergencia</value></data>
+  <data name="EmployeeDetail_Card_DepartmentMemberships" xml:space="preserve"><value>Membresías de departamento</value></data>
+  <data name="EmployeeDetail_Card_ManagedDepartments" xml:space="preserve"><value>Departamentos gestionados</value></data>
+  <data name="EmployeeDetail_Card_TrainingHistory" xml:space="preserve"><value>Historial de capacitación</value></data>
+  <data name="EmployeeDetail_Card_AdditionalInformation" xml:space="preserve"><value>Información adicional</value></data>
+  <data name="EmployeeDetail_Card_QuickActions" xml:space="preserve"><value>Acciones rápidas</value></data>
+  <data name="EmployeeDetail_Field_FullName" xml:space="preserve"><value>Nombre completo</value></data>
+  <data name="EmployeeDetail_Field_WorkEmail" xml:space="preserve"><value>Correo electrónico laboral</value></data>
+  <data name="EmployeeDetail_Field_PersonalEmail" xml:space="preserve"><value>Correo electrónico personal</value></data>
+  <data name="EmployeeDetail_Field_PhoneNumber" xml:space="preserve"><value>Número de teléfono</value></data>
+  <data name="EmployeeDetail_Field_DateOfBirth" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="EmployeeDetail_Field_EmployeeId" xml:space="preserve"><value>ID de empleado</value></data>
+  <data name="EmployeeDetail_Field_JobTitle" xml:space="preserve"><value>Puesto de trabajo</value></data>
+  <data name="EmployeeDetail_Field_EmploymentType" xml:space="preserve"><value>Tipo de empleo</value></data>
+  <data name="EmployeeDetail_Field_PrimaryDepartment" xml:space="preserve"><value>Departamento principal</value></data>
+  <data name="EmployeeDetail_Field_WorkLocation" xml:space="preserve"><value>Ubicación de trabajo</value></data>
+  <data name="EmployeeDetail_Field_ReportsTo" xml:space="preserve"><value>Reporta a</value></data>
+  <data name="EmployeeDetail_Field_HireDate" xml:space="preserve"><value>Fecha de contratación</value></data>
+  <data name="EmployeeDetail_Field_Tenure" xml:space="preserve"><value>Antigüedad</value></data>
+  <data name="EmployeeDetail_Field_Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="EmployeeDetail_Field_SalaryGrade" xml:space="preserve"><value>Grado salarial</value></data>
+  <data name="EmployeeDetail_Field_Address" xml:space="preserve"><value>Dirección</value></data>
+  <data name="EmployeeDetail_Field_City" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="EmployeeDetail_Field_State" xml:space="preserve"><value>Estado/Provincia</value></data>
+  <data name="EmployeeDetail_Field_PostalCode" xml:space="preserve"><value>Código postal</value></data>
+  <data name="EmployeeDetail_Field_Country" xml:space="preserve"><value>País</value></data>
+  <data name="EmployeeDetail_Field_ContactName" xml:space="preserve"><value>Nombre del contacto</value></data>
+  <data name="EmployeeDetail_Field_ContactPhone" xml:space="preserve"><value>Teléfono del contacto</value></data>
+  <data name="EmployeeDetail_Field_Relationship" xml:space="preserve"><value>Relación</value></data>
+  <data name="EmployeeDetail_Primary" xml:space="preserve"><value>Principal</value></data>
+  <data name="EmployeeDetail_Allocation" xml:space="preserve"><value>Asignación: {0}%</value></data>
+  <data name="EmployeeDetail_Since" xml:space="preserve"><value>Desde: {0}</value></data>
+  <data name="EmployeeDetail_Table_Course" xml:space="preserve"><value>Curso</value></data>
+  <data name="EmployeeDetail_Table_Completed" xml:space="preserve"><value>Completado</value></data>
+  <data name="EmployeeDetail_Table_Score" xml:space="preserve"><value>Puntuación</value></data>
+  <data name="EmployeeDetail_Table_TimeSpent" xml:space="preserve"><value>Tiempo invertido</value></data>
+  <data name="EmployeeDetail_Table_Certificate" xml:space="preserve"><value>Certificado</value></data>
+  <data name="EmployeeDetail_NotApplicable" xml:space="preserve"><value>N/D</value></data>
+  <data name="EmployeeDetail_DaysEmployed" xml:space="preserve"><value>Días empleado</value></data>
+  <data name="EmployeeDetail_DaysCount" xml:space="preserve"><value>{0} días</value></data>
+  <data name="EmployeeDetail_Age" xml:space="preserve"><value>Edad</value></data>
+  <data name="EmployeeDetail_YearsCount" xml:space="preserve"><value>{0} años</value></data>
+  <data name="EmployeeDetail_RecordStatus" xml:space="preserve"><value>Estado del registro</value></data>
+  <data name="EmployeeDetail_ActiveRecord" xml:space="preserve"><value>Registro activo</value></data>
+  <data name="EmployeeDetail_SendEmail" xml:space="preserve"><value>Enviar correo electrónico</value></data>
+  <data name="EmployeeDetail_CallEmployee" xml:space="preserve"><value>Llamar al empleado</value></data>
+  <data name="EmployeeDetail_ViewDocuments" xml:space="preserve"><value>Ver documentos</value></data>
+  <data name="EmployeeDetail_ViewSchedule" xml:space="preserve"><value>Ver horario</value></data>
+  <data name="EmployeeDetail_PerformanceReviews" xml:space="preserve"><value>Evaluaciones de desempeño</value></data>
+  <data name="EmployeeDetail_BackToEmployees" xml:space="preserve"><value>Volver a empleados</value></data>
+  <data name="EmployeeDetail_Breadcrumb_Detail" xml:space="preserve"><value>Detalle</value></data>
+  <data name="EmployeeDetail_Tenure_Years" xml:space="preserve"><value>{0} año{1} {2} mes{3}</value></data>
+  <data name="EmployeeDetail_Tenure_Months" xml:space="preserve"><value>{0} mes{1}</value></data>
+  <data name="EmployeeDetail_Tenure_Days" xml:space="preserve"><value>{0} día{1}</value></data>
+  <data name="EmployeeDetail_TimeSpent_Minutes" xml:space="preserve"><value>{0} min</value></data>
+  <data name="EmployeeDetail_TimeSpent_Hours" xml:space="preserve"><value>{0} h</value></data>
+  <data name="EmployeeDetail_TimeSpent_HoursMinutes" xml:space="preserve"><value>{0} h {1} min</value></data>
+
+</root>

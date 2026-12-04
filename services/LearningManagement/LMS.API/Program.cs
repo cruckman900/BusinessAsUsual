@@ -13,12 +13,17 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Add event bus
-builder.Services.AddInProcessEventBus();
+// Event bus (in-process by default, or a real broker when EventBus:Provider=Broker).
+// LMS publishes TrainingCompletedIntegrationEvent for HR to consume; it has no
+// local handlers of its own.
+builder.Services.AddEventBus(builder.Configuration, bus => { });
 
 // Add LMS services
 builder.Services.AddLMSApplication();
-builder.Services.AddLMSInfrastructure(builder.Configuration);
+
+var lmsSqlServerConnectionString = Environment.GetEnvironmentVariable("LMS_SQL_CONNECTION_STRING")
+    ?? builder.Configuration.GetConnectionString("LMSConnection");
+builder.Services.AddLMSInfrastructure(builder.Configuration, lmsSqlServerConnectionString);
 
 var app = builder.Build();
 
@@ -29,7 +34,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
 app.UseMiddleware<TenantResolutionMiddleware>();
 app.UseAuthorization();
 app.MapControllers();

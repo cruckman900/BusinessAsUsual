@@ -1,0 +1,215 @@
+@page "/mining/equipment"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IEquipmentService EquipmentService
+@inject IExtractionSiteService SiteService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Equipment</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Add Equipment
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Construction" Class="mr-2" />
+            Equipment
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Track heavy equipment, inspections, and operational status
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="EquipmentDto"
+                                Items="@_equipment"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by name, asset tag, or manufacturer..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.Name" Title="Name" T="EquipmentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.AssetTag" Title="Asset Tag" T="EquipmentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.EquipmentType" Title="Type" T="EquipmentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.SiteName" Title="Site" T="EquipmentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="EquipmentDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="EquipmentDto">
+                            <CellTemplate>
+                                <MudIconButton Icon="@Icons.Material.Filled.Edit" Size="Size.Small" Color="Color.Primary" OnClick="@(() => OpenEditDialog(context.Item))" title="Edit" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteEquipment(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_equipment.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No equipment found.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+    @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Equipment");
+
+    private bool _loading = true;
+    private List<EquipmentDto> _equipment = new();
+    private List<ExtractionSiteDto> _sites = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites: {ex.Message}", Severity.Error);
+        }
+        await LoadEquipment();
+    }
+
+    private async Task LoadEquipment()
+    {
+        _loading = true;
+        try
+        {
+            _equipment = (await EquipmentService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading equipment: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static Color StatusColor(string status) => status switch
+    {
+        "Operational" => Color.Success,
+        "UnderMaintenance" => Color.Warning,
+        "Recalled" => Color.Error,
+        "OutOfService" => Color.Dark,
+        _ => Color.Default
+    };
+
+    private async Task OpenCreateDialog()
+    {
+        var parameters = new DialogParameters<EquipmentForm> { { x => x.Model, new() }, { x => x.IsEdit, false }, { x => x.Sites, _sites } };
+        var dialog = await DialogService.ShowAsync<EquipmentForm>("Add Equipment", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: EquipmentForm.EquipmentFormModel model })
+        {
+            try
+            {
+                await EquipmentService.CreateAsync(new CreateEquipmentRequest
+                {
+                    ExtractionSiteId = model.ExtractionSiteId,
+                    Name = model.Name,
+                    AssetTag = model.AssetTag,
+                    EquipmentType = model.EquipmentType,
+                    Status = model.Status,
+                    Manufacturer = model.Manufacturer,
+                    Model = model.Model
+                });
+                Snackbar.Add("Equipment created", Severity.Success);
+                await LoadEquipment();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task OpenEditDialog(EquipmentDto item)
+    {
+        var model = new EquipmentForm.EquipmentFormModel
+        {
+            Id = item.Id,
+            ExtractionSiteId = item.ExtractionSiteId,
+            Name = item.Name,
+            AssetTag = item.AssetTag,
+            EquipmentType = item.EquipmentType,
+            Status = item.Status,
+            Manufacturer = item.Manufacturer,
+            Model = item.Model
+        };
+        var parameters = new DialogParameters<EquipmentForm> { { x => x.Model, model }, { x => x.IsEdit, true }, { x => x.Sites, _sites } };
+        var dialog = await DialogService.ShowAsync<EquipmentForm>("Edit Equipment", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: EquipmentForm.EquipmentFormModel updated })
+        {
+            try
+            {
+                await EquipmentService.UpdateAsync(item.Id, new UpdateEquipmentRequest
+                {
+                    ExtractionSiteId = updated.ExtractionSiteId,
+                    Name = updated.Name,
+                    AssetTag = updated.AssetTag,
+                    EquipmentType = updated.EquipmentType,
+                    Status = updated.Status,
+                    Manufacturer = updated.Manufacturer,
+                    Model = updated.Model
+                });
+                Snackbar.Add("Equipment updated", Severity.Success);
+                await LoadEquipment();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteEquipment(EquipmentDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+        "Delete Equipment",
+            $"Delete '{item.Name}'?",
+            yesText: "Delete", cancelText: "Cancel");
+
+        if (confirmed == true)
+        {
+            try
+            {
+                await EquipmentService.DeleteAsync(item.Id);
+                Snackbar.Add("Equipment deleted", Severity.Success);
+                await LoadEquipment();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+}

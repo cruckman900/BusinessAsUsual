@@ -3,9 +3,43 @@
     var gridId = ViewData["GridId"] ?? "legacy-grid";
     var rowActions = ViewData["RowActions"] ?? "";
     var displayNames = ViewData["ColumnDisplayNames"] as Dictionary<string, string> ?? new();
+    var title = ViewData["Title"] as string ?? "";
+    var showSearch = ViewData["ShowSearch"] as bool? ?? true;
+    var showColumnFilters = ViewData["ShowColumnFilters"] as bool? ?? true;
+    var hideableColumns = ViewData["HideableColumns"] as bool? ?? true;
+    var striped = ViewData["Striped"] as bool? ?? true;
+    var hover = ViewData["Hover"] as bool? ?? true;
+    var bordered = ViewData["Bordered"] as bool? ?? false;
+    var defaultHiddenColumns = ViewData["DefaultHiddenColumns"] as IEnumerable<string> ?? Array.Empty<string>();
+    var cellRenderers = ViewData["CellRenderers"] as Dictionary<string, string> ?? new();
 }
 
 <div id="@gridId" class="legacy-datagrid-container">
+    <div class="grid-toolbar">
+        @if (!string.IsNullOrEmpty(title))
+        {
+            <h6 class="grid-title mb-0">@title</h6>
+        }
+        <div class="grid-toolbar-controls">
+            @if (showSearch)
+            {
+                <input type="text" class="grid-search form-control form-control-sm" placeholder="Search..." />
+            }
+            @if (hideableColumns)
+            {
+                <div class="grid-column-toggle">
+                    <button type="button" class="btn btn-sm btn-outline-secondary grid-column-toggle-btn">
+                        <i class="fas fa-columns"></i> Columns
+                    </button>
+                    <div class="grid-column-menu"></div>
+                </div>
+            }
+            <button type="button" class="btn btn-sm btn-outline-secondary grid-export-btn">
+                <i class="fas fa-file-csv"></i> Export CSV
+            </button>
+        </div>
+    </div>
+
     <div class="grid-controls">
         <label for="pageSize">Rows per page:</label>
         <select id="@gridId-pageSize" class="grid-page-size">
@@ -15,7 +49,7 @@
         </select>
     </div>
 
-    <table class="legacy-grid-table">
+    <table class="legacy-grid-table@(striped ? " grid-striped" : "")@(hover ? " grid-hover" : "")@(bordered ? " grid-bordered" : "")">
         <thead></thead>
         <tbody></tbody>
     </table>
@@ -31,5 +65,11 @@
 <link rel="stylesheet" href="~/css/LegacyDataGrid.css" />
 <script>
     const columnDisplayNames = @Html.Raw(Json.Serialize(displayNames));
-    globalThis.initLegacyDataGrid("@gridId", @Html.Raw(Json.Serialize(Model)), "@rowActions", columnDisplayNames);
+    globalThis.initLegacyDataGrid("@gridId", @Html.Raw(Json.Serialize(Model)), "@rowActions", columnDisplayNames, {
+        showSearch: @showSearch.ToString().ToLowerInvariant(),
+        showColumnFilters: @showColumnFilters.ToString().ToLowerInvariant(),
+        hideableColumns: @hideableColumns.ToString().ToLowerInvariant(),
+        defaultHiddenColumns: @Html.Raw(Json.Serialize(defaultHiddenColumns)),
+        cellRenderers: @Html.Raw(Json.Serialize(cellRenderers))
+    });
 </script>

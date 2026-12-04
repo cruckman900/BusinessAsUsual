@@ -139,7 +139,7 @@ public class GetLearnerQuizHistoryQueryHandler : IQueryHandler<GetLearnerQuizHis
         {
             var incorrectAnswers = completedAttempts
                 .SelectMany(a => a.Answers)
-                .Where(a => !a.IsCorrect)
+                .Where(a => a.IsCorrect == false)
                 .GroupBy(a => a.QuestionId)
                 .OrderByDescending(g => g.Count())
                 .Take(3) // Top 3 problematic questions

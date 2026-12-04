@@ -4,6 +4,14 @@
 > (built for HR) to other modules (Sales, Finance, CRM, Inventory, Services, LearningManagement).
 > Read this before touching sidebar nav, dashboard cards, or breadcrumbs for any module.
 
+> **Tooling note (AI assistant sessions):** Some large C# files in this repo (notably
+> `ModuleDiscoveryService.cs`, which is 700+ lines) have repeatedly caused the file-reading tool
+> to get stuck returning only the first ~124 lines no matter how many times it's re-requested,
+> with no way to page forward. If an assistant hits this wall — or any other tool limitation
+> where a file's full contents can't be retrieved — the fastest path forward is to simply ask the
+> user to paste the file contents directly into the conversation instead of repeatedly retrying
+> the same tool call. Don't burn turns re-attempting a read that has already failed twice.
+
 ## 1. The Core Idea
 
 Each module has **one** declarative `ModuleRegistryEntry` that is the single source of truth for:
@@ -175,8 +183,28 @@ action row elsewhere on the page:
 ```
 
 ### Step 5 — Wire report/analytics pages
-For report-style pages (the ones with summary cards + charts/tables, not CRUD grids), create a
-thin module-specific `ReportHeader.razor` wrapper (mirrors HR's), e.g.
+For report-style pages (the ones with summary cards + charts/tables, not CRUD grids), **prefer
+calling the generic `ModuleReportHeader` directly** from the report page rather than creating a
+module-specific wrapper:
+
+```razor
+<ModuleReportHeader Module="SalesModuleRegistry.Definition"
+                     Title="Sales Performance"
+                     Subtitle="..."
+                     Icon="@Icons.Material.Filled.TrendingUp">
+    <Actions>
+        <MudButton ...>Export</MudButton>
+    </Actions>
+</ModuleReportHeader>
+```
+
+Only create a thin module-specific `ReportHeader.razor` wrapper (mirroring HR's, shown below) when
+a module's report pages need something **structurally different** from the generic component
+(e.g. extra parameters, different default `ShowActions` behavior, a fixed `Icon` default baked in
+for every report page in that module). HR's wrapper exists because it predates/was explicitly
+built as HR's convention — it is a valid pattern to reuse, but it is not mandatory boilerplate to
+recreate for every module. Don't create one "just to match the pattern"; call `ModuleReportHeader`
+directly until a real structural need appears, e.g.
 `services/Sales/Sales.Web/Components/Shared/ReportHeader.razor`:
 
 ```razor
@@ -258,14 +286,61 @@ Requires the module's web project (`Sales.Web.csproj` etc.) to reference:
    hand-maintained breadcrumb doc pattern is exactly what this registry architecture replaces. If
    you find yourself writing a new one for Sales/Finance/etc., stop — wire the registry instead.
 
-## 6. Checklist for Each New Module
+## 6. Stage: Reconciling Registry Routes/Text With Existing Hand-Built Pages (CRM lessons)
+
+When migrating a module that already has hand-built pages (hub pages, localized dashboards, etc.),
+reconcile the registry against what already exists rather than assuming HR's exact shape applies
+verbatim. Lessons from the CRM migration:
+
+1. **Hub pages can be a feature's primary action.** CRM already had `LeadsHub.razor`
+   (`/crm/leads-hub`) and `OpportunitiesHub.razor` (`/crm/opportunities-hub`) — sub-navigation
+   landing pages that themselves link onward to the real list/create/feature pages. Rather than
+   bypassing these hubs, the `leads`/`opportunities` `ModuleFeature`s' first action (the
+   `PrimaryCardAction`) points at the hub route, with the hub's own links (`All Leads`,
+   `Add Lead`, `Lead Scoring`, etc.) added as the feature's secondary `ModuleAction`s. This keeps
+   the dashboard card button, sidebar nav, and breadcrumb submodule link all landing on the hub —
+   exactly where the old hardcoded dashboard card pointed — instead of silently changing existing
+   navigation behavior. Not every feature needs a hub; features without one (e.g. `customers`)
+   just route straight to their list/CRUD page as usual.
+2. **Always verify action routes against the real `@page` directives** before trusting a
+   first-draft registry. A first pass at `CrmModuleRegistry` used guessed routes
+   (`/crm/leads/new`, `/crm/opportunities/new`) that didn't match the actual pages
+   (`/crm/leads/create`, `/crm/opportunities/create`). Cross-check every `ModuleAction.Route`
+   against the target page's `@page` directive(s) — don't assume a naming convention holds across
+   every feature.
+3. **Registry text (`Title`/`Description`) is not always the dashboard card's text source.** HR's
+   registry text is the literal, unlocalized card text because HR's dashboard isn't localized. A
+   module that already uses `IStringLocalizer<SharedResources>` for its dashboard (like CRM) should
+   **keep using `@Localizer[...]` for card title/description/chip/button text** and use the
+   registry only for routing, icons, colors, stat keys, nav, and breadcrumbs. Do this via a small
+   `featureKey -> localization keys` mapping function in the dashboard page's `@code` block (see
+   CRM's `Dashboard.razor` `GetCardInfo(featureKey)` for the pattern), rather than switching the
+   module to the registry's hardcoded English strings and losing localization.
+4. **Hub/list/CRUD pages need `ModuleBreadcrumbBuilder.Build(registry, leafTitle)` with a leaf
+   title, not just `Build(registry)`.** `Build` only produces `Dashboard > Module` (plus the
+   submodule dropdown) unless you pass the page's own title as the optional `leafTitle` parameter —
+   without it, every leaf page's breadcrumb dead-ends at the module crumb instead of showing the
+   current page (e.g. "Leads", "Pipeline"). Always pass `leafTitle` (typically
+   `Localizer["SomePage_Title"].Value`) for any page that isn't the module's own dashboard/hub.
+5. **Create/Edit detail pages (forms) need one more level than report pages: use
+   `ModuleBreadcrumbBuilder.BuildForDetail(registry, listTitle, listHref, leafTitle)`, not
+   `BuildForReport`.** A detail/form page that hangs off a list page (e.g. `CustomerDetail.razor`
+   under `/crm/customers`, `LeadForm.razor` under `/crm/leads`) needs a 4-level trail:
+   `Dashboard > Module > {list page, clickable} > Create/Edit {leaf}`. `BuildForReport` only builds
+   3 levels (`Dashboard > Module > leaf`) and omits the clickable list-page crumb, which is what
+   HR's `EmployeeForm.razor` hand-rolls today. `BuildForDetail` is the generic, registry-driven
+   equivalent of that HR pattern — use it for every module's create/edit pages instead of
+   hand-rolling a static 4-item list or reaching for `BuildForReport`.
+
+## 7. Checklist for Each New Module
 
 - [ ] `{Module}ModuleRegistry.cs` created in `BusinessAsUsual.Core/Modules/Registries/`
 - [ ] Module's `Home.razor` (or dashboard page) renders cards from `Features.Where(f => f.ShowOnDashboard)`
 - [ ] Sidebar nav wired via `ModuleDiscoveryService.BuildNavigationItemsFromRegistry` for this registry
-- [ ] All hub/list/CRUD pages use `PageBreadcrumb` + `ModuleBreadcrumbBuilder.Build(...)` (no hand-written `_breadcrumbItems`)
+- [ ] All hub/list/CRUD pages use `PageBreadcrumb` + `ModuleBreadcrumbBuilder.Build(registry, leafTitle)` (with a leaf title; no hand-written `_breadcrumbItems`)
+- [ ] All create/edit detail pages use `ModuleBreadcrumbBuilder.BuildForDetail(registry, listTitle, listHref, leafTitle)` (not a hand-rolled 4-item list, not `BuildForReport`)
 - [ ] Pages with action buttons put them in `PageBreadcrumb`'s `Actions` slot
-- [ ] Module has its own thin `ReportHeader.razor` wrapper delegating to `ModuleReportHeader`
-- [ ] All report/analytics pages use the module's `ReportHeader` (not a hand-rolled static trail)
-- [ ] Module's `.csproj` references `BusinessAsUsual.Core` and `BusinessAsUsual.Shared.UI`
+- [ ] Report/analytics pages call `ModuleReportHeader` directly (passing `Module="{Module}ModuleRegistry.Definition"`) unless a real structural difference requires a thin module-specific wrapper — don't create a wrapper "just to match HR's pattern"
+- [ ] Module's `.csproj` has explicit `ProjectReference`s to **both** `BusinessAsUsual.Core` and `BusinessAsUsual.Shared.UI` (don't rely on a transitive reference through `Shared.UI`)
+- [ ] If the module ships a `Dockerfile`, its `COPY` steps for cached restore/build already include the `BusinessAsUsual.Core` and `BusinessAsUsual.Shared.UI` project directories — verify this whenever a new direct `ProjectReference` is added, since a missing `COPY` line will fail the Docker build even though a local `dotnet build` succeeds
 - [ ] Build passes; dashboard/nav/breadcrumb feature sets match; report page breadcrumbs show the dropdown and inline action buttons

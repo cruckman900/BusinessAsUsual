@@ -3,15 +3,15 @@ using Microsoft.EntityFrameworkCore.Design;
 
 namespace LMS.Infrastructure.Persistence;
 
-public class LMSDbContextFactory : IDesignTimeDbContextFactory<LMSDbContext>
+public class LMSSqliteDbContextFactory : IDesignTimeDbContextFactory<LMSSqliteDbContext>
 {
-    public LMSDbContext CreateDbContext(string[] args)
+    public LMSSqliteDbContext CreateDbContext(string[] args)
     {
-        var optionsBuilder = new DbContextOptionsBuilder<LMSDbContext>();
+        var optionsBuilder = new DbContextOptionsBuilder<LMSSqliteDbContext>();
 
         // Use SQLite for design-time operations
         optionsBuilder.UseSqlite("Data Source=lms_designtime.db");
 
-        return new LMSDbContext(optionsBuilder.Options);
+        return new LMSSqliteDbContext(optionsBuilder.Options);
     }
 }

@@ -27,8 +27,15 @@ namespace BusinessAsUsual.Web.Components
         /// <returns></returns>
         protected override Task OnErrorAsync(Exception exception)
         {
-            System.Diagnostics.Debug.WriteLine($"🔥 ErrorBoundaryLogger caught: {exception.Message}");
-            return Task.CompletedTask; // Skip base to suppress default rendering
+            System.Diagnostics.Debug.WriteLine($"🔥 ErrorBoundaryLogger caught: {exception}");
+            // Skip the base implementation's default rendering, but we still need to force
+            // a re-render ourselves (that's normally what base.OnErrorAsync does via
+            // StateHasChanged) so BuildRenderTree below actually swaps in the fallback UI.
+            // Without this, CurrentException is set internally by ErrorBoundary.HandleException
+            // but nothing ever triggers a re-render, leaving the page frozen mid-render
+            // (a blank/white screen) with the exception only visible in Debug Output.
+            StateHasChanged();
+            return Task.CompletedTask;
         }
 
         /// <summary>

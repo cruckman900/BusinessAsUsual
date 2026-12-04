@@ -1,17 +1,13 @@
 @page "/inventory/stock"
 @using MudBlazor
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject NavigationManager NavigationManager
 
 <PageTitle>Stock Management</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Stock Management</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
@@ -163,6 +159,8 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(InventoryModuleRegistry.Definition, "Stock Management");
     private void Navigate(string url)
     {
         NavigationManager.NavigateTo(url);

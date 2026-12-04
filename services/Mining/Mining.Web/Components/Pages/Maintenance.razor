@@ -1,0 +1,188 @@
+@page "/mining/maintenance"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IMaintenanceWorkOrderService WorkOrderService
+@inject IEquipmentService EquipmentService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Maintenance Work Orders</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Add Work Order
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Build" Class="mr-2" />
+            Maintenance Work Orders
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Track scheduled and unscheduled equipment maintenance, labor, cost, and parts consumed
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="MaintenanceWorkOrderDto"
+                                Items="@_workOrders"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by title or equipment..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.Title" Title="Title" T="MaintenanceWorkOrderDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.EquipmentName" Title="Equipment" T="MaintenanceWorkOrderDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.WorkOrderType" Title="Type" T="MaintenanceWorkOrderDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="MaintenanceWorkOrderDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.OpenedDate" Title="Opened" T="MaintenanceWorkOrderDto" TProperty="DateTime" Format="d" />
+                        <PropertyColumn Property="x => x.Cost" Title="Cost" T="MaintenanceWorkOrderDto" TProperty="decimal" Format="C" />
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="MaintenanceWorkOrderDto">
+                            <CellTemplate>
+                                @if (context.Item.Status != "Completed" && context.Item.Status != "Cancelled")
+                                {
+                                    <MudIconButton Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Color="Color.Success" OnClick="@(() => CompleteWorkOrder(context.Item))" title="Complete" />
+                                }
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteWorkOrder(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_workOrders.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No maintenance work orders found.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Maintenance Work Orders");
+
+    private bool _loading = true;
+    private List<MaintenanceWorkOrderDto> _workOrders = new();
+    private List<EquipmentDto> _equipment = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _equipment = (await EquipmentService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading equipment: {ex.Message}", Severity.Error);
+        }
+        await LoadWorkOrders();
+    }
+
+    private async Task LoadWorkOrders()
+    {
+        _loading = true;
+        try
+        {
+            _workOrders = (await WorkOrderService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading work orders: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static Color StatusColor(string status) => status switch
+    {
+        "Open" => Color.Info,
+        "InProgress" => Color.Warning,
+        "Completed" => Color.Success,
+        "Cancelled" => Color.Dark,
+        _ => Color.Default
+    };
+
+    private async Task OpenCreateDialog()
+    {
+        var parameters = new DialogParameters<MaintenanceWorkOrderForm> { { x => x.Equipment, _equipment } };
+        var dialog = await DialogService.ShowAsync<MaintenanceWorkOrderForm>("Add Maintenance Work Order", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreateMaintenanceWorkOrderRequest request })
+        {
+            try
+            {
+                await WorkOrderService.CreateAsync(request);
+                Snackbar.Add("Maintenance work order created", Severity.Success);
+                await LoadWorkOrders();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task CompleteWorkOrder(MaintenanceWorkOrderDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Complete Work Order",
+            $"Mark '{item.Title}' as completed? This will record parts usage and notify Inventory.",
+            yesText: "Complete", cancelText: "Cancel");
+        if (confirmed != true) return;
+
+        try
+        {
+            await WorkOrderService.UpdateStatusAsync(item.Id, new UpdateMaintenanceWorkOrderStatusRequest { Status = "Completed" });
+            Snackbar.Add("Work order completed", Severity.Success);
+            await LoadWorkOrders();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task DeleteWorkOrder(MaintenanceWorkOrderDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Work Order",
+            $"Delete '{item.Title}'? This cannot be undone.",
+            yesText: "Delete", cancelText: "Cancel");
+        if (confirmed != true) return;
+
+        try
+        {
+            await WorkOrderService.DeleteAsync(item.Id);
+            Snackbar.Add("Work order deleted", Severity.Success);
+            await LoadWorkOrders();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

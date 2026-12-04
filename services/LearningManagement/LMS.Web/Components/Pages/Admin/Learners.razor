@@ -1,0 +1,141 @@
+@page "/admin/learners"
+@page "/lms/admin/learners"
+@rendermode InteractiveServer
+@using LMS.Domain.Repositories
+@using LMS.Domain.Entities
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject ILearnerProgressRepository LearnerProgressRepository
+@inject ICourseRepository CourseRepository
+@inject ICourseCompletionRepository CourseCompletionRepository
+@inject ICertificateRepository CertificateRepository
+
+<PageTitle>View Learners - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" Class="mb-4">
+        <MudIcon Icon="@Icons.Material.Filled.People" Class="mr-2" />
+        Learner Progress
+    </MudText>
+
+    @if (_progress == null)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+    else
+    {
+        <MudGrid Class="mb-4">
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Outlined="true">
+                    <MudCardContent Class="text-center">
+                        <MudIcon Icon="@Icons.Material.Filled.School" Color="Color.Primary" Size="Size.Large" Class="mb-2" />
+                        <MudText Typo="Typo.h4">@_totalLearners</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Active Learners</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Outlined="true">
+                    <MudCardContent Class="text-center">
+                        <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Color="Color.Success" Size="Size.Large" Class="mb-2" />
+                        <MudText Typo="Typo.h4">@_completionRate%</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Completion Rate</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Outlined="true">
+                    <MudCardContent Class="text-center">
+                        <MudIcon Icon="@Icons.Material.Filled.Timer" Color="Color.Info" Size="Size.Large" Class="mb-2" />
+                        <MudText Typo="Typo.h4">@_avgTimeSpentHours h</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Avg. Time Spent</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+            <MudItem xs="12" sm="6" md="3">
+                <MudCard Outlined="true">
+                    <MudCardContent Class="text-center">
+                        <MudIcon Icon="@Icons.Material.Filled.EmojiEvents" Color="Color.Warning" Size="Size.Large" Class="mb-2" />
+                        <MudText Typo="Typo.h4">@_certificatesIssued</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Certificates Issued</MudText>
+                    </MudCardContent>
+                </MudCard>
+            </MudItem>
+        </MudGrid>
+    }
+
+    <MudPaper Elevation="2" Class="pa-4">
+        @if (_progress == null)
+        {
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+        }
+        else if (!_progress.Any())
+        {
+            <MudAlert Severity="Severity.Info">No learner activity yet.</MudAlert>
+        }
+        else
+        {
+            <MudTable Items="@_progress" Hover="true">
+                <HeaderContent>
+                    <MudTh>Employee</MudTh>
+                    <MudTh>Course</MudTh>
+                    <MudTh>Progress</MudTh>
+                    <MudTh>Last Accessed</MudTh>
+                </HeaderContent>
+                <RowTemplate>
+                    <MudTd DataLabel="Employee">@context.EmployeeId</MudTd>
+                    <MudTd DataLabel="Course">@GetCourseTitle(context.CourseId)</MudTd>
+                    <MudTd DataLabel="Progress">
+                        <MudProgressLinear Color="Color.Primary" Value="@context.ProgressPercentage" Class="my-1" />
+                        @context.ProgressPercentage%
+                    </MudTd>
+                    <MudTd DataLabel="Last Accessed">@context.LastAccessedAt.ToShortDateString()</MudTd>
+                </RowTemplate>
+            </MudTable>
+        }
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Learner Progress");
+
+    private List<LearnerProgress>? _progress;
+    private Dictionary<Guid, string> _courseTitles = new();
+    private int _totalLearners;
+    private int _completionRate;
+    private double _avgTimeSpentHours;
+    private int _certificatesIssued;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _progress = (await LearnerProgressRepository.GetAllAsync()).ToList();
+
+        var courses = await CourseRepository.GetAllAsync();
+        _courseTitles = courses.ToDictionary(c => c.Id, c => c.Title);
+
+        _totalLearners = _progress.Select(p => p.EmployeeId).Distinct().Count();
+
+        var completions = await CourseCompletionRepository.GetAllAsync();
+        var completionsList = completions.ToList();
+
+        var totalEnrollments = _progress.Count;
+        _completionRate = totalEnrollments > 0
+            ? (int)Math.Round(100.0 * completionsList.Count / totalEnrollments)
+            : 0;
+
+        _avgTimeSpentHours = completionsList.Any()
+            ? Math.Round(completionsList.Average(c => (c.CompletedAt - c.StartedAt).TotalHours), 1)
+            : 0;
+
+        var certificates = await CertificateRepository.GetAllAsync();
+        _certificatesIssued = certificates.Count;
+    }
+
+    private string GetCourseTitle(Guid courseId)
+    {
+        return _courseTitles.TryGetValue(courseId, out var title) ? title : "(unknown course)";
+    }
+}

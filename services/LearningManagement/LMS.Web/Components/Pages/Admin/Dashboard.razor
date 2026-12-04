@@ -1,5 +1,8 @@
 @page "/admin"
+@page "/lms/admin"
 @using LMS.Domain.Repositories
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ICourseRepository CourseRepository
 @inject IAssignmentRepository AssignmentRepository
 @inject ICourseCompletionRepository CompletionRepository
@@ -7,6 +10,8 @@
 <PageTitle>LMS Admin Dashboard</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
     <MudText Typo="Typo.h3" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.AdminPanelSettings" Class="mr-2" />
         Learning Management System - Admin Dashboard
@@ -85,8 +90,17 @@
                                    Color="Color.Primary" 
                                    FullWidth="true"
                                    StartIcon="@Icons.Material.Filled.Add"
-                                   Href="/admin/courses/create">
+                                   Href="/lms/admin/courses/create">
                             Create New Course
+                        </MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="3">
+                        <MudButton Variant="Variant.Outlined" 
+                                   Color="Color.Primary" 
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.School"
+                                   Href="/lms/admin/courses">
+                            Manage Courses
                         </MudButton>
                     </MudItem>
                     <MudItem xs="12" sm="6" md="3">
@@ -94,7 +108,7 @@
                                    Color="Color.Info" 
                                    FullWidth="true"
                                    StartIcon="@Icons.Material.Filled.AssignmentInd"
-                                   Href="/admin/assignments">
+                                   Href="/lms/admin/assignments">
                             Manage Assignments
                         </MudButton>
                     </MudItem>
@@ -103,7 +117,7 @@
                                    Color="Color.Secondary" 
                                    FullWidth="true"
                                    StartIcon="@Icons.Material.Filled.People"
-                                   Href="/admin/learners">
+                                   Href="/lms/admin/learners">
                             View Learners
                         </MudButton>
                     </MudItem>
@@ -112,13 +126,50 @@
                                    Color="Color.Tertiary" 
                                    FullWidth="true"
                                    StartIcon="@Icons.Material.Filled.Assessment"
-                                   Href="/admin/reports">
+                                   Href="/lms/admin/reports">
                             View Reports
+                        </MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="3">
+                        <MudButton Variant="Variant.Outlined" 
+                                   Color="Color.Warning" 
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.FactCheck"
+                                   Href="/lms/admin/grade-quizzes">
+                            Grade Quizzes
+                        </MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="3">
+                        <MudButton Variant="Variant.Outlined" 
+                                   Color="Color.Secondary" 
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.Analytics"
+                                   Href="/admin/analytics">
+                            Analytics Dashboard
+                        </MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="3">
+                        <MudButton Variant="Variant.Outlined" 
+                                   Color="Color.Tertiary" 
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.AltRoute"
+                                   Href="/admin/learning-paths">
+                            Learning Paths
+                        </MudButton>
+                    </MudItem>
+                    <MudItem xs="12" sm="6" md="3">
+                        <MudButton Variant="Variant.Outlined" 
+                                   Color="Color.Secondary" 
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.Insights"
+                                   Href="/admin/learning-analytics">
+                            Learning Analytics
                         </MudButton>
                     </MudItem>
                 </MudGrid>
             </MudPaper>
         </MudItem>
+
 
         <!-- Recent Activity -->
         <MudItem xs="12" md="6">
@@ -140,7 +191,7 @@
                                     <MudButton Size="Size.Small" 
                                                Variant="Variant.Text" 
                                                Color="Color.Primary"
-                                               Href="@($"/admin/courses/{course.Id}")">
+                                               Href="@($"/builder/{course.Id}")">
                                         Edit
                                     </MudButton>
                                 </div>
@@ -188,6 +239,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Admin Dashboard");
+
     private bool isLoading = true;
     private int totalCourses = 0;
     private int activeAssignments = 0;

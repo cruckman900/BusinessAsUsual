@@ -1,0 +1,243 @@
+@page "/admin/learning-paths/{PathId:guid}"
+@page "/lms/admin/learning-paths/{PathId:guid}"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.LearningPaths.Commands
+@using LMS.Application.Features.LearningPaths.Queries
+@using LMS.Domain.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQueryHandler<GetLearningPathByIdQuery, Result<LearningPathDto>> GetLearningPathByIdQueryHandler
+@inject ICommandHandler<PublishLearningPathCommand, Result> PublishLearningPathCommandHandler
+@inject ICommandHandler<UnpublishLearningPathCommand, Result> UnpublishLearningPathCommandHandler
+@inject ICommandHandler<DeleteLearningPathCommand, Result> DeleteLearningPathCommandHandler
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<PageTitle>@(_path?.Title ?? "Learning Path") - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    @if (_loading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+    else if (_path == null)
+    {
+        <MudAlert Severity="Severity.Error">Learning path not found.</MudAlert>
+    }
+    else
+    {
+        <MudPaper Elevation="2" Class="pa-4 mb-4">
+            <div class="d-flex justify-space-between align-start flex-wrap gap-2">
+                <div>
+                    <MudText Typo="Typo.h4">@_path.Title</MudText>
+                    <MudText Typo="Typo.body2" Color="Color.Secondary">@_path.Category | @_path.Difficulty</MudText>
+                    <MudChip T="string" Size="Size.Small" Class="mt-2" Color="@(_path.IsPublished ? Color.Success : Color.Default)">
+                        @(_path.IsPublished ? "Published" : "Draft")
+                    </MudChip>
+                </div>
+                <MudStack Row="true" Spacing="2">
+                    @if (_path.IsPublished)
+                    {
+                        <MudButton Variant="Variant.Outlined"
+                                   Color="Color.Warning"
+                                   StartIcon="@Icons.Material.Filled.VisibilityOff"
+                                   Disabled="@_isBusy"
+                                   OnClick="@UnpublishAsync">
+                            Unpublish
+                        </MudButton>
+                    }
+                    else
+                    {
+                        <MudButton Variant="Variant.Filled"
+                                   Color="Color.Success"
+                                   StartIcon="@Icons.Material.Filled.Publish"
+                                   Disabled="@(_isBusy || _path.CourseCount == 0)"
+                                   OnClick="@PublishAsync">
+                            Publish
+                        </MudButton>
+                    }
+                    <MudButton Variant="Variant.Outlined"
+                               Color="Color.Error"
+                               StartIcon="@Icons.Material.Filled.Delete"
+                               Disabled="@_isBusy"
+                               OnClick="@DeleteAsync">
+                        Delete
+                    </MudButton>
+                </MudStack>
+            </div>
+
+            @if (!_path.IsPublished && _path.CourseCount == 0)
+            {
+                <MudAlert Severity="Severity.Warning" Class="mt-3" Dense="true">
+                    Add at least one course before publishing this learning path.
+                </MudAlert>
+            }
+
+            <MudText Class="mt-3">@_path.Description</MudText>
+
+            <MudText Typo="Typo.body2" Class="mt-2">
+                <strong>Estimated:</strong> @_path.EstimatedHours hours &nbsp;|&nbsp;
+                <strong>Courses:</strong> @_path.CourseCount
+            </MudText>
+        </MudPaper>
+
+        <MudPaper Elevation="2" Class="pa-4">
+            <MudText Typo="Typo.h6" Class="mb-3">Course Sequence</MudText>
+
+            @if (!_path.Courses.Any())
+            {
+                <MudAlert Severity="Severity.Info">No courses have been added to this learning path yet.</MudAlert>
+            }
+            else
+            {
+                <MudList T="string">
+                    @foreach (var course in _path.Courses.OrderBy(c => c.OrderIndex))
+                    {
+                        <MudListItem T="string">
+                            <div class="d-flex align-center justify-space-between" style="width: 100%;">
+                                <div class="d-flex align-center">
+                                    <MudText Typo="Typo.h6" Class="mr-3">@(course.OrderIndex + 1)</MudText>
+                                    <div>
+                                        <MudText>@course.CourseTitle</MudText>
+                                        @if (!course.IsRequired)
+                                        {
+                                            <MudText Typo="Typo.caption" Color="Color.Secondary">Optional</MudText>
+                                        }
+                                    </div>
+                                </div>
+                                <MudButton Size="Size.Small"
+                                           Variant="Variant.Text"
+                                           Color="Color.Primary"
+                                           Href="@($"/lms/courses/{course.CourseId}")">
+                                    View Course
+                                </MudButton>
+                            </div>
+                        </MudListItem>
+                        <MudDivider />
+                    }
+                </MudList>
+            }
+        </MudPaper>
+    }
+</MudContainer>
+
+<MudMessageBox @ref="_deleteConfirmBox" Title="Delete Learning Path" CancelText="Cancel">
+    <MessageContent>
+        Are you sure you want to delete "@_path?.Title"? This cannot be undone.
+    </MessageContent>
+    <YesButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Error">Delete</MudButton>
+    </YesButton>
+</MudMessageBox>
+
+@code {
+    [Parameter] public Guid PathId { get; set; }
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(LMSModuleRegistry.Definition, "Learning Paths", "/lms/admin/learning-paths", _path?.Title ?? "Learning Path");
+
+    private LearningPathDto? _path;
+    private bool _loading = true;
+    private bool _isBusy;
+    private MudMessageBox _deleteConfirmBox = default!;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPathAsync();
+    }
+
+    private async Task LoadPathAsync()
+    {
+        _loading = true;
+
+        var result = await GetLearningPathByIdQueryHandler.HandleAsync(new GetLearningPathByIdQuery { PathId = PathId }, CancellationToken.None);
+        if (result.Success)
+        {
+            _path = result.Data;
+        }
+        else
+        {
+            Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+        }
+
+        _loading = false;
+    }
+
+    private async Task PublishAsync()
+    {
+        _isBusy = true;
+        try
+        {
+            var result = await PublishLearningPathCommandHandler.HandleAsync(new PublishLearningPathCommand { PathId = PathId }, CancellationToken.None);
+            if (result.Success)
+            {
+                Snackbar.Add("✅ Learning path published!", Severity.Success);
+                await LoadPathAsync();
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private async Task UnpublishAsync()
+    {
+        _isBusy = true;
+        try
+        {
+            var result = await UnpublishLearningPathCommandHandler.HandleAsync(new UnpublishLearningPathCommand { PathId = PathId }, CancellationToken.None);
+            if (result.Success)
+            {
+                Snackbar.Add("Learning path unpublished.", Severity.Info);
+                await LoadPathAsync();
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _isBusy = false;
+        }
+    }
+
+    private async Task DeleteAsync()
+    {
+        var confirmed = await _deleteConfirmBox.ShowAsync();
+
+        if (confirmed != true)
+        {
+            return;
+        }
+
+        _isBusy = true;
+        try
+        {
+            var result = await DeleteLearningPathCommandHandler.HandleAsync(new DeleteLearningPathCommand { PathId = PathId }, CancellationToken.None);
+            if (result.Success)
+            {
+                Snackbar.Add("🗑️ Learning path deleted.", Severity.Success);
+                Navigation.NavigateTo("/admin/learning-paths");
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+                _isBusy = false;
+            }
+        }
+        catch
+        {
+            _isBusy = false;
+            throw;
+        }
+    }
+}

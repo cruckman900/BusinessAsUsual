@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="MainLayout_SkipToMainContent" xml:space="preserve">
+    <value>跳转到主要内容</value>
+  </data>
+  <data name="Shell_BrandName" xml:space="preserve">
+    <value>Business As Usual</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>仪表板</value>
+  </data>
+  <data name="MainTopBar_CloseMenuAriaLabel" xml:space="preserve">
+    <value>关闭菜单</value>
+  </data>
+  <data name="AppBottomBar_CopyrightText" xml:space="preserve">
+    <value>© {0} Business As Usual</value>
+  </data>
+  <data name="AppBottomBar_PoweredByText" xml:space="preserve">
+    <value>由 LinearDescent 提供支持</value>
+  </data>
+  <data name="Sidebar_NoNavigationItems" xml:space="preserve">
+    <value>没有可用的导航项</value>
+  </data>
+  <data name="UserMenu_UserMenuTitle" xml:space="preserve">
+    <value>用户菜单</value>
+  </data>
+  <data name="UserMenu_MyProfile" xml:space="preserve">
+    <value>我的资料</value>
+  </data>
+  <data name="UserMenu_CustomThemes" xml:space="preserve">
+    <value>自定义主题</value>
+  </data>
+  <data name="UserMenu_Notifications" xml:space="preserve">
+    <value>通知 ({0})</value>
+  </data>
+  <data name="UserMenu_HelpAndSupport" xml:space="preserve">
+    <value>帮助与支持</value>
+  </data>
+  <data name="UserMenu_Logout" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="UserMenu_Login" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="TimeClock_PunchFailedTooltip" xml:space="preserve">
+    <value>无法保存您上次的打卡记录。请重试或联系人力资源部门。</value>
+  </data>
+  <data name="ThemeChooser_ThemeLabel" xml:space="preserve">
+    <value>主题</value>
+  </data>
+  <data name="ThemeChooser_DarkModeLabel" xml:space="preserve">
+    <value>深色模式</value>
+  </data>
+  <data name="ThemeChooser_Theme_light" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="ThemeChooser_Theme_hazard" xml:space="preserve">
+    <value>警示色</value>
+  </data>
+  <data name="ThemeChooser_Theme_midnight" xml:space="preserve">
+    <value>午夜</value>
+  </data>
+  <data name="ThemeChooser_Theme_brownstone" xml:space="preserve">
+    <value>褐石色</value>
+  </data>
+  <data name="ThemeChooser_Theme_slate" xml:space="preserve">
+    <value>板岩灰</value>
+  </data>
+  <data name="ThemeChooser_Theme_purple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="ThemeChooser_Theme_pink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="ThemeChooser_Theme_emerald" xml:space="preserve">
+    <value>祖母绿</value>
+  </data>
+  <data name="ThemeChooser_Theme_ocean" xml:space="preserve">
+    <value>海洋</value>
+  </data>
+  <data name="ThemeChooser_Theme_sunset" xml:space="preserve">
+    <value>日落</value>
+  </data>
+  <data name="ThemeChooser_Theme_steel" xml:space="preserve">
+    <value>钢铁</value>
+  </data>
+  <data name="ThemeChooser_Theme_forest" xml:space="preserve">
+    <value>森林</value>
+  </data>
+  <data name="ThemeChooser_Theme_ice" xml:space="preserve">
+    <value>冰蓝</value>
+  </data>
+  <data name="ThemeChooser_Theme_crimson" xml:space="preserve">
+    <value>深红</value>
+  </data>
+  <data name="ThemeChooser_Theme_gold" xml:space="preserve">
+    <value>金色</value>
+  </data>
+  <data name="ThemeChooser_Theme_teal" xml:space="preserve">
+    <value>青绿色</value>
+  </data>
+  <data name="ThemeChooser_Theme_copper" xml:space="preserve">
+    <value>铜色</value>
+  </data>
+  <data name="ThemeChooser_Theme_indigo" xml:space="preserve">
+    <value>靛蓝</value>
+  </data>
+  <data name="ThemeChooser_Theme_ruby" xml:space="preserve">
+    <value>红宝石</value>
+  </data>
+  <data name="ThemeChooser_Theme_sky" xml:space="preserve">
+    <value>天空蓝</value>
+  </data>
+  <data name="ThemeChooser_Theme_amber" xml:space="preserve">
+    <value>琥珀色</value>
+  </data>
+  <data name="ThemeChooser_Theme_jade" xml:space="preserve">
+    <value>玉石绿</value>
+  </data>
+  <data name="TimeClock_TooltipClockIn" xml:space="preserve">
+    <value>打卡上班</value>
+  </data>
+  <data name="TimeClock_TooltipClockOut" xml:space="preserve">
+    <value>打卡下班</value>
+  </data>
+  <data name="TimeClock_ButtonClockIn" xml:space="preserve">
+    <value>上班打卡</value>
+  </data>
+  <data name="TimeClock_ButtonClockOut" xml:space="preserve">
+    <value>下班打卡</value>
+  </data>
+  <data name="TimeClock_CancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TimeClock_StatusNotStarted" xml:space="preserve">
+    <value>未开始</value>
+  </data>
+  <data name="TimeClock_StatusClockedIn" xml:space="preserve">
+    <value>已上班打卡</value>
+  </data>
+  <data name="TimeClock_StatusOnBreak" xml:space="preserve">
+    <value>休息中</value>
+  </data>
+  <data name="TimeClock_StatusAtLunch" xml:space="preserve">
+    <value>午餐中</value>
+  </data>
+  <data name="TimeClock_StatusDayEnded" xml:space="preserve">
+    <value>当天已结束</value>
+  </data>
+  <data name="TimeClock_StatusExtraHours" xml:space="preserve">
+    <value>加班中</value>
+  </data>
+  <data name="TimeClock_StatusClockedOut" xml:space="preserve">
+    <value>已下班打卡</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockIn" xml:space="preserve">
+    <value>您打卡上班的原因是?</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockOut" xml:space="preserve">
+    <value>您打卡下班的原因是?</value>
+  </data>
+  <data name="TimeClock_LimitReachedTooltip" xml:space="preserve">
+    <value>您今天已达到8小时</value>
+  </data>
+  <data name="TimeClock_LimitApproachingTooltip" xml:space="preserve">
+    <value>即将达到8小时(还剩{0})</value>
+  </data>
+  <data name="TimeClock_Action_StartOfDay" xml:space="preserve">
+    <value>开始工作</value>
+  </data>
+  <data name="TimeClock_Action_BackFromBreak" xml:space="preserve">
+    <value>休息归来</value>
+  </data>
+  <data name="TimeClock_Action_BackFromLunch" xml:space="preserve">
+    <value>午餐归来</value>
+  </data>
+  <data name="TimeClock_Action_StartExtraHours" xml:space="preserve">
+    <value>开始加班</value>
+  </data>
+  <data name="TimeClock_Action_TakeABreak" xml:space="preserve">
+    <value>休息一下</value>
+  </data>
+  <data name="TimeClock_Action_GoToLunch" xml:space="preserve">
+    <value>去吃午餐</value>
+  </data>
+  <data name="TimeClock_Action_ClockOutForDay" xml:space="preserve">
+    <value>当天下班打卡</value>
+  </data>
+  <data name="NotificationCard_ImportantChip" xml:space="preserve">
+    <value>重要</value>
+  </data>
+  <data name="NotificationCard_NewChip" xml:space="preserve">
+    <value>新</value>
+  </data>
+  <data name="NotificationCard_MarkAsReadButton" xml:space="preserve">
+    <value>标记为已读</value>
+  </data>
+  <data name="NotificationCard_DeleteButton" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="NotificationCard_TimeAgoJustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="NotificationCard_TimeAgoMinutes" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="NotificationCard_TimeAgoHours" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="NotificationCard_TimeAgoDays" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="NotificationBell_Title" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NotificationBell_MarkAllReadButton" xml:space="preserve">
+    <value>全部标为已读</value>
+  </data>
+  <data name="NotificationBell_NoNotifications" xml:space="preserve">
+    <value>暂无通知</value>
+  </data>
+  <data name="NotificationBell_TimeAgoJustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="NotificationBell_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}分钟前</value>
+  </data>
+  <data name="NotificationBell_TimeAgoHours" xml:space="preserve">
+    <value>{0}小时前</value>
+  </data>
+  <data name="NotificationBell_TimeAgoDays" xml:space="preserve">
+    <value>{0}天前</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyTitle" xml:space="preserve">
+    <value>切换公司</value>
+  </data>
+  <data name="TenantDisplay_SelectCompanyPlaceholder" xml:space="preserve">
+    <value>选择公司</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyHeading" xml:space="preserve">
+    <value>切换公司</value>
+  </data>
+  <data name="TenantDisplay_CancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TenantDisplay_SwitchButton" xml:space="preserve">
+    <value>切换</value>
+  </data>
+  <data name="TenantDisplay_SwitchedToMessage" xml:space="preserve">
+    <value>已切换到 {0}</value>
+  </data>
+  <data name="CompanyPicker_CompanyLabel" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="CompanyPicker_SearchPlaceholder" xml:space="preserve">
+    <value>搜索您的公司...</value>
+  </data>
+  <data name="CompanyPicker_NoMatchingCompanies" xml:space="preserve">
+    <value>未找到匹配的公司。</value>
+  </data>
+  <data name="AiAssistant_ToggleTitle" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="AiAssistant_ToggleAriaLabel" xml:space="preserve">
+    <value>切换 AI 助手</value>
+  </data>
+  <data name="AiAssistant_Title" xml:space="preserve">
+    <value>AI 助手</value>
+  </data>
+  <data name="AiAssistant_Online" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="AiAssistant_CloseAriaLabel" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="AiAssistant_HowCanIHelp" xml:space="preserve">
+    <value>我能帮您做什么?</value>
+  </data>
+  <data name="AiAssistant_EmptyHint" xml:space="preserve">
+    <value>向我询问有关线索、客户或应用中任何内容的问题。</value>
+  </data>
+  <data name="CustomThemes_PageHeading" xml:space="preserve">
+    <value>自定义主题</value>
+  </data>
+  <data name="CustomThemes_PageSubtitle" xml:space="preserve">
+    <value>个性化您工作区的外观和感觉。选择一个起始主题,然后使用色轮或输入Hex/RGB/HSL值微调以下每种颜色。对调色板满意后,使用对比度审核工具验证可读性。</value>
+  </data>
+  <data name="CustomThemes_StartingPointHeading" xml:space="preserve">
+    <value>起点</value>
+  </data>
+  <data name="CustomThemes_BaseThemeLabel" xml:space="preserve">
+    <value>基础主题</value>
+  </data>
+  <data name="CustomThemes_PreviewDarkModeLabel" xml:space="preserve">
+    <value>预览深色模式</value>
+  </data>
+  <data name="CustomThemes_ThemeNameLabel" xml:space="preserve">
+    <value>主题名称</value>
+  </data>
+  <data name="CustomThemes_PaletteColorsHeading" xml:space="preserve">
+    <value>调色板颜色</value>
+  </data>
+  <data name="CustomThemes_TextInputFormatLabel" xml:space="preserve">
+    <value>文本输入格式:</value>
+  </data>
+  <data name="CustomThemes_HexButton" xml:space="preserve">
+    <value>十六进制</value>
+  </data>
+  <data name="CustomThemes_RgbButton" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="CustomThemes_HslButton" xml:space="preserve">
+    <value>HSL</value>
+  </data>
+  <data name="CustomThemes_SaveThemeButton" xml:space="preserve">
+    <value>保存主题</value>
+  </data>
+  <data name="CustomThemes_PreviewButton" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="CustomThemes_OpenContrastAuditButton" xml:space="preserve">
+    <value>打开对比度审核</value>
+  </data>
+  <data name="CustomThemes_InvalidColorValueMessage" xml:space="preserve">
+    <value>{1}的{0}颜色值无效。</value>
+  </data>
+  <data name="CustomThemes_PreviewAppliedMessage" xml:space="preserve">
+    <value>预览已应用。</value>
+  </data>
+  <data name="CustomThemes_ThemeSavedMessage" xml:space="preserve">
+    <value>主题已保存。</value>
+  </data>
+  <data name="CustomThemes_FailedToSaveThemeMessage" xml:space="preserve">
+    <value>保存主题失败:{0}</value>
+  </data>
+  <data name="ContrastAudit_BackButton" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="ContrastAudit_PageHeading" xml:space="preserve">
+    <value>对比度审核页面</value>
+  </data>
+  <data name="ContrastAudit_AppbarExampleHeading" xml:space="preserve">
+    <value>应用栏示例</value>
+  </data>
+  <data name="ContrastAudit_ActionButton" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemA" xml:space="preserve">
+    <value>抽屉项目 A</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemB" xml:space="preserve">
+    <value>抽屉项目 B</value>
+  </data>
+  <data name="ContrastAudit_ButtonsHeading" xml:space="preserve">
+    <value>按钮</value>
+  </data>
+  <data name="ContrastAudit_PrimaryButton" xml:space="preserve">
+    <value>主要</value>
+  </data>
+  <data name="ContrastAudit_OutlinedButton" xml:space="preserve">
+    <value>描边</value>
+  </data>
+  <data name="ContrastAudit_TextButton" xml:space="preserve">
+    <value>文本</value>
+  </data>
+  <data name="ContrastAudit_TabA" xml:space="preserve">
+    <value>标签 A</value>
+  </data>
+  <data name="ContrastAudit_TabB" xml:space="preserve">
+    <value>标签 B</value>
+  </data>
+  <data name="ContrastAudit_ContentA" xml:space="preserve">
+    <value>内容 A</value>
+  </data>
+  <data name="ContrastAudit_ContentB" xml:space="preserve">
+    <value>内容 B</value>
+  </data>
+  <data name="ContrastAudit_TenantLabel" xml:space="preserve">
+    <value>租户</value>
+  </data>
+  <data name="ContrastAudit_TenantA" xml:space="preserve">
+    <value>租户 A</value>
+  </data>
+  <data name="ContrastAudit_TenantB" xml:space="preserve">
+    <value>租户 B</value>
+  </data>
+  <data name="ContrastAudit_ChipA" xml:space="preserve">
+    <value>标签芯片 A</value>
+  </data>
+  <data name="ContrastAudit_ChipB" xml:space="preserve">
+    <value>标签芯片 B</value>
+  </data>
+  <data name="ContrastAudit_CardHeaderHeading" xml:space="preserve">
+    <value>卡片标题</value>
+  </data>
+  <data name="ContrastAudit_CardSubtitle" xml:space="preserve">
+    <value>副标题</value>
+  </data>
+  <data name="ContrastAudit_CardBodyText" xml:space="preserve">
+    <value>卡片正文文本在此处。</value>
+  </data>
+  <data name="ContrastAudit_HeadingExample" xml:space="preserve">
+    <value>标题示例</value>
+  </data>
+  <data name="ContrastAudit_BodyTextExample" xml:space="preserve">
+    <value>正文文本示例</value>
+  </data>
+  <data name="ContrastAudit_CaptionExample" xml:space="preserve">
+    <value>说明文字示例</value>
+  </data>
+  <data name="ContrastAudit_NameLabel" xml:space="preserve">
+    <value>姓名</value>
+  </data>
+  <data name="ContrastAudit_EmailLabel" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="ContrastAudit_ItemA" xml:space="preserve">
+    <value>项目 A</value>
+  </data>
+  <data name="ContrastAudit_ItemB" xml:space="preserve">
+    <value>项目 B</value>
+  </data>
+  <data name="Notifications_PageTitle" xml:space="preserve">
+    <value>通知 - Business As Usual</value>
+  </data>
+  <data name="Notifications_BreadcrumbCurrent" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notifications_PageHeading" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notifications_PageSubtitle" xml:space="preserve">
+    <value>及时了解您最近的活动</value>
+  </data>
+  <data name="Notifications_MarkAllAsReadButton" xml:space="preserve">
+    <value>全部标为已读</value>
+  </data>
+  <data name="Notifications_ClearAllButton" xml:space="preserve">
+    <value>清除全部</value>
+  </data>
+  <data name="Notifications_TabAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="Notifications_TabUnread" xml:space="preserve">
+    <value>未读</value>
+  </data>
+  <data name="Notifications_TabImportant" xml:space="preserve">
+    <value>重要</value>
+  </data>
+  <data name="Notifications_NoUnreadNotifications" xml:space="preserve">
+    <value>没有未读通知</value>
+  </data>
+  <data name="Notifications_NoImportantNotifications" xml:space="preserve">
+    <value>没有重要通知</value>
+  </data>
+  <data name="Notifications_NotLoggedInWarning" xml:space="preserve">
+    <value>您需要登录才能查看此页面。</value>
+  </data>
+  <data name="Notifications_GoToLoginButton" xml:space="preserve">
+    <value>前往登录</value>
+  </data>
+  <data name="Notifications_MarkedAsReadMessage" xml:space="preserve">
+    <value>已标记为已读</value>
+  </data>
+  <data name="Notifications_NotificationDeletedMessage" xml:space="preserve">
+    <value>通知已删除</value>
+  </data>
+  <data name="Notifications_AllMarkedAsReadMessage" xml:space="preserve">
+    <value>所有通知已标记为已读</value>
+  </data>
+  <data name="Notifications_AllClearedMessage" xml:space="preserve">
+    <value>所有通知已清除</value>
+  </data>
+  <data name="Notifications_TimeJustNow" xml:space="preserve">
+    <value>刚刚</value>
+  </data>
+  <data name="Notifications_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="Notifications_TimeHoursAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="Notifications_TimeDaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedTitle" xml:space="preserve">
+    <value>创建了新发票</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedMessage" xml:space="preserve">
+    <value>已为 Acme Corp 创建发票 #INV-2024-001</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedTitle" xml:space="preserve">
+    <value>收到付款</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedMessage" xml:space="preserve">
+    <value>已收到 Tech Solutions Inc. 的 $5,000 付款</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedTitle" xml:space="preserve">
+    <value>工时表已批准</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedMessage" xml:space="preserve">
+    <value>您1月15日当周的工时表已获批准</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledTitle" xml:space="preserve">
+    <value>系统维护已安排</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledMessage" xml:space="preserve">
+    <value>系统将于周日凌晨2点至4点停机维护</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedTitle" xml:space="preserve">
+    <value>分配了新线索</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedMessage" xml:space="preserve">
+    <value>线索“Enterprise Solutions Co.”已分配给您</value>
+  </data>
+  <data name="Help_PageTitle" xml:space="preserve">
+    <value>帮助与支持 - Business As Usual</value>
+  </data>
+  <data name="Help_BreadcrumbCurrent" xml:space="preserve">
+    <value>帮助与支持</value>
+  </data>
+  <data name="Help_PageHeading" xml:space="preserve">
+    <value>帮助与支持</value>
+  </data>
+  <data name="Help_PageSubtitle" xml:space="preserve">
+    <value>查找答案、教程并联系支持团队</value>
+  </data>
+  <data name="Help_DocumentationHeading" xml:space="preserve">
+    <value>文档</value>
+  </data>
+  <data name="Help_DocumentationDescription" xml:space="preserve">
+    <value>浏览我们全面的指南和教程</value>
+  </data>
+  <data name="Help_ViewDocsButton" xml:space="preserve">
+    <value>查看文档</value>
+  </data>
+  <data name="Help_VideoTutorialsHeading" xml:space="preserve">
+    <value>视频教程</value>
+  </data>
+  <data name="Help_VideoTutorialsDescription" xml:space="preserve">
+    <value>观看分步视频指南</value>
+  </data>
+  <data name="Help_WatchVideosButton" xml:space="preserve">
+    <value>观看视频</value>
+  </data>
+  <data name="Help_CommunityForumHeading" xml:space="preserve">
+    <value>社区论坛</value>
+  </data>
+  <data name="Help_CommunityForumDescription" xml:space="preserve">
+    <value>与其他用户联系并分享技巧</value>
+  </data>
+  <data name="Help_JoinForumButton" xml:space="preserve">
+    <value>加入论坛</value>
+  </data>
+  <data name="Help_FaqHeading" xml:space="preserve">
+    <value>常见问题</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceQuestion" xml:space="preserve">
+    <value>如何创建新发票?</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceAnswer" xml:space="preserve">
+    <value>导航到 财务 &gt; 应收账款 &gt; 发票,然后点击“创建发票”按钮。填写客户详细信息、明细项目和付款条款,然后保存。</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsQuestion" xml:space="preserve">
+    <value>如何管理员工工时表?</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsAnswer" xml:space="preserve">
+    <value>前往 人力资源 &gt; 考勤管理 查看并批准员工工时表。工时表获批后,您还可以在工资部分运行工资单。</value>
+  </data>
+  <data name="Help_FaqGenerateReportsQuestion" xml:space="preserve">
+    <value>如何生成财务报告?</value>
+  </data>
+  <data name="Help_FaqGenerateReportsAnswer" xml:space="preserve">
+    <value>访问 财务 &gt; 总账 &gt; 试算表 或 财务报表。选择日期范围并点击“生成报告”。您可以导出为 Excel 或 PDF。</value>
+  </data>
+  <data name="Help_FaqAddUsersQuestion" xml:space="preserve">
+    <value>如何向系统添加新用户?</value>
+  </data>
+  <data name="Help_FaqAddUsersAnswer" xml:space="preserve">
+    <value>管理员可以从 设置 &gt; 用户管理 添加用户。输入用户详细信息,分配角色和权限,然后发送邀请邮件。</value>
+  </data>
+  <data name="Help_FaqChangePasswordQuestion" xml:space="preserve">
+    <value>如何更改我的密码?</value>
+  </data>
+  <data name="Help_FaqChangePasswordAnswer" xml:space="preserve">
+    <value>点击右上角的个人资料图标,进入“我的资料”,然后选择“安全”选项卡。输入您的当前密码和新密码,然后点击“更新密码”。</value>
+  </data>
+  <data name="Help_ContactSupportHeading" xml:space="preserve">
+    <value>联系支持</value>
+  </data>
+  <data name="Help_ContactSupportSubtitle" xml:space="preserve">
+    <value>找不到您要找的内容?我们的支持团队随时为您提供帮助。</value>
+  </data>
+  <data name="Help_EmailSupportLabel" xml:space="preserve">
+    <value>电子邮件支持</value>
+  </data>
+  <data name="Help_PhoneSupportLabel" xml:space="preserve">
+    <value>电话支持</value>
+  </data>
+  <data name="Help_StartLiveChatButton" xml:space="preserve">
+    <value>开始实时聊天</value>
+  </data>
+  <data name="Help_SystemStatusHeading" xml:space="preserve">
+    <value>系统状态</value>
+  </data>
+  <data name="Help_AllSystemsOperational" xml:space="preserve">
+    <value>所有系统正常运行</value>
+  </data>
+  <data name="Help_LastUpdatedLabel" xml:space="preserve">
+    <value>最后更新时间:{0}</value>
+  </data>
+  <data name="Help_VersionInformationHeading" xml:space="preserve">
+    <value>版本信息</value>
+  </data>
+  <data name="Help_VersionLabel" xml:space="preserve">
+    <value>版本:{0}</value>
+  </data>
+  <data name="Help_BuildLabel" xml:space="preserve">
+    <value>构建:{0}</value>
+  </data>
+  <data name="Help_ReleasedLabel" xml:space="preserve">
+    <value>发布日期:{0}</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>关于 BusinessAsUsual</value>
+  </data>
+  <data name="About_MetaDescription" xml:space="preserve">
+    <value>了解 BusinessAsUsual,一个提供面向客户的 API 套件的端到端业务管理解决方案。</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>关于 BusinessAsUsual</value>
+  </data>
+  <data name="About_Subtitle" xml:space="preserve">
+    <value>BusinessAsUsual 是您的全栈业务管理解决方案——模块化、可扩展且对贡献者友好。</value>
+  </data>
+  <data name="About_WhatMakesItDifferentHeading" xml:space="preserve">
+    <value>🚀 与众不同之处</value>
+  </data>
+  <data name="About_DashboardFeatureTitle" xml:space="preserve">
+    <value>一目了然的仪表板:</value>
+  </data>
+  <data name="About_DashboardFeatureDescription" xml:space="preserve">
+    <value>实时了解订单、员工、库存和服务。</value>
+  </data>
+  <data name="About_ModularSuiteFeatureTitle" xml:space="preserve">
+    <value>模块化管理套件:</value>
+  </data>
+  <data name="About_ModularSuiteFeatureDescription" xml:space="preserve">
+    <value>员工入职、库存跟踪、产品目录和订单生命周期控制。</value>
+  </data>
+  <data name="About_ApiSuiteFeatureTitle" xml:space="preserve">
+    <value>面向客户的 API 套件:</value>
+  </data>
+  <data name="About_ApiSuiteFeatureDescription" xml:space="preserve">
+    <value>让您的客户直接与后端集成——无需构建自己的后端。</value>
+  </data>
+  <data name="About_BuiltForContributorsHeading" xml:space="preserve">
+    <value>🧠 为贡献者打造</value>
+  </data>
+  <data name="About_BuiltForContributorsIntro" xml:space="preserve">
+    <value>BusinessAsUsual 的架构具有清晰的入门体验和遗留级文档:</value>
+  </data>
+  <data name="About_XmlDocumentedServices" xml:space="preserve">
+    <value>以 XML 记录的服务和实体</value>
+  </data>
+  <data name="About_SmartCommitTagging" xml:space="preserve">
+    <value>用于工作流透明度的智能提交标记</value>
+  </data>
+  <data name="About_ModularArchitecture" xml:space="preserve">
+    <value>面向未来赋能的模块化架构</value>
+  </data>
+  <data name="About_WhoItsForHeading" xml:space="preserve">
+    <value>🌐 适用对象</value>
+  </data>
+  <data name="About_WhoItsForIntro" xml:space="preserve">
+    <value>该平台专为以下对象打造:</value>
+  </data>
+  <data name="About_SmallBusinesses" xml:space="preserve">
+    <value>在不增加复杂性的情况下扩展业务的小型企业</value>
+  </data>
+  <data name="About_EnterpriseTeams" xml:space="preserve">
+    <value>寻求清晰性和控制力的企业团队</value>
+  </data>
+  <data name="About_Developers" xml:space="preserve">
+    <value>想要构建而不重新发明后端的开发人员</value>
+  </data>
+  <data name="About_Visionaries" xml:space="preserve">
+    <value>重视富有表现力的基础设施和可教学成果的远见者</value>
+  </data>
+  <data name="AppDownload_PlatformAppSuffix" xml:space="preserve">
+    <value>{0} 应用</value>
+  </data>
+  <data name="AppDownload_VersionLabel" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="AppDownload_RequiresLabel" xml:space="preserve">
+    <value>要求</value>
+  </data>
+  <data name="AppDownload_SizeLabel" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="AppDownload_DescriptionText" xml:space="preserve">
+    <value>随身携带 Business As Usual。在您的 {0} 设备上使用与网页版相同的实时模块管理人力资源、客户关系管理等。</value>
+  </data>
+  <data name="AppDownload_DownloadAndInstallButton" xml:space="preserve">
+    <value>下载并安装</value>
+  </data>
+  <data name="AppDownload_QrCaption" xml:space="preserve">
+    <value>或扫描以在您的设备上安装</value>
+  </data>
+  <data name="AppDownload_QrAltText" xml:space="preserve">
+    <value>用于安装应用的二维码</value>
+  </data>
+  <data name="AppDownload_ComingSoonMessage" xml:space="preserve">
+    <value>{0} 应用即将推出。请稍后再来查看!</value>
+  </data>
+  <data name="NotFound_PageTitle" xml:space="preserve">
+    <value>404 - 未找到页面</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>糟糕!未找到页面</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>您要查找的页面似乎已迷失在数字虚空中。别担心,我们会帮您回到正轨!</value>
+  </data>
+  <data name="NotFound_SuggestionsHeading" xml:space="preserve">
+    <value>以下是一些有用的建议:</value>
+  </data>
+  <data name="NotFound_GoToDashboardButton" xml:space="preserve">
+    <value>前往仪表板</value>
+  </data>
+  <data name="NotFound_GoBackButton" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="NotFound_ExploreModulesHeading" xml:space="preserve">
+    <value>或探索我们的热门模块:</value>
+  </data>
+  <data name="NotFound_PlatformModule" xml:space="preserve">
+    <value>平台</value>
+  </data>
+  <data name="NotFound_HrModule" xml:space="preserve">
+    <value>人力资源</value>
+  </data>
+  <data name="NotFound_FinanceModule" xml:space="preserve">
+    <value>财务</value>
+  </data>
+  <data name="NotFound_InventoryModule" xml:space="preserve">
+    <value>库存</value>
+  </data>
+  <data name="AiAssistant_SuggestionSummarizeLeads" xml:space="preserve">
+    <value>总结我的未结线索</value>
+  </data>
+  <data name="AiAssistant_SuggestionTopCustomers" xml:space="preserve">
+    <value>谁是我的最佳客户?</value>
+  </data>
+  <data name="AiAssistant_SuggestionWhatCanYouDo" xml:space="preserve">
+    <value>你能做什么?</value>
+  </data>
+  <data name="AiAssistant_InputPlaceholder" xml:space="preserve">
+    <value>问我任何问题...</value>
+  </data>
+  <data name="AiAssistant_SendAriaLabel" xml:space="preserve">
+    <value>发送</value>
+  </data>
+  <data name="AiAssistant_RateLimited" xml:space="preserve">
+    <value>⏳ 您发送消息的速度太快了。请稍等片刻后重试。</value>
+  </data>
+  <data name="AiAssistant_ServiceUnavailable" xml:space="preserve">
+    <value>⚠️ AI 服务不可用 ({0})。请稍后重试。</value>
+  </data>
+  <data name="AiAssistant_NoAnswerReturned" xml:space="preserve">
+    <value>未返回任何答案。</value>
+  </data>
+  <data name="AiAssistant_ServiceOffline" xml:space="preserve">
+    <value>⚠️ AI 服务当前处于离线状态。请启动 AI.Api 或稍后重试。</value>
+  </data>
+  <data name="AiAssistant_UnexpectedError" xml:space="preserve">
+    <value>⚠️ 联系 AI 服务时出现问题。</value>
+  </data>
+  <data name="LanguageSelector_LanguageLabel" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Home_HeroTagline" xml:space="preserve">
+    <value>企业管理,化繁为简</value>
+  </data>
+  <data name="Home_HeroDescription" xml:space="preserve">
+    <value>面向现代企业的一体化平台。通过智能工作流程和实时洞察管理人力资源、财务、客户关系管理等。</value>
+  </data>
+  <data name="Home_StartFreeTrial" xml:space="preserve">
+    <value>开始免费试用</value>
+  </data>
+  <data name="Home_WatchDemo" xml:space="preserve">
+    <value>观看演示</value>
+  </data>
+  <data name="Home_GetAndroidApp" xml:space="preserve">
+    <value>获取 Android 应用</value>
+  </data>
+  <data name="Home_GetIosApp" xml:space="preserve">
+    <value>获取 iOS 应用</value>
+  </data>
+  <data name="Home_StatCompanies" xml:space="preserve">
+    <value>公司</value>
+  </data>
+  <data name="Home_StatActiveUsers" xml:space="preserve">
+    <value>活跃用户</value>
+  </data>
+  <data name="Home_StatUptime" xml:space="preserve">
+    <value>正常运行时间</value>
+  </data>
+  <data name="Home_SignIn" xml:space="preserve">
+    <value>登录</value>
+  </data>
+  <data name="Home_UsernameLabel" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Home_PasswordLabel" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Home_InvalidCredentials" xml:space="preserve">
+    <value>用户名或密码无效</value>
+  </data>
+  <data name="Home_SigningInText" xml:space="preserve">
+    <value>正在登录...</value>
+  </data>
+  <data name="Home_SignUpPrompt" xml:space="preserve">
+    <value>还没有账户?</value>
+  </data>
+  <data name="Home_SignUpForFree" xml:space="preserve">
+    <value>免费注册</value>
+  </data>
+  <data name="Home_FeaturesSectionTitle" xml:space="preserve">
+    <value>满足您企业的一切需求</value>
+  </data>
+  <data name="Home_FeaturesSectionSubtitle" xml:space="preserve">
+    <value>无缝协作的强大模块</value>
+  </data>
+  <data name="Home_FeatureHrTitle" xml:space="preserve">
+    <value>人力资源</value>
+  </data>
+  <data name="Home_FeatureHrDescription" xml:space="preserve">
+    <value>在一处管理员工、招聘、入职、绩效评估和福利。</value>
+  </data>
+  <data name="Home_FeatureFinanceTitle" xml:space="preserve">
+    <value>财务与会计</value>
+  </data>
+  <data name="Home_FeatureFinanceDescription" xml:space="preserve">
+    <value>轻松跟踪费用、管理发票、对账并生成财务报告。</value>
+  </data>
+  <data name="Home_FeatureCrmTitle" xml:space="preserve">
+    <value>客户关系管理</value>
+  </data>
+  <data name="Home_FeatureCrmDescription" xml:space="preserve">
+    <value>通过全面的联系人管理和销售跟踪建立更牢固的客户关系。</value>
+  </data>
+  <data name="Home_FeatureOperationsTitle" xml:space="preserve">
+    <value>运营</value>
+  </data>
+  <data name="Home_FeatureOperationsDescription" xml:space="preserve">
+    <value>简化工作流程、管理项目、跟踪资产并优化业务流程。</value>
+  </data>
+  <data name="Home_FeatureAnalyticsTitle" xml:space="preserve">
+    <value>分析</value>
+  </data>
+  <data name="Home_FeatureAnalyticsDescription" xml:space="preserve">
+    <value>借助实时仪表板、自定义报告和预测性洞察做出数据驱动的决策。</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>安全与合规</value>
+  </data>
+  <data name="Home_FeatureSecurityDescription" xml:space="preserve">
+    <value>具备基于角色的访问控制、审计跟踪和合规管理的企业级安全。</value>
+  </data>
+  <data name="Home_CtaTitle" xml:space="preserve">
+    <value>准备好改变您的业务了吗?</value>
+  </data>
+  <data name="Home_CtaSubtitle" xml:space="preserve">
+    <value>加入已经在精简运营的数百家公司</value>
+  </data>
+  <data name="Home_CtaButton" xml:space="preserve">
+    <value>免费开始</value>
+  </data>
+  <data name="Home_FooterCopyright" xml:space="preserve">
+    <value>© {0} Business As Usual。由 LinearDescent 提供支持。保留所有权利。</value>
+  </data>
+  <data name="Signup_PageTitle" xml:space="preserve">
+    <value>创建您的账户</value>
+  </data>
+  <data name="Signup_PageSubtitle" xml:space="preserve">
+    <value>只需几个步骤即可开始使用 Business As Usual</value>
+  </data>
+  <data name="Signup_Step1Title" xml:space="preserve">
+    <value>公司信息</value>
+  </data>
+  <data name="Signup_Step1Heading" xml:space="preserve">
+    <value>请告诉我们有关您公司的信息</value>
+  </data>
+  <data name="Signup_CompanyNameLabel" xml:space="preserve">
+    <value>公司名称</value>
+  </data>
+  <data name="Signup_IndustryLabel" xml:space="preserve">
+    <value>行业</value>
+  </data>
+  <data name="Signup_CompanySizeLabel" xml:space="preserve">
+    <value>公司规模</value>
+  </data>
+  <data name="Signup_CompanySize1To10" xml:space="preserve">
+    <value>1-10 名员工</value>
+  </data>
+  <data name="Signup_CompanySize11To50" xml:space="preserve">
+    <value>11-50 名员工</value>
+  </data>
+  <data name="Signup_CompanySize51To200" xml:space="preserve">
+    <value>51-200 名员工</value>
+  </data>
+  <data name="Signup_CompanySize201To500" xml:space="preserve">
+    <value>201-500 名员工</value>
+  </data>
+  <data name="Signup_CompanySize500Plus" xml:space="preserve">
+    <value>500+ 名员工</value>
+  </data>
+  <data name="Signup_WebsiteOptionalLabel" xml:space="preserve">
+    <value>网站(可选)</value>
+  </data>
+  <data name="Signup_Step2Title" xml:space="preserve">
+    <value>管理员账户</value>
+  </data>
+  <data name="Signup_Step2Heading" xml:space="preserve">
+    <value>创建您的管理员账户</value>
+  </data>
+  <data name="Signup_FirstNameLabel" xml:space="preserve">
+    <value>名字</value>
+  </data>
+  <data name="Signup_LastNameLabel" xml:space="preserve">
+    <value>姓氏</value>
+  </data>
+  <data name="Signup_EmailLabel" xml:space="preserve">
+    <value>电子邮件</value>
+  </data>
+  <data name="Signup_PasswordLabel" xml:space="preserve">
+    <value>密码</value>
+  </data>
+  <data name="Signup_ConfirmPasswordLabel" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="Signup_PasswordMismatch" xml:space="preserve">
+    <value>密码不匹配</value>
+  </data>
+  <data name="Signup_Step3Title" xml:space="preserve">
+    <value>选择模块</value>
+  </data>
+  <data name="Signup_Step3Heading" xml:space="preserve">
+    <value>选择您需要的模块</value>
+  </data>
+  <data name="Signup_Step3Subtitle" xml:space="preserve">
+    <value>选择最适合您业务需求的功能。您随时可以稍后添加更多。</value>
+  </data>
+  <data name="Signup_SelectAtLeastOneModule" xml:space="preserve">
+    <value>请至少选择一个模块以继续</value>
+  </data>
+  <data name="Signup_Step4Title" xml:space="preserve">
+    <value>审核并确认</value>
+  </data>
+  <data name="Signup_Step4Heading" xml:space="preserve">
+    <value>审核您的信息</value>
+  </data>
+  <data name="Signup_CompanyInformationHeading" xml:space="preserve">
+    <value>公司信息</value>
+  </data>
+  <data name="Signup_CompanyNameRowLabel" xml:space="preserve">
+    <value>公司名称:</value>
+  </data>
+  <data name="Signup_IndustryRowLabel" xml:space="preserve">
+    <value>行业:</value>
+  </data>
+  <data name="Signup_CompanySizeRowLabel" xml:space="preserve">
+    <value>公司规模:</value>
+  </data>
+  <data name="Signup_WebsiteRowLabel" xml:space="preserve">
+    <value>网站:</value>
+  </data>
+  <data name="Signup_AdminAccountHeading" xml:space="preserve">
+    <value>管理员账户</value>
+  </data>
+  <data name="Signup_NameRowLabel" xml:space="preserve">
+    <value>姓名:</value>
+  </data>
+  <data name="Signup_EmailRowLabel" xml:space="preserve">
+    <value>电子邮件:</value>
+  </data>
+  <data name="Signup_SelectedModulesHeading" xml:space="preserve">
+    <value>已选模块 ({0})</value>
+  </data>
+  <data name="Signup_AgreeToTermsLabel" xml:space="preserve">
+    <value>我同意服务条款和隐私政策</value>
+  </data>
+  <data name="Signup_CreateMyAccountButton" xml:space="preserve">
+    <value>创建我的账户</value>
+  </data>
+  <data name="Signup_FallbackModuleHrName" xml:space="preserve">
+    <value>人力资源</value>
+  </data>
+  <data name="Signup_FallbackModuleHrDescription" xml:space="preserve">
+    <value>管理员工、入职和福利</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceName" xml:space="preserve">
+    <value>财务</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceDescription" xml:space="preserve">
+    <value>跟踪费用并管理发票</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmName" xml:space="preserve">
+    <value>客户关系管理</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmDescription" xml:space="preserve">
+    <value>建立客户关系</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsName" xml:space="preserve">
+    <value>运营</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsDescription" xml:space="preserve">
+    <value>简化工作流程和项目</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsName" xml:space="preserve">
+    <value>分析</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsDescription" xml:space="preserve">
+    <value>数据驱动的洞察</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityName" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityDescription" xml:space="preserve">
+    <value>企业级安全</value>
+  </data>
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>仪表板 - BusinessAsUsual</value>
+  </data>
+  <data name="Dashboard_WelcomeHeading" xml:space="preserve">
+    <value>欢迎使用 Business As Usual</value>
+  </data>
+  <data name="Dashboard_WelcomeSubheading" xml:space="preserve">
+    <value>您的企业管理平台</value>
+  </data>
+  <data name="Dashboard_ActiveModulesLabel" xml:space="preserve">
+    <value>活跃模块</value>
+  </data>
+  <data name="Dashboard_AllSystemsOperational" xml:space="preserve">
+    <value>所有系统正常运行</value>
+  </data>
+  <data name="Dashboard_RecentActivityLabel" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="Dashboard_Last24Hours" xml:space="preserve">
+    <value>过去24小时</value>
+  </data>
+  <data name="Dashboard_SystemHealthLabel" xml:space="preserve">
+    <value>系统健康状况</value>
+  </data>
+  <data name="Dashboard_Excellent" xml:space="preserve">
+    <value>优秀</value>
+  </data>
+  <data name="Dashboard_QuickActionsLabel" xml:space="preserve">
+    <value>快捷操作</value>
+  </data>
+  <data name="Dashboard_Available" xml:space="preserve">
+    <value>可用</value>
+  </data>
+  <data name="Dashboard_LoadingModules" xml:space="preserve">
+    <value>正在加载模块...</value>
+  </data>
+  <data name="Dashboard_AvailableModulesHeading" xml:space="preserve">
+    <value>可用模块</value>
+  </data>
+  <data name="Dashboard_OpenModuleButton" xml:space="preserve">
+    <value>打开模块</value>
+  </data>
+  <data name="Dashboard_NoModulesAvailable" xml:space="preserve">
+    <value>当前没有可用的模块。</value>
+  </data>
+  <data name="Dashboard_NoModulesHint" xml:space="preserve">
+    <value>请确保模块注册服务正在运行,或检查您的配置。</value>
+  </data>
+  <data name="Dashboard_SystemStatusHeading" xml:space="preserve">
+    <value>系统状态</value>
+  </data>
+  <data name="Dashboard_PlatformInfoHeading" xml:space="preserve">
+    <value>平台信息</value>
+  </data>
+  <data name="Dashboard_VersionLabel" xml:space="preserve">
+    <value>版本</value>
+  </data>
+  <data name="Dashboard_EnvironmentLabel" xml:space="preserve">
+    <value>环境</value>
+  </data>
+  <data name="Dashboard_EnvironmentDevelopment" xml:space="preserve">
+    <value>开发</value>
+  </data>
+  <data name="Dashboard_FrameworkLabel" xml:space="preserve">
+    <value>框架</value>
+  </data>
+  <data name="Dashboard_LastUpdatedLabel" xml:space="preserve">
+    <value>最后更新</value>
+  </data>
+  <data name="Dashboard_GreetingMorning" xml:space="preserve">
+    <value>早上好</value>
+  </data>
+  <data name="Dashboard_GreetingAfternoon" xml:space="preserve">
+    <value>下午好</value>
+  </data>
+  <data name="Dashboard_GreetingEvening" xml:space="preserve">
+    <value>晚上好</value>
+  </data>
+  <data name="Dashboard_GreetingWelcome" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="Dashboard_GreetingSuffix" xml:space="preserve">
+    <value>{0}!准备好完成任务了吗?</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportTitle" xml:space="preserve">
+    <value>平台 SQL 导入</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportDescription" xml:space="preserve">
+    <value>通过 SQL 脚本导入数据</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeTitle" xml:space="preserve">
+    <value>添加员工</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeDescription" xml:space="preserve">
+    <value>快速添加新员工</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderTitle" xml:space="preserve">
+    <value>新建销售订单</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderDescription" xml:space="preserve">
+    <value>创建新的客户订单</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementTitle" xml:space="preserve">
+    <value>库存管理</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementDescription" xml:space="preserve">
+    <value>查看并调整库存</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesTitle" xml:space="preserve">
+    <value>销售报价</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesDescription" xml:space="preserve">
+    <value>创建和管理报价单</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineTitle" xml:space="preserve">
+    <value>客户关系管理销售渠道</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineDescription" xml:space="preserve">
+    <value>跟踪销售机会</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsTitle" xml:space="preserve">
+    <value>部门</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsDescription" xml:space="preserve">
+    <value>管理部门</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesTitle" xml:space="preserve">
+    <value>培训课程</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesDescription" xml:space="preserve">
+    <value>浏览培训课程</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersTitle" xml:space="preserve">
+    <value>采购订单</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersDescription" xml:space="preserve">
+    <value>管理供应商采购订单</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesTitle" xml:space="preserve">
+    <value>应收账款</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesDescription" xml:space="preserve">
+    <value>查看应收账款</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersTitle" xml:space="preserve">
+    <value>管理用户</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersDescription" xml:space="preserve">
+    <value>平台用户管理</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryTitle" xml:space="preserve">
+    <value>导入历史</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryDescription" xml:space="preserve">
+    <value>查看过去的数据导入</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedTitle" xml:space="preserve">
+    <value>已添加员工</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedDescription" xml:space="preserve">
+    <value>John Smith 加入了工程部</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedTitle" xml:space="preserve">
+    <value>已生成报告</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedDescription" xml:space="preserve">
+    <value>月度人力资源分析已完成</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateTitle" xml:space="preserve">
+    <value>系统更新</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateDescription" xml:space="preserve">
+    <value>平台已更新至 v1.0.0</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedTitle" xml:space="preserve">
+    <value>已创建部门</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedDescription" xml:space="preserve">
+    <value>新的市场营销部门</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledTitle" xml:space="preserve">
+    <value>已登记福利</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledDescription" xml:space="preserve">
+    <value>3 名员工已登记健康计划</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedTitle" xml:space="preserve">
+    <value>已完成评审</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedDescription" xml:space="preserve">
+    <value>第四季度绩效评审已完成</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledTitle" xml:space="preserve">
+    <value>已安排培训</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledDescription" xml:space="preserve">
+    <value>已安排领导力研讨会</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedTitle" xml:space="preserve">
+    <value>已部署模块</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedDescription" xml:space="preserve">
+    <value>人力资源模块 v2.0 已部署</value>
+  </data>
+  <data name="Dashboard_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} 分钟前</value>
+  </data>
+  <data name="Dashboard_TimeHourAgo" xml:space="preserve">
+    <value>1 小时前</value>
+  </data>
+  <data name="Dashboard_TimeHoursAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="Dashboard_TimeYesterday" xml:space="preserve">
+    <value>昨天</value>
+  </data>
+  <data name="Dashboard_ServiceHrName" xml:space="preserve">
+    <value>人力资源服务</value>
+  </data>
+  <data name="Dashboard_ServiceModuleRegistryName" xml:space="preserve">
+    <value>模块注册表</value>
+  </data>
+  <data name="Dashboard_ServiceAuthenticationName" xml:space="preserve">
+    <value>身份验证</value>
+  </data>
+  <data name="Dashboard_ServiceDatabaseName" xml:space="preserve">
+    <value>数据库</value>
+  </data>
+  <data name="Dashboard_ServiceApiGatewayName" xml:space="preserve">
+    <value>API 网关</value>
+  </data>
+  <data name="Dashboard_ServiceStatusOnline" xml:space="preserve">
+    <value>在线</value>
+  </data>
+  <data name="Breadcrumb_Dashboard" xml:space="preserve">
+    <value>仪表板</value>
+  </data>
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>设置 - Business As Usual</value>
+  </data>
+  <data name="Settings_BreadcrumbCurrent" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="Settings_PageHeading" xml:space="preserve">
+    <value>应用程序设置</value>
+  </data>
+  <data name="Settings_PageSubtitle" xml:space="preserve">
+    <value>配置您的应用体验</value>
+  </data>
+  <data name="Settings_DisplaySettingsHeading" xml:space="preserve">
+    <value>显示设置</value>
+  </data>
+  <data name="Settings_CompactModeLabel" xml:space="preserve">
+    <value>紧凑模式</value>
+  </data>
+  <data name="Settings_EnableAnimationsLabel" xml:space="preserve">
+    <value>启用动画</value>
+  </data>
+  <data name="Settings_HighContrastModeLabel" xml:space="preserve">
+    <value>高对比度模式</value>
+  </data>
+  <data name="Settings_FontSizeLabel" xml:space="preserve">
+    <value>字体大小:{0} 像素</value>
+  </data>
+  <data name="Settings_DashboardSettingsHeading" xml:space="preserve">
+    <value>仪表板设置</value>
+  </data>
+  <data name="Settings_ShowDashboardWidgetsLabel" xml:space="preserve">
+    <value>显示仪表板小部件</value>
+  </data>
+  <data name="Settings_AutoRefreshDataLabel" xml:space="preserve">
+    <value>自动刷新数据</value>
+  </data>
+  <data name="Settings_RefreshIntervalLabel" xml:space="preserve">
+    <value>刷新间隔(秒)</value>
+  </data>
+  <data name="Settings_PrivacySettingsHeading" xml:space="preserve">
+    <value>隐私设置</value>
+  </data>
+  <data name="Settings_ShareAnalyticsLabel" xml:space="preserve">
+    <value>共享匿名分析数据</value>
+  </data>
+  <data name="Settings_AllowTrackingLabel" xml:space="preserve">
+    <value>允许活动跟踪</value>
+  </data>
+  <data name="Settings_ShowOnlineStatusLabel" xml:space="preserve">
+    <value>显示在线状态</value>
+  </data>
+  <data name="Settings_CommunicationSettingsHeading" xml:space="preserve">
+    <value>通讯设置</value>
+  </data>
+  <data name="Settings_DailyEmailDigestLabel" xml:space="preserve">
+    <value>每日邮件摘要</value>
+  </data>
+  <data name="Settings_WeeklySummaryReportLabel" xml:space="preserve">
+    <value>每周摘要报告</value>
+  </data>
+  <data name="Settings_InstantAlertsLabel" xml:space="preserve">
+    <value>重要事项即时提醒</value>
+  </data>
+  <data name="Settings_IntegrationsHeading" xml:space="preserve">
+    <value>集成</value>
+  </data>
+  <data name="Settings_IntegrationsSubtitle" xml:space="preserve">
+    <value>连接外部服务和应用程序</value>
+  </data>
+  <data name="Settings_Microsoft365Label" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="Settings_NotConnectedLabel" xml:space="preserve">
+    <value>未连接</value>
+  </data>
+  <data name="Settings_ConnectButton" xml:space="preserve">
+    <value>连接</value>
+  </data>
+  <data name="Settings_GoogleWorkspaceLabel" xml:space="preserve">
+    <value>Google Workspace</value>
+  </data>
+  <data name="Settings_CalendarSyncLabel" xml:space="preserve">
+    <value>日历同步</value>
+  </data>
+  <data name="Settings_ConnectedLabel" xml:space="preserve">
+    <value>已连接</value>
+  </data>
+  <data name="Settings_DisconnectButton" xml:space="preserve">
+    <value>断开连接</value>
+  </data>
+  <data name="Settings_AdvancedSettingsHeading" xml:space="preserve">
+    <value>高级设置</value>
+  </data>
+  <data name="Settings_DeveloperModeLabel" xml:space="preserve">
+    <value>开发者模式</value>
+  </data>
+  <data name="Settings_DebugLoggingLabel" xml:space="preserve">
+    <value>启用调试日志</value>
+  </data>
+  <data name="Settings_DataManagementLabel" xml:space="preserve">
+    <value>数据管理</value>
+  </data>
+  <data name="Settings_ExportMyDataButton" xml:space="preserve">
+    <value>导出我的数据</value>
+  </data>
+  <data name="Settings_ClearCacheButton" xml:space="preserve">
+    <value>清除缓存</value>
+  </data>
+  <data name="Settings_SaveChangesPrompt" xml:space="preserve">
+    <value>保存您的设置更改</value>
+  </data>
+  <data name="Settings_LastSavedLabel" xml:space="preserve">
+    <value>上次保存时间:{0}</value>
+  </data>
+  <data name="Settings_ResetToDefaultsButton" xml:space="preserve">
+    <value>恢复默认设置</value>
+  </data>
+  <data name="Settings_SaveAllSettingsButton" xml:space="preserve">
+    <value>保存所有设置</value>
+  </data>
+  <data name="Settings_NotLoggedInWarning" xml:space="preserve">
+    <value>您需要登录才能查看此页面。</value>
+  </data>
+  <data name="Settings_GoToLoginButton" xml:space="preserve">
+    <value>前往登录</value>
+  </data>
+  <data name="Settings_SavedSuccessMessage" xml:space="preserve">
+    <value>所有设置已成功保存</value>
+  </data>
+  <data name="Settings_ResetToDefaultsMessage" xml:space="preserve">
+    <value>设置已恢复为默认值</value>
+  </data>
+  <data name="Settings_ExportDataMessage" xml:space="preserve">
+    <value>数据导出即将开始</value>
+  </data>
+  <data name="Settings_ClearCacheMessage" xml:space="preserve">
+    <value>缓存已成功清除</value>
+  </data>
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>用户资料 - Business As Usual</value>
+  </data>
+  <data name="Profile_BreadcrumbCurrent" xml:space="preserve">
+    <value>用户资料</value>
+  </data>
+  <data name="Profile_PageHeading" xml:space="preserve">
+    <value>用户资料</value>
+  </data>
+  <data name="Profile_PageSubtitle" xml:space="preserve">
+    <value>管理您的账户设置和偏好</value>
+  </data>
+  <data name="Profile_TabPersonalInformation" xml:space="preserve">
+    <value>个人信息</value>
+  </data>
+  <data name="Profile_ActiveStatus" xml:space="preserve">
+    <value>● 活跃</value>
+  </data>
+  <data name="Profile_PersonalDetailsHeading" xml:space="preserve">
+    <value>个人详细信息</value>
+  </data>
+  <data name="Profile_FullNameLabel" xml:space="preserve">
+    <value>全名</value>
+  </data>
+  <data name="Profile_EmailAddressLabel" xml:space="preserve">
+    <value>电子邮件地址</value>
+  </data>
+  <data name="Profile_PhoneNumberLabel" xml:space="preserve">
+    <value>电话号码</value>
+  </data>
+  <data name="Profile_UsernameLabel" xml:space="preserve">
+    <value>用户名</value>
+  </data>
+  <data name="Profile_JobTitleLabel" xml:space="preserve">
+    <value>职位</value>
+  </data>
+  <data name="Profile_DepartmentLabel" xml:space="preserve">
+    <value>部门</value>
+  </data>
+  <data name="Profile_SaveChangesButton" xml:space="preserve">
+    <value>保存更改</value>
+  </data>
+  <data name="Profile_TabPreferences" xml:space="preserve">
+    <value>偏好设置</value>
+  </data>
+  <data name="Profile_UserPreferencesHeading" xml:space="preserve">
+    <value>用户偏好设置</value>
+  </data>
+  <data name="Profile_LanguageLabel" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Profile_TimeZoneLabel" xml:space="preserve">
+    <value>时区</value>
+  </data>
+  <data name="Profile_TimeZoneUtc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Profile_TimeZoneEastern" xml:space="preserve">
+    <value>东部时间</value>
+  </data>
+  <data name="Profile_TimeZoneCentral" xml:space="preserve">
+    <value>中部时间</value>
+  </data>
+  <data name="Profile_TimeZoneMountain" xml:space="preserve">
+    <value>山地时间</value>
+  </data>
+  <data name="Profile_TimeZonePacific" xml:space="preserve">
+    <value>太平洋时间</value>
+  </data>
+  <data name="Profile_TimeZoneLondon" xml:space="preserve">
+    <value>伦敦</value>
+  </data>
+  <data name="Profile_TimeZoneParis" xml:space="preserve">
+    <value>巴黎</value>
+  </data>
+  <data name="Profile_TimeZoneTokyo" xml:space="preserve">
+    <value>东京</value>
+  </data>
+  <data name="Profile_DateFormatLabel" xml:space="preserve">
+    <value>日期格式</value>
+  </data>
+  <data name="Profile_TimeFormatLabel" xml:space="preserve">
+    <value>时间格式</value>
+  </data>
+  <data name="Profile_TimeFormat12Hour" xml:space="preserve">
+    <value>12 小时制(上午/下午)</value>
+  </data>
+  <data name="Profile_TimeFormat24Hour" xml:space="preserve">
+    <value>24 小时制</value>
+  </data>
+  <data name="Profile_ItemsPerPageLabel" xml:space="preserve">
+    <value>每页条目数</value>
+  </data>
+  <data name="Profile_NotificationSettingsHeading" xml:space="preserve">
+    <value>通知设置</value>
+  </data>
+  <data name="Profile_EmailNotificationsLabel" xml:space="preserve">
+    <value>电子邮件通知</value>
+  </data>
+  <data name="Profile_PushNotificationsLabel" xml:space="preserve">
+    <value>推送通知</value>
+  </data>
+  <data name="Profile_SavePreferencesButton" xml:space="preserve">
+    <value>保存偏好设置</value>
+  </data>
+  <data name="Profile_TabSecurity" xml:space="preserve">
+    <value>安全</value>
+  </data>
+  <data name="Profile_SecuritySettingsHeading" xml:space="preserve">
+    <value>安全设置</value>
+  </data>
+  <data name="Profile_ChangePasswordHeading" xml:space="preserve">
+    <value>更改密码</value>
+  </data>
+  <data name="Profile_ChangePasswordSubtitle" xml:space="preserve">
+    <value>更新密码以确保您的账户安全</value>
+  </data>
+  <data name="Profile_CurrentPasswordLabel" xml:space="preserve">
+    <value>当前密码</value>
+  </data>
+  <data name="Profile_NewPasswordLabel" xml:space="preserve">
+    <value>新密码</value>
+  </data>
+  <data name="Profile_ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>确认新密码</value>
+  </data>
+  <data name="Profile_UpdatePasswordButton" xml:space="preserve">
+    <value>更新密码</value>
+  </data>
+  <data name="Profile_TwoFactorAuthHeading" xml:space="preserve">
+    <value>双重身份验证</value>
+  </data>
+  <data name="Profile_TwoFactorAuthSubtitle" xml:space="preserve">
+    <value>为您的账户增加一层额外的安全保护</value>
+  </data>
+  <data name="Profile_EnableTwoFactorAuthLabel" xml:space="preserve">
+    <value>启用双重身份验证</value>
+  </data>
+  <data name="Profile_ActiveSessionsHeading" xml:space="preserve">
+    <value>活动会话</value>
+  </data>
+  <data name="Profile_LoggedInSinceLabel" xml:space="preserve">
+    <value>登录时间:{0}</value>
+  </data>
+  <data name="Profile_LogoutAllOtherSessionsButton" xml:space="preserve">
+    <value>退出所有其他会话</value>
+  </data>
+  <data name="Profile_TabActivity" xml:space="preserve">
+    <value>活动</value>
+  </data>
+  <data name="Profile_RecentActivityHeading" xml:space="preserve">
+    <value>最近活动</value>
+  </data>
+  <data name="Profile_ActivityLoggedInChrome" xml:space="preserve">
+    <value>从 Windows 上的 Chrome 登录</value>
+  </data>
+  <data name="Profile_ActivityIpAddressLabel" xml:space="preserve">
+    <value>IP:{0}</value>
+  </data>
+  <data name="Profile_ActivityUpdatedProfile" xml:space="preserve">
+    <value>已更新个人资料信息</value>
+  </data>
+  <data name="Profile_ActivityPasswordChanged" xml:space="preserve">
+    <value>密码已成功更改</value>
+  </data>
+  <data name="Profile_ActivityLoggedInMobile" xml:space="preserve">
+    <value>从移动应用登录</value>
+  </data>
+  <data name="Profile_TimeHoursAgo" xml:space="preserve">
+    <value>{0} 小时前</value>
+  </data>
+  <data name="Profile_TimeDayAgo" xml:space="preserve">
+    <value>1 天前</value>
+  </data>
+  <data name="Profile_TimeDaysAgo" xml:space="preserve">
+    <value>{0} 天前</value>
+  </data>
+  <data name="Profile_NotLoggedInWarning" xml:space="preserve">
+    <value>您需要登录才能查看此页面。</value>
+  </data>
+  <data name="Profile_GoToLoginButton" xml:space="preserve">
+    <value>前往登录</value>
+  </data>
+  <data name="Profile_PersonalInfoUpdatedMessage" xml:space="preserve">
+    <value>个人信息已成功更新</value>
+  </data>
+  <data name="Profile_PreferencesSavedMessage" xml:space="preserve">
+    <value>偏好设置已成功保存</value>
+  </data>
+  <data name="Profile_FillAllPasswordFieldsMessage" xml:space="preserve">
+    <value>请填写所有密码字段</value>
+  </data>
+  <data name="Profile_PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>新密码不匹配</value>
+  </data>
+  <data name="Profile_PasswordTooShortMessage" xml:space="preserve">
+    <value>密码长度必须至少为 8 个字符</value>
+  </data>
+  <data name="Profile_PasswordChangedMessage" xml:space="preserve">
+    <value>密码已成功更改</value>
+  </data>
+  <data name="Profile_AllOtherSessionsLoggedOutMessage" xml:space="preserve">
+    <value>所有其他会话均已退出</value>
+  </data>
+</root>

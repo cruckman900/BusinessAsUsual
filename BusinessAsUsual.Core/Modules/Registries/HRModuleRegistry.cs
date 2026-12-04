@@ -31,6 +31,7 @@ namespace BusinessAsUsual.Core.Modules.Registries
                     Actions = new()
                     {
                         new() { Label = "All Employees", Route = "/hr/employees", Icon = Icons.Material.Filled.People, Kind = ModuleActionKind.View, PrimaryCardAction = true },
+                        new() { Label = "Employee Directory", Route = "/hr/directory", Icon = Icons.Material.Filled.ContactPhone, Kind = ModuleActionKind.View },
                         new() { Label = "Add Employee", Route = "/hr/employees/new", Icon = Icons.Material.Filled.PersonAdd, Kind = ModuleActionKind.Create }
                     }
                 },

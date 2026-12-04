@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard_Card_Receivables_Title" xml:space="preserve"><value>売掛金</value></data>
+  <data name="Dashboard_Card_Receivables_Description" xml:space="preserve"><value>顧客請求書と回収を管理します。</value></data>
+  <data name="Dashboard_Card_Receivables_Button" xml:space="preserve"><value>売掛金を管理</value></data>
+  <data name="Dashboard_Card_Receivables_StatSuffix" xml:space="preserve"><value>未回収</value></data>
+  <data name="Dashboard_Card_Payables_Title" xml:space="preserve"><value>買掛金</value></data>
+  <data name="Dashboard_Card_Payables_Description" xml:space="preserve"><value>仕入先請求書と支払いを追跡します。</value></data>
+  <data name="Dashboard_Card_Payables_Button" xml:space="preserve"><value>買掛金を管理</value></data>
+  <data name="Dashboard_Card_Payables_StatSuffix" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Dashboard_Card_Payments_Title" xml:space="preserve"><value>支払い</value></data>
+  <data name="Dashboard_Card_Payments_Description" xml:space="preserve"><value>入金の記録と照合を行います。</value></data>
+  <data name="Dashboard_Card_Payments_Button" xml:space="preserve"><value>支払いを表示</value></data>
+  <data name="Dashboard_Card_Payments_StatSuffix" xml:space="preserve"><value>今月</value></data>
+  <data name="Dashboard_Card_Payroll_Title" xml:space="preserve"><value>給与</value></data>
+  <data name="Dashboard_Card_Payroll_Description" xml:space="preserve"><value>給与サイクルを実行し、控除を管理します。</value></data>
+  <data name="Dashboard_Card_Payroll_Button" xml:space="preserve"><value>給与を管理</value></data>
+  <data name="Dashboard_Card_Banking_Title" xml:space="preserve"><value>銀行取引</value></data>
+  <data name="Dashboard_Card_Banking_Description" xml:space="preserve"><value>銀行口座、取引、照合。</value></data>
+  <data name="Dashboard_Card_Banking_Button" xml:space="preserve"><value>銀行取引を管理</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Title" xml:space="preserve"><value>総勘定元帳</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Description" xml:space="preserve"><value>勘定科目表、仕訳、試算表。</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Button" xml:space="preserve"><value>元帳を管理</value></data>
+  <data name="Dashboard_Card_Reports_Title" xml:space="preserve"><value>レポートと分析</value></data>
+  <data name="Dashboard_Card_Reports_Description" xml:space="preserve"><value>売上傾向と財務レポート。</value></data>
+  <data name="Dashboard_Card_Reports_Button" xml:space="preserve"><value>レポートを表示</value></data>
+  <data name="Dashboard_PageTitle" xml:space="preserve"><value>財務</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>財務</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>売掛金、買掛金、給与を管理し、収益を追跡します</value></data>
+  <data name="Dashboard_CardButton_ViewFeature" xml:space="preserve"><value>{0} を表示 →</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>クイック統計</value></data>
+  <data name="Dashboard_QuickStats_Outstanding" xml:space="preserve"><value>未回収</value></data>
+  <data name="Dashboard_QuickStats_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Dashboard_QuickStats_PaidThisMonth" xml:space="preserve"><value>今月の支払済み</value></data>
+  <data name="Dashboard_QuickStats_OverdueInvoices" xml:space="preserve"><value>期限超過の請求書</value></data>
+  <data name="Dashboard_LoadSummaryError" xml:space="preserve"><value>財務サマリーの読み込みに失敗しました: {0}</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>財務モジュールについて</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>財務モジュールは、以下を含む包括的な財務管理機能を提供します。</value></data>
+  <data name="Dashboard_About_Receivables_Title" xml:space="preserve"><value>売掛金</value></data>
+  <data name="Dashboard_About_Receivables_Description" xml:space="preserve"><value>顧客請求書と回収を管理します</value></data>
+  <data name="Dashboard_About_Payables_Title" xml:space="preserve"><value>買掛金</value></data>
+  <data name="Dashboard_About_Payables_Description" xml:space="preserve"><value>仕入先請求書と支払いを追跡します</value></data>
+  <data name="Dashboard_About_Invoicing_Title" xml:space="preserve"><value>請求書発行</value></data>
+  <data name="Dashboard_About_Invoicing_Description" xml:space="preserve"><value>顧客請求書の作成、送付、追跡を行います</value></data>
+  <data name="Dashboard_About_Payments_Title" xml:space="preserve"><value>支払い</value></data>
+  <data name="Dashboard_About_Payments_Description" xml:space="preserve"><value>入金の記録と照合を行います</value></data>
+  <data name="Dashboard_About_Payroll_Title" xml:space="preserve"><value>給与</value></data>
+  <data name="Dashboard_About_Payroll_Description" xml:space="preserve"><value>給与サイクルを実行し、控除を管理します</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>レポートと分析</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>売上傾向と財務レポート</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>このモジュールはモジュールレジストリサービスを通じて動的に読み込まれ、Web UIとモバイルAPIの両方の契約を提供します。</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>モジュール情報</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>モジュールID</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>APIポート</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>Web UIポート</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>モバイル対応</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport_Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Dashboard_ModuleInfo_Status_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="Banking_PageTitle" xml:space="preserve"><value>銀行取引</value></data>
+  <data name="Banking_Title" xml:space="preserve"><value>銀行取引</value></data>
+  <data name="Banking_Subtitle" xml:space="preserve"><value>銀行口座と取引を管理します</value></data>
+  <data name="Banking_AddBankAccount" xml:space="preserve"><value>銀行口座を追加</value></data>
+  <data name="Banking_Status_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="Banking_Status_Inactive" xml:space="preserve"><value>無効</value></data>
+  <data name="Banking_Available" xml:space="preserve"><value>利用可能額: {0}</value></data>
+  <data name="Banking_LastReconciled" xml:space="preserve"><value>最終照合日: {0}</value></data>
+  <data name="Banking_ViewTransactions" xml:space="preserve"><value>取引を表示</value></data>
+  <data name="Banking_AddTransaction" xml:space="preserve"><value>取引を追加</value></data>
+  <data name="Banking_TransactionsFor" xml:space="preserve"><value>取引 - {0}</value></data>
+  <data name="Banking_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Banking_Column_Date" xml:space="preserve"><value>日付</value></data>
+  <data name="Banking_Column_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="Banking_Column_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="Banking_Column_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Banking_Column_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="Banking_Column_Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="Banking_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Banking_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Banking_Status_Reconciled" xml:space="preserve"><value>照合済み</value></data>
+  <data name="Banking_Status_Pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Banking_Reconcile" xml:space="preserve"><value>照合</value></data>
+  <data name="Banking_NoTransactions" xml:space="preserve"><value>この口座の取引が見つかりません。</value></data>
+  <data name="Banking_NoAccounts" xml:space="preserve"><value>銀行口座が見つかりません。最初の銀行口座を追加して開始してください。</value></data>
+  <data name="Banking_Dialog_AddAccount_Title" xml:space="preserve"><value>銀行口座を追加</value></data>
+  <data name="Banking_Dialog_AccountName" xml:space="preserve"><value>口座名</value></data>
+  <data name="Banking_Dialog_BankName" xml:space="preserve"><value>銀行名</value></data>
+  <data name="Banking_Dialog_AccountNumber" xml:space="preserve"><value>口座番号</value></data>
+  <data name="Banking_Dialog_AccountType" xml:space="preserve"><value>口座種別</value></data>
+  <data name="Banking_Dialog_AccountType_Checking" xml:space="preserve"><value>当座預金</value></data>
+  <data name="Banking_Dialog_AccountType_Savings" xml:space="preserve"><value>普通預金</value></data>
+  <data name="Banking_Dialog_AccountType_CreditCard" xml:space="preserve"><value>クレジットカード</value></data>
+  <data name="Banking_Dialog_AccountType_LineOfCredit" xml:space="preserve"><value>信用枠</value></data>
+  <data name="Banking_Dialog_OpeningBalance" xml:space="preserve"><value>開始残高</value></data>
+  <data name="Banking_Dialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Banking_Dialog_CreateAccount" xml:space="preserve"><value>口座を作成</value></data>
+  <data name="Banking_Dialog_Creating" xml:space="preserve"><value>作成中...</value></data>
+  <data name="Banking_Dialog_AddTransaction_Title" xml:space="preserve"><value>取引を追加</value></data>
+  <data name="Banking_Dialog_TransactionDate" xml:space="preserve"><value>取引日</value></data>
+  <data name="Banking_Dialog_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Banking_Dialog_Type_Deposit" xml:space="preserve"><value>入金（貸方）</value></data>
+  <data name="Banking_Dialog_Type_Withdrawal" xml:space="preserve"><value>出金（借方）</value></data>
+  <data name="Banking_Dialog_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="Banking_Dialog_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="Banking_Dialog_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="Banking_Dialog_Category" xml:space="preserve"><value>カテゴリ</value></data>
+  <data name="Banking_Dialog_Category_Placeholder" xml:space="preserve"><value>例：顧客からの支払い、仕入先への支払い、給与...</value></data>
+  <data name="Banking_Dialog_Adding" xml:space="preserve"><value>追加中...</value></data>
+  <data name="Banking_Error_AccountNameRequired" xml:space="preserve"><value>口座名は必須です。</value></data>
+  <data name="Banking_Error_DescriptionRequired" xml:space="preserve"><value>説明は必須です。</value></data>
+  <data name="Banking_Error_LoadAccounts" xml:space="preserve"><value>銀行口座の読み込みに失敗しました: {0}</value></data>
+  <data name="Banking_Error_LoadTransactions" xml:space="preserve"><value>取引の読み込みに失敗しました: {0}</value></data>
+  <data name="Banking_Error_CreateAccount" xml:space="preserve"><value>口座の作成に失敗しました: {0}</value></data>
+  <data name="Banking_Error_CreateTransaction" xml:space="preserve"><value>取引の追加に失敗しました: {0}</value></data>
+  <data name="Banking_Error_Generic" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Banking_Success_AccountCreated" xml:space="preserve"><value>銀行口座が正常に作成されました</value></data>
+  <data name="Banking_Success_TransactionAdded" xml:space="preserve"><value>取引が正常に追加されました</value></data>
+  <data name="Banking_Success_TransactionReconciled" xml:space="preserve"><value>取引が照合されました</value></data>
+  <data name="Banking_Error_ReconcileTransaction" xml:space="preserve"><value>取引の照合に失敗しました</value></data>
+  <data name="Banking_Success_TransactionDeleted" xml:space="preserve"><value>取引が削除されました</value></data>
+  <data name="Banking_Error_DeleteTransaction" xml:space="preserve"><value>取引の削除に失敗しました</value></data>
+  <data name="BillCreate_PageTitle" xml:space="preserve"><value>仕入先請求書を作成</value></data>
+  <data name="BillCreate_Title" xml:space="preserve"><value>仕入先請求書を作成</value></data>
+  <data name="BillCreate_VendorInformation" xml:space="preserve"><value>仕入先情報</value></data>
+  <data name="BillCreate_VendorName" xml:space="preserve"><value>仕入先名</value></data>
+  <data name="BillCreate_VendorEmail" xml:space="preserve"><value>仕入先メールアドレス</value></data>
+  <data name="BillCreate_BillDetails" xml:space="preserve"><value>請求書の詳細</value></data>
+  <data name="BillCreate_Currency" xml:space="preserve"><value>通貨</value></data>
+  <data name="BillCreate_Currency_USD" xml:space="preserve"><value>USD - 米ドル</value></data>
+  <data name="BillCreate_Currency_EUR" xml:space="preserve"><value>EUR - ユーロ</value></data>
+  <data name="BillCreate_Currency_GBP" xml:space="preserve"><value>GBP - 英ポンド</value></data>
+  <data name="BillCreate_Currency_CAD" xml:space="preserve"><value>CAD - カナダドル</value></data>
+  <data name="BillCreate_DueDate" xml:space="preserve"><value>支払期限</value></data>
+  <data name="BillCreate_AssignedTo" xml:space="preserve"><value>担当者（従業員ID）</value></data>
+  <data name="BillCreate_LineItems" xml:space="preserve"><value>明細項目</value></data>
+  <data name="BillCreate_AddItem" xml:space="preserve"><value>項目を追加</value></data>
+  <data name="BillCreate_LineItem_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="BillCreate_LineItem_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="BillCreate_LineItem_UnitPrice" xml:space="preserve"><value>単価</value></data>
+  <data name="BillCreate_LineItem_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="BillCreate_NoLineItems" xml:space="preserve"><value>請求書を作成するには、少なくとも1つの明細項目を追加してください。</value></data>
+  <data name="BillCreate_Subtotal" xml:space="preserve"><value>小計:</value></data>
+  <data name="BillCreate_Tax" xml:space="preserve"><value>税額:</value></data>
+  <data name="BillCreate_Total" xml:space="preserve"><value>合計:</value></data>
+  <data name="BillCreate_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="BillCreate_PaymentTerms" xml:space="preserve"><value>支払条件</value></data>
+  <data name="BillCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>例：Net 30、受取時払い...</value></data>
+  <data name="BillCreate_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="BillCreate_Creating" xml:space="preserve"><value>作成中...</value></data>
+  <data name="BillCreate_CreateBill" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="BillCreate_Error_VendorNameRequired" xml:space="preserve"><value>仕入先名は必須です。</value></data>
+  <data name="BillCreate_Error_LineItemRequired" xml:space="preserve"><value>説明付きの明細項目を少なくとも1つ追加してください。</value></data>
+  <data name="BillCreate_Success_Created" xml:space="preserve"><value>請求書が正常に作成されました</value></data>
+  <data name="BillCreate_Error_Create" xml:space="preserve"><value>請求書の作成に失敗しました: {0}</value></data>
+  <data name="BillCreate_Error_Generic" xml:space="preserve"><value>請求書の作成中にエラーが発生しました: {0}</value></data>
+  <data name="BillEdit_PageTitle" xml:space="preserve"><value>仕入先請求書を編集</value></data>
+  <data name="BillEdit_NotFound" xml:space="preserve"><value>請求書が見つかりません。</value></data>
+  <data name="BillEdit_Title" xml:space="preserve"><value>請求書 {0} を編集</value></data>
+  <data name="BillEdit_VendorInformation" xml:space="preserve"><value>仕入先情報</value></data>
+  <data name="BillEdit_VendorName" xml:space="preserve"><value>仕入先名</value></data>
+  <data name="BillEdit_VendorEmail" xml:space="preserve"><value>仕入先メールアドレス</value></data>
+  <data name="BillEdit_BillDetails" xml:space="preserve"><value>請求書の詳細</value></data>
+  <data name="BillEdit_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="BillEdit_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="BillEdit_Status_Received" xml:space="preserve"><value>受領済み</value></data>
+  <data name="BillEdit_Status_PartiallyPaid" xml:space="preserve"><value>一部支払済み</value></data>
+  <data name="BillEdit_Status_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="BillEdit_Status_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="BillEdit_Status_Cancelled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="BillEdit_Currency" xml:space="preserve"><value>通貨</value></data>
+  <data name="BillEdit_DueDate" xml:space="preserve"><value>支払期限</value></data>
+  <data name="BillEdit_AssignedTo" xml:space="preserve"><value>担当者（従業員ID）</value></data>
+  <data name="BillEdit_LineItems" xml:space="preserve"><value>明細項目</value></data>
+  <data name="BillEdit_AddItem" xml:space="preserve"><value>項目を追加</value></data>
+  <data name="BillEdit_LineItem_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="BillEdit_LineItem_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="BillEdit_LineItem_UnitPrice" xml:space="preserve"><value>単価</value></data>
+  <data name="BillEdit_LineItem_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="BillEdit_Subtotal" xml:space="preserve"><value>小計:</value></data>
+  <data name="BillEdit_Tax" xml:space="preserve"><value>税額:</value></data>
+  <data name="BillEdit_Total" xml:space="preserve"><value>合計:</value></data>
+  <data name="BillEdit_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="BillEdit_PaymentTerms" xml:space="preserve"><value>支払条件</value></data>
+  <data name="BillEdit_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="BillEdit_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="BillEdit_Saving" xml:space="preserve"><value>保存中...</value></data>
+  <data name="BillEdit_SaveChanges" xml:space="preserve"><value>変更を保存</value></data>
+  <data name="BillEdit_Error_LoadBill" xml:space="preserve"><value>請求書の読み込みに失敗しました: {0}</value></data>
+  <data name="BillEdit_Error_VendorNameRequired" xml:space="preserve"><value>仕入先名は必須です。</value></data>
+  <data name="BillEdit_Error_LineItemRequired" xml:space="preserve"><value>少なくとも1つの明細項目を追加してください。</value></data>
+  <data name="BillEdit_Success_Updated" xml:space="preserve"><value>請求書が正常に更新されました</value></data>
+  <data name="BillEdit_Error_Update" xml:space="preserve"><value>請求書の更新に失敗しました: {0}</value></data>
+  <data name="BillEdit_Error_Generic" xml:space="preserve"><value>請求書の更新中にエラーが発生しました: {0}</value></data>
+  <data name="BillEdit_Success_Deleted" xml:space="preserve"><value>請求書が正常に削除されました</value></data>
+  <data name="BillEdit_Error_Delete" xml:space="preserve"><value>請求書の削除に失敗しました: {0}</value></data>
+  <data name="BillEdit_Error_DeleteGeneric" xml:space="preserve"><value>請求書の削除中にエラーが発生しました: {0}</value></data>
+  <data name="Bills_PageTitle" xml:space="preserve"><value>仕入先請求書</value></data>
+  <data name="Bills_Title" xml:space="preserve"><value>仕入先請求書</value></data>
+  <data name="Bills_Subtitle" xml:space="preserve"><value>仕入先請求書を記録・管理します</value></data>
+  <data name="Bills_CreateBill" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="Bills_Grid_Title" xml:space="preserve"><value>請求書</value></data>
+  <data name="Bills_Grid_SearchPlaceholder" xml:space="preserve"><value>請求書を検索...</value></data>
+  <data name="Bills_Column_BillNumber" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="Bills_Column_Vendor" xml:space="preserve"><value>仕入先</value></data>
+  <data name="Bills_Column_Total" xml:space="preserve"><value>合計</value></data>
+  <data name="Bills_Column_BalanceDue" xml:space="preserve"><value>未払残高</value></data>
+  <data name="Bills_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Bills_Column_DueDate" xml:space="preserve"><value>支払期限</value></data>
+  <data name="Bills_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Bills_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Bills_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="Bills_Status_Received" xml:space="preserve"><value>受領済み</value></data>
+  <data name="Bills_Status_PartiallyPaid" xml:space="preserve"><value>一部支払済み</value></data>
+  <data name="Bills_Status_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="Bills_Status_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Bills_Status_Cancelled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="Bills_NoBills" xml:space="preserve"><value>請求書が見つかりません。最初の請求書を作成して開始してください。</value></data>
+  <data name="Bills_Error_Load" xml:space="preserve"><value>請求書の読み込みに失敗しました: {0}</value></data>
+  <data name="ChartOfAccounts_PageTitle" xml:space="preserve"><value>勘定科目表 - 財務</value></data>
+  <data name="ChartOfAccounts_AddAccount" xml:space="preserve"><value>勘定科目を追加</value></data>
+  <data name="ChartOfAccounts_Title" xml:space="preserve"><value>勘定科目表</value></data>
+  <data name="ChartOfAccounts_Subtitle" xml:space="preserve"><value>勘定科目の階層と構造を管理します</value></data>
+  <data name="ChartOfAccounts_FilterType" xml:space="preserve"><value>種類でフィルター</value></data>
+  <data name="ChartOfAccounts_Search" xml:space="preserve"><value>検索</value></data>
+  <data name="ChartOfAccounts_SearchPlaceholder" xml:space="preserve"><value>勘定科目番号または名前...</value></data>
+  <data name="ChartOfAccounts_Column_Number" xml:space="preserve"><value>番号</value></data>
+  <data name="ChartOfAccounts_Column_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="ChartOfAccounts_Column_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="ChartOfAccounts_Column_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="ChartOfAccounts_Column_Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="ChartOfAccounts_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="ChartOfAccounts_Dialog_CreateTitle" xml:space="preserve"><value>勘定科目を作成</value></data>
+  <data name="ChartOfAccounts_Dialog_EditTitle" xml:space="preserve"><value>勘定科目を編集</value></data>
+  <data name="ChartOfAccounts_Field_AccountNumber" xml:space="preserve"><value>勘定科目番号 *</value></data>
+  <data name="ChartOfAccounts_Field_AccountType" xml:space="preserve"><value>勘定科目種別 *</value></data>
+  <data name="ChartOfAccounts_Field_AccountName" xml:space="preserve"><value>勘定科目名 *</value></data>
+  <data name="ChartOfAccounts_Field_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="ChartOfAccounts_Field_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="ChartOfAccounts_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="ChartOfAccounts_Create" xml:space="preserve"><value>作成</value></data>
+  <data name="ChartOfAccounts_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="ChartOfAccounts_Error_Load" xml:space="preserve"><value>勘定科目の読み込みに失敗しました: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Created" xml:space="preserve"><value>勘定科目が作成されました</value></data>
+  <data name="ChartOfAccounts_Success_Updated" xml:space="preserve"><value>勘定科目が更新されました</value></data>
+  <data name="ChartOfAccounts_Error_Save" xml:space="preserve"><value>勘定科目の保存に失敗しました: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Deleted" xml:space="preserve"><value>勘定科目が削除されました</value></data>
+  <data name="ChartOfAccounts_Error_Delete" xml:space="preserve"><value>勘定科目の削除に失敗しました: {0}</value></data>
+  <data name="ChartOfAccounts_HistoryComingSoon" xml:space="preserve"><value>勘定科目履歴は近日公開予定です</value></data>
+  <data name="ChartOfAccounts_Type_Asset" xml:space="preserve"><value>資産</value></data>
+  <data name="ChartOfAccounts_Type_Liability" xml:space="preserve"><value>負債</value></data>
+  <data name="ChartOfAccounts_Type_Equity" xml:space="preserve"><value>資本</value></data>
+  <data name="ChartOfAccounts_Type_Revenue" xml:space="preserve"><value>収益</value></data>
+  <data name="ChartOfAccounts_Type_Expense" xml:space="preserve"><value>費用</value></data>
+  <data name="Collections_PageTitle" xml:space="preserve"><value>債権回収</value></data>
+  <data name="Collections_LogActivity" xml:space="preserve"><value>活動を記録</value></data>
+  <data name="Collections_Title" xml:space="preserve"><value>債権回収</value></data>
+  <data name="Collections_Subtitle" xml:space="preserve"><value>期限超過の売掛金をフォローアップします</value></data>
+  <data name="Collections_Tab_AgingReport" xml:space="preserve"><value>経過年数レポート</value></data>
+  <data name="Collections_Tab_Activities" xml:space="preserve"><value>活動</value></data>
+  <data name="Collections_AgingSummary" xml:space="preserve"><value>{0} 時点の売掛金経過年数サマリー</value></data>
+  <data name="Collections_Current" xml:space="preserve"><value>現在</value></data>
+  <data name="Collections_Days30" xml:space="preserve"><value>1～30日</value></data>
+  <data name="Collections_Days60" xml:space="preserve"><value>31～60日</value></data>
+  <data name="Collections_Days90" xml:space="preserve"><value>61～90日</value></data>
+  <data name="Collections_Days120Plus" xml:space="preserve"><value>90日以上</value></data>
+  <data name="Collections_Total" xml:space="preserve"><value>合計</value></data>
+  <data name="Collections_Column_Customer" xml:space="preserve"><value>顧客</value></data>
+  <data name="Collections_Column_Current" xml:space="preserve"><value>現在</value></data>
+  <data name="Collections_Column_30" xml:space="preserve"><value>1～30</value></data>
+  <data name="Collections_Column_60" xml:space="preserve"><value>31～60</value></data>
+  <data name="Collections_Column_90" xml:space="preserve"><value>61～90</value></data>
+  <data name="Collections_Column_120Plus" xml:space="preserve"><value>90日以上</value></data>
+  <data name="Collections_Column_Total" xml:space="preserve"><value>合計</value></data>
+  <data name="Collections_Column_Invoices" xml:space="preserve"><value>請求書</value></data>
+  <data name="Collections_Column_Date" xml:space="preserve"><value>日付</value></data>
+  <data name="Collections_Column_Invoice" xml:space="preserve"><value>請求書</value></data>
+  <data name="Collections_Column_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="Collections_Column_Contact" xml:space="preserve"><value>連絡先</value></data>
+  <data name="Collections_Column_Outcome" xml:space="preserve"><value>結果</value></data>
+  <data name="Collections_Column_Promised" xml:space="preserve"><value>約束</value></data>
+  <data name="Collections_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Collections_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Collections_EditActivity" xml:space="preserve"><value>活動を編集</value></data>
+  <data name="Collections_DeleteActivity" xml:space="preserve"><value>活動を削除</value></data>
+  <data name="Collections_NoActivities" xml:space="preserve"><value>まだ回収活動が記録されていません。</value></data>
+  <data name="Collections_Dialog_LogTitle" xml:space="preserve"><value>回収活動を記録</value></data>
+  <data name="Collections_Dialog_EditTitle" xml:space="preserve"><value>回収活動を編集</value></data>
+  <data name="Collections_Field_InvoiceId" xml:space="preserve"><value>請求書ID</value></data>
+  <data name="Collections_Field_ActivityType" xml:space="preserve"><value>活動種別</value></data>
+  <data name="Collections_Field_ContactPerson" xml:space="preserve"><value>担当者</value></data>
+  <data name="Collections_Field_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Collections_Field_Outcome" xml:space="preserve"><value>結果</value></data>
+  <data name="Collections_Field_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Collections_Field_PromisedPaymentDate" xml:space="preserve"><value>約束された支払日</value></data>
+  <data name="Collections_Field_PromisedAmount" xml:space="preserve"><value>約束された金額</value></data>
+  <data name="Collections_ActivityType_PhoneCall" xml:space="preserve"><value>電話</value></data>
+  <data name="Collections_ActivityType_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="Collections_ActivityType_Letter" xml:space="preserve"><value>手紙</value></data>
+  <data name="Collections_ActivityType_Meeting" xml:space="preserve"><value>会議</value></data>
+  <data name="Collections_ActivityType_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Collections_Outcome_PaymentPromised" xml:space="preserve"><value>支払い約束あり</value></data>
+  <data name="Collections_Outcome_DisputeRaised" xml:space="preserve"><value>異議申し立て</value></data>
+  <data name="Collections_Outcome_NoResponse" xml:space="preserve"><value>応答なし</value></data>
+  <data name="Collections_Outcome_PaymentPlanAgreed" xml:space="preserve"><value>支払計画合意</value></data>
+  <data name="Collections_Outcome_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="Collections_Outcome_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Collections_Status_Open" xml:space="preserve"><value>未解決</value></data>
+  <data name="Collections_Status_Closed" xml:space="preserve"><value>解決済み</value></data>
+  <data name="Collections_Status_FollowUpRequired" xml:space="preserve"><value>要フォローアップ</value></data>
+  <data name="Collections_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Collections_Logging" xml:space="preserve"><value>記録中...</value></data>
+  <data name="Collections_Updating" xml:space="preserve"><value>更新中...</value></data>
+  <data name="Collections_UpdateActivity" xml:space="preserve"><value>活動を更新</value></data>
+  <data name="Collections_Error_InvoiceIdRequired" xml:space="preserve"><value>請求書IDは必須です。</value></data>
+  <data name="Collections_Error_LoadReport" xml:space="preserve"><value>経過年数レポートの読み込みに失敗しました: {0}</value></data>
+  <data name="Collections_Error_LoadActivities" xml:space="preserve"><value>活動の読み込みに失敗しました: {0}</value></data>
+  <data name="Collections_Success_Logged" xml:space="preserve"><value>活動が正常に記録されました</value></data>
+  <data name="Collections_Error_LogActivity" xml:space="preserve"><value>活動の記録に失敗しました: {0}</value></data>
+  <data name="Collections_Error_Generic" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Collections_Success_Deleted" xml:space="preserve"><value>活動が削除されました</value></data>
+  <data name="Collections_Error_DeleteActivity" xml:space="preserve"><value>活動の削除に失敗しました</value></data>
+  <data name="Collections_Success_Updated" xml:space="preserve"><value>活動が正常に更新されました</value></data>
+  <data name="Collections_Error_UpdateActivity" xml:space="preserve"><value>活動の更新に失敗しました: {0}</value></data>
+  <data name="Deductions_PageTitle" xml:space="preserve"><value>控除</value></data>
+  <data name="Deductions_ConfigureRates" xml:space="preserve"><value>料率を設定</value></data>
+  <data name="Deductions_Title" xml:space="preserve"><value>給与控除</value></data>
+  <data name="Deductions_Subtitle" xml:space="preserve"><value>税金および福利厚生の控除率を表示・管理します</value></data>
+  <data name="Deductions_CurrentRates" xml:space="preserve"><value>現在の控除率</value></data>
+  <data name="Deductions_TaxWithholding" xml:space="preserve"><value>源泉徴収税</value></data>
+  <data name="Deductions_TaxWithholding_Description" xml:space="preserve"><value>国税、地方税</value></data>
+  <data name="Deductions_OtherDeductions" xml:space="preserve"><value>その他の控除</value></data>
+  <data name="Deductions_OtherDeductions_Description" xml:space="preserve"><value>福利厚生、年金、保険</value></data>
+  <data name="Deductions_ExampleCalculation" xml:space="preserve"><value>計算例</value></data>
+  <data name="Deductions_ExampleFor" xml:space="preserve"><value>{0} 時間、時給 {1} の場合:</value></data>
+  <data name="Deductions_GrossPay" xml:space="preserve"><value>総支給額:</value></data>
+  <data name="Deductions_MinusTaxes" xml:space="preserve"><value>- 税金:</value></data>
+  <data name="Deductions_MinusDeductions" xml:space="preserve"><value>- 控除:</value></data>
+  <data name="Deductions_NetPay" xml:space="preserve"><value>手取り額:</value></data>
+  <data name="Deductions_Categories" xml:space="preserve"><value>控除カテゴリ</value></data>
+  <data name="Deductions_FederalIncomeTax" xml:space="preserve"><value>国税（所得税）</value></data>
+  <data name="Deductions_IncludedInTaxRate" xml:space="preserve"><value>源泉徴収税率に含まれます</value></data>
+  <data name="Deductions_StateLocalTax" xml:space="preserve"><value>地方税</value></data>
+  <data name="Deductions_HealthInsurance" xml:space="preserve"><value>健康保険</value></data>
+  <data name="Deductions_IncludedInOtherDeductions" xml:space="preserve"><value>その他の控除に含まれます</value></data>
+  <data name="Deductions_RetirementContributions" xml:space="preserve"><value>退職金拠出</value></data>
+  <data name="Deductions_RetirementDescription" xml:space="preserve"><value>401(k)、IRAなど - その他の控除に含まれます</value></data>
+  <data name="Deductions_SimplifiedNotice" xml:space="preserve"><value>このページでは現在、簡略化された定率控除を使用しています。今後の機能強化により、個別の控除項目、税率区分、従業員ごとの福利厚生選択がサポートされる予定です。</value></data>
+  <data name="Deductions_ImpactSummary" xml:space="preserve"><value>控除影響サマリー</value></data>
+  <data name="Deductions_NoPayRuns" xml:space="preserve"><value>まだ給与計算が実行されていません。給与を実行して控除の影響を確認してください。</value></data>
+  <data name="Deductions_Column_PayRunDate" xml:space="preserve"><value>給与計算日</value></data>
+  <data name="Deductions_Column_Employees" xml:space="preserve"><value>従業員</value></data>
+  <data name="Deductions_Column_GrossPay" xml:space="preserve"><value>総支給額</value></data>
+  <data name="Deductions_Column_TotalTaxes" xml:space="preserve"><value>合計税額</value></data>
+  <data name="Deductions_Column_TotalDeductions" xml:space="preserve"><value>合計控除額</value></data>
+  <data name="Deductions_Column_NetPay" xml:space="preserve"><value>手取り額</value></data>
+  <data name="Deductions_Column_TakeHomePercent" xml:space="preserve"><value>手取り率 %</value></data>
+  <data name="Deductions_Error_Load" xml:space="preserve"><value>控除データの読み込みに失敗しました: {0}</value></data>
+  <data name="GeneralLedger_PageTitle" xml:space="preserve"><value>総勘定元帳 - 財務</value></data>
+  <data name="GeneralLedger_Title" xml:space="preserve"><value>総勘定元帳</value></data>
+  <data name="GeneralLedger_Subtitle" xml:space="preserve"><value>勘定科目表、仕訳、財務レポートを管理します</value></data>
+  <data name="GeneralLedger_ChartOfAccounts" xml:space="preserve"><value>勘定科目表</value></data>
+  <data name="GeneralLedger_ChartOfAccounts_Description" xml:space="preserve"><value>勘定科目の階層と構造を管理します</value></data>
+  <data name="GeneralLedger_ManageAccounts" xml:space="preserve"><value>勘定科目を管理</value></data>
+  <data name="GeneralLedger_JournalEntries" xml:space="preserve"><value>仕訳</value></data>
+  <data name="GeneralLedger_JournalEntries_Description" xml:space="preserve"><value>手動の仕訳と調整を記録します</value></data>
+  <data name="GeneralLedger_ViewEntries" xml:space="preserve"><value>仕訳を表示</value></data>
+  <data name="GeneralLedger_TrialBalance" xml:space="preserve"><value>試算表</value></data>
+  <data name="GeneralLedger_TrialBalance_Description" xml:space="preserve"><value>元帳残高の整合性を確認します</value></data>
+  <data name="GeneralLedger_ViewReport" xml:space="preserve"><value>レポートを表示</value></data>
+  <data name="GeneralLedger_AccountHistory" xml:space="preserve"><value>勘定科目履歴</value></data>
+  <data name="GeneralLedger_AccountHistory_Description" xml:space="preserve"><value>任意の勘定科目の詳細な取引履歴を表示します</value></data>
+  <data name="GeneralLedger_ViewHistory" xml:space="preserve"><value>履歴を表示</value></data>
+  <data name="GeneralLedger_FinancialStatements" xml:space="preserve"><value>財務諸表</value></data>
+  <data name="GeneralLedger_FinancialStatements_Description" xml:space="preserve"><value>損益計算書、貸借対照表、キャッシュフロー計算書</value></data>
+  <data name="GeneralLedger_ViewStatements" xml:space="preserve"><value>財務諸表を表示</value></data>
+  <data name="GeneralLedger_Budgets" xml:space="preserve"><value>予算</value></data>
+  <data name="GeneralLedger_Budgets_Description" xml:space="preserve"><value>予算計画と差異分析</value></data>
+  <data name="GeneralLedger_ManageBudgets" xml:space="preserve"><value>予算を管理</value></data>
+  <data name="GeneralLedger_Live" xml:space="preserve"><value>✓ 稼働中</value></data>
+  <data name="GeneralLedger_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="GeneralLedger_About" xml:space="preserve"><value>総勘定元帳について</value></data>
+  <data name="GeneralLedger_About_Description" xml:space="preserve"><value>総勘定元帳は会計システムの中核であり、すべての財務取引の完全な記録を提供します。</value></data>
+  <data name="GeneralLedger_About_ChartOfAccounts" xml:space="preserve"><value>勘定科目表 - 5つの勘定科目種別（資産、負債、資本、収益、費用）にわたる勘定構造を定義・整理します</value></data>
+  <data name="GeneralLedger_About_JournalEntries" xml:space="preserve"><value>仕訳 - 完全な借方/貸方検証による手動仕訳、調整、修正の記録</value></data>
+  <data name="GeneralLedger_About_TrialBalance" xml:space="preserve"><value>試算表 - リアルタイムの借方・貸方合計で帳簿の整合性を確認します</value></data>
+  <data name="GeneralLedger_About_AccountHistory" xml:space="preserve"><value>勘定科目履歴 - 任意の勘定科目を掘り下げて詳細な取引履歴を確認します（近日公開）</value></data>
+  <data name="GeneralLedger_About_FinancialStatements" xml:space="preserve"><value>財務諸表 - 損益計算書、貸借対照表、キャッシュフロー計算書を生成します（近日公開）</value></data>
+  <data name="GeneralLedger_About_Budgets" xml:space="preserve"><value>予算 - 予算を作成し、実績対予算のパフォーマンスを追跡します（近日公開）</value></data>
+  <data name="GeneralLedger_KeyFeatures" xml:space="preserve"><value>主な機能:</value></data>
+  <data name="GeneralLedger_Feature_DoubleEntry" xml:space="preserve"><value>複式簿記 - すべての取引が基本的な会計等式を維持します</value></data>
+  <data name="GeneralLedger_Feature_AutoPosting" xml:space="preserve"><value>自動転記 - 請求書、仕入先請求書、支払いが自動的に仕訳を作成します</value></data>
+  <data name="GeneralLedger_Feature_RealTimeBalances" xml:space="preserve"><value>リアルタイム残高 - 仕訳が転記されると勘定科目残高が即座に更新されます</value></data>
+  <data name="GeneralLedger_Feature_AuditTrail" xml:space="preserve"><value>監査証跡 - ソース追跡と取消機能を備えたすべての仕訳の完全な履歴</value></data>
+  <data name="InvoiceCreate_PageTitle" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="InvoiceCreate_Title" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="InvoiceCreate_CustomerInformation" xml:space="preserve"><value>顧客情報</value></data>
+  <data name="InvoiceCreate_CustomerName" xml:space="preserve"><value>顧客名</value></data>
+  <data name="InvoiceCreate_CustomerEmail" xml:space="preserve"><value>顧客メールアドレス</value></data>
+  <data name="InvoiceCreate_InvoiceDetails" xml:space="preserve"><value>請求書の詳細</value></data>
+  <data name="InvoiceCreate_Currency" xml:space="preserve"><value>通貨</value></data>
+  <data name="InvoiceCreate_Currency_USD" xml:space="preserve"><value>USD - 米ドル</value></data>
+  <data name="InvoiceCreate_Currency_EUR" xml:space="preserve"><value>EUR - ユーロ</value></data>
+  <data name="InvoiceCreate_Currency_GBP" xml:space="preserve"><value>GBP - 英ポンド</value></data>
+  <data name="InvoiceCreate_Currency_CAD" xml:space="preserve"><value>CAD - カナダドル</value></data>
+  <data name="InvoiceCreate_DueDate" xml:space="preserve"><value>支払期限</value></data>
+  <data name="InvoiceCreate_AssignedTo" xml:space="preserve"><value>担当者（従業員ID）</value></data>
+  <data name="InvoiceCreate_LineItems" xml:space="preserve"><value>明細項目</value></data>
+  <data name="InvoiceCreate_AddItem" xml:space="preserve"><value>項目を追加</value></data>
+  <data name="InvoiceCreate_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="InvoiceCreate_Qty" xml:space="preserve"><value>数量</value></data>
+  <data name="InvoiceCreate_UnitPrice" xml:space="preserve"><value>単価</value></data>
+  <data name="InvoiceCreate_DiscPercent" xml:space="preserve"><value>割引 %</value></data>
+  <data name="InvoiceCreate_TaxPercent" xml:space="preserve"><value>税率 %</value></data>
+  <data name="InvoiceCreate_AddLineItemPrompt" xml:space="preserve"><value>請求書を作成するには、少なくとも1つの明細項目を追加してください。</value></data>
+  <data name="InvoiceCreate_Subtotal" xml:space="preserve"><value>小計:</value></data>
+  <data name="InvoiceCreate_Discount" xml:space="preserve"><value>割引:</value></data>
+  <data name="InvoiceCreate_Tax" xml:space="preserve"><value>税額:</value></data>
+  <data name="InvoiceCreate_Total" xml:space="preserve"><value>合計:</value></data>
+  <data name="InvoiceCreate_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="InvoiceCreate_PaymentTerms" xml:space="preserve"><value>支払条件</value></data>
+  <data name="InvoiceCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>例：Net 30、受取時払い...</value></data>
+  <data name="InvoiceCreate_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="InvoiceCreate_Creating" xml:space="preserve"><value>作成中...</value></data>
+  <data name="InvoiceCreate_CreateInvoice" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="InvoiceCreate_Error_CustomerNameRequired" xml:space="preserve"><value>顧客名は必須です。</value></data>
+  <data name="InvoiceCreate_Error_LineItemRequired" xml:space="preserve"><value>説明付きの明細項目を少なくとも1つ追加してください。</value></data>
+  <data name="InvoiceCreate_Success_Created" xml:space="preserve"><value>請求書が正常に作成されました</value></data>
+  <data name="InvoiceCreate_Error_Create" xml:space="preserve"><value>請求書の作成に失敗しました: {0}</value></data>
+  <data name="InvoiceCreate_Error_Generic" xml:space="preserve"><value>請求書の作成中にエラーが発生しました: {0}</value></data>
+  <data name="InvoiceEdit_PageTitle" xml:space="preserve"><value>請求書を編集</value></data>
+  <data name="InvoiceEdit_NotFound" xml:space="preserve"><value>請求書が見つかりません。</value></data>
+  <data name="InvoiceEdit_Title" xml:space="preserve"><value>請求書 {0} を編集</value></data>
+  <data name="InvoiceEdit_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="InvoiceEdit_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="InvoiceEdit_Status_Sent" xml:space="preserve"><value>送付済み</value></data>
+  <data name="InvoiceEdit_Status_PartiallyPaid" xml:space="preserve"><value>一部支払済み</value></data>
+  <data name="InvoiceEdit_Status_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="InvoiceEdit_Status_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="InvoiceEdit_Status_Cancelled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="InvoiceEdit_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="InvoiceEdit_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="InvoiceEdit_Saving" xml:space="preserve"><value>保存中...</value></data>
+  <data name="InvoiceEdit_SaveChanges" xml:space="preserve"><value>変更を保存</value></data>
+  <data name="InvoiceEdit_Error_Load" xml:space="preserve"><value>請求書の読み込みに失敗しました: {0}</value></data>
+  <data name="InvoiceEdit_Error_CustomerNameRequired" xml:space="preserve"><value>顧客名は必須です。</value></data>
+  <data name="InvoiceEdit_Error_LineItemRequired" xml:space="preserve"><value>説明付きの明細項目を少なくとも1つ追加してください。</value></data>
+  <data name="InvoiceEdit_Success_Updated" xml:space="preserve"><value>請求書が正常に更新されました</value></data>
+  <data name="InvoiceEdit_Error_Update" xml:space="preserve"><value>請求書の更新に失敗しました: {0}</value></data>
+  <data name="InvoiceEdit_Error_Generic" xml:space="preserve"><value>請求書の更新中にエラーが発生しました: {0}</value></data>
+  <data name="InvoiceEdit_Success_Deleted" xml:space="preserve"><value>請求書が正常に削除されました</value></data>
+  <data name="InvoiceEdit_Error_Delete" xml:space="preserve"><value>請求書の削除に失敗しました: {0}</value></data>
+  <data name="InvoiceEdit_Error_DeleteGeneric" xml:space="preserve"><value>請求書の削除中にエラーが発生しました: {0}</value></data>
+  <data name="Invoices_PageTitle" xml:space="preserve"><value>請求書</value></data>
+  <data name="Invoices_CreateInvoice" xml:space="preserve"><value>請求書を作成</value></data>
+  <data name="Invoices_Title" xml:space="preserve"><value>請求書</value></data>
+  <data name="Invoices_Subtitle" xml:space="preserve"><value>顧客請求書を作成・管理します</value></data>
+  <data name="Invoices_Grid_Title" xml:space="preserve"><value>請求書</value></data>
+  <data name="Invoices_Grid_SearchPlaceholder" xml:space="preserve"><value>請求書を検索...</value></data>
+  <data name="Invoices_Column_InvoiceNumber" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="Invoices_Column_Customer" xml:space="preserve"><value>顧客</value></data>
+  <data name="Invoices_Column_Total" xml:space="preserve"><value>合計</value></data>
+  <data name="Invoices_Column_Balance" xml:space="preserve"><value>残高</value></data>
+  <data name="Invoices_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Invoices_Column_Due" xml:space="preserve"><value>期限</value></data>
+  <data name="Invoices_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Invoices_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Invoices_Send" xml:space="preserve"><value>送信</value></data>
+  <data name="Invoices_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="Invoices_Status_Sent" xml:space="preserve"><value>送付済み</value></data>
+  <data name="Invoices_Status_PartiallyPaid" xml:space="preserve"><value>一部支払済み</value></data>
+  <data name="Invoices_Status_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="Invoices_Status_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Invoices_Error_Load" xml:space="preserve"><value>請求書の読み込みに失敗しました: {0}</value></data>
+  <data name="Invoices_Success_Sent" xml:space="preserve"><value>請求書が送信されました</value></data>
+  <data name="Invoices_Error_Send" xml:space="preserve"><value>請求書の送信に失敗しました</value></data>
+  <data name="JournalEntries_PageTitle" xml:space="preserve"><value>仕訳 - 財務</value></data>
+  <data name="JournalEntries_NewEntry" xml:space="preserve"><value>新規仕訳</value></data>
+  <data name="JournalEntries_Title" xml:space="preserve"><value>仕訳</value></data>
+  <data name="JournalEntries_Subtitle" xml:space="preserve"><value>総勘定元帳の取引を記録・管理します</value></data>
+  <data name="JournalEntries_TotalEntries" xml:space="preserve"><value>仕訳合計件数</value></data>
+  <data name="JournalEntries_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="JournalEntries_Posted" xml:space="preserve"><value>転記済み</value></data>
+  <data name="JournalEntries_Column_EntryNumber" xml:space="preserve"><value>仕訳番号</value></data>
+  <data name="JournalEntries_Column_Date" xml:space="preserve"><value>日付</value></data>
+  <data name="JournalEntries_Column_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="JournalEntries_Column_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="JournalEntries_Column_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="JournalEntries_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="JournalEntries_Column_Debits" xml:space="preserve"><value>借方</value></data>
+  <data name="JournalEntries_Column_Credits" xml:space="preserve"><value>貸方</value></data>
+  <data name="JournalEntries_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="JournalEntries_PostEntry" xml:space="preserve"><value>仕訳を転記</value></data>
+  <data name="JournalEntries_DeleteDraft" xml:space="preserve"><value>下書きを削除</value></data>
+  <data name="JournalEntries_VoidEntry" xml:space="preserve"><value>仕訳を取消</value></data>
+  <data name="JournalEntries_ViewDetails" xml:space="preserve"><value>詳細を表示</value></data>
+  <data name="JournalEntries_Dialog_CreateTitle" xml:space="preserve"><value>仕訳を作成</value></data>
+  <data name="JournalEntries_Field_EntryDate" xml:space="preserve"><value>仕訳日 *</value></data>
+  <data name="JournalEntries_Field_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="JournalEntries_Field_Description" xml:space="preserve"><value>説明 *</value></data>
+  <data name="JournalEntries_Lines" xml:space="preserve"><value>明細行</value></data>
+  <data name="JournalEntries_Field_Account" xml:space="preserve"><value>勘定科目 *</value></data>
+  <data name="JournalEntries_Field_Debit" xml:space="preserve"><value>借方</value></data>
+  <data name="JournalEntries_Field_Credit" xml:space="preserve"><value>貸方</value></data>
+  <data name="JournalEntries_Field_LineDescription" xml:space="preserve"><value>明細行の説明</value></data>
+  <data name="JournalEntries_AddLine" xml:space="preserve"><value>明細行を追加</value></data>
+  <data name="JournalEntries_TotalDebits" xml:space="preserve"><value>借方合計: {0}</value></data>
+  <data name="JournalEntries_TotalCredits" xml:space="preserve"><value>貸方合計: {0}</value></data>
+  <data name="JournalEntries_BalanceWarning" xml:space="preserve"><value>借方と貸方の合計が一致する必要があります！</value></data>
+  <data name="JournalEntries_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="JournalEntries_CreateEntry" xml:space="preserve"><value>仕訳を作成</value></data>
+  <data name="JournalEntries_ViewDialog_Date" xml:space="preserve"><value>日付:</value></data>
+  <data name="JournalEntries_ViewDialog_Description" xml:space="preserve"><value>説明:</value></data>
+  <data name="JournalEntries_ViewDialog_Reference" xml:space="preserve"><value>参照番号:</value></data>
+  <data name="JournalEntries_ViewDialog_Status" xml:space="preserve"><value>状態:</value></data>
+  <data name="JournalEntries_Column_Account" xml:space="preserve"><value>勘定科目</value></data>
+  <data name="JournalEntries_ViewDialog_TotalDebits" xml:space="preserve"><value>借方合計:</value></data>
+  <data name="JournalEntries_ViewDialog_TotalCredits" xml:space="preserve"><value>貸方合計:</value></data>
+  <data name="JournalEntries_Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="Payables_PageTitle" xml:space="preserve"><value>買掛金</value></data>
+  <data name="Payables_Title" xml:space="preserve"><value>買掛金</value></data>
+  <data name="Payables_Subtitle" xml:space="preserve"><value>仕入先請求書と支払いを追跡します</value></data>
+  <data name="Payables_Bills_Title" xml:space="preserve"><value>仕入先請求書</value></data>
+  <data name="Payables_Bills_Description" xml:space="preserve"><value>仕入先請求書を記録・管理します</value></data>
+  <data name="Payables_Bills_ViewButton" xml:space="preserve"><value>請求書を表示</value></data>
+  <data name="Payables_VendorPayments_Title" xml:space="preserve"><value>仕入先への支払い</value></data>
+  <data name="Payables_VendorPayments_Description" xml:space="preserve"><value>仕入先への支払いをスケジュール・実行します</value></data>
+  <data name="Payables_VendorPayments_ViewButton" xml:space="preserve"><value>仕入先への支払いを表示</value></data>
+  <data name="Payments_PageTitle" xml:space="preserve"><value>支払い</value></data>
+  <data name="Payments_Title" xml:space="preserve"><value>支払い</value></data>
+  <data name="Payments_Subtitle" xml:space="preserve"><value>入金の記録と照合を行います</value></data>
+  <data name="Payments_RecordPayment" xml:space="preserve"><value>支払いを記録</value></data>
+  <data name="Payments_Column_InvoiceNumber" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="Payments_Column_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="Payments_Column_Method" xml:space="preserve"><value>方法</value></data>
+  <data name="Payments_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Payments_Column_Date" xml:space="preserve"><value>日付</value></data>
+  <data name="Payments_Column_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="Payments_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Payments_Empty" xml:space="preserve"><value>まだ支払いが記録されていません。最初の支払いを記録して開始してください。</value></data>
+  <data name="Payments_Dialog_Title" xml:space="preserve"><value>支払いを記録</value></data>
+  <data name="Payments_Field_InvoiceId" xml:space="preserve"><value>請求書ID（任意）</value></data>
+  <data name="Payments_Field_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="Payments_Field_Method" xml:space="preserve"><value>支払方法</value></data>
+  <data name="Payments_Field_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="Payments_Field_PaymentDate" xml:space="preserve"><value>支払日</value></data>
+  <data name="Payments_Field_TransactionReference" xml:space="preserve"><value>取引参照番号</value></data>
+  <data name="Payments_Field_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="Payments_Method_CreditCard" xml:space="preserve"><value>クレジットカード</value></data>
+  <data name="Payments_Method_BankTransfer" xml:space="preserve"><value>銀行振込</value></data>
+  <data name="Payments_Method_Cash" xml:space="preserve"><value>現金</value></data>
+  <data name="Payments_Method_Check" xml:space="preserve"><value>小切手</value></data>
+  <data name="Payments_Method_PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Payments_Method_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Payments_Status_Pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Payments_Status_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="Payments_Status_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="Payments_Status_Refunded" xml:space="preserve"><value>返金済み</value></data>
+  <data name="Payments_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Payments_Recording" xml:space="preserve"><value>記録中...</value></data>
+  <data name="Payments_Error_AmountRequired" xml:space="preserve"><value>金額はゼロより大きい必要があります。</value></data>
+  <data name="Payments_Error_LoadPayments" xml:space="preserve"><value>支払いの読み込みに失敗しました: {0}</value></data>
+  <data name="Payments_Success_Recorded" xml:space="preserve"><value>支払いが正常に記録されました</value></data>
+  <data name="Payments_Error_Record" xml:space="preserve"><value>支払いの記録に失敗しました: {0}</value></data>
+  <data name="Payments_Error_RecordException" xml:space="preserve"><value>支払いの記録中にエラーが発生しました: {0}</value></data>
+  <data name="Payments_Success_Deleted" xml:space="preserve"><value>支払いが削除されました</value></data>
+  <data name="Payments_Error_Delete" xml:space="preserve"><value>支払いの削除に失敗しました</value></data>
+  <data name="Payments_Error_Generic" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Payroll_PageTitle" xml:space="preserve"><value>給与</value></data>
+  <data name="Payroll_Title" xml:space="preserve"><value>給与</value></data>
+  <data name="Payroll_Subtitle" xml:space="preserve"><value>給与サイクルを実行し、控除を管理します</value></data>
+  <data name="Payroll_PayRuns_Title" xml:space="preserve"><value>給与計算実行</value></data>
+  <data name="Payroll_PayRuns_Description" xml:space="preserve"><value>給与サイクルを処理・確認します</value></data>
+  <data name="Payroll_PayRuns_ViewButton" xml:space="preserve"><value>給与計算実行を表示</value></data>
+  <data name="Payroll_Deductions_Title" xml:space="preserve"><value>控除</value></data>
+  <data name="Payroll_Deductions_Description" xml:space="preserve"><value>税金、福利厚生、源泉徴収を管理します</value></data>
+  <data name="Payroll_Deductions_ViewButton" xml:space="preserve"><value>控除を表示</value></data>
+  <data name="Payroll_Configuration_Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Payroll_Configuration_Description" xml:space="preserve"><value>従業員の賃金、税率、控除を管理します</value></data>
+  <data name="Payroll_Configuration_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="Payroll_Configuration_Button" xml:space="preserve"><value>給与を設定</value></data>
+  <data name="PayrollConfig_PageTitle" xml:space="preserve"><value>給与設定</value></data>
+  <data name="PayrollConfig_Title" xml:space="preserve"><value>給与設定</value></data>
+  <data name="PayrollConfig_Subtitle" xml:space="preserve"><value>従業員の賃金、税率、控除率を管理します</value></data>
+  <data name="PayrollConfig_GlobalRates_Title" xml:space="preserve"><value>グローバル料率</value></data>
+  <data name="PayrollConfig_Field_DefaultRate" xml:space="preserve"><value>デフォルト時給</value></data>
+  <data name="PayrollConfig_Field_TaxRate" xml:space="preserve"><value>税率（%）</value></data>
+  <data name="PayrollConfig_Field_DeductionRate" xml:space="preserve"><value>その他の控除（%）</value></data>
+  <data name="PayrollConfig_Saving" xml:space="preserve"><value>保存中...</value></data>
+  <data name="PayrollConfig_SaveGlobalRates" xml:space="preserve"><value>グローバル料率を保存</value></data>
+  <data name="PayrollConfig_EmployeeWages_Title" xml:space="preserve"><value>従業員の賃金</value></data>
+  <data name="PayrollConfig_AddEmployee" xml:space="preserve"><value>従業員を追加</value></data>
+  <data name="PayrollConfig_NoWages" xml:space="preserve"><value>従業員固有の賃金が設定されていません。従業員はデフォルトの料率を使用します。</value></data>
+  <data name="PayrollConfig_HourlyRateSuffix" xml:space="preserve"><value>時給 {0}</value></data>
+  <data name="PayrollConfig_Dialog_AddTitle" xml:space="preserve"><value>従業員の賃金を追加</value></data>
+  <data name="PayrollConfig_Dialog_EditTitle" xml:space="preserve"><value>従業員の賃金を編集</value></data>
+  <data name="PayrollConfig_LookupEmployee" xml:space="preserve"><value>従業員を検索</value></data>
+  <data name="PayrollConfig_EnterEmployeeId" xml:space="preserve"><value>従業員IDを入力</value></data>
+  <data name="PayrollConfig_Field_SelectEmployee" xml:space="preserve"><value>従業員を選択</value></data>
+  <data name="PayrollConfig_Field_EmployeeId" xml:space="preserve"><value>従業員ID</value></data>
+  <data name="PayrollConfig_Field_HourlyRate" xml:space="preserve"><value>時給</value></data>
+  <data name="PayrollConfig_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="PayrollConfig_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="PayrollConfig_Error_LoadConfiguration" xml:space="preserve"><value>設定の読み込みに失敗しました: {0}</value></data>
+  <data name="PayrollConfig_Success_RatesUpdated" xml:space="preserve"><value>グローバル料率が正常に更新されました</value></data>
+  <data name="PayrollConfig_Error_UpdateRates" xml:space="preserve"><value>料率の更新に失敗しました: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveRates" xml:space="preserve"><value>料率の保存中にエラーが発生しました: {0}</value></data>
+  <data name="PayrollConfig_Warning_SelectEmployee" xml:space="preserve"><value>従業員を選択してください</value></data>
+  <data name="PayrollConfig_Warning_EmployeeIdRequired" xml:space="preserve"><value>従業員IDは必須です</value></data>
+  <data name="PayrollConfig_Success_WageUpdated" xml:space="preserve"><value>{0} の賃金が正常に更新されました</value></data>
+  <data name="PayrollConfig_Error_UpdateWage" xml:space="preserve"><value>賃金の更新に失敗しました: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveWage" xml:space="preserve"><value>賃金の保存中にエラーが発生しました: {0}</value></data>
+  <data name="PayRuns_PageTitle" xml:space="preserve"><value>給与計算実行</value></data>
+  <data name="PayRuns_Title" xml:space="preserve"><value>給与計算実行</value></data>
+  <data name="PayRuns_Subtitle" xml:space="preserve"><value>給与サイクルを処理・確認します</value></data>
+  <data name="PayRuns_Running" xml:space="preserve"><value>実行中...</value></data>
+  <data name="PayRuns_RunPayroll" xml:space="preserve"><value>給与を実行</value></data>
+  <data name="PayRuns_PendingTimesheets" xml:space="preserve"><value>保留中のタイムシート</value></data>
+  <data name="PayRuns_NoTimesheets" xml:space="preserve"><value>待機中のタイムシートはありません。従業員がその日の勤務終了を打刻すると、タイムシートがここに表示されます。</value></data>
+  <data name="PayRuns_Column_Employee" xml:space="preserve"><value>従業員</value></data>
+  <data name="PayRuns_Column_WorkDate" xml:space="preserve"><value>勤務日</value></data>
+  <data name="PayRuns_Column_Hours" xml:space="preserve"><value>時間</value></data>
+  <data name="PayRuns_RecentPayRuns" xml:space="preserve"><value>最近の給与計算実行</value></data>
+  <data name="PayRuns_NoPayRuns" xml:space="preserve"><value>まだ給与計算実行がありません。</value></data>
+  <data name="PayRuns_Column_RunDate" xml:space="preserve"><value>実行日</value></data>
+  <data name="PayRuns_Column_Employees" xml:space="preserve"><value>従業員</value></data>
+  <data name="PayRuns_Column_GrossPay" xml:space="preserve"><value>総支給額</value></data>
+  <data name="PayRuns_Column_Taxes" xml:space="preserve"><value>税金</value></data>
+  <data name="PayRuns_Column_Deductions" xml:space="preserve"><value>控除</value></data>
+  <data name="PayRuns_Column_NetPay" xml:space="preserve"><value>手取り額</value></data>
+  <data name="PayRuns_Error_LoadData" xml:space="preserve"><value>給与データの読み込みに失敗しました: {0}</value></data>
+  <data name="PayRuns_Success_Completed" xml:space="preserve"><value>給与計算の実行が完了しました。</value></data>
+  <data name="PayRuns_Error_RunFailed" xml:space="preserve"><value>給与の実行に失敗しました: {0}</value></data>
+  <data name="PayRuns_Error_RunException" xml:space="preserve"><value>給与の実行に失敗しました: {0}</value></data>
+  <data name="Receivables_PageTitle" xml:space="preserve"><value>売掛金</value></data>
+  <data name="Receivables_Title" xml:space="preserve"><value>売掛金</value></data>
+  <data name="Receivables_Subtitle" xml:space="preserve"><value>顧客請求書と回収を管理します</value></data>
+  <data name="Receivables_Invoices_Title" xml:space="preserve"><value>請求書</value></data>
+  <data name="Receivables_Invoices_Description" xml:space="preserve"><value>顧客請求書を作成・追跡します</value></data>
+  <data name="Receivables_Invoices_ViewButton" xml:space="preserve"><value>請求書を表示</value></data>
+  <data name="Receivables_Collections_Title" xml:space="preserve"><value>債権回収</value></data>
+  <data name="Receivables_Collections_Description" xml:space="preserve"><value>期限超過の売掛金をフォローアップします</value></data>
+  <data name="Receivables_Collections_ViewButton" xml:space="preserve"><value>債権回収を表示</value></data>
+  <data name="Reports_PageTitle" xml:space="preserve"><value>財務レポート</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>財務分析</value></data>
+  <data name="Reports_Subtitle" xml:space="preserve"><value>売上傾向と財務レポート</value></data>
+  <data name="Reports_Revenue_Title" xml:space="preserve"><value>収益（過去6か月）</value></data>
+  <data name="Reports_Column_Month" xml:space="preserve"><value>月</value></data>
+  <data name="Reports_Column_Revenue" xml:space="preserve"><value>収益</value></data>
+  <data name="Reports_InvoicesByStatus_Title" xml:space="preserve"><value>状態別請求書</value></data>
+  <data name="Reports_Error_LoadReports" xml:space="preserve"><value>財務レポートの読み込みに失敗しました: {0}</value></data>
+  <data name="TrialBalance_PageTitle" xml:space="preserve"><value>試算表 - 財務</value></data>
+  <data name="TrialBalance_AsOfDate" xml:space="preserve"><value>基準日</value></data>
+  <data name="TrialBalance_Title" xml:space="preserve"><value>試算表</value></data>
+  <data name="TrialBalance_Subtitle" xml:space="preserve"><value>元帳残高の整合性を確認します</value></data>
+  <data name="TrialBalance_TotalDebits" xml:space="preserve"><value>借方合計</value></data>
+  <data name="TrialBalance_TotalCredits" xml:space="preserve"><value>貸方合計</value></data>
+  <data name="TrialBalance_InBalance" xml:space="preserve"><value>試算表は貸借が一致しています！借方と貸方が等しくなっています。</value></data>
+  <data name="TrialBalance_OutOfBalance_Label" xml:space="preserve"><value>貸借不一致！</value></data>
+  <data name="TrialBalance_OutOfBalance_Difference" xml:space="preserve"><value>差額: {0}</value></data>
+  <data name="TrialBalance_Column_AccountNumber" xml:space="preserve"><value>勘定科目番号</value></data>
+  <data name="TrialBalance_Column_AccountName" xml:space="preserve"><value>勘定科目名</value></data>
+  <data name="TrialBalance_Column_Type" xml:space="preserve"><value>種類</value></data>
+  <data name="TrialBalance_Column_Debit" xml:space="preserve"><value>借方</value></data>
+  <data name="TrialBalance_Column_Credit" xml:space="preserve"><value>貸方</value></data>
+  <data name="TrialBalance_Footer_TotalDebits" xml:space="preserve"><value>借方合計: {0}</value></data>
+  <data name="TrialBalance_Footer_TotalCredits" xml:space="preserve"><value>貸方合計: {0}</value></data>
+  <data name="TrialBalance_AccountCount" xml:space="preserve"><value>{0} 件の勘定科目</value></data>
+  <data name="TrialBalance_Breakdown_Debit" xml:space="preserve"><value>借方: {0}</value></data>
+  <data name="TrialBalance_Breakdown_Credit" xml:space="preserve"><value>貸方: {0}</value></data>
+  <data name="TrialBalance_Error_LoadTrialBalance" xml:space="preserve"><value>試算表の読み込みに失敗しました: {0}</value></data>
+  <data name="TrialBalance_Type_Asset" xml:space="preserve"><value>資産</value></data>
+  <data name="TrialBalance_Type_Liability" xml:space="preserve"><value>負債</value></data>
+  <data name="TrialBalance_Type_Equity" xml:space="preserve"><value>資本</value></data>
+  <data name="TrialBalance_Type_Revenue" xml:space="preserve"><value>収益</value></data>
+  <data name="TrialBalance_Type_Expense" xml:space="preserve"><value>費用</value></data>
+  <data name="VendorPayments_PageTitle" xml:space="preserve"><value>仕入先への支払い</value></data>
+  <data name="VendorPayments_RecordPayment" xml:space="preserve"><value>仕入先への支払いを記録</value></data>
+  <data name="VendorPayments_Title" xml:space="preserve"><value>仕入先への支払い</value></data>
+  <data name="VendorPayments_Subtitle" xml:space="preserve"><value>仕入先への支払いをスケジュール・実行します</value></data>
+  <data name="VendorPayments_Column_Vendor" xml:space="preserve"><value>仕入先</value></data>
+  <data name="VendorPayments_Column_BillNumber" xml:space="preserve"><value>請求書番号</value></data>
+  <data name="VendorPayments_Column_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="VendorPayments_Column_Method" xml:space="preserve"><value>方法</value></data>
+  <data name="VendorPayments_Column_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="VendorPayments_Column_Date" xml:space="preserve"><value>日付</value></data>
+  <data name="VendorPayments_Column_Reference" xml:space="preserve"><value>参照番号</value></data>
+  <data name="VendorPayments_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="VendorPayments_Empty" xml:space="preserve"><value>まだ仕入先への支払いが記録されていません。最初の支払いを記録して開始してください。</value></data>
+  <data name="VendorPayments_Dialog_Title" xml:space="preserve"><value>仕入先への支払いを記録</value></data>
+  <data name="VendorPayments_Field_BillId" xml:space="preserve"><value>請求書ID（任意）</value></data>
+  <data name="VendorPayments_Field_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="VendorPayments_Field_Method" xml:space="preserve"><value>支払方法</value></data>
+  <data name="VendorPayments_Field_Status" xml:space="preserve"><value>状態</value></data>
+  <data name="VendorPayments_Field_PaymentDate" xml:space="preserve"><value>支払日</value></data>
+  <data name="VendorPayments_Field_TransactionReference" xml:space="preserve"><value>取引参照番号</value></data>
+  <data name="VendorPayments_Field_Notes" xml:space="preserve"><value>メモ</value></data>
+  <data name="VendorPayments_Method_CreditCard" xml:space="preserve"><value>クレジットカード</value></data>
+  <data name="VendorPayments_Method_BankTransfer" xml:space="preserve"><value>銀行振込</value></data>
+  <data name="VendorPayments_Method_Cash" xml:space="preserve"><value>現金</value></data>
+  <data name="VendorPayments_Method_Check" xml:space="preserve"><value>小切手</value></data>
+  <data name="VendorPayments_Method_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="VendorPayments_Status_Pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="VendorPayments_Status_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="VendorPayments_Status_Failed" xml:space="preserve"><value>失敗</value></data>
+  <data name="VendorPayments_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="VendorPayments_Recording" xml:space="preserve"><value>記録中...</value></data>
+  <data name="VendorPayments_Error_AmountRequired" xml:space="preserve"><value>金額はゼロより大きい必要があります。</value></data>
+  <data name="VendorPayments_Error_LoadPayments" xml:space="preserve"><value>仕入先への支払いの読み込みに失敗しました: {0}</value></data>
+  <data name="VendorPayments_Success_Recorded" xml:space="preserve"><value>仕入先への支払いが正常に記録されました</value></data>
+  <data name="VendorPayments_Error_Record" xml:space="preserve"><value>支払いの記録に失敗しました: {0}</value></data>
+  <data name="VendorPayments_Error_RecordException" xml:space="preserve"><value>支払いの記録中にエラーが発生しました: {0}</value></data>
+  <data name="VendorPayments_Success_Deleted" xml:space="preserve"><value>仕入先への支払いが削除されました</value></data>
+  <data name="VendorPayments_Error_Delete" xml:space="preserve"><value>支払いの削除に失敗しました</value></data>
+  <data name="VendorPayments_Error_Generic" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Reports_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="Reports_Status_Sent" xml:space="preserve"><value>送付済み</value></data>
+  <data name="Reports_Status_PartiallyPaid" xml:space="preserve"><value>一部支払済み</value></data>
+  <data name="Reports_Status_Paid" xml:space="preserve"><value>支払済み</value></data>
+  <data name="Reports_Status_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Reports_Status_Cancelled" xml:space="preserve"><value>キャンセル済み</value></data>
+  <data name="Reports_InvoiceCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="JournalEntries_Status_Draft" xml:space="preserve"><value>下書き</value></data>
+  <data name="JournalEntries_Status_Posted" xml:space="preserve"><value>転記済み</value></data>
+  <data name="JournalEntries_Status_Void" xml:space="preserve"><value>取消済み</value></data>
+  <data name="JournalEntries_Error_LoadEntries" xml:space="preserve"><value>仕訳の読み込みに失敗しました: {0}</value></data>
+  <data name="JournalEntries_Error_LoadAccounts" xml:space="preserve"><value>勘定科目の読み込みに失敗しました: {0}</value></data>
+  <data name="JournalEntries_Success_Created" xml:space="preserve"><value>仕訳が作成されました</value></data>
+  <data name="JournalEntries_Error_Create" xml:space="preserve"><value>仕訳の作成に失敗しました: {0}</value></data>
+  <data name="JournalEntries_Success_Posted" xml:space="preserve"><value>仕訳が正常に転記されました</value></data>
+  <data name="JournalEntries_Error_Post" xml:space="preserve"><value>仕訳の転記に失敗しました: {0}</value></data>
+  <data name="JournalEntries_Success_Voided" xml:space="preserve"><value>仕訳が取り消されました</value></data>
+  <data name="JournalEntries_Error_Void" xml:space="preserve"><value>仕訳の取消に失敗しました: {0}</value></data>
+</root>

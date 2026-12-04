@@ -2,6 +2,8 @@
 @using CRM.Application.DTOs
 @using CRM.Application.Interfaces
 @using ApexCharts
+@using BusinessAsUsual.Core.Modules.Registries
+@using BusinessAsUsual.Shared.UI.Components
 @inject IReportService ReportService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -11,37 +13,27 @@
 <PageTitle>@Localizer["Reports_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="MudBlazor.Color.Primary">@Localizer["Reports_Breadcrumb_Reports"]</MudText>
-    </div>
+    <ModuleReportHeader Module="CrmModuleRegistry.Definition"
+                         Title="@Localizer["Reports_Title"].Value"
+                         Icon="@Icons.Material.Filled.BarChart">
+        <Actions>
+            <MudSelect T="int" Value="_dateRange" ValueChanged="OnDateRangeChanged"
+                       Label="@Localizer["Reports_DateRange_Label"]" Variant="Variant.Outlined"
+                       Style="min-width: 200px;">
+                <MudSelectItem Value="30">@Localizer["Reports_DateRange_Last30"]</MudSelectItem>
+                <MudSelectItem Value="60">@Localizer["Reports_DateRange_Last60"]</MudSelectItem>
+                <MudSelectItem Value="90">@Localizer["Reports_DateRange_Last90"]</MudSelectItem>
+                <MudSelectItem Value="180">@Localizer["Reports_DateRange_Last6Months"]</MudSelectItem>
+                <MudSelectItem Value="365">@Localizer["Reports_DateRange_LastYear"]</MudSelectItem>
+                <MudSelectItem Value="0">@Localizer["Reports_DateRange_AllTime"]</MudSelectItem>
+            </MudSelect>
 
-    <!-- Header with Title and Date Filter -->
-    <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
-        <MudText Typo="Typo.h4" Class="flex-grow-1">
-            <MudIcon Icon="@Icons.Material.Filled.BarChart" Class="mr-2" />
-            @Localizer["Reports_Title"]
-        </MudText>
-
-        <MudSelect T="int" Value="_dateRange" ValueChanged="OnDateRangeChanged" 
-                   Label="@Localizer["Reports_DateRange_Label"]" Variant="Variant.Outlined" 
-                   Style="min-width: 200px;">
-            <MudSelectItem Value="30">@Localizer["Reports_DateRange_Last30"]</MudSelectItem>
-            <MudSelectItem Value="60">@Localizer["Reports_DateRange_Last60"]</MudSelectItem>
-            <MudSelectItem Value="90">@Localizer["Reports_DateRange_Last90"]</MudSelectItem>
-            <MudSelectItem Value="180">@Localizer["Reports_DateRange_Last6Months"]</MudSelectItem>
-            <MudSelectItem Value="365">@Localizer["Reports_DateRange_LastYear"]</MudSelectItem>
-            <MudSelectItem Value="0">@Localizer["Reports_DateRange_AllTime"]</MudSelectItem>
-        </MudSelect>
-
-        <MudIconButton Icon="@Icons.Material.Filled.Refresh" 
-                       Color="MudBlazor.Color.Primary" 
-                       OnClick="LoadReportsAsync"
-                       title="@Localizer["Reports_RefreshTooltip"].Value" />
-    </MudStack>
+            <MudIconButton Icon="@Icons.Material.Filled.Refresh"
+                           Color="MudBlazor.Color.Primary"
+                           OnClick="LoadReportsAsync"
+                           title="@Localizer["Reports_RefreshTooltip"].Value" />
+        </Actions>
+    </ModuleReportHeader>
 
     @if (_loading)
     {

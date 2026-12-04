@@ -1,0 +1,67 @@
+@using MudBlazor
+@using Mining.Application.DTOs
+
+<MudDialog>
+    <DialogContent>
+        <MudForm>
+            <MudSelect T="Guid" Label="Site" @bind-Value="_siteId" Required="true">
+                @foreach (var site in Sites)
+                {
+                    <MudSelectItem T="Guid" Value="@site.Id">@site.Name</MudSelectItem>
+                }
+            </MudSelect>
+            <MudSelect T="string" Label="Reading Type" @bind-Value="_readingType" Required="true" Class="mt-3">
+                @foreach (var type in ReadingTypes)
+                {
+                    <MudSelectItem T="string" Value="@type">@type</MudSelectItem>
+                }
+            </MudSelect>
+            <MudNumericField T="double" Label="Value" @bind-Value="_value" Class="mt-3" />
+            <MudTextField T="string" Label="Unit" @bind-Value="_unit" Class="mt-3" Placeholder="e.g. ug/m3, pH, dB" />
+            <MudNumericField T="double?" Label="Threshold (optional)" @bind-Value="_threshold" Class="mt-3" />
+            <MudTextField T="string" Label="Recorded By" @bind-Value="_recordedBy" Class="mt-3" />
+            <MudTextField T="string" Label="Notes" @bind-Value="_notes" Lines="2" Class="mt-3" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public List<ExtractionSiteDto> Sites { get; set; } = new();
+    [Parameter] public List<string> ReadingTypes { get; set; } = new();
+
+    private Guid _siteId;
+    private string _readingType = "AirQuality";
+    private double _value;
+    private string _unit = string.Empty;
+    private double? _threshold;
+    private string? _recordedBy;
+    private string? _notes;
+
+    protected override void OnInitialized()
+    {
+        _siteId = Sites.FirstOrDefault()?.Id ?? Guid.Empty;
+        _readingType = ReadingTypes.FirstOrDefault() ?? "AirQuality";
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void Submit()
+    {
+        var request = new CreateEnvironmentalReadingRequest
+        {
+            ExtractionSiteId = _siteId,
+            ReadingType = _readingType,
+            Value = _value,
+            Unit = _unit,
+            ThresholdValue = _threshold,
+            RecordedBy = _recordedBy,
+            Notes = _notes
+        };
+        MudDialog.Close(DialogResult.Ok(request));
+    }
+}

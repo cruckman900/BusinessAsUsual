@@ -27,10 +27,60 @@ public class HRSeeder : IModuleSeeder<HRDbContext>
     // of truth. Callers should normally use the parameterless SeedAsync() below.
     Task IModuleSeeder<HRDbContext>.SeedAsync(HRDbContext context) => SeedAsync();
 
+    /// <summary>
+    /// Ensures the dedicated Employee record for the seeded Platform demo admin user
+    /// (admin@businessasusual.com, Platform.Domain.Entities.User.Id =
+    /// 99999999-9999-9999-9999-999999999999) exists, so the admin login has a real HR
+    /// identity to punch time-clock entries under instead of a placeholder string.
+    /// Platform.Infrastructure's LinkAdminUserToEmployee migration sets that User's
+    /// EmployeeId to this exact Guid so the "employee_id" auth cookie claim (see
+    /// SharedAuthDefaults.EmployeeIdClaimType) resolves to this employee.
+    /// Idempotent: safe to call whether or not the rest of the demo dataset has been
+    /// seeded, so pre-existing databases created before this record was introduced
+    /// still get it reconciled on startup.
+    /// </summary>
+    private static async Task EnsureAdminEmployeeAsync(HRDbContext context, bool saveChanges = true)
+    {
+        var adminEmployeeId = Guid.Parse("00000000-0000-0000-0000-00000000ad00");
+        var exists = await context.Employees.FindAsync(adminEmployeeId) is not null;
+        if (exists)
+        {
+            return;
+        }
+
+        context.Employees.Add(new Employee
+        {
+            Id = adminEmployeeId,
+            CompanyId = DemoTenant.CompanyId,
+            FirstName = "Admin",
+            LastName = "User",
+            Email = "admin@businessasusual.com",
+            JobTitle = "Administrator",
+            EmploymentType = EmploymentType.FullTime,
+            Status = EmploymentStatus.Active,
+            HireDate = DateTime.UtcNow.AddYears(-1),
+            WorkLocation = "Business City, CA",
+            SalaryGrade = "Executive",
+            CreatedAt = DateTime.UtcNow
+        });
+
+        if (saveChanges)
+        {
+            await context.SaveChangesAsync();
+        }
+    }
+
     public async Task SeedAsync()
     {
         var context = _context;
-        if (context.Employees.Any()) return; // Already seeded
+        if (context.Employees.Any())
+        {
+            // Already seeded. Still reconcile the dedicated admin Employee below,
+            // since it was introduced after the initial demo dataset shipped and
+            // existing databases won't otherwise pick it up on restart.
+            await EnsureAdminEmployeeAsync(context);
+            return;
+        }
 
         var demoCompanyId = DemoTenant.CompanyId;
 
@@ -108,6 +158,15 @@ public class HRSeeder : IModuleSeeder<HRDbContext>
         };
 
         context.Departments.AddRange(engineering, sales, hr, finance, support);
+
+        // Dedicated Employee record for the seeded Platform demo admin user
+        // (admin@businessasusual.com, Platform.Domain.Entities.User.Id =
+        // 99999999-9999-9999-9999-999999999999), so the admin login has a real HR
+        // identity to punch time-clock entries under instead of a placeholder string.
+        // Platform.Infrastructure's AddAdminEmployeeLink migration sets that User's
+        // EmployeeId to this exact Guid so the "employee_id" auth cookie claim (see
+        // SharedAuthDefaults.EmployeeIdClaimType) resolves to this employee.
+        await EnsureAdminEmployeeAsync(context, saveChanges: false);
 
         // === EMPLOYEES ===
         var ceoId = Guid.NewGuid();
@@ -328,12 +387,16 @@ public class HRSeeder : IModuleSeeder<HRDbContext>
         context.Courses.AddRange(courseLeadership, courseSecurity, courseSales, courseCompliance);
         await context.SaveChangesAsync();
 
+        // SourceEventId is a per-event idempotency key (unique index on
+        // TrainingCompletions.SourceEventId), so each seeded row needs its own
+        // unique value instead of the default Guid.Empty for all rows, which
+        // violated the unique constraint on the 2nd+ insert and aborted seeding.
         context.TrainingCompletions.AddRange(
-            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev1Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-2) },
-            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev2Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-1) },
-            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = engManagerId, CourseId = courseLeadership.Id, CourseName = courseLeadership.Title, CompletionDate = DateTime.UtcNow.AddMonths(-3) },
-            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = salesManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20) },
-            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = hrManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20) }
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev1Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-2), SourceEventId = Guid.NewGuid() },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = dev2Id, CourseId = courseSecurity.Id, CourseName = courseSecurity.Title, CompletionDate = DateTime.UtcNow.AddMonths(-1), SourceEventId = Guid.NewGuid() },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = engManagerId, CourseId = courseLeadership.Id, CourseName = courseLeadership.Title, CompletionDate = DateTime.UtcNow.AddMonths(-3), SourceEventId = Guid.NewGuid() },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = salesManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20), SourceEventId = Guid.NewGuid() },
+            new TrainingCompletion { CompanyId = demoCompanyId, EmployeeId = hrManagerId, CourseId = courseCompliance.Id, CourseName = courseCompliance.Title, CompletionDate = DateTime.UtcNow.AddDays(-20), SourceEventId = Guid.NewGuid() }
         );
 
         // === TIME-OFF REQUESTS ===

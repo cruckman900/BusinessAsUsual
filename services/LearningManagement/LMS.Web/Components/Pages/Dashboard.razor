@@ -1,0 +1,314 @@
+@page "/lms"
+@rendermode InteractiveServer
+@using LMS.Domain.Repositories
+@using LMS.Domain.Entities
+@using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Shared.Auth
+@using BusinessAsUsual.Core.Modules
+@using BusinessAsUsual.Core.Modules.Registries
+@inject ICourseRepository CourseRepository
+@inject IAssignmentRepository AssignmentRepository
+@inject ILearnerProgressRepository LearnerProgressRepository
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>Learning Management - Dashboard</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.School" Class="mr-2" />
+        Learning Management
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
+        Access training, track progress, and manage learning initiatives
+    </MudText>
+
+    @if (_isLoading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mb-4" />
+    }
+    else
+    {
+        <MudGrid Spacing="3">
+            <!-- Quick Stats -->
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Available Courses</MudText>
+                        <MudText Typo="Typo.h4" Color="Color.Primary">@_totalCourses</MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">My Active Courses</MudText>
+                        <MudText Typo="Typo.h4" Color="Color.Info">@_activeAssignments</MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Completions</MudText>
+                        <MudText Typo="Typo.h4" Color="Color.Success">@_completions</MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+
+            <MudItem xs="12" sm="6" md="3">
+                <MudPaper Class="pa-4" Elevation="2">
+                    <MudStack Spacing="1">
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">Completion Rate</MudText>
+                        <MudText Typo="Typo.h4" Color="Color.Warning">@_completionRate.ToString("F0")%</MudText>
+                    </MudStack>
+                </MudPaper>
+            </MudItem>
+
+                    </MudGrid>
+
+                    <!-- Module Navigation Cards (driven by LMSModuleRegistry.Definition — see docs/MODULE_CATALOG_UNIFIED_REFERENCE.md) -->
+                    <!-- Grouped into dashboard sections via ModuleFeature.DashboardGroup, each rendered under its own header. -->
+                    <!-- Card shape kept consistent with other module dashboards (e.g. Inventory): centered icon, title, blurb, then a full-width button. -->
+                    @foreach (var group in _dashboardGroups)
+                    {
+                        <MudGrid Class="mt-6">
+                            <MudItem xs="12">
+                                <MudText Typo="Typo.h5" Class="mb-4">@group.Name</MudText>
+                            </MudItem>
+
+                            @foreach (var feature in group.Features)
+                            {
+                                var primaryAction = feature.Actions.FirstOrDefault(a => a.PrimaryCardAction)
+                                    ?? feature.Actions.FirstOrDefault(a => a.Kind == ModuleActionKind.View)
+                                    ?? feature.Actions.FirstOrDefault();
+
+                                <MudItem xs="12" sm="6" md="4" lg="3">
+                                    <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
+                                        <MudCardContent Class="text-center pa-6 flex-grow-1">
+                                            <MudIcon Icon="@(feature.Icon ?? LMSModuleRegistry.Definition.Icon)" Size="Size.Large" Color="@feature.CardColor" Class="mb-4" />
+                                            <MudText Typo="Typo.h6" GutterBottom="true">@feature.Title</MudText>
+                                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                                @feature.Description
+                                            </MudText>
+                                            @if (feature.StatKey != null && _statValues.TryGetValue(feature.StatKey, out var statValue))
+                                            {
+                                                <MudChip T="string" Size="Size.Small" Color="@feature.CardColor" Variant="Variant.Text">@statValue @(feature.StatSuffix ?? feature.Title)</MudChip>
+                                            }
+                                        </MudCardContent>
+                                        <MudCardActions>
+                                            <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="@(primaryAction?.Route ?? LMSModuleRegistry.Definition.Route)">
+                                                @(feature.CardButtonLabel ?? $"View {feature.Title}")
+                                            </MudButton>
+                                        </MudCardActions>
+                                    </MudCard>
+                                </MudItem>
+                            }
+                        </MudGrid>
+                    }
+
+                    <!-- Quick Actions & Alerts -->
+                    <MudGrid Class="mt-6">
+                        <MudItem xs="12" md="6">
+                            <MudCard Elevation="2">
+                                <MudCardHeader>
+                                    <CardHeaderContent>
+                                        <MudText Typo="Typo.h6">Quick Actions</MudText>
+                                    </CardHeaderContent>
+                                </MudCardHeader>
+                                <MudCardContent>
+                                    <MudStack Spacing="2">
+                                        <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.MenuBook" Href="/lms/my-courses" FullWidth="true" Class="justify-start">
+                                            Continue Learning
+                                        </MudButton>
+                                        <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Search" Href="/lms/courses" FullWidth="true" Class="justify-start">
+                                            Browse Course Catalog
+                                        </MudButton>
+                                        <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Add" Href="/lms/admin/courses/create" FullWidth="true" Class="justify-start">
+                                            Create New Course
+                                        </MudButton>
+                                        <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.Assignment" Href="/lms/admin/assignments" FullWidth="true" Class="justify-start">
+                                            Manage Assignments
+                                        </MudButton>
+                                    </MudStack>
+                                </MudCardContent>
+                            </MudCard>
+                        </MudItem>
+
+                        <MudItem xs="12" md="6">
+                            <MudCard Elevation="2">
+                                <MudCardHeader>
+                                    <CardHeaderContent>
+                                        <MudText Typo="Typo.h6">Alerts & Notifications</MudText>
+                                    </CardHeaderContent>
+                                </MudCardHeader>
+                                <MudCardContent>
+                                    @if (_activeAssignments > 0)
+                                    {
+                                        <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Class="mb-2">
+                                            <MudText>You have @_activeAssignments active course assignment(s) in progress</MudText>
+                                        </MudAlert>
+                                    }
+                                    @if (_completionRate < 50 && _activeAssignments > 0)
+                                    {
+                                        <MudAlert Severity="Severity.Warning" Variant="Variant.Filled" Class="mb-2">
+                                            <MudText>Your completion rate is below 50% — consider prioritizing assigned courses</MudText>
+                                        </MudAlert>
+                                    }
+                                    @if (_activeAssignments == 0)
+                                    {
+                                        <MudAlert Severity="Severity.Success" Variant="Variant.Filled">
+                                            <MudText>No pending course assignments — you're all caught up!</MudText>
+                                        </MudAlert>
+                                    }
+                                </MudCardContent>
+                            </MudCard>
+                        </MudItem>
+                    </MudGrid>
+
+                    <!-- About & Module Info Grid -->
+                    <MudGrid Class="mt-6">
+                        <MudItem xs="12" md="8">
+                            <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                                <MudText Typo="Typo.h6" GutterBottom="true">
+                                    <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
+                                    About Learning Management Module
+                                </MudText>
+                                <MudText Typo="Typo.body2" Class="mb-4">
+                                    The Learning Management module provides comprehensive training and development capabilities including:
+                                </MudText>
+                                <MudList T="string" Dense="true">
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Course Catalog</strong> - Browse and enroll in published courses across the organization
+                                    </MudListItem>
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Learning Paths</strong> - Guided sequences of courses for structured skill development
+                                    </MudListItem>
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Assignments & Tracking</strong> - Assign required training and track completion status
+                                    </MudListItem>
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Quizzes & Assessments</strong> - Grade quizzes and measure learner comprehension
+                                    </MudListItem>
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Certificates</strong> - Issue and manage certificates of completion
+                                    </MudListItem>
+                                    <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
+                                        <strong>Learner Progress & Analytics</strong> - Monitor individual and organization-wide learning progress
+                                    </MudListItem>
+                                </MudList>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-auto pt-4">
+                                    This module is dynamically loaded via the Module Registry Service and provides both web UI and mobile API contracts.
+                                </MudText>
+                            </MudPaper>
+                        </MudItem>
+
+                        <MudItem xs="12" md="4">
+                            <MudPaper Class="pa-4 d-flex flex-column" Elevation="1" Style="height: 100%;">
+                                <MudText Typo="Typo.h6" GutterBottom="true">
+                                    <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
+                                    Module Info
+                                </MudText>
+                                <MudStack Spacing="2" Class="flex-grow-1">
+                                    <div>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Module ID</MudText>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">lms</MudChip>
+                                    </div>
+                                    <div>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Version</MudText>
+                                        <MudText Typo="Typo.body2">1.0.0</MudText>
+                                    </div>
+                                    <div>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Mobile Support</MudText>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Yes</MudChip>
+                                    </div>
+                                    <div>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
+                                        <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
+                                    </div>
+                                </MudStack>
+                            </MudPaper>
+                        </MudItem>
+                    </MudGrid>
+                }
+            </MudContainer>
+
+            <style>
+                .mud-card-hover {
+                    transition: transform 0.2s ease, box-shadow 0.2s ease;
+                }
+
+                .mud-card-hover:hover {
+                    transform: translateY(-4px);
+                    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
+                }
+            </style>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition);
+
+    /// <summary>
+    /// Dashboard-ready sections built from LMSModuleRegistry features, grouped by
+    /// <see cref="ModuleFeature.DashboardGroup"/> (e.g. "My Learning", "Administration"), preserving
+    /// the order each group is first encountered. Features with no DashboardGroup fall into an
+    /// "Other" bucket so nothing is silently dropped if a new feature forgets to set it.
+    /// </summary>
+    private readonly List<(string Name, List<ModuleFeature> Features)> _dashboardGroups =
+        LMSModuleRegistry.Definition.Features
+            .Where(f => f.ShowOnDashboard)
+            .GroupBy(f => f.DashboardGroup ?? "Other")
+            .Select(g => (Name: g.Key, Features: g.ToList()))
+            .ToList();
+
+    /// <summary>
+    /// Maps each LMSModuleRegistry feature's StatKey to its live value. Populated from the same
+    /// stats already computed for the Quick Stats row above, so new registry features with a
+    /// matching StatKey automatically get a stat chip without duplicating data-loading logic.
+    /// </summary>
+    private readonly Dictionary<string, int> _statValues = new();
+
+    private void PopulateRegistryStatValues()
+    {
+        _statValues["TotalCourses"] = _totalCourses;
+        _statValues["ActiveAssignments"] = _activeAssignments;
+    }
+
+    private bool _isLoading = true;
+    private int _totalCourses;
+    private int _activeAssignments;
+    private int _completions;
+    private decimal _completionRate;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var employeeId = authState.User.GetEmployeeId();
+            var employeeIdString = employeeId?.ToString() ?? string.Empty;
+
+            var courses = (await CourseRepository.GetPublishedCoursesAsync()).ToList();
+            _totalCourses = courses.Count;
+
+            if (!string.IsNullOrEmpty(employeeIdString))
+            {
+                var assignments = (await AssignmentRepository.GetByEmployeeIdAsync(employeeIdString)).ToList();
+                _activeAssignments = assignments.Count(a => a.Status != AssignmentStatus.Completed);
+                _completions = assignments.Count(a => a.Status == AssignmentStatus.Completed);
+                _completionRate = assignments.Any()
+                    ? (decimal)_completions / assignments.Count * 100
+                    : 0;
+            }
+
+            PopulateRegistryStatValues();
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+}

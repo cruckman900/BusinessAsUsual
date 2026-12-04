@@ -1,0 +1,210 @@
+@page "/admin/courses"
+@page "/lms/admin/courses"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.Courses.Commands
+@using LMS.Application.Features.Courses.Queries
+@using LMS.Contracts.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQueryHandler<ListCoursesQuery, Result<List<CourseDto>>> ListCoursesQueryHandler
+@inject ICommandHandler<PublishCourseCommand, Result> PublishCourseCommandHandler
+@inject ICommandHandler<UnpublishCourseCommand, Result> UnpublishCourseCommandHandler
+@inject NavigationManager Navigation
+@inject ISnackbar Snackbar
+
+<PageTitle>Course Management - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" Class="mb-4">
+        <MudIcon Icon="@Icons.Material.Filled.School" Class="mr-2" />
+        Course Management
+    </MudText>
+
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mb-4"
+               StartIcon="@Icons.Material.Filled.Add"
+               Href="/lms/courses">
+        Go to Course Catalog
+    </MudButton>
+
+    @if (_loading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+    else if (_courses != null && _courses.Any())
+    {
+        <MudGrid>
+            @foreach (var course in _courses)
+            {
+                <MudItem xs="12" sm="6" md="4">
+                    <MudCard Elevation="2">
+                        <MudCardContent>
+                            <div class="d-flex justify-space-between align-start mb-2">
+                                <MudText Typo="Typo.h6">@course.Title</MudText>
+                                <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(course.Status)">
+                                    @course.Status
+                                </MudChip>
+                            </div>
+                            <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                @course.Description
+                            </MudText>
+                            <MudChip T="string" Size="Size.Small" Color="Color.Info">@course.Difficulty</MudChip>
+                            @if (!string.IsNullOrEmpty(course.Category))
+                            {
+                                <MudChip T="string" Size="Size.Small" Color="Color.Primary">@course.Category</MudChip>
+                            }
+                            <MudText Typo="Typo.caption" Class="mt-2" Color="Color.Secondary">
+                                @course.ModuleCount modules &nbsp;|&nbsp; @course.LessonCount lessons
+                            </MudText>
+                            @if (course.PublishedDate.HasValue)
+                            {
+                                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-1">
+                                    Published: @course.PublishedDate.Value.ToShortDateString()
+                                </MudText>
+                            }
+                            @if (course.Status != "Published" && course.ModuleCount == 0)
+                            {
+                                <MudAlert Severity="Severity.Warning" Class="mt-2" Dense="true">
+                                    Add at least one module before publishing.
+                                </MudAlert>
+                            }
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Variant="Variant.Text"
+                                       Color="Color.Primary"
+                                       StartIcon="@Icons.Material.Filled.Visibility"
+                                       Href="@($"/lms/courses/{course.Id}")"
+                                       Size="Size.Small">
+                                View
+                            </MudButton>
+                            <MudButton Variant="Variant.Text"
+                                       Color="Color.Secondary"
+                                       StartIcon="@Icons.Material.Filled.Edit"
+                                       Href="@($"/lms/builder/{course.Id}")"
+                                       Size="Size.Small">
+                                Edit
+                            </MudButton>
+                            @if (course.Status == "Published")
+                            {
+                                <MudButton Variant="Variant.Text"
+                                           Color="Color.Warning"
+                                           StartIcon="@Icons.Material.Filled.Unpublished"
+                                           Size="Size.Small"
+                                           Disabled="@_busyCourseId.HasValue"
+                                           OnClick="@(() => UnpublishAsync(course))">
+                                    Unpublish
+                                </MudButton>
+                            }
+                            else
+                            {
+                                <MudButton Variant="Variant.Text"
+                                           Color="Color.Success"
+                                           StartIcon="@Icons.Material.Filled.Publish"
+                                           Size="Size.Small"
+                                           Disabled="@(_busyCourseId.HasValue || course.ModuleCount == 0)"
+                                           OnClick="@(() => PublishAsync(course))">
+                                    Publish
+                                </MudButton>
+                            }
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+            }
+        </MudGrid>
+    }
+    else
+    {
+        <MudAlert Severity="Severity.Info">No courses found. Create your first course in the Course Builder!</MudAlert>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Course Management");
+
+    private List<CourseDto>? _courses;
+    private bool _loading = true;
+    private Guid? _busyCourseId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadCoursesAsync();
+    }
+
+    private async Task LoadCoursesAsync()
+    {
+        _loading = true;
+        var result = await ListCoursesQueryHandler.HandleAsync(new ListCoursesQuery { PublishedOnly = false }, CancellationToken.None);
+        if (result.Success)
+        {
+            _courses = result.Data;
+        }
+        else
+        {
+            Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            _courses = new List<CourseDto>();
+        }
+
+        _loading = false;
+    }
+
+    private async Task PublishAsync(CourseDto course)
+    {
+        _busyCourseId = course.Id;
+        try
+        {
+            var result = await PublishCourseCommandHandler.HandleAsync(
+                new PublishCourseCommand { CourseId = course.Id, PublishedBy = "admin" },
+                CancellationToken.None);
+
+            if (result.Success)
+            {
+                Snackbar.Add("✅ Course published!", Severity.Success);
+                await LoadCoursesAsync();
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _busyCourseId = null;
+        }
+    }
+
+    private async Task UnpublishAsync(CourseDto course)
+    {
+        _busyCourseId = course.Id;
+        try
+        {
+            var result = await UnpublishCourseCommandHandler.HandleAsync(
+                new UnpublishCourseCommand { CourseId = course.Id, ModifiedBy = "admin" },
+                CancellationToken.None);
+
+            if (result.Success)
+            {
+                Snackbar.Add("Course unpublished.", Severity.Info);
+                await LoadCoursesAsync();
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        finally
+        {
+            _busyCourseId = null;
+        }
+    }
+
+    private Color GetStatusColor(string status) => status switch
+    {
+        "Published" => Color.Success,
+        "Draft" => Color.Default,
+        "Archived" => Color.Dark,
+        _ => Color.Default
+    };
+}

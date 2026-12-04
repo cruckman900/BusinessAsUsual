@@ -1,5 +1,7 @@
 @page "/crm/customers"
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using CRM.Application.DTOs
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
@@ -9,13 +11,16 @@
 <PageTitle>@Localizer["Customers_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Customers_Breadcrumb_Customers"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => Navigation.NavigateTo("/crm/customers/new"))">
+                @Localizer["Customers_AddButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
@@ -23,12 +28,6 @@
             <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
             @Localizer["Customers_Title"]
         </MudText>
-        <MudButton Variant="Variant.Filled" 
-                   Color="Color.Primary" 
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => Navigation.NavigateTo("/crm/customers/new"))">
-            @Localizer["Customers_AddButton"]
-        </MudButton>
     </MudStack>
 
     @if (_loading)
@@ -153,6 +152,9 @@
     private int _activeCount;
     private decimal _totalLifetimeValue;
     private decimal _avgLifetimeValue;
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["Customers_Title"].Value);
 
     private IEnumerable<CustomerDto> FilteredCustomers =>
         _customers.Where(c =>

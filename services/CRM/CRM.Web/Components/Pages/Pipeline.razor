@@ -1,6 +1,8 @@
 @page "/crm/pipeline"
 @using CRM.Application.DTOs
 @using CRM.Domain.Enums
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject IOpportunityService OpportunityService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -10,13 +12,16 @@
 <PageTitle>@Localizer["Pipeline_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Pipeline_Breadcrumb_Pipeline"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/create"))">
+                @Localizer["Pipeline_AddButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
@@ -48,12 +53,6 @@
             <MudSelectItem T="string" Value="@("30")">@Localizer["Pipeline_Filter_Next30"]</MudSelectItem>
             <MudSelectItem T="string" Value="@("90")">@Localizer["Pipeline_Filter_Next90"]</MudSelectItem>
         </MudSelect>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/new"))">
-            @Localizer["Pipeline_AddButton"]
-        </MudButton>
     </MudStack>
 
     @if (_loading)
@@ -207,6 +206,8 @@
 </style>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["Pipeline_Title"].Value);
+
     private bool _loading = true;
     private string _searchString = "";
     private string _ownerFilter = "All";

@@ -9,7 +9,11 @@ COPY services/Finance/Finance.API/Finance.API.csproj services/Finance/Finance.AP
 COPY services/Finance/Finance.Application/Finance.Application.csproj services/Finance/Finance.Application/
 COPY services/Finance/Finance.Contracts/Finance.Contracts.csproj services/Finance/Finance.Contracts/
 COPY services/Finance/Finance.Domain/Finance.Domain.csproj services/Finance/Finance.Domain/
+COPY services/Finance/Finance.Infrastructure/Finance.Infrastructure.csproj services/Finance/Finance.Infrastructure/
 COPY BusinessAsUsual.Core/BusinessAsUsual.Core.csproj BusinessAsUsual.Core/
+COPY backend/BusinessAsUsual.Domain/BusinessAsUsual.Domain.csproj backend/BusinessAsUsual.Domain/
+COPY backend/BusinessAsUsual.Application/BusinessAsUsual.Application.csproj backend/BusinessAsUsual.Application/
+COPY backend/BusinessAsUsual.Infrastructure/BusinessAsUsual.Infrastructure.csproj backend/BusinessAsUsual.Infrastructure/
 
 # Restore
 # Retry the isolated restore to survive transient NuGet connectivity on small
@@ -25,7 +29,11 @@ COPY services/Finance/Finance.API services/Finance/Finance.API
 COPY services/Finance/Finance.Application services/Finance/Finance.Application
 COPY services/Finance/Finance.Contracts services/Finance/Finance.Contracts
 COPY services/Finance/Finance.Domain services/Finance/Finance.Domain
+COPY services/Finance/Finance.Infrastructure services/Finance/Finance.Infrastructure
 COPY BusinessAsUsual.Core BusinessAsUsual.Core
+COPY backend/BusinessAsUsual.Domain backend/BusinessAsUsual.Domain
+COPY backend/BusinessAsUsual.Application backend/BusinessAsUsual.Application
+COPY backend/BusinessAsUsual.Infrastructure backend/BusinessAsUsual.Infrastructure
 
 # Publish
 RUN dotnet publish services/Finance/Finance.API/Finance.API.csproj -c Release -o /app/publish

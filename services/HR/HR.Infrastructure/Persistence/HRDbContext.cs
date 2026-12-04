@@ -26,6 +26,8 @@ public abstract class HRDbContext : DbContext
     public DbSet<CompensationRecord> CompensationRecords => Set<CompensationRecord>();
     public DbSet<TimeOffRequest> TimeOffRequests => Set<TimeOffRequest>();
     public DbSet<EmployeeDemographics> EmployeeDemographics => Set<EmployeeDemographics>();
+    public DbSet<Timesheet> Timesheets => Set<Timesheet>();
+    public DbSet<TimeEntry> TimeEntries => Set<TimeEntry>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -135,7 +137,66 @@ public abstract class HRDbContext : DbContext
 
             entity.Property(dm => dm.ManagerRole).HasMaxLength(100);
             entity.HasIndex(dm => dm.IsPrimary);
-            entity.HasIndex(dm => dm.EndDate);
+        });
+
+        // Timesheet Configuration
+        //
+        // A Timesheet now represents a single work *session/shift* rather than
+        // a whole calendar day: employees may legitimately start-day more than
+        // once per date (e.g. split shifts), and a shift that starts at 22:00
+        // and ends at 06:00 spans two calendar dates. WorkDate records the date
+        // the session *started* and is therefore no longer unique per
+        // employee/day.
+        //
+        // What must stay unique is "at most one Open session per employee at a
+        // time" - a filtered unique index on (CompanyId, EmployeeId) where
+        // Status = 'Open' enforces that directly in the database. This keeps
+        // the same race-safety property the old (CompanyId, EmployeeId,
+        // WorkDate) unique index gave
+        // (TimekeepingService.GetOrCreateSessionTimesheetAsync's find-or-create
+        // read can still race between two near-simultaneous start-day punches;
+        // the losing insert now fails this filtered unique index instead of the
+        // old date-scoped one) while also naturally doubling as the
+        // idempotency guard for a duplicate start-day punch: the retry loop
+        // re-reads and finds the winner's now-committed Open row and reuses it
+        // instead of creating a second session.
+        modelBuilder.Entity<Timesheet>(entity =>
+        {
+            entity.HasKey(t => t.Id);
+            entity.Property(t => t.EmployeeName).IsRequired().HasMaxLength(200);
+            entity.Property(t => t.Status).IsRequired().HasConversion<string>();
+
+            entity.HasIndex(t => new { t.CompanyId, t.EmployeeId, t.WorkDate });
+
+            // Filtered-index predicate syntax differs by provider (SQLite uses
+            // plain/double-quoted SQL expressions; SQL Server requires
+            // bracketed identifiers and an N'...' string literal), so pick the
+            // right predicate for whichever provider subclass is active.
+            var openSessionFilter = Database.IsSqlite()
+                ? "\"Status\" = 'Open'"
+                : "[Status] = N'Open'";
+
+            entity.HasIndex(t => new { t.CompanyId, t.EmployeeId })
+                  .IsUnique()
+                  .HasFilter(openSessionFilter)
+                  .HasDatabaseName("IX_Timesheets_CompanyId_EmployeeId_OpenSession");
+            entity.HasIndex(t => t.Status);
+
+            entity.HasMany(t => t.Entries)
+                  .WithOne()
+                  .HasForeignKey("TimesheetId")
+                  .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        // TimeEntry Configuration
+        modelBuilder.Entity<TimeEntry>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.EmployeeName).IsRequired().HasMaxLength(200);
+            entity.Property(e => e.Action).IsRequired().HasMaxLength(50);
+
+            entity.HasIndex(e => new { e.CompanyId, e.EmployeeId, e.WorkDate });
+            entity.HasIndex(e => e.PunchedAtUtc);
         });
 
         // TrainingCompletion Configuration

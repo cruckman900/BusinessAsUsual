@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace LMS.Infrastructure.Migrations
 {
-    [DbContext(typeof(LMSDbContext))]
+    [DbContext(typeof(LMSSqliteDbContext))]
     partial class LMSDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)
@@ -81,7 +81,7 @@ namespace LMS.Infrastructure.Migrations
                     b.Property<string>("CreatedBy")
                         .HasColumnType("TEXT");
 
-                    b.Property<bool>("IsCorrect")
+                    b.Property<bool?>("IsCorrect")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("IsDeleted")
@@ -849,7 +849,6 @@ namespace LMS.Infrastructure.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("CreatedBy")
-                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.Property<string>("Description")
@@ -1492,7 +1491,7 @@ namespace LMS.Infrastructure.Migrations
                     b.HasOne("LMS.Domain.Entities.CourseCompletion", "Completion")
                         .WithMany()
                         .HasForeignKey("CompletionId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("LMS.Domain.Entities.Course", "Course")
                         .WithMany("Assignments")
@@ -1527,7 +1526,7 @@ namespace LMS.Infrastructure.Migrations
                     b.HasOne("LMS.Domain.Entities.Quiz", "Quiz")
                         .WithMany()
                         .HasForeignKey("QuizId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Lesson");
 
@@ -1556,7 +1555,7 @@ namespace LMS.Infrastructure.Migrations
                     b.HasOne("LMS.Domain.Entities.QuizAttempt", "FinalAssessmentAttempt")
                         .WithMany()
                         .HasForeignKey("FinalAssessmentAttemptId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Course");
 
@@ -1574,7 +1573,7 @@ namespace LMS.Infrastructure.Migrations
                     b.HasOne("LMS.Domain.Entities.Course", "PrerequisiteCourse")
                         .WithMany()
                         .HasForeignKey("PrerequisiteCourseId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
                     b.Navigation("Course");
@@ -1706,9 +1705,9 @@ namespace LMS.Infrastructure.Migrations
             modelBuilder.Entity("LMS.Domain.Entities.Quiz", b =>
                 {
                     b.HasOne("LMS.Domain.Entities.Course", "Course")
-                        .WithMany()
+                        .WithMany("Quizzes")
                         .HasForeignKey("CourseId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("LMS.Domain.Entities.Lesson", "Lesson")
                         .WithMany("Quizzes")
@@ -1738,6 +1737,8 @@ namespace LMS.Infrastructure.Migrations
                     b.Navigation("Completions");
 
                     b.Navigation("Modules");
+
+                    b.Navigation("Quizzes");
                 });
 
             modelBuilder.Entity("LMS.Domain.Entities.LearnerGamification", b =>

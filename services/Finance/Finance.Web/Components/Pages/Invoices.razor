@@ -2,36 +2,34 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using System.Net.Http.Json
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Invoices</PageTitle>
+<PageTitle>@Localizer["Invoices_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Invoices</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       Href="/finance/invoices/create">
+                @Localizer["Invoices_CreateInvoice"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Receipt" Class="mr-2" />
-                Invoices
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Create and manage customer invoices</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   Href="/finance/invoices/create">
-            Create Invoice
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.Receipt" Class="mr-2" />
+        @Localizer["Invoices_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["Invoices_Subtitle"]</MudText>
 
     @if (_loading)
     {
@@ -39,35 +37,35 @@
     }
     else
     {
-        <CustomDataGrid TItem="InvoiceDto" Items="@_invoices" Title="Invoices" 
-                        ShowSearch="true" SearchPlaceholder="Search invoices..." 
+        <CustomDataGrid TItem="InvoiceDto" Items="@_invoices" Title="@Localizer["Invoices_Grid_Title"]" 
+                        ShowSearch="true" SearchPlaceholder="@Localizer["Invoices_Grid_SearchPlaceholder"]" 
                         Filterable="true" Hideable="true" SortMode="SortMode.Multiple"
                         RowsPerPage="25" Elevation="2">
             <ChildContent>
-                <PropertyColumn T="InvoiceDto" TProperty="string" Property="@(x => x.InvoiceNumber)" Title="Invoice #" />
-                <PropertyColumn T="InvoiceDto" TProperty="string" Property="@(x => x.CustomerName)" Title="Customer" />
-                <PropertyColumn T="InvoiceDto" TProperty="decimal" Property="@(x => x.Total)" Title="Total" Format="C2" />
-                <PropertyColumn T="InvoiceDto" TProperty="decimal" Property="@(x => x.BalanceDue)" Title="Balance" Format="C2" />
-                <TemplateColumn T="InvoiceDto" Title="Status">
+                <PropertyColumn T="InvoiceDto" TProperty="string" Property="@(x => x.InvoiceNumber)" Title="@Localizer["Invoices_Column_InvoiceNumber"]" />
+                <PropertyColumn T="InvoiceDto" TProperty="string" Property="@(x => x.CustomerName)" Title="@Localizer["Invoices_Column_Customer"]" />
+                <PropertyColumn T="InvoiceDto" TProperty="decimal" Property="@(x => x.Total)" Title="@Localizer["Invoices_Column_Total"]" Format="C2" />
+                <PropertyColumn T="InvoiceDto" TProperty="decimal" Property="@(x => x.BalanceDue)" Title="@Localizer["Invoices_Column_Balance"]" Format="C2" />
+                <TemplateColumn T="InvoiceDto" Title="@Localizer["Invoices_Column_Status"]">
                     <CellTemplate>
-                        <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">@Localizer[StatusKey(context.Item.Status)]</MudChip>
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="InvoiceDto" Title="Due">
+                <TemplateColumn T="InvoiceDto" Title="@Localizer["Invoices_Column_Due"]">
                     <CellTemplate>
                         @(context.Item.DueDate?.ToString("d") ?? "-")
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="InvoiceDto" Title="Actions" Sortable="false" Filterable="false">
+                <TemplateColumn T="InvoiceDto" Title="@Localizer["Invoices_Column_Actions"]" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudButtonGroup Variant="Variant.Text" Size="Size.Small">
                             <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                            Color="Color.Primary"
                                            Href="@($"/finance/invoices/edit/{context.Item.Id}")"
-                                           title="Edit" />
+                                           title="@Localizer["Invoices_Edit"]" />
                             @if (context.Item.Status == "Draft")
                             {
-                                <MudButton Color="Color.Info" OnClick="@(() => SendAsync(context.Item.Id))">Send</MudButton>
+                                <MudButton Color="Color.Info" OnClick="@(() => SendAsync(context.Item.Id))">@Localizer["Invoices_Send"]</MudButton>
                             }
                         </MudButtonGroup>
                     </CellTemplate>
@@ -78,6 +76,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Accounts Receivable", "/finance/receivables", "Invoices");
+
     private bool _loading = true;
     private List<InvoiceDto> _invoices = new();
 
@@ -94,7 +95,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load invoices: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Invoices_Error_Load", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -108,11 +109,11 @@
         var response = await http.PostAsync($"api/invoices/{id}/send", null);
         if (response.IsSuccessStatusCode)
         {
-            Snackbar.Add("Invoice sent", Severity.Success);
+            Snackbar.Add(Localizer["Invoices_Success_Sent"], Severity.Success);
         }
         else
         {
-            Snackbar.Add("Failed to send invoice", Severity.Error);
+            Snackbar.Add(Localizer["Invoices_Error_Send"], Severity.Error);
         }
         await LoadAsync();
     }
@@ -125,5 +126,15 @@
         "Paid" => Color.Success,
         "Overdue" => Color.Error,
         _ => Color.Default
+    };
+
+    private static string StatusKey(string status) => status switch
+    {
+        "Draft" => "Invoices_Status_Draft",
+        "Sent" => "Invoices_Status_Sent",
+        "PartiallyPaid" => "Invoices_Status_PartiallyPaid",
+        "Paid" => "Invoices_Status_Paid",
+        "Overdue" => "Invoices_Status_Overdue",
+        _ => "Invoices_Status_Draft"
     };
 }

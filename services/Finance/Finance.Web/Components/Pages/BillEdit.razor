@@ -2,22 +2,19 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Edit Bill</PageTitle>
+<PageTitle>@Localizer["BillEdit_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-2">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/payables/bills">Bills</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Edit</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     @if (_loading)
     {
@@ -25,47 +22,47 @@
     }
     else if (_bill == null)
     {
-        <MudAlert Severity="Severity.Error">Bill not found.</MudAlert>
+        <MudAlert Severity="Severity.Error">@Localizer["BillEdit_NotFound"]</MudAlert>
     }
     else
     {
         <div class="d-flex justify-space-between align-center">
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.Description" Class="mr-2" />
-                Edit Bill @_bill.BillNumber
+                @Localizer["BillEdit_Title", _bill.BillNumber]
             </MudText>
             <MudChip T="string" Color="@StatusColor(_bill.Status)" Size="Size.Large">
-                @_bill.Status
+                @Localizer[StatusKey(_bill.Status)]
             </MudChip>
         </div>
 
         <MudPaper Class="pa-4 mt-4" Elevation="2">
             <MudGrid Spacing="3">
                 <MudItem xs="12">
-                    <MudText Typo="Typo.h6" Class="mb-2">Vendor Information</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@Localizer["BillEdit_VendorInformation"]</MudText>
                 </MudItem>
                 <MudItem xs="12" md="6">
-                    <MudTextField @bind-Value="_vendorName" Label="Vendor Name" Required="true" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="_vendorName" Label="@Localizer["BillEdit_VendorName"]" Required="true" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12" md="6">
-                    <MudTextField @bind-Value="_vendorEmail" Label="Vendor Email" InputType="InputType.Email" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="_vendorEmail" Label="@Localizer["BillEdit_VendorEmail"]" InputType="InputType.Email" Variant="Variant.Outlined" />
                 </MudItem>
 
                 <MudItem xs="12" Class="mt-4">
-                    <MudText Typo="Typo.h6" Class="mb-2">Bill Details</MudText>
+                    <MudText Typo="Typo.h6" Class="mb-2">@Localizer["BillEdit_BillDetails"]</MudText>
                 </MudItem>
                 <MudItem xs="12" md="3">
-                    <MudSelect T="string" @bind-Value="_status" Label="Status" Variant="Variant.Outlined">
-                        <MudSelectItem Value="@("Draft")">Draft</MudSelectItem>
-                        <MudSelectItem Value="@("Received")">Received</MudSelectItem>
-                        <MudSelectItem Value="@("PartiallyPaid")">Partially Paid</MudSelectItem>
-                        <MudSelectItem Value="@("Paid")">Paid</MudSelectItem>
-                        <MudSelectItem Value="@("Overdue")">Overdue</MudSelectItem>
-                        <MudSelectItem Value="@("Cancelled")">Cancelled</MudSelectItem>
+                    <MudSelect T="string" @bind-Value="_status" Label="@Localizer["BillEdit_Status"]" Variant="Variant.Outlined">
+                        <MudSelectItem Value="@("Draft")">@Localizer["BillEdit_Status_Draft"]</MudSelectItem>
+                        <MudSelectItem Value="@("Received")">@Localizer["BillEdit_Status_Received"]</MudSelectItem>
+                        <MudSelectItem Value="@("PartiallyPaid")">@Localizer["BillEdit_Status_PartiallyPaid"]</MudSelectItem>
+                        <MudSelectItem Value="@("Paid")">@Localizer["BillEdit_Status_Paid"]</MudSelectItem>
+                        <MudSelectItem Value="@("Overdue")">@Localizer["BillEdit_Status_Overdue"]</MudSelectItem>
+                        <MudSelectItem Value="@("Cancelled")">@Localizer["BillEdit_Status_Cancelled"]</MudSelectItem>
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" md="3">
-                    <MudSelect T="string" @bind-Value="_currency" Label="Currency" Variant="Variant.Outlined">
+                    <MudSelect T="string" @bind-Value="_currency" Label="@Localizer["BillEdit_Currency"]" Variant="Variant.Outlined">
                         <MudSelectItem Value="@("USD")">USD</MudSelectItem>
                         <MudSelectItem Value="@("EUR")">EUR</MudSelectItem>
                         <MudSelectItem Value="@("GBP")">GBP</MudSelectItem>
@@ -73,16 +70,16 @@
                     </MudSelect>
                 </MudItem>
                 <MudItem xs="12" md="3">
-                    <MudDatePicker @bind-Date="_dueDate" Label="Due Date" Variant="Variant.Outlined" />
+                    <MudDatePicker @bind-Date="_dueDate" Label="@Localizer["BillEdit_DueDate"]" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12" md="3">
-                    <MudTextField @bind-Value="_assignedToEmployeeId" Label="Assigned To (Employee ID)" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="_assignedToEmployeeId" Label="@Localizer["BillEdit_AssignedTo"]" Variant="Variant.Outlined" />
                 </MudItem>
 
                 <MudItem xs="12" Class="mt-4">
                     <div class="d-flex justify-space-between align-center mb-2">
-                        <MudText Typo="Typo.h6">Line Items</MudText>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Add" OnClick="AddLineItem">Add Item</MudButton>
+                        <MudText Typo="Typo.h6">@Localizer["BillEdit_LineItems"]</MudText>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Add" OnClick="AddLineItem">@Localizer["BillEdit_AddItem"]</MudButton>
                     </div>
                 </MudItem>
 
@@ -92,16 +89,16 @@
                         <MudPaper Class="pa-3" Outlined="true">
                             <MudGrid Spacing="2">
                                 <MudItem xs="12" md="6">
-                                    <MudTextField @bind-Value="item.Description" Label="Description" Required="true" Variant="Variant.Outlined" />
+                                    <MudTextField @bind-Value="item.Description" Label="@Localizer["BillEdit_LineItem_Description"]" Required="true" Variant="Variant.Outlined" />
                                 </MudItem>
                                 <MudItem xs="6" md="2">
-                                    <MudNumericField @bind-Value="item.Quantity" Label="Qty" Min="0m" Variant="Variant.Outlined" Format="N2" />
+                                    <MudNumericField @bind-Value="item.Quantity" Label="@Localizer["BillEdit_LineItem_Qty"]" Min="0m" Variant="Variant.Outlined" Format="N2" />
                                 </MudItem>
                                 <MudItem xs="6" md="2">
-                                    <MudNumericField @bind-Value="item.UnitPrice" Label="Unit Price" Min="0m" Variant="Variant.Outlined" Format="C2" />
+                                    <MudNumericField @bind-Value="item.UnitPrice" Label="@Localizer["BillEdit_LineItem_UnitPrice"]" Min="0m" Variant="Variant.Outlined" Format="C2" />
                                 </MudItem>
                                 <MudItem xs="6" md="1">
-                                    <MudNumericField @bind-Value="item.TaxPercent" Label="Tax %" Min="0m" Variant="Variant.Outlined" Format="N1" />
+                                    <MudNumericField @bind-Value="item.TaxPercent" Label="@Localizer["BillEdit_LineItem_TaxPercent"]" Min="0m" Variant="Variant.Outlined" Format="N1" />
                                 </MudItem>
                                 <MudItem xs="6" md="1" Class="d-flex align-end">
                                     <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" OnClick="@(() => RemoveLineItem(index))" />
@@ -115,22 +112,22 @@
                 <MudItem xs="12" Class="mt-4">
                     <MudPaper Class="pa-3" Outlined="true">
                         <MudGrid>
-                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">Subtotal:</MudText></MudItem>
+                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">@Localizer["BillEdit_Subtotal"]</MudText></MudItem>
                             <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">@_subtotal.ToString("C2")</MudText></MudItem>
-                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">Tax:</MudText></MudItem>
+                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">@Localizer["BillEdit_Tax"]</MudText></MudItem>
                             <MudItem xs="6" Class="text-right"><MudText Typo="Typo.body1">@_totalTax.ToString("C2")</MudText></MudItem>
                             <MudItem xs="12"><MudDivider /></MudItem>
-                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.h6">Total:</MudText></MudItem>
+                            <MudItem xs="6" Class="text-right"><MudText Typo="Typo.h6">@Localizer["BillEdit_Total"]</MudText></MudItem>
                             <MudItem xs="6" Class="text-right"><MudText Typo="Typo.h6" Color="Color.Warning">@_total.ToString("C2")</MudText></MudItem>
                         </MudGrid>
                     </MudPaper>
                 </MudItem>
 
                 <MudItem xs="12" md="6">
-                    <MudTextField @bind-Value="_notes" Label="Notes" Lines="3" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="_notes" Label="@Localizer["BillEdit_Notes"]" Lines="3" Variant="Variant.Outlined" />
                 </MudItem>
                 <MudItem xs="12" md="6">
-                    <MudTextField @bind-Value="_terms" Label="Payment Terms" Lines="3" Variant="Variant.Outlined" />
+                    <MudTextField @bind-Value="_terms" Label="@Localizer["BillEdit_PaymentTerms"]" Lines="3" Variant="Variant.Outlined" />
                 </MudItem>
             </MudGrid>
         </MudPaper>
@@ -141,11 +138,11 @@
         }
 
         <div class="d-flex justify-space-between mt-4">
-            <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.Delete" OnClick="DeleteAsync">Delete</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.Delete" OnClick="DeleteAsync">@Localizer["BillEdit_Delete"]</MudButton>
             <div class="d-flex gap-2">
-                <MudButton Variant="Variant.Text" OnClick="@(() => Navigation.NavigateTo("/finance/payables/bills"))">Cancel</MudButton>
+                <MudButton Variant="Variant.Text" OnClick="@(() => Navigation.NavigateTo("/finance/payables/bills"))">@Localizer["BillEdit_Cancel"]</MudButton>
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Save" Disabled="_submitting" OnClick="SaveAsync">
-                    @(_submitting ? "Saving..." : "Save Changes")
+                    @(_submitting ? Localizer["BillEdit_Saving"] : Localizer["BillEdit_SaveChanges"])
                 </MudButton>
             </div>
         </div>
@@ -153,6 +150,8 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Bills", "/finance/payables/bills", "Edit");
     [Parameter] public string BillId { get; set; } = "";
 
     private bool _loading = true;
@@ -205,7 +204,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load bill: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["BillEdit_Error_LoadBill", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -220,8 +219,8 @@
     private async Task SaveAsync()
     {
         _error = null;
-        if (string.IsNullOrWhiteSpace(_vendorName)) { _error = "Vendor name is required."; return; }
-        if (_lineItems.Count == 0 || _lineItems.All(i => string.IsNullOrWhiteSpace(i.Description))) { _error = "Add at least one line item."; return; }
+        if (string.IsNullOrWhiteSpace(_vendorName)) { _error = Localizer["BillEdit_Error_VendorNameRequired"]; return; }
+        if (_lineItems.Count == 0 || _lineItems.All(i => string.IsNullOrWhiteSpace(i.Description))) { _error = Localizer["BillEdit_Error_LineItemRequired"]; return; }
 
         _submitting = true;
         try
@@ -243,12 +242,12 @@
             var response = await http.PutAsJsonAsync($"api/bills/{BillId}", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Bill updated successfully", Severity.Success);
+                Snackbar.Add(Localizer["BillEdit_Success_Updated"], Severity.Success);
                 Navigation.NavigateTo("/finance/payables/bills");
             }
-            else _error = $"Failed to update bill: {response.StatusCode}";
+            else _error = Localizer["BillEdit_Error_Update", response.StatusCode];
         }
-        catch (Exception ex) { _error = $"Error updating bill: {ex.Message}"; }
+        catch (Exception ex) { _error = Localizer["BillEdit_Error_Generic", ex.Message]; }
         finally { _submitting = false; }
     }
 
@@ -260,12 +259,12 @@
             var response = await http.DeleteAsync($"api/bills/{BillId}");
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Bill deleted successfully", Severity.Success);
+                Snackbar.Add(Localizer["BillEdit_Success_Deleted"], Severity.Success);
                 Navigation.NavigateTo("/finance/payables/bills");
             }
-            else Snackbar.Add($"Failed to delete bill: {response.StatusCode}", Severity.Error);
+            else Snackbar.Add(Localizer["BillEdit_Error_Delete", response.StatusCode].Value, Severity.Error);
         }
-        catch (Exception ex) { Snackbar.Add($"Error deleting bill: {ex.Message}", Severity.Error); }
+        catch (Exception ex) { Snackbar.Add(Localizer["BillEdit_Error_DeleteGeneric", ex.Message].Value, Severity.Error); }
     }
 
     private static Color StatusColor(string status) => status switch
@@ -277,6 +276,17 @@
         "Overdue" => Color.Error,
         "Cancelled" => Color.Dark,
         _ => Color.Default
+    };
+
+    private static string StatusKey(string status) => status switch
+    {
+        "Draft" => "BillEdit_Status_Draft",
+        "Received" => "BillEdit_Status_Received",
+        "PartiallyPaid" => "BillEdit_Status_PartiallyPaid",
+        "Paid" => "BillEdit_Status_Paid",
+        "Overdue" => "BillEdit_Status_Overdue",
+        "Cancelled" => "BillEdit_Status_Cancelled",
+        _ => "BillEdit_Status_Draft"
     };
 
     private class LineItemModel

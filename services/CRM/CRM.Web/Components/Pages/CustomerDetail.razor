@@ -1,6 +1,8 @@
 @page "/crm/customers/new"
 @page "/crm/customers/create"
 @page "/crm/customers/{Id}"
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -9,15 +11,7 @@
 <PageTitle>@(IsEditMode ? Localizer["CustomerDetail_Title_Edit"] : Localizer["CustomerDetail_Title_New"])</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm/customers">@Localizer["CustomerDetail_Breadcrumb_Customers"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? Localizer["CustomerDetail_Breadcrumb_Details"] : Localizer["CustomerDetail_Breadcrumb_New"])</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <MudText Typo="Typo.h4" Class="mb-4">
         <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
@@ -126,6 +120,12 @@
     private CustomerFormModel _model = new();
 
     private bool IsEditMode => !string.IsNullOrEmpty(Id) && Id != "new" && Id != "create";
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.BuildForDetail(
+        CrmModuleRegistry.Definition,
+        Localizer["CustomerDetail_Breadcrumb_Customers"].Value,
+        "/crm/customers",
+        (IsEditMode ? Localizer["CustomerDetail_Breadcrumb_Details"] : Localizer["CustomerDetail_Breadcrumb_New"]).Value);
 
     protected override async Task OnInitializedAsync()
     {

@@ -1,0 +1,50 @@
+@using BusinessAsUsual.Admin.Dtos
+@model DependencyInventoryResultDto
+@{
+    // Flatten every repo's packages into row objects for the LegacyDataGrid (search / filter /
+    // sort / hide / paginate), with a repository column so all three repos can be viewed together.
+    var rows = Model.Repositories
+        .Where(r => r.ScanError == null)
+        .SelectMany(r => r.Packages.Select(p => new
+        {
+            Repository = r.RepoName,
+            Package = p.PackageName,
+            Ecosystem = p.Ecosystem,
+            Version = p.Version,
+            License = p.License ?? "—"
+        }))
+        .OrderBy(r => r.Repository)
+        .ThenBy(r => r.Package)
+        .ToList();
+
+    var columnDisplayNames = new Dictionary<string, string>
+    {
+        { "Repository", "Repository" },
+        { "Package", "Package" },
+        { "Ecosystem", "Ecosystem" },
+        { "Version", "Version" },
+        { "License", "License" }
+    };
+}
+
+@if (!rows.Any())
+{
+    <p class="text-muted-theme">No inventory data available yet. Try "Rescan Now" above.</p>
+}
+else
+{
+    ViewData["ColumnDisplayNames"] = columnDisplayNames;
+    @await Component.InvokeAsync("LegacyDataGrid", new
+    {
+        model = rows,
+        gridId = "dependency-inventory-grid",
+        rowActions = "",
+        title = "",
+        showSearch = true,
+        showColumnFilters = true,
+        hideableColumns = true,
+        striped = true,
+        hover = true,
+        bordered = false
+    })
+}

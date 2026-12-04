@@ -1,11 +1,23 @@
 @page "/courses/{id:guid}"
+@page "/lms/courses/{id:guid}"
+@rendermode InteractiveServer
 @using LMS.Domain.Repositories
+@using LMS.Domain.Entities
+@using LMS.Web.Components.Shared
+@using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Shared.Auth
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ICourseRepository CourseRepository
+@inject ILearnerProgressRepository LearnerProgressRepository
 @inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthStateProvider
 
 <PageTitle>@(course?.Title ?? "Course") - LMS</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
     @if (isLoading)
     {
         <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
@@ -15,7 +27,7 @@
     {
         <MudAlert Severity="Severity.Error">Course not found</MudAlert>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mt-3"
-                   OnClick="@(() => Navigation.NavigateTo("/courses"))">
+                   OnClick="@(() => Navigation.NavigateTo("/lms/courses"))">
             Back to Courses
         </MudButton>
     }
@@ -23,112 +35,189 @@
     {
         <!-- Course Header -->
         <MudPaper Elevation="2" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h3" Class="mb-2">@course.Title</MudText>
-            <MudText Typo="Typo.body1" Class="mb-3">@course.Description</MudText>
-
-            <MudStack Row="true" Spacing="2" Class="mb-3">
-                <MudChip T="string" Size="Size.Medium" Color="@GetStatusColor(course.Status)">
-                    @course.Status.ToString()
-                </MudChip>
-                <MudChip T="string" Size="Size.Medium" Color="@GetDifficultyColor(course.Difficulty)" Icon="@Icons.Material.Filled.TrendingUp">
-                    @course.Difficulty.ToString()
-                </MudChip>
-                <MudChip T="string" Size="Size.Medium" Color="Color.Info" Icon="@Icons.Material.Filled.Schedule">
-                    @course.EstimatedDurationMinutes min
-                </MudChip>
-                @if (course.IssuesCertificate)
-                {
-                    <MudChip T="string" Size="Size.Medium" Color="Color.Success" Icon="@Icons.Material.Filled.CardMembership">
-                        Certificate Issued
-                    </MudChip>
-                }
-            </MudStack>
-
-            <MudDivider Class="my-3" />
-
-            <MudGrid>
-                <MudItem xs="12" sm="6">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">
-                        <strong>Category:</strong> @(course.Category ?? "General")
-                    </MudText>
-                </MudItem>
-                <MudItem xs="12" sm="6">
-                    <MudText Typo="Typo.body2" Color="Color.Secondary">
-                        <strong>Created:</strong> @course.CreatedAt.ToString("MMM dd, yyyy")
-                    </MudText>
-                </MudItem>
-            </MudGrid>
+            <div class="d-flex justify-space-between align-start flex-wrap gap-2">
+                <div>
+                    <MudText Typo="Typo.h4" Class="mb-1">@course.Title</MudText>
+                    <MudText Typo="Typo.body1" Class="mb-2">@course.Description</MudText>
+                    <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
+                        <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(course.Status)">
+                            @course.Status.ToString()
+                        </MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="@GetDifficultyColor(course.Difficulty)" Icon="@Icons.Material.Filled.TrendingUp">
+                            @course.Difficulty.ToString()
+                        </MudChip>
+                        <MudChip T="string" Size="Size.Small" Color="Color.Info" Icon="@Icons.Material.Filled.Schedule">
+                            @course.EstimatedDurationMinutes min
+                        </MudChip>
+                        @if (course.IssuesCertificate)
+                        {
+                            <MudChip T="string" Size="Size.Small" Color="Color.Success" Icon="@Icons.Material.Filled.CardMembership">
+                                Certificate Issued
+                            </MudChip>
+                        }
+                    </MudStack>
+                </div>
+                <MudStack Row="true" Spacing="2">
+                    <MudButton Variant="Variant.Outlined" Color="Color.Secondary"
+                               StartIcon="@Icons.Material.Filled.Edit"
+                               OnClick="@(() => Navigation.NavigateTo($"/lms/builder/{course.Id}"))">
+                        Edit in Builder
+                    </MudButton>
+                    <MudButton Variant="Variant.Text" Color="Color.Default"
+                               OnClick="@(() => Navigation.NavigateTo("/lms/courses"))">
+                        Back to Catalog
+                    </MudButton>
+                </MudStack>
+            </div>
         </MudPaper>
 
-        <!-- Course Content -->
-        <MudPaper Elevation="2" Class="pa-4 mb-4">
-            <MudText Typo="Typo.h5" Class="mb-3">
-                <MudIcon Icon="@Icons.Material.Filled.MenuBook" Class="mr-2" />
-                Course Content
-            </MudText>
+        <MudGrid>
+            <!-- Left Sidebar: Course Navigation -->
+            <MudItem xs="12" md="3">
+                <MudPaper Class="pa-4" Elevation="2" Style="position: sticky; top: 1rem;">
+                    <MudText Typo="Typo.h6" GutterBottom="true">Course Content</MudText>
 
-            @if (course.Modules?.Any() == true)
-            {
-                <MudList T="string">
-                    @foreach (var module in course.Modules.OrderBy(m => m.OrderIndex))
+                    @if (_progress != null)
                     {
-                        <MudListItem>
-                            <MudPaper Elevation="1" Class="pa-3 mb-2">
-                                <MudText Typo="Typo.h6" Class="mb-2">
-                                    <MudIcon Icon="@Icons.Material.Filled.Folder" Size="Size.Small" Class="mr-1" />
-                                    Module @module.OrderIndex: @module.Title
-                                </MudText>
-                                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                                    @module.Description
-                                </MudText>
-
-                                @if (module.Lessons?.Any() == true)
-                                {
-                                    <MudDivider Class="my-2" />
-                                    <MudText Typo="Typo.caption" Color="Color.Primary" Class="mb-1">
-                                        📖 @module.Lessons.Count Lessons
-                                    </MudText>
-                                    <MudList Dense="true">
-                                        @foreach (var lesson in module.Lessons.OrderBy(l => l.OrderIndex))
-                                        {
-                                            <MudListItem Icon="@Icons.Material.Filled.Article" IconSize="Size.Small">
-                                                <MudText Typo="Typo.body2">@lesson.Title</MudText>
-                                            </MudListItem>
-                                        }
-                                    </MudList>
-                                }
-                            </MudPaper>
-                        </MudListItem>
+                        <MudProgressLinear Value="@_progress.ProgressPercentage"
+                                           Color="@(_progress.ProgressPercentage >= 100 ? Color.Success : Color.Primary)"
+                                           Class="my-2" />
+                        <MudText Typo="Typo.caption" Class="mb-4">@_progress.ProgressPercentage% Complete</MudText>
                     }
-                </MudList>
-            }
-            else
-            {
-                <MudAlert Severity="Severity.Info">
-                    This course doesn't have any modules yet.
-                </MudAlert>
-            }
-        </MudPaper>
 
-        <!-- Action Buttons -->
-        <MudPaper Elevation="2" Class="pa-4">
-            <MudStack Row="true" Spacing="2">
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" 
-                           StartIcon="@Icons.Material.Filled.PlayArrow"
-                           Size="Size.Large">
-                    Start Course
-                </MudButton>
-                <MudButton Variant="Variant.Outlined" Color="Color.Secondary" 
-                           StartIcon="@Icons.Material.Filled.Edit"
-                           OnClick="@(() => Navigation.NavigateTo($"/builder/{course.Id}"))">
-                    Edit in Builder
-                </MudButton>
-                <MudButton Variant="Variant.Text" Color="Color.Default" 
-                           OnClick="@(() => Navigation.NavigateTo("/courses"))">
-                    Back to Catalog
-                </MudButton>
-            </MudStack>
-        </MudPaper>
+                    @if (course.Modules?.Any() == true)
+                    {
+                        @foreach (var module in course.Modules.OrderBy(m => m.OrderIndex))
+                        {
+                            <MudText Typo="Typo.subtitle2" Class="mt-3 mb-2">
+                                <MudIcon Icon="@Icons.Material.Filled.Folder" Size="Size.Small" Class="mr-1" />
+                                @module.Title
+                            </MudText>
+
+                            @if (module.Lessons?.Any() == true)
+                            {
+                                @foreach (var lesson in module.Lessons.OrderBy(l => l.OrderIndex))
+                                {
+                                    var isCompleted = IsLessonCompleted(lesson.Id);
+                                    var isActive = _expandedLesson?.Id == lesson.Id;
+
+                                    <MudButton Variant="@(isActive ? Variant.Filled : Variant.Text)"
+                                               Color="@(isActive ? Color.Primary : (isCompleted ? Color.Success : Color.Default))"
+                                               FullWidth="true"
+                                               StartIcon="@(isCompleted ? Icons.Material.Filled.CheckCircle : Icons.Material.Filled.Circle)"
+                                               Class="justify-start text-left mb-1"
+                                               Size="Size.Small"
+                                               OnClick="@(() => SelectLesson(module.Id, lesson))">
+                                        @lesson.Title
+                                    </MudButton>
+                                }
+                            }
+                        }
+                    }
+
+                    @if (course.Quizzes?.Any() == true)
+                    {
+                        <MudDivider Class="my-2" />
+                        <MudButton Variant="@(_showFinalTest ? Variant.Filled : Variant.Text)"
+                                   Color="@(_showFinalTest ? Color.Primary : Color.Warning)"
+                                   FullWidth="true"
+                                   StartIcon="@Icons.Material.Filled.EmojiEvents"
+                                   Class="justify-start text-left mt-2"
+                                   Size="Size.Small"
+                                   OnClick="@SelectFinalTest">
+                            Final Test
+                        </MudButton>
+                    }
+                </MudPaper>
+            </MudItem>
+
+            <!-- Main Content: Lesson Viewer -->
+            <MudItem xs="12" md="9">
+                <MudPaper Class="pa-4" Elevation="2">
+                    @if (_showFinalTest && course.Quizzes?.Any() == true)
+                    {
+                        <MudText Typo="Typo.h5" Class="mb-3">
+                            <MudIcon Icon="@Icons.Material.Filled.Quiz" Class="mr-2" />
+                            Final Test
+                        </MudText>
+                        @foreach (var quiz in course.Quizzes)
+                        {
+                            <QuizViewer @key="quiz.Id" Quiz="quiz" EmployeeId="@EmployeeId"
+                                        OnQuizCompleted="@(attempt => OnFinalQuizCompletedAsync(attempt))" />
+                        }
+                    }
+                    else if (_expandedLesson != null)
+                    {
+                        var lesson = _expandedLesson;
+
+                        <div class="d-flex justify-space-between align-center mb-4">
+                            <MudText Typo="Typo.h5">@lesson.Title</MudText>
+
+                            @if (IsLessonCompleted(lesson.Id))
+                            {
+                                <MudChip T="string" Color="Color.Success" Icon="@Icons.Material.Filled.CheckCircle">Completed</MudChip>
+                            }
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(lesson.Description))
+                        {
+                            <MudText Typo="Typo.body1" Class="mb-4">@lesson.Description</MudText>
+                        }
+
+                        <MudDivider Class="mb-4" />
+
+                        @if (lesson.ContentBlocks?.Any() == true)
+                        {
+                            @foreach (var block in lesson.ContentBlocks.OrderBy(b => b.OrderIndex))
+                            {
+                                <ContentBlockViewer @key="block.Id" BlockType="@block.BlockType" JsonContent="@block.JsonContent" />
+                            }
+                        }
+
+                        @if (lesson.Quizzes?.Any() == true)
+                        {
+                            <MudDivider Class="my-4" />
+                            @foreach (var quiz in lesson.Quizzes)
+                            {
+                                <QuizViewer @key="quiz.Id" Quiz="quiz" EmployeeId="@EmployeeId"
+                                            OnQuizCompleted="@(attempt => OnQuizCompletedAsync(attempt, _expandedLessonModuleId, lesson.Id))" />
+                            }
+                        }
+
+                        <MudDivider Class="my-4" />
+
+                        <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center">
+                            <MudButton Variant="Variant.Outlined" Color="Color.Primary"
+                                       StartIcon="@Icons.Material.Filled.ArrowBack"
+                                       Disabled="@(GetPreviousLesson(lesson.Id) == null)"
+                                       OnClick="@(() => NavigateToLesson(GetPreviousLesson(lesson.Id)))">
+                                Previous Lesson
+                            </MudButton>
+
+                            <MudButton Variant="Variant.Text" Size="Size.Small" Color="Color.Success"
+                                       StartIcon="@Icons.Material.Filled.CheckCircle"
+                                       Disabled="@IsLessonCompleted(lesson.Id)"
+                                       OnClick="@(() => MarkLessonCompleteAsync(_expandedLessonModuleId, lesson.Id))">
+                                @(IsLessonCompleted(lesson.Id) ? "Completed" : "Mark Complete")
+                            </MudButton>
+
+                            <MudButton Variant="Variant.Outlined" Color="Color.Primary"
+                                       EndIcon="@Icons.Material.Filled.ArrowForward"
+                                       Disabled="@(GetNextLesson(lesson.Id) == null)"
+                                       OnClick="@(() => NavigateToLesson(GetNextLesson(lesson.Id)))">
+                                Next Lesson
+                            </MudButton>
+                        </MudStack>
+                    }
+                    else
+                    {
+                        <MudAlert Severity="Severity.Info">
+                            Select a lesson from the left to get started.
+                        </MudAlert>
+                    }
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
     }
 </MudContainer>
 
@@ -136,14 +225,226 @@
     [Parameter]
     public Guid Id { get; set; }
 
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(LMSModuleRegistry.Definition, "Course Catalog", "/lms/courses", course?.Title ?? "Course Details");
+
     private LMS.Domain.Entities.Course? course;
     private bool isLoading = true;
+    private Lesson? _expandedLesson;
+    private Guid _expandedLessonModuleId;
+    private bool _showFinalTest;
+    private LearnerProgress? _progress;
+
+    // Resolved from the shared authentication cookie's employee_id claim (see
+    // BusinessAsUsual.Shared.Auth.SharedAuthDefaults.EmployeeIdClaimType), which is populated by
+    // the shell's /account/login endpoint from Platform.Domain.Entities.User.EmployeeId. Falls
+    // back to "admin" only when unauthenticated/no linked employee, so local/dev usage before
+    // sign-in still works.
+    private string EmployeeId { get; set; } = "admin";
+
+    private void SelectLesson(Guid moduleId, Lesson lesson)
+    {
+        _expandedLesson = lesson;
+        _expandedLessonModuleId = moduleId;
+        _showFinalTest = false;
+    }
+
+    private void SelectFinalTest()
+    {
+        _showFinalTest = true;
+        _expandedLesson = null;
+    }
+
+    // Flattened, course-order list of lessons across all modules, used to drive Previous/Next
+    // lesson navigation so learners can move sequentially through the course without having to
+    // manually expand each module.
+    private List<Lesson> GetOrderedLessons()
+    {
+        return course?.Modules?
+            .OrderBy(m => m.OrderIndex)
+            .SelectMany(m => (m.Lessons ?? new List<Lesson>()).OrderBy(l => l.OrderIndex))
+            .ToList() ?? new List<Lesson>();
+    }
+
+    private Guid GetModuleIdForLesson(Guid lessonId)
+    {
+        return course?.Modules?
+            .FirstOrDefault(m => m.Lessons?.Any(l => l.Id == lessonId) == true)?.Id ?? Guid.Empty;
+    }
+
+    private Lesson? GetPreviousLesson(Guid lessonId)
+    {
+        var ordered = GetOrderedLessons();
+        var index = ordered.FindIndex(l => l.Id == lessonId);
+        return index > 0 ? ordered[index - 1] : null;
+    }
+
+    private Lesson? GetNextLesson(Guid lessonId)
+    {
+        var ordered = GetOrderedLessons();
+        var index = ordered.FindIndex(l => l.Id == lessonId);
+        return index >= 0 && index < ordered.Count - 1 ? ordered[index + 1] : null;
+    }
+
+    private void NavigateToLesson(Lesson? lesson)
+    {
+        if (lesson != null)
+        {
+            _expandedLesson = lesson;
+            _expandedLessonModuleId = GetModuleIdForLesson(lesson.Id);
+            _showFinalTest = false;
+        }
+    }
+
+    private bool IsLessonCompleted(Guid lessonId)
+    {
+        return _progress?.CompletedLessons.Contains(lessonId) == true;
+    }
+
+    private async Task EnsureProgressLoadedAsync()
+    {
+        if (course == null)
+        {
+            return;
+        }
+
+        _progress = await LearnerProgressRepository.GetByEmployeeAndCourseAsync(EmployeeId, course.Id);
+        if (_progress == null)
+        {
+            _progress = new LearnerProgress
+            {
+                Id = Guid.NewGuid(),
+                EmployeeId = EmployeeId,
+                CourseId = course.Id,
+                CreatedAt = DateTime.UtcNow,
+                LastAccessedAt = DateTime.UtcNow
+            };
+            await LearnerProgressRepository.AddAsync(_progress);
+        }
+    }
+
+    private int CountTotalLessons()
+    {
+        return course?.Modules?.SelectMany(m => m.Lessons ?? new List<Lesson>()).Count() ?? 0;
+    }
+
+    private void RecalculateProgressPercentage()
+    {
+        if (_progress == null)
+        {
+            return;
+        }
+
+        var totalLessons = CountTotalLessons();
+        _progress.ProgressPercentage = totalLessons > 0
+            ? (int)Math.Round(_progress.CompletedLessons.Distinct().Count() * 100.0 / totalLessons)
+            : 0;
+    }
+
+    private async Task MarkLessonCompleteAsync(Guid moduleId, Guid lessonId)
+    {
+        if (_progress == null)
+        {
+            return;
+        }
+
+        if (!_progress.CompletedLessons.Contains(lessonId))
+        {
+            _progress.CompletedLessons.Add(lessonId);
+        }
+
+        if (!_progress.CompletedModules.Contains(moduleId)
+            && course?.Modules?.FirstOrDefault(m => m.Id == moduleId)?.Lessons
+                ?.All(l => _progress.CompletedLessons.Contains(l.Id)) == true)
+        {
+            _progress.CompletedModules.Add(moduleId);
+        }
+
+        RecalculateProgressPercentage();
+        _progress.LastAccessedAt = DateTime.UtcNow;
+        await LearnerProgressRepository.UpdateAsync(_progress);
+    }
+
+    private async Task OnQuizCompletedAsync(QuizAttempt attempt, Guid moduleId, Guid lessonId)
+    {
+        if (_progress == null)
+        {
+            return;
+        }
+
+        if (attempt.Passed && !_progress.CompletedQuizzes.Contains(attempt.QuizId))
+        {
+            _progress.CompletedQuizzes.Add(attempt.QuizId);
+        }
+
+        if (attempt.Passed)
+        {
+            await MarkLessonCompleteAsync(moduleId, lessonId);
+        }
+        else
+        {
+            _progress.LastAccessedAt = DateTime.UtcNow;
+            await LearnerProgressRepository.UpdateAsync(_progress);
+        }
+    }
+
+    private async Task OnFinalQuizCompletedAsync(QuizAttempt attempt)
+    {
+        if (_progress == null)
+        {
+            return;
+        }
+
+        if (attempt.Passed && !_progress.CompletedQuizzes.Contains(attempt.QuizId))
+        {
+            _progress.CompletedQuizzes.Add(attempt.QuizId);
+        }
+
+        _progress.LastAccessedAt = DateTime.UtcNow;
+        await LearnerProgressRepository.UpdateAsync(_progress);
+    }
+
+    private Guid _loadedForId;
 
     protected override async Task OnInitializedAsync()
     {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var employeeId = authState.User.GetEmployeeId();
+        if (employeeId.HasValue)
+        {
+            EmployeeId = employeeId.Value.ToString();
+        }
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        // Use OnParametersSetAsync (rather than OnInitializedAsync) and re-query every time this
+        // page is navigated to, so that returning here from the Course Builder always reflects
+        // the latest saved state rather than a cached instance from a previous render.
+        if (course != null && _loadedForId == Id)
+        {
+            return;
+        }
+
+        isLoading = true;
         try
         {
-            course = await CourseRepository.GetWithFullStructureAsync(Id);
+            // GetWithFullStructureReadOnlyAsync uses AsNoTracking so this always reflects
+            // persisted data only -- never an unsaved, in-memory graph that the Course Builder
+            // (sharing the same scoped DbContext/circuit) may still be tracking.
+            course = await CourseRepository.GetWithFullStructureReadOnlyAsync(Id);
+            _loadedForId = Id;
+            await EnsureProgressLoadedAsync();
+
+            // Pre-select the first lesson (matching the prior CourseViewer behavior) so the main
+            // content pane isn't empty on initial load.
+            var firstModule = course?.Modules?.OrderBy(m => m.OrderIndex).FirstOrDefault();
+            var firstLesson = firstModule?.Lessons?.OrderBy(l => l.OrderIndex).FirstOrDefault();
+            if (firstLesson != null)
+            {
+                _expandedLesson = firstLesson;
+                _expandedLessonModuleId = firstModule!.Id;
+            }
         }
         catch (Exception ex)
         {

@@ -15,7 +15,10 @@ namespace LMS.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddLMSInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddLMSInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        string? sqlServerConnectionString = null)
     {
         // Add tenant context. Uses TryAdd so a host that already registered its own
         // ITenantContext/ITenantContextAccessor (e.g. the Blazor shell, which pre-seeds a default
@@ -24,10 +27,47 @@ public static class DependencyInjection
         services.TryAddScoped<ITenantContext, TenantContext>();
         services.TryAddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 
-        // Add DbContext
-        var connectionString = configuration.GetConnectionString("LMSDatabase") ?? "Data Source=lms.db";
-        services.AddDbContext<LMSDbContext>(options =>
-            options.UseSqlite(connectionString));
+        // Add DbContext factory so components/repositories that live for the lifetime of a
+        // Blazor Server circuit (rather than a single request) can create short-lived,
+        // independent DbContext instances on demand. Sharing one scoped DbContext across
+        // concurrent operations on the same circuit is not thread-safe and can surface as
+        // misleading EF Core exceptions (e.g. optimistic-concurrency / "expected to affect
+        // 1 row(s)" errors) when two saves overlap. AddDbContextFactory also registers a
+        // scoped context itself (resolved via the factory), so a separate AddDbContext
+        // call is not needed - and must be avoided, since AddDbContextFactory registers
+        // IDbContextFactory<T> as a singleton, which cannot consume the scoped
+        // DbContextOptions<T> that AddDbContext would otherwise register.
+        //
+        // Uses either the SQLite demo provider or the SQL Server production provider, based
+        // on the "UseDemoDatabase" configuration flag (defaults to true for local/demo runs).
+        // Both provider-specific contexts derive from the shared LMSDbContext base type, so
+        // repositories/consumers depend only on that base type.
+        var useDemoDatabase = configuration.GetValue<bool>("UseDemoDatabase", true);
+
+        if (useDemoDatabase)
+        {
+            var connectionString = configuration.GetConnectionString("LMSDatabase") ?? "Data Source=lms.db";
+            services.AddDbContextFactory<LMSSqliteDbContext>(options => options.UseSqlite(connectionString));
+            services.AddScoped<LMSDbContext>(sp => sp.GetRequiredService<LMSSqliteDbContext>());
+            // Repositories that create their own short-lived contexts (e.g. MediaAssetRepository)
+            // depend on IDbContextFactory<LMSDbContext> (the shared base type), not the
+            // provider-specific IDbContextFactory<LMSSqliteDbContext> that AddDbContextFactory
+            // above actually registers. Bridge the two so both resolve to the same singleton.
+            services.AddSingleton<IDbContextFactory<LMSDbContext>>(sp =>
+                new LMSDbContextFactoryAdapter<LMSSqliteDbContext>(sp.GetRequiredService<IDbContextFactory<LMSSqliteDbContext>>()));
+        }
+        else
+        {
+            var connectionString = sqlServerConnectionString
+                ?? configuration.GetConnectionString("LMSDatabase")
+                ?? "Server=localhost;Database=BusinessAsUsual_LMS;Trusted_Connection=True;TrustServerCertificate=True;";
+
+            services.AddDbContextFactory<LMSSqlServerDbContext>(options => options.UseSqlServer(connectionString));
+            services.AddScoped<LMSDbContext>(sp => sp.GetRequiredService<LMSSqlServerDbContext>());
+            // See comment in the SQLite branch above - bridges IDbContextFactory<LMSDbContext>.
+            services.AddSingleton<IDbContextFactory<LMSDbContext>>(sp =>
+                new LMSDbContextFactoryAdapter<LMSSqlServerDbContext>(sp.GetRequiredService<IDbContextFactory<LMSSqlServerDbContext>>()));
+        }
 
         // Add Blob Storage
         services.AddScoped<IBlobStorageService, LocalFileStorageService>();

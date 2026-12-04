@@ -1,7 +1,7 @@
 @namespace Platform.Web.Components.Shared
 @using MudBlazor
 
-<div class="d-flex justify-space-between align-center mb-4" style="padding: 12px; background: var(--mud-palette-background-grey); border-radius: 4px; border: 1px solid var(--mud-palette-divider);">
+<div class="@ContainerClass" style="padding: 12px; background: var(--mud-palette-background-grey); border-radius: 4px; border: 1px solid var(--mud-palette-divider);" @attributes="AdditionalAttributes">
     <div class="d-flex align-center" style="gap: 8px;">
         @foreach (var item in Items.Select((value, index) => new { value, index }))
         {
@@ -75,6 +75,17 @@
 
     [Parameter]
     public RenderFragment? Actions { get; set; }
+
+    [Parameter]
+    public string? Class { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)]
+    public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string ContainerClass =>
+        string.IsNullOrWhiteSpace(Class)
+            ? "d-flex justify-space-between align-center mb-4"
+            : $"d-flex justify-space-between align-center mb-4 {Class}";
 
     public class BreadcrumbItem
     {

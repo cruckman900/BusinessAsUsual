@@ -1,0 +1,237 @@
+@page "/mining/safety"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject ISafetyIncidentService SafetyService
+@inject IExtractionSiteService SiteService
+@inject IEquipmentService EquipmentService
+@inject IRegulatoryReportService ReportService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<PageTitle>Safety Incidents</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Outlined" Color="Color.Default" StartIcon="@Icons.Material.Filled.Download" OnClick="ExportCsv" Class="mr-2">
+                Export CSV
+            </MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Error" StartIcon="@Icons.Material.Filled.ReportProblem" OnClick="OpenCreateDialog">
+                Report Incident
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Warning" Class="mr-2" />
+            Safety Incidents
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Report and track safety incidents. High/Critical-severity events automatically notify
+            Logistics for equipment recall or priority shipment handling.
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="SafetyIncidentDto"
+                                Items="@_incidents"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by title, site, or equipment..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.Title" Title="Title" T="SafetyIncidentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.SiteName" Title="Site" T="SafetyIncidentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.EquipmentName" Title="Equipment" T="SafetyIncidentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Severity" Title="Severity" T="SafetyIncidentDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@SeverityColor(context.Item.Severity)">@context.Item.Severity</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="SafetyIncidentDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.RegulatoryClassification" Title="Regulatory" T="SafetyIncidentDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@RegulatoryColor(context.Item.RegulatoryClassification)">@context.Item.RegulatoryClassification</MudChip>
+                                @if (context.Item.IsLostTimeInjury && context.Item.LostTimeDays.HasValue)
+                                {
+                                    <MudText Typo="Typo.caption" Class="ml-1">(@context.Item.LostTimeDays.Value days)</MudText>
+                                }
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.LogisticsNotified" Title="Logistics" Sortable="false" Filterable="false" T="SafetyIncidentDto" TProperty="bool">
+                            <CellTemplate>
+                                @if (context.Item.LogisticsNotified)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Icon="@Icons.Material.Filled.CheckCircle">Notified</MudChip>
+                                }
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.ReportedAtUtc" Title="Reported" T="SafetyIncidentDto" TProperty="DateTime">
+                            <CellTemplate>
+                                @context.Item.ReportedAtUtc.ToString("g")
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="SafetyIncidentDto">
+                            <CellTemplate>
+                                @if (context.Item.Status != "Resolved" && context.Item.Status != "Closed")
+                                {
+                                    <MudButton Size="Size.Small" Variant="Variant.Outlined" Color="Color.Success"
+                                               OnClick="@(() => ResolveIncident(context.Item))">
+                                        Resolve
+                                    </MudButton>
+                                }
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_incidents.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No safety incidents reported.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Safety Incidents");
+
+    private bool _loading = true;
+    private List<SafetyIncidentDto> _incidents = new();
+    private List<ExtractionSiteDto> _sites = new();
+    private List<EquipmentDto> _equipment = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+            _equipment = (await EquipmentService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites/equipment: {ex.Message}", Severity.Error);
+        }
+        await LoadIncidents();
+    }
+
+    private async Task LoadIncidents()
+    {
+        _loading = true;
+        try
+        {
+            _incidents = (await SafetyService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading incidents: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static Color SeverityColor(string severity) => severity switch
+    {
+        "Low" => Color.Default,
+        "Medium" => Color.Info,
+        "High" => Color.Warning,
+        "Critical" => Color.Error,
+        _ => Color.Default
+    };
+
+    private static Color RegulatoryColor(string classification) => classification switch
+    {
+        "Fatality" => Color.Error,
+        "LostTimeInjury" => Color.Warning,
+        "Reportable" => Color.Info,
+        _ => Color.Default
+    };
+
+    private async Task ExportCsv()
+    {
+        try
+        {
+            var bytes = await ReportService.ExportSafetyIncidentsCsvAsync();
+            await JS.InvokeVoidAsync("eval", $"var a=document.createElement('a');a.href='data:text/csv;base64,{Convert.ToBase64String(bytes)}';a.download='safety-incidents.csv';a.click();");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error exporting: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var model = new SafetyIncidentForm.SafetyIncidentFormModel { ExtractionSiteId = _sites.FirstOrDefault()?.Id ?? Guid.Empty };
+        var parameters = new DialogParameters<SafetyIncidentForm>
+        {
+            { x => x.Model, model },
+            { x => x.Sites, _sites },
+            { x => x.Equipment, _equipment }
+        };
+        var dialog = await DialogService.ShowAsync<SafetyIncidentForm>("Report Safety Incident", parameters);
+        var result = await dialog.Result;
+        if (result is not null && !result.Canceled && result.Data is SafetyIncidentForm.SafetyIncidentFormModel created)
+        {
+            try
+            {
+                await SafetyService.CreateAsync(new CreateSafetyIncidentRequest
+                {
+                    ExtractionSiteId = created.ExtractionSiteId,
+                    EquipmentId = created.EquipmentId,
+                    Title = created.Title,
+                    Description = created.Description,
+                    Severity = created.Severity,
+                    RegulatoryClassification = created.RegulatoryClassification,
+                    IsLostTimeInjury = created.IsLostTimeInjury,
+                    LostTimeDays = created.LostTimeDays,
+                    RegulatoryReportNumber = created.RegulatoryReportNumber
+                });
+
+                Snackbar.Add(
+                    created.Severity is "High" or "Critical"
+                        ? "Incident reported — Logistics has been notified automatically."
+                        : "Incident reported",
+                    Severity.Success);
+                await LoadIncidents();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task ResolveIncident(SafetyIncidentDto incident)
+    {
+        try
+        {
+            await SafetyService.UpdateStatusAsync(incident.Id, new UpdateSafetyIncidentStatusRequest { Status = "Resolved" });
+            Snackbar.Add("Incident resolved", Severity.Success);
+            await LoadIncidents();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

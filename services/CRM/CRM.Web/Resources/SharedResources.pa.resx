@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SendEmailDialog_StartFromTemplate" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ</value></data>
+  <data name="SendEmailDialog_To" xml:space="preserve"><value>ਪ੍ਰਤੀ</value></data>
+  <data name="SendEmailDialog_Subject" xml:space="preserve"><value>ਵਿਸ਼ਾ</value></data>
+  <data name="SendEmailDialog_Message" xml:space="preserve"><value>ਸੁਨੇਹਾ</value></data>
+  <data name="SendEmailDialog_MergeFieldsCaption" xml:space="preserve"><value>ਪੂਰਵਦਰਸ਼ਨ ਜਾਂ ਭੇਜਣ ਵੇਲੇ ਲਿੰਕ ਕੀਤੇ ਰਿਕਾਰਡ ਤੋਂ ਮਰਜ ਫੀਲਡ ਆਪਣੇ ਆਪ ਹੱਲ ਹੋ ਜਾਂਦੇ ਹਨ।</value></data>
+  <data name="SendEmailDialog_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="SendEmailDialog_ResolveFields" xml:space="preserve"><value>ਫੀਲਡ ਹੱਲ ਕਰੋ</value></data>
+  <data name="SendEmailDialog_Send" xml:space="preserve"><value>ਭੇਜੋ</value></data>
+  <data name="SendEmailDialog_SubjectRequired" xml:space="preserve"><value>ਵਿਸ਼ਾ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="SendEmailDialog_SentSuccess" xml:space="preserve"><value>ਈਮੇਲ ਭੇਜੀ ਗਈ ਅਤੇ ਟਾਈਮਲਾਈਨ ਵਿੱਚ ਦਰਜ ਕੀਤੀ ਗਈ</value></data>
+  <data name="SendEmailDialog_DefaultSenderName" xml:space="preserve"><value>ਤੁਹਾਡੀ ਸੇਲਜ਼ ਟੀਮ</value></data>
+  <data name="Settings_Breadcrumb_Settings" xml:space="preserve"><value>ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>CRM ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_General_Title" xml:space="preserve"><value>ਆਮ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_General_CompanyName" xml:space="preserve"><value>ਕੰਪਨੀ ਦਾ ਨਾਮ</value></data>
+  <data name="Settings_General_DefaultCurrency" xml:space="preserve"><value>ਡਿਫਾਲਟ ਮੁਦਰਾ</value></data>
+  <data name="Settings_General_DateFormat" xml:space="preserve"><value>ਮਿਤੀ ਫਾਰਮੈਟ</value></data>
+  <data name="Settings_General_ComingSoon" xml:space="preserve"><value>ਸੰਰਚਨਾ ਵਿਕਲਪ ਜਲਦੀ ਆ ਰਹੇ ਹਨ</value></data>
+  <data name="Settings_Lead_Title" xml:space="preserve"><value>ਲੀਡ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Lead_Description" xml:space="preserve"><value>ਲੀਡ ਸਥਿਤੀਆਂ, ਸਰੋਤ ਅਤੇ ਸੌਂਪਣ ਨਿਯਮ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Settings_Lead_ManageStatuses" xml:space="preserve"><value>ਲੀਡ ਸਥਿਤੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Settings_Lead_ManageSources" xml:space="preserve"><value>ਲੀਡ ਸਰੋਤਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Settings_Lead_AutoAssignmentRules" xml:space="preserve"><value>ਆਟੋ-ਅਸਾਈਨਮੈਂਟ ਨਿਯਮ</value></data>
+  <data name="Settings_Opportunity_Title" xml:space="preserve"><value>ਮੌਕਾ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Opportunity_Description" xml:space="preserve"><value>ਵਿਕਰੀ ਪੜਾਅ, ਸੰਭਾਵਨਾਵਾਂ ਅਤੇ ਭਵਿੱਖਬਾਣੀ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Settings_Opportunity_ManageSalesStages" xml:space="preserve"><value>ਵਿਕਰੀ ਪੜਾਵਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Settings_Opportunity_StageProbabilities" xml:space="preserve"><value>ਪੜਾਅ ਸੰਭਾਵਨਾਵਾਂ</value></data>
+  <data name="Settings_Opportunity_ForecastSettings" xml:space="preserve"><value>ਭਵਿੱਖਬਾਣੀ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Customer_Title" xml:space="preserve"><value>ਗਾਹਕ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Customer_Description" xml:space="preserve"><value>ਗਾਹਕ ਹਿੱਸੇ, ਸ਼੍ਰੇਣੀਆਂ ਅਤੇ ਫੀਲਡ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Settings_Customer_ManageSegments" xml:space="preserve"><value>ਹਿੱਸਿਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Settings_Customer_CustomFields" xml:space="preserve"><value>ਕਸਟਮ ਫੀਲਡ</value></data>
+  <data name="Settings_Customer_AccountManagers" xml:space="preserve"><value>ਖਾਤਾ ਪ੍ਰਬੰਧਕ</value></data>
+  <data name="Settings_Notifications_Title" xml:space="preserve"><value>ਸੂਚਨਾਵਾਂ ਅਤੇ ਅਲਰਟ</value></data>
+  <data name="Settings_Notifications_Description" xml:space="preserve"><value>ਈਮੇਲ ਸੂਚਨਾਵਾਂ ਅਤੇ ਰੀਮਾਈਂਡਰ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Settings_Notifications_EmailTemplates" xml:space="preserve"><value>ਈਮੇਲ ਟੈਮਪਲੇਟ</value></data>
+  <data name="Settings_Notifications_NotificationRules" xml:space="preserve"><value>ਸੂਚਨਾ ਨਿਯਮ</value></data>
+  <data name="Settings_Notifications_ReminderSettings" xml:space="preserve"><value>ਰੀਮਾਈਂਡਰ ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Settings_Integrations_Title" xml:space="preserve"><value>ਏਕੀਕਰਨ</value></data>
+  <data name="Settings_Integrations_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="Settings_Integrations_Calendar" xml:space="preserve"><value>ਕੈਲੰਡਰ</value></data>
+  <data name="Settings_Integrations_Phone" xml:space="preserve"><value>ਫ਼ੋਨ</value></data>
+  <data name="Settings_Integrations_Api" xml:space="preserve"><value>API</value></data>
+  <data name="Settings_Integrations_ComingSoon" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="LeadStatus_New" xml:space="preserve"><value>ਨਵਾਂ</value></data>
+  <data name="LeadStatus_Contacted" xml:space="preserve"><value>ਸੰਪਰਕ ਕੀਤਾ</value></data>
+  <data name="LeadStatus_Qualified" xml:space="preserve"><value>ਯੋਗ</value></data>
+  <data name="LeadStatus_Unqualified" xml:space="preserve"><value>ਅਯੋਗ</value></data>
+  <data name="LeadStatus_Converted" xml:space="preserve"><value>ਤਬਦੀਲ</value></data>
+  <data name="LeadSource_Website" xml:space="preserve"><value>ਵੈੱਬਸਾਈਟ</value></data>
+  <data name="LeadSource_Referral" xml:space="preserve"><value>ਰੈਫ਼ਰਲ</value></data>
+  <data name="LeadSource_SocialMedia" xml:space="preserve"><value>ਸੋਸ਼ਲ ਮੀਡੀਆ</value></data>
+  <data name="LeadSource_EmailCampaign" xml:space="preserve"><value>ਈਮੇਲ ਮੁਹਿੰਮ</value></data>
+  <data name="LeadSource_Event" xml:space="preserve"><value>ਸਮਾਗਮ</value></data>
+  <data name="LeadSource_Partner" xml:space="preserve"><value>ਸਹਿਭਾਗੀ</value></data>
+  <data name="LeadSource_DirectCall" xml:space="preserve"><value>ਸਿੱਧੀ ਕਾਲ</value></data>
+  <data name="LeadSource_Other" xml:space="preserve"><value>ਹੋਰ</value></data>
+  <data name="Leads_Breadcrumb_Leads" xml:space="preserve"><value>ਲੀਡਾਂ</value></data>
+  <data name="Leads_Title" xml:space="preserve"><value>ਲੀਡਾਂ</value></data>
+  <data name="Leads_AddButton" xml:space="preserve"><value>ਲੀਡ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Leads_GridTitle" xml:space="preserve"><value>ਲੀਡ ਸੂਚੀ</value></data>
+  <data name="Leads_SearchPlaceholder" xml:space="preserve"><value>ਲੀਡਾਂ ਖੋਜੋ...</value></data>
+  <data name="Leads_Filter_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Leads_Filter_AllStatuses" xml:space="preserve"><value>ਸਾਰੀਆਂ ਸਥਿਤੀਆਂ</value></data>
+  <data name="Leads_Filter_Source" xml:space="preserve"><value>ਸਰੋਤ</value></data>
+  <data name="Leads_Filter_AllSources" xml:space="preserve"><value>ਸਾਰੇ ਸਰੋਤ</value></data>
+  <data name="Leads_Source_ColdCall" xml:space="preserve"><value>ਕੋਲਡ ਕਾਲ</value></data>
+  <data name="Leads_Source_TradeShow" xml:space="preserve"><value>ਟ੍ਰੇਡ ਸ਼ੋਅ</value></data>
+  <data name="Leads_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="Leads_Column_Company" xml:space="preserve"><value>ਕੰਪਨੀ</value></data>
+  <data name="Leads_Column_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="Leads_Column_Phone" xml:space="preserve"><value>ਫ਼ੋਨ</value></data>
+  <data name="Leads_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Leads_Column_Source" xml:space="preserve"><value>ਸਰੋਤ</value></data>
+  <data name="Leads_Column_Value" xml:space="preserve"><value>ਮੁੱਲ</value></data>
+  <data name="Leads_Column_Created" xml:space="preserve"><value>ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="Leads_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Leads_ConvertTooltip" xml:space="preserve"><value>ਗਾਹਕ ਵਿੱਚ ਤਬਦੀਲ ਕਰੋ</value></data>
+  <data name="Leads_Message_DeleteSuccess" xml:space="preserve"><value>ਲੀਡ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਈ ਗਈ</value></data>
+  <data name="Leads_Message_ConvertSuccess" xml:space="preserve"><value>ਲੀਡ ਸਫਲਤਾਪੂਰਵਕ ਗਾਹਕ ਵਿੱਚ ਤਬਦੀਲ ਕੀਤੀ ਗਈ</value></data>
+  <data name="Leads_Message_ConvertFailed" xml:space="preserve"><value>ਲੀਡ ਤਬਦੀਲ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="LeadScoring_Breadcrumb_LeadScoring" xml:space="preserve"><value>ਲੀਡ ਸਕੋਰਿੰਗ</value></data>
+  <data name="LeadScoring_Title" xml:space="preserve"><value>ਲੀਡ ਸਕੋਰਿੰਗ</value></data>
+  <data name="LeadScoring_Subtitle" xml:space="preserve"><value>ਸ਼ਮੂਲੀਅਤ ਅਤੇ ਅਨੁਕੂਲਤਾ ਦੇ ਆਧਾਰ ਤੇ ਲੀਡਾਂ ਨੂੰ ਤਰਜੀਹ ਦਿਓ</value></data>
+  <data name="LeadScoring_ConfigButton" xml:space="preserve"><value>ਸਕੋਰਿੰਗ ਸੰਰਚਨਾ</value></data>
+  <data name="LeadScoring_Tab_HotLeads" xml:space="preserve"><value>ਹਾਟ ਲੀਡਾਂ</value></data>
+  <data name="LeadScoring_Tab_AllScores" xml:space="preserve"><value>ਸਾਰੇ ਲੀਡ ਸਕੋਰ</value></data>
+  <data name="LeadScoring_Tab_ScoringRules" xml:space="preserve"><value>ਸਕੋਰਿੰਗ ਨਿਯਮ</value></data>
+  <data name="LeadScoring_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="LeadScoring_Column_Company" xml:space="preserve"><value>ਕੰਪਨੀ</value></data>
+  <data name="LeadScoring_Column_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="LeadScoring_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="LeadScoring_Column_EstimatedValue" xml:space="preserve"><value>ਅਨੁਮਾਨਿਤ ਮੁੱਲ</value></data>
+  <data name="LeadScoring_Column_Source" xml:space="preserve"><value>ਸਰੋਤ</value></data>
+  <data name="LeadScoring_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="LeadScoring_NoHotLeads" xml:space="preserve"><value>ਇਸ ਸਮੇਂ ਕੋਈ ਹਾਟ ਲੀਡ ਨਹੀਂ ਹੈ।</value></data>
+  <data name="LeadScoring_Column_LeadId" xml:space="preserve"><value>ਲੀਡ ਆਈਡੀ</value></data>
+  <data name="LeadScoring_Column_Score" xml:space="preserve"><value>ਸਕੋਰ</value></data>
+  <data name="LeadScoring_Points" xml:space="preserve"><value>ਅੰਕ</value></data>
+  <data name="LeadScoring_Column_Level" xml:space="preserve"><value>ਪੱਧਰ</value></data>
+  <data name="LeadScoring_Column_TopReasons" xml:space="preserve"><value>ਚੋਟੀ ਦੇ ਕਾਰਨ</value></data>
+  <data name="LeadScoring_Column_Calculated" xml:space="preserve"><value>ਗਣਨਾ ਕੀਤੀ</value></data>
+  <data name="LeadScoring_Thresholds" xml:space="preserve"><value>ਸੀਮਾਵਾਂ</value></data>
+  <data name="LeadScoring_HotThresholdLabel" xml:space="preserve"><value>ਹਾਟ ਲੀਡ ਸੀਮਾ:</value></data>
+  <data name="LeadScoring_PointsSuffix" xml:space="preserve"><value>+ ਅੰਕ</value></data>
+  <data name="LeadScoring_WarmThresholdLabel" xml:space="preserve"><value>ਵਾਰਮ ਲੀਡ ਸੀਮਾ:</value></data>
+  <data name="LeadScoring_ScoreDecayLabel" xml:space="preserve"><value>ਸਕੋਰ ਘਟਾਵ:</value></data>
+  <data name="LeadScoring_ScoreDecayValue" xml:space="preserve"><value>{1} ਦਿਨਾਂ ਬਾਅਦ ਪ੍ਰਤੀ ਮਹੀਨਾ {0}%</value></data>
+  <data name="LeadScoring_ActiveRules" xml:space="preserve"><value>ਸਰਗਰਮ ਸਕੋਰਿੰਗ ਨਿਯਮ</value></data>
+  <data name="LeadScoring_Column_RuleName" xml:space="preserve"><value>ਨਿਯਮ ਨਾਮ</value></data>
+  <data name="LeadScoring_Column_Category" xml:space="preserve"><value>ਸ਼੍ਰੇਣੀ</value></data>
+  <data name="LeadScoring_Column_Points" xml:space="preserve"><value>ਅੰਕ</value></data>
+  <data name="LeadScoring_Column_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="LeadScoring_Dialog_Title" xml:space="preserve"><value>ਸਕੋਰਿੰਗ ਸੰਰਚਨਾ</value></data>
+  <data name="LeadScoring_Dialog_HotThreshold" xml:space="preserve"><value>ਹਾਟ ਲੀਡ ਸੀਮਾ</value></data>
+  <data name="LeadScoring_Dialog_WarmThreshold" xml:space="preserve"><value>ਵਾਰਮ ਲੀਡ ਸੀਮਾ</value></data>
+  <data name="LeadScoring_Dialog_DecayDays" xml:space="preserve"><value>ਸਕੋਰ ਘਟਾਵ ਸ਼ੁਰੂ (ਦਿਨ)</value></data>
+  <data name="LeadScoring_Dialog_DecayPercent" xml:space="preserve"><value>ਪ੍ਰਤੀ ਮਹੀਨਾ ਘਟਾਵ ਪ੍ਰਤੀਸ਼ਤ</value></data>
+  <data name="LeadScoring_Button_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="LeadScoring_Button_SaveConfig" xml:space="preserve"><value>ਸੰਰਚਨਾ ਸੰਭਾਲੋ</value></data>
+  <data name="LeadScoring_Message_HotLeadsFailed" xml:space="preserve"><value>ਹਾਟ ਲੀਡਾਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="LeadScoring_Message_ScoresFailed" xml:space="preserve"><value>ਲੀਡ ਸਕੋਰ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigLoadFailed" xml:space="preserve"><value>ਸੰਰਚਨਾ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigSaved" xml:space="preserve"><value>ਸੰਰਚਨਾ ਸੰਭਾਲੀ ਗਈ</value></data>
+  <data name="LeadScoring_Message_ConfigSaveFailed" xml:space="preserve"><value>ਸੰਰਚਨਾ ਸੰਭਾਲਣ ਵਿੱਚ ਅਸਫਲ: {0}</value></data>
+  <data name="LeadsHub_Breadcrumb_LeadManagement" xml:space="preserve"><value>ਲੀਡ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="LeadsHub_Title" xml:space="preserve"><value>ਲੀਡ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="LeadsHub_Subtitle" xml:space="preserve"><value>ਆਪਣੇ ਸੇਲਜ਼ ਫਨਲ ਰਾਹੀਂ ਸੰਭਾਵੀ ਗਾਹਕਾਂ ਨੂੰ ਕੈਪਚਰ, ਯੋਗ ਅਤੇ ਪੋਸ਼ਣ ਕਰੋ</value></data>
+  <data name="LeadsHub_AllLeads_Title" xml:space="preserve"><value>ਸਾਰੀਆਂ ਲੀਡਾਂ</value></data>
+  <data name="LeadsHub_AllLeads_Description" xml:space="preserve"><value>ਉੱਨਤ ਫਿਲਟਰਿੰਗ ਅਤੇ ਖੋਜ ਨਾਲ ਆਪਣੀ ਪਾਈਪਲਾਈਨ ਵਿੱਚ ਸਾਰੀਆਂ ਲੀਡਾਂ ਵੇਖੋ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="LeadsHub_AllLeads_ViewButton" xml:space="preserve"><value>ਲੀਡਾਂ ਵੇਖੋ →</value></data>
+  <data name="LeadsHub_AddLead_Title" xml:space="preserve"><value>ਨਵੀਂ ਲੀਡ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="LeadsHub_AddLead_Description" xml:space="preserve"><value>ਮਾਰਕੀਟਿੰਗ ਮੁਹਿੰਮਾਂ, ਰੈਫ਼ਰਲ, ਜਾਂ ਸਿੱਧੇ ਸੰਪਰਕ ਤੋਂ ਇੱਕ ਨਵੀਂ ਲੀਡ ਕੈਪਚਰ ਕਰੋ</value></data>
+  <data name="LeadsHub_AddLead_Button" xml:space="preserve"><value>ਲੀਡ ਸ਼ਾਮਲ ਕਰੋ →</value></data>
+  <data name="LeadsHub_LeadScoring_Title" xml:space="preserve"><value>ਲੀਡ ਸਕੋਰਿੰਗ</value></data>
+  <data name="LeadsHub_LeadScoring_Description" xml:space="preserve"><value>ਸ਼ਮੂਲੀਅਤ, ਜਨਸੰਖਿਆ ਅਤੇ ਵਿਵਹਾਰਕ ਸੰਕੇਤਾਂ ਦੇ ਆਧਾਰ ਤੇ ਲੀਡਾਂ ਨੂੰ ਤਰਜੀਹ ਦਿਓ</value></data>
+  <data name="LeadsHub_LeadScoring_Button" xml:space="preserve"><value>ਸਕੋਰ ਵੇਖੋ →</value></data>
+  <data name="LeadsHub_LeadSources_Title" xml:space="preserve"><value>ਲੀਡ ਸਰੋਤ</value></data>
+  <data name="LeadsHub_LeadSources_Description" xml:space="preserve"><value>ਟ੍ਰੈਕ ਕਰੋ ਕਿ ਕਿਹੜੇ ਮਾਰਕੀਟਿੰਗ ਚੈਨਲ ਅਤੇ ਮੁਹਿੰਮਾਂ ਸਭ ਤੋਂ ਵੱਧ ਲੀਡਾਂ ਪੈਦਾ ਕਰਦੀਆਂ ਹਨ</value></data>
+  <data name="LeadsHub_ComingSoon" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="LeadsHub_LeadAssignment_Title" xml:space="preserve"><value>ਲੀਡ ਸੌਂਪਣਾ</value></data>
+  <data name="LeadsHub_LeadAssignment_Description" xml:space="preserve"><value>ਨਿਯਮਾਂ ਦੇ ਆਧਾਰ ਤੇ ਆਪਣੇ ਆਪ ਜਾਂ ਖੁਦ ਲੀਡਾਂ ਨੂੰ ਸੇਲਜ਼ ਪ੍ਰਤੀਨਿਧੀਆਂ ਨੂੰ ਸੌਂਪੋ</value></data>
+  <data name="LeadsHub_LeadNurturing_Title" xml:space="preserve"><value>ਲੀਡ ਪੋਸ਼ਣ</value></data>
+  <data name="LeadsHub_LeadNurturing_Description" xml:space="preserve"><value>ਠੰਡੀਆਂ ਲੀਡਾਂ ਲਈ ਆਟੋਮੈਟਿਕ ਈਮੇਲ ਕ੍ਰਮ ਅਤੇ ਫਾਲੋ-ਅੱਪ ਵਰਕਫਲੋ ਸੈਟ ਅਪ ਕਰੋ</value></data>
+  <data name="LeadsHub_QuickActions_Title" xml:space="preserve"><value>ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="LeadsHub_CommonTasks_Title" xml:space="preserve"><value>ਆਮ ਕਾਰਜ</value></data>
+  <data name="LeadsHub_Task_AddNewLead" xml:space="preserve"><value>ਨਵੀਂ ਲੀਡ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="LeadsHub_Task_ViewAllLeads" xml:space="preserve"><value>ਸਾਰੀਆਂ ਲੀਡਾਂ ਵੇਖੋ</value></data>
+  <data name="LeadsHub_Task_ReviewScores" xml:space="preserve"><value>ਲੀਡ ਸਕੋਰਾਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ</value></data>
+  <data name="LeadsHub_Task_ImportCsv" xml:space="preserve"><value>CSV ਤੋਂ ਲੀਡਾਂ ਆਯਾਤ ਕਰੋ</value></data>
+  <data name="LeadsHub_Insights_Title" xml:space="preserve"><value>ਲੀਡ ਜਾਣਕਾਰੀ</value></data>
+  <data name="LeadsHub_Insights_HotLeadsLabel" xml:space="preserve"><value>ਹਾਟ ਲੀਡਾਂ:</value></data>
+  <data name="LeadsHub_Insights_HotLeadsText" xml:space="preserve"><value>80 ਤੋਂ ਵੱਧ ਸਕੋਰ ਵਾਲੀਆਂ {0} ਲੀਡਾਂ</value></data>
+  <data name="LeadsHub_Insights_NewTodayLabel" xml:space="preserve"><value>ਅੱਜ ਨਵੀਆਂ:</value></data>
+  <data name="LeadsHub_Insights_NewTodayText" xml:space="preserve"><value>{0} ਨਵੀਆਂ ਲੀਡਾਂ ਕੈਪਚਰ ਕੀਤੀਆਂ ਗਈਆਂ</value></data>
+  <data name="LeadsHub_Insights_FollowUpLabel" xml:space="preserve"><value>ਫਾਲੋ-ਅੱਪ ਲੋੜੀਂਦਾ:</value></data>
+  <data name="LeadsHub_Insights_FollowUpText" xml:space="preserve"><value>{0} ਲੀਡਾਂ ਨੂੰ ਸੰਪਰਕ ਦੀ ਲੋੜ ਹੈ</value></data>
+  <data name="Opportunities_Breadcrumb_Opportunities" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Opportunities_Title" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Opportunities_AddButton" xml:space="preserve"><value>ਮੌਕਾ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Opportunities_Summary_TotalValue" xml:space="preserve"><value>ਕੁੱਲ ਮੁੱਲ</value></data>
+  <data name="Opportunities_Summary_WeightedValue" xml:space="preserve"><value>ਭਾਰਿਤ ਮੁੱਲ</value></data>
+  <data name="Opportunities_Summary_Won" xml:space="preserve"><value>ਜਿੱਤਿਆ</value></data>
+  <data name="Opportunities_Summary_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Opportunities_GridTitle" xml:space="preserve"><value>ਮੌਕਾ ਸੂਚੀ</value></data>
+  <data name="Opportunities_SearchPlaceholder" xml:space="preserve"><value>ਮੌਕੇ ਖੋਜੋ...</value></data>
+  <data name="Opportunities_Filter_Stage" xml:space="preserve"><value>ਪੜਾਅ</value></data>
+  <data name="Opportunities_Filter_AllStages" xml:space="preserve"><value>ਸਾਰੇ ਪੜਾਅ</value></data>
+  <data name="Opportunities_Stage_Prospecting" xml:space="preserve"><value>ਸੰਭਾਵਨਾ ਖੋਜ</value></data>
+  <data name="Opportunities_Stage_Qualification" xml:space="preserve"><value>ਯੋਗਤਾ</value></data>
+  <data name="Opportunities_Stage_Proposal" xml:space="preserve"><value>ਪ੍ਰਸਤਾਵ</value></data>
+  <data name="Opportunities_Stage_Negotiation" xml:space="preserve"><value>ਗੱਲਬਾਤ</value></data>
+  <data name="Opportunities_Stage_ClosedWon" xml:space="preserve"><value>ਬੰਦ - ਜਿੱਤਿਆ</value></data>
+  <data name="Opportunities_Stage_ClosedLost" xml:space="preserve"><value>ਬੰਦ - ਹਾਰਿਆ</value></data>
+  <data name="Opportunities_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="Opportunities_Column_Customer" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Opportunities_Column_Stage" xml:space="preserve"><value>ਪੜਾਅ</value></data>
+  <data name="Opportunities_Column_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="Opportunities_Column_Probability" xml:space="preserve"><value>ਸੰਭਾਵਨਾ</value></data>
+  <data name="Opportunities_Column_Weighted" xml:space="preserve"><value>ਭਾਰਿਤ</value></data>
+  <data name="Opportunities_Column_CloseDate" xml:space="preserve"><value>ਬੰਦ ਹੋਣ ਦੀ ਮਿਤੀ</value></data>
+  <data name="Opportunities_NotAvailable" xml:space="preserve"><value>ਉਪਲਬਧ ਨਹੀਂ</value></data>
+  <data name="Opportunities_Column_DaysInStage" xml:space="preserve"><value>ਪੜਾਅ ਵਿੱਚ ਦਿਨ</value></data>
+  <data name="Opportunities_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Opportunities_Message_DeleteSuccess" xml:space="preserve"><value>ਮੌਕਾ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="OpportunitiesHub_Breadcrumb_OpportunityManagement" xml:space="preserve"><value>ਮੌਕਾ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="OpportunitiesHub_Title" xml:space="preserve"><value>ਮੌਕਾ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="OpportunitiesHub_Subtitle" xml:space="preserve"><value>ਯੋਗ ਵਿਕਰੀ ਮੌਕਿਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ ਅਤੇ ਆਪਣੀ ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ ਰਾਹੀਂ ਸੌਦਿਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Title" xml:space="preserve"><value>ਸਾਰੇ ਮੌਕੇ</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Description" xml:space="preserve"><value>ਵਿਸਤ੍ਰਿਤ ਟ੍ਰੈਕਿੰਗ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ ਨਾਲ ਸਾਰੇ ਵਿਕਰੀ ਮੌਕੇ ਵੇਖੋ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Button" xml:space="preserve"><value>ਮੌਕੇ ਵੇਖੋ →</value></data>
+  <data name="OpportunitiesHub_Create_Title" xml:space="preserve"><value>ਮੌਕਾ ਬਣਾਓ</value></data>
+  <data name="OpportunitiesHub_Create_Description" xml:space="preserve"><value>ਯੋਗ ਲੀਡ ਜਾਂ ਗਾਹਕ ਬੇਨਤੀ ਤੋਂ ਇੱਕ ਨਵਾਂ ਵਿਕਰੀ ਮੌਕਾ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_Create_Button" xml:space="preserve"><value>ਮੌਕਾ ਬਣਾਓ →</value></data>
+  <data name="OpportunitiesHub_Pipeline_Title" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਬੋਰਡ</value></data>
+  <data name="OpportunitiesHub_Pipeline_Description" xml:space="preserve"><value>ਵਿਕਰੀ ਪੜਾਵਾਂ ਰਾਹੀਂ ਮੌਕਿਆਂ ਨੂੰ ਖਿੱਚਣ ਅਤੇ ਛੱਡਣ ਲਈ ਵਿਜ਼ੂਅਲ ਕਾਨਬਨ ਬੋਰਡ</value></data>
+  <data name="OpportunitiesHub_Pipeline_Button" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਖੋਲ੍ਹੋ →</value></data>
+  <data name="OpportunitiesHub_Stages_Title" xml:space="preserve"><value>ਮੌਕਾ ਪੜਾਅ</value></data>
+  <data name="OpportunitiesHub_Stages_Description" xml:space="preserve"><value>ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ ਪੜਾਵਾਂ, ਸੰਭਾਵਨਾਵਾਂ ਅਤੇ ਤਬਦੀਲੀਆਂ ਨੂੰ ਸੰਰਚਿਤ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_ComingSoon" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="OpportunitiesHub_WinLoss_Title" xml:space="preserve"><value>ਜਿੱਤ/ਹਾਰ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="OpportunitiesHub_WinLoss_Description" xml:space="preserve"><value>ਜਿੱਤ ਦਰ, ਹਾਰ ਦੇ ਕਾਰਨਾਂ ਅਤੇ ਰੁਝਾਨਾਂ ਨੂੰ ਸਮਝਣ ਲਈ ਬੰਦ ਸੌਦਿਆਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_Forecasting_Title" xml:space="preserve"><value>ਵਿਕਰੀ ਭਵਿੱਖਬਾਣੀ</value></data>
+  <data name="OpportunitiesHub_Forecasting_Description" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਪੜਾਵਾਂ, ਸੰਭਾਵਨਾਵਾਂ ਅਤੇ ਬੰਦ ਹੋਣ ਦੀਆਂ ਮਿਤੀਆਂ ਦੇ ਆਧਾਰ ਤੇ ਭਵਿੱਖ ਦੇ ਮਾਲੀਏ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕਰੋ</value></data>
+  <data name="OpportunitiesHub_QuickActions_Title" xml:space="preserve"><value>ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="OpportunitiesHub_CommonTasks_Title" xml:space="preserve"><value>ਆਮ ਕਾਰਜ</value></data>
+  <data name="OpportunitiesHub_Task_CreateNew" xml:space="preserve"><value>ਨਵਾਂ ਮੌਕਾ ਬਣਾਓ</value></data>
+  <data name="OpportunitiesHub_Task_OpenPipeline" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਬੋਰਡ ਖੋਲ੍ਹੋ</value></data>
+  <data name="OpportunitiesHub_Task_ViewAll" xml:space="preserve"><value>ਸਾਰੇ ਮੌਕੇ ਵੇਖੋ</value></data>
+  <data name="OpportunitiesHub_Task_ViewReports" xml:space="preserve"><value>ਵਿਕਰੀ ਰਿਪੋਰਟਾਂ ਵੇਖੋ</value></data>
+  <data name="OpportunitiesHub_Insights_Title" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਜਾਣਕਾਰੀ</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonLabel" xml:space="preserve"><value>ਜਲਦੀ ਬੰਦ ਹੋ ਰਿਹਾ:</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonText" xml:space="preserve"><value>ਅੰਤਿਮ ਪੜਾਅ ਵਿੱਚ {0} ਮੌਕੇ</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterLabel" xml:space="preserve"><value>ਇਸ ਤਿਮਾਹੀ:</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterText" xml:space="preserve"><value>{0} ਅਨੁਮਾਨਿਤ ਮਾਲੀਆ</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionLabel" xml:space="preserve"><value>ਧਿਆਨ ਦੀ ਲੋੜ:</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionText" xml:space="preserve"><value>{0} ਰੁਕੇ ਹੋਏ ਸੌਦੇ</value></data>
+  <data name="OpportunityStage_Prospecting" xml:space="preserve"><value>ਸੰਭਾਵਨਾ ਖੋਜ</value></data>
+  <data name="OpportunityStage_Qualification" xml:space="preserve"><value>ਯੋਗਤਾ</value></data>
+  <data name="OpportunityStage_NeedsAnalysis" xml:space="preserve"><value>ਲੋੜ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="OpportunityStage_Proposal" xml:space="preserve"><value>ਪ੍ਰਸਤਾਵ</value></data>
+  <data name="OpportunityStage_Negotiation" xml:space="preserve"><value>ਗੱਲਬਾਤ</value></data>
+  <data name="OpportunityStage_ClosedWon" xml:space="preserve"><value>ਬੰਦ - ਜਿੱਤਿਆ</value></data>
+  <data name="OpportunityStage_ClosedLost" xml:space="preserve"><value>ਬੰਦ - ਹਾਰਿਆ</value></data>
+  <data name="OpportunityForm_Breadcrumb_Opportunities" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="OpportunityForm_Breadcrumb_Edit" xml:space="preserve"><value>ਸੋਧੋ</value></data>
+  <data name="OpportunityForm_Breadcrumb_New" xml:space="preserve"><value>ਨਵਾਂ</value></data>
+  <data name="OpportunityForm_Title_Edit" xml:space="preserve"><value>ਮੌਕਾ ਸੋਧੋ</value></data>
+  <data name="OpportunityForm_Title_New" xml:space="preserve"><value>ਨਵਾਂ ਮੌਕਾ</value></data>
+  <data name="OpportunityForm_NotFound" xml:space="preserve"><value>ਮੌਕਾ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="OpportunityForm_BasicInformation" xml:space="preserve"><value>ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="OpportunityForm_Field_Name" xml:space="preserve"><value>ਮੌਕੇ ਦਾ ਨਾਮ</value></data>
+  <data name="OpportunityForm_Field_Customer" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="OpportunityForm_SelectCustomer" xml:space="preserve"><value>ਗਾਹਕ ਚੁਣੋ...</value></data>
+  <data name="OpportunityForm_FinancialDetails" xml:space="preserve"><value>ਵਿੱਤੀ ਵੇਰਵੇ</value></data>
+  <data name="OpportunityForm_Field_Amount" xml:space="preserve"><value>ਰਕਮ</value></data>
+  <data name="OpportunityForm_Field_Probability" xml:space="preserve"><value>ਸੰਭਾਵਨਾ (%)</value></data>
+  <data name="OpportunityForm_StageTimeline" xml:space="preserve"><value>ਪੜਾਅ ਅਤੇ ਸਮਾਂਰੇਖਾ</value></data>
+  <data name="OpportunityForm_Field_Stage" xml:space="preserve"><value>ਪੜਾਅ</value></data>
+  <data name="OpportunityForm_Field_ExpectedCloseDate" xml:space="preserve"><value>ਸੰਭਾਵਿਤ ਬੰਦ ਹੋਣ ਦੀ ਮਿਤੀ</value></data>
+  <data name="OpportunityForm_Field_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="OpportunityForm_Button_Update" xml:space="preserve"><value>ਅੱਪਡੇਟ ਕਰੋ</value></data>
+  <data name="OpportunityForm_Button_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="OpportunityForm_Button_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="OpportunityForm_Message_UpdateSuccess" xml:space="preserve"><value>ਮੌਕਾ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="OpportunityForm_Message_UpdateFailed" xml:space="preserve"><value>ਮੌਕਾ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="OpportunityForm_Message_CreateSuccess" xml:space="preserve"><value>ਮੌਕਾ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="OpportunityForm_Message_CreateFailed" xml:space="preserve"><value>ਮੌਕਾ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="OpportunityForm_Message_Error" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Pipeline_Breadcrumb_Pipeline" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ</value></data>
+  <data name="Pipeline_Title" xml:space="preserve"><value>ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ</value></data>
+  <data name="Pipeline_SearchPlaceholder" xml:space="preserve"><value>ਮੌਕੇ ਖੋਜੋ...</value></data>
+  <data name="Pipeline_Filter_Owner" xml:space="preserve"><value>ਮਾਲਕ</value></data>
+  <data name="Pipeline_Filter_AllOwners" xml:space="preserve"><value>ਸਾਰੇ ਮਾਲਕ</value></data>
+  <data name="Pipeline_Filter_CloseDate" xml:space="preserve"><value>ਬੰਦ ਹੋਣ ਦੀ ਮਿਤੀ</value></data>
+  <data name="Pipeline_Filter_AnyTime" xml:space="preserve"><value>ਕਿਸੇ ਵੀ ਸਮੇਂ</value></data>
+  <data name="Pipeline_Filter_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Pipeline_Filter_Next30" xml:space="preserve"><value>ਅਗਲੇ 30 ਦਿਨ</value></data>
+  <data name="Pipeline_Filter_Next90" xml:space="preserve"><value>ਅਗਲੇ 90 ਦਿਨ</value></data>
+  <data name="Pipeline_AddButton" xml:space="preserve"><value>ਮੌਕਾ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Pipeline_DragHint" xml:space="preserve"><value>ਵਿਕਰੀ ਪੜਾਵਾਂ ਰਾਹੀਂ ਲਿਜਾਣ ਲਈ ਇੱਕ ਮੌਕਾ ਕਾਰਡ ਨੂੰ ਕਾਲਮਾਂ ਵਿਚਕਾਰ ਖਿੱਚੋ।</value></data>
+  <data name="Pipeline_Menu_View" xml:space="preserve"><value>ਵੇਖੋ</value></data>
+  <data name="Pipeline_Menu_Edit" xml:space="preserve"><value>ਸੋਧੋ</value></data>
+  <data name="Pipeline_Menu_SendEmail" xml:space="preserve"><value>ਈਮੇਲ ਭੇਜੋ</value></data>
+  <data name="Pipeline_Menu_Delete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="Pipeline_Unassigned" xml:space="preserve"><value>ਨਾ-ਸੌਂਪਿਆ</value></data>
+  <data name="Pipeline_DaysSuffix" xml:space="preserve"><value>{0} ਦਿਨ</value></data>
+  <data name="Pipeline_Message_MovedSuccess" xml:space="preserve"><value>'{0}' ਨੂੰ {1} ਵਿੱਚ ਭੇਜਿਆ ਗਿਆ</value></data>
+  <data name="Pipeline_Message_MoveFailed" xml:space="preserve"><value>ਮੌਕਾ ਭੇਜਣ ਵਿੱਚ ਅਸਫਲ। ਕਿਰਪਾ ਕਰਕੇ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।</value></data>
+  <data name="Pipeline_Message_DeleteSuccess" xml:space="preserve"><value>'{0}' ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="Pipeline_Message_DeleteFailed" xml:space="preserve"><value>ਮੌਕਾ ਮਿਟਾਉਣ ਵਿੱਚ ਅਸਫਲ।</value></data>
+  <data name="Pipeline_EmailDialogTitle" xml:space="preserve"><value>ਈਮੇਲ — {0}</value></data>
+  <data name="Reports_Breadcrumb_Reports" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>CRM ਰਿਪੋਰਟਾਂ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Reports_DateRange_Label" xml:space="preserve"><value>ਮਿਤੀ ਸੀਮਾ</value></data>
+  <data name="Reports_DateRange_Last30" xml:space="preserve"><value>ਪਿਛਲੇ 30 ਦਿਨ</value></data>
+  <data name="Reports_DateRange_Last60" xml:space="preserve"><value>ਪਿਛਲੇ 60 ਦਿਨ</value></data>
+  <data name="Reports_DateRange_Last90" xml:space="preserve"><value>ਪਿਛਲੇ 90 ਦਿਨ</value></data>
+  <data name="Reports_DateRange_Last6Months" xml:space="preserve"><value>ਪਿਛਲੇ 6 ਮਹੀਨੇ</value></data>
+  <data name="Reports_DateRange_LastYear" xml:space="preserve"><value>ਪਿਛਲਾ ਸਾਲ</value></data>
+  <data name="Reports_DateRange_AllTime" xml:space="preserve"><value>ਸਾਰਾ ਸਮਾਂ</value></data>
+  <data name="Reports_RefreshTooltip" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਤਾਜ਼ਾ ਕਰੋ</value></data>
+  <data name="Reports_Loading" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਲੋਡ ਹੋ ਰਹੀਆਂ ਹਨ...</value></data>
+  <data name="Reports_Kpi_PipelineValue" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਮੁੱਲ</value></data>
+  <data name="Reports_Kpi_Weighted" xml:space="preserve"><value>ਭਾਰਿਤ: {0}</value></data>
+  <data name="Reports_Kpi_WinRate" xml:space="preserve"><value>ਜਿੱਤ ਦਰ</value></data>
+  <data name="Reports_Kpi_AvgDeal" xml:space="preserve"><value>ਔਸਤ ਸੌਦਾ: {0}</value></data>
+  <data name="Reports_Kpi_ActivePipeline" xml:space="preserve"><value>ਸਰਗਰਮ ਪਾਈਪਲਾਈਨ</value></data>
+  <data name="Reports_Kpi_Opportunities" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Reports_Kpi_LeadConversion" xml:space="preserve"><value>ਲੀਡ ਤਬਦੀਲੀ</value></data>
+  <data name="Reports_Kpi_TotalLeads" xml:space="preserve"><value>{0} ਕੁੱਲ ਲੀਡਾਂ</value></data>
+  <data name="Reports_DetailedAnalytics" xml:space="preserve"><value>ਵਿਸਤ੍ਰਿਤ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Reports_PipelineChart_Title" xml:space="preserve"><value>ਪੜਾਅ ਅਨੁਸਾਰ ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ</value></data>
+  <data name="Reports_PipelineChart_ApexTitle" xml:space="preserve"><value>ਪੜਾਅ ਅਨੁਸਾਰ ਮੌਕੇ</value></data>
+  <data name="Reports_Series_Opportunities" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Reports_PipelineChart_Summary" xml:space="preserve"><value>ਕੁੱਲ: {0} | ਭਾਰਿਤ: {1}</value></data>
+  <data name="Reports_NoPipelineData" xml:space="preserve"><value>ਕੋਈ ਪਾਈਪਲਾਈਨ ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ</value></data>
+  <data name="Reports_LeadSourceChart_Title" xml:space="preserve"><value>ਲੀਡ ਸਰੋਤ</value></data>
+  <data name="Reports_LeadSourceChart_ApexTitle" xml:space="preserve"><value>ਸਰੋਤ ਅਨੁਸਾਰ ਲੀਡਾਂ</value></data>
+  <data name="Reports_Series_Leads" xml:space="preserve"><value>ਲੀਡਾਂ</value></data>
+  <data name="Reports_LeadSourceChart_Summary" xml:space="preserve"><value>ਕੁੱਲ ਲੀਡਾਂ: {0}</value></data>
+  <data name="Reports_NoLeadSourceData" xml:space="preserve"><value>ਕੋਈ ਲੀਡ ਸਰੋਤ ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ</value></data>
+  <data name="Reports_WinLossChart_Title" xml:space="preserve"><value>ਜਿੱਤ/ਹਾਰ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Reports_WinLossChart_ApexTitle" xml:space="preserve"><value>ਬੰਦ ਕੀਤੇ ਮੌਕੇ</value></data>
+  <data name="Reports_Series_Revenue" xml:space="preserve"><value>ਮਾਲੀਆ</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedWon" xml:space="preserve"><value>ਬੰਦ - ਜਿੱਤਿਆ</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedLost" xml:space="preserve"><value>ਬੰਦ - ਹਾਰਿਆ</value></data>
+  <data name="Reports_WinLossChart_WinRateLabel" xml:space="preserve"><value>ਜਿੱਤ ਦਰ:</value></data>
+  <data name="Reports_WinLossChart_AvgDealLabel" xml:space="preserve"><value>ਔਸਤ ਸੌਦਾ:</value></data>
+  <data name="Reports_NoClosedOpportunities" xml:space="preserve"><value>ਅਜੇ ਤੱਕ ਕੋਈ ਬੰਦ ਮੌਕਾ ਨਹੀਂ</value></data>
+  <data name="Reports_ForecastChart_Title" xml:space="preserve"><value>ਮਾਲੀਆ ਭਵਿੱਖਬਾਣੀ (6 ਮਹੀਨੇ)</value></data>
+  <data name="Reports_ForecastChart_ApexTitle" xml:space="preserve"><value>ਮਾਲੀਆ ਅਨੁਮਾਨ</value></data>
+  <data name="Reports_Series_Forecast" xml:space="preserve"><value>ਭਵਿੱਖਬਾਣੀ</value></data>
+  <data name="Reports_Series_Actual" xml:space="preserve"><value>ਅਸਲ</value></data>
+  <data name="Reports_ForecastChart_Summary" xml:space="preserve"><value>ਕੁੱਲ ਭਵਿੱਖਬਾਣੀ: {0} | ਅਸਲ: {1}</value></data>
+  <data name="Reports_NoForecastData" xml:space="preserve"><value>ਕੋਈ ਭਵਿੱਖਬਾਣੀ ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ</value></data>
+  <data name="Reports_TopCustomersChart_Title" xml:space="preserve"><value>ਮਾਲੀਏ ਅਨੁਸਾਰ ਚੋਟੀ ਦੇ 10 ਗਾਹਕ</value></data>
+  <data name="Reports_TopCustomersChart_ApexTitle" xml:space="preserve"><value>ਜੀਵਨ ਕਾਲ ਮੁੱਲ</value></data>
+  <data name="Reports_Series_LifetimeValue" xml:space="preserve"><value>ਜੀਵਨ ਕਾਲ ਮੁੱਲ</value></data>
+  <data name="Reports_NoCustomerData" xml:space="preserve"><value>ਕੋਈ ਗਾਹਕ ਡਾਟਾ ਉਪਲਬਧ ਨਹੀਂ</value></data>
+  <data name="Reports_ConversionFunnel_Title" xml:space="preserve"><value>ਤਬਦੀਲੀ ਫਨਲ</value></data>
+  <data name="Reports_Funnel_LeadToOpportunity" xml:space="preserve"><value>ਲੀਡ → ਮੌਕਾ</value></data>
+  <data name="Reports_Funnel_LeadsCount" xml:space="preserve"><value>{0} ਲੀਡਾਂ</value></data>
+  <data name="Reports_Funnel_OpportunityToCustomer" xml:space="preserve"><value>ਮੌਕਾ → ਗਾਹਕ</value></data>
+  <data name="Reports_Funnel_OpportunitiesCount" xml:space="preserve"><value>{0} ਮੌਕੇ</value></data>
+  <data name="Reports_Funnel_OverallConversion" xml:space="preserve"><value>ਕੁੱਲ ਤਬਦੀਲੀ</value></data>
+  <data name="Reports_Funnel_AvgDaysToConvert" xml:space="preserve"><value>ਔਸਤ {0} ਦਿਨ</value></data>
+  <data name="Reports_Message_LoadSuccess" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਸਫਲਤਾਪੂਰਵਕ ਲੋਡ ਹੋਈਆਂ</value></data>
+  <data name="Reports_Message_LoadFailed" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Dashboard_Breadcrumb_Dashboard" xml:space="preserve"><value>ਡੈਸ਼ਬੋਰਡ</value></data>
+  <data name="Dashboard_Breadcrumb_Crm" xml:space="preserve"><value>CRM</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>ਗਾਹਕ ਸੰਬੰਧ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>ਲੀਡਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ, ਮੌਕਿਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ, ਅਤੇ ਗਾਹਕ ਸੰਬੰਧਾਂ ਦਾ ਪੋਸ਼ਣ ਕਰੋ</value></data>
+  <data name="Dashboard_Leads_Title" xml:space="preserve"><value>ਲੀਡਾਂ</value></data>
+  <data name="Dashboard_Leads_Description" xml:space="preserve"><value>ਸੰਭਾਵੀ ਗਾਹਕਾਂ ਨੂੰ ਕੈਪਚਰ ਅਤੇ ਯੋਗ ਕਰੋ, ਲੀਡ ਸਕੋਰਿੰਗ ਅਤੇ ਪੋਸ਼ਣ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Dashboard_Leads_ActiveChip" xml:space="preserve"><value>{0} ਸਰਗਰਮ</value></data>
+  <data name="Dashboard_Leads_ManageButton" xml:space="preserve"><value>ਲੀਡਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ →</value></data>
+  <data name="Dashboard_Opportunities_Title" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Dashboard_Opportunities_Description" xml:space="preserve"><value>ਆਪਣੀ ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ ਰਾਹੀਂ ਯੋਗ ਸੌਦਿਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ ਅਤੇ ਮਾਲੀਏ ਦੀ ਭਵਿੱਖਬਾਣੀ ਕਰੋ</value></data>
+  <data name="Dashboard_Opportunities_ActiveChip" xml:space="preserve"><value>{0} ਸਰਗਰਮ</value></data>
+  <data name="Dashboard_Opportunities_ManageButton" xml:space="preserve"><value>ਮੌਕਿਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ →</value></data>
+  <data name="Dashboard_Customers_Title" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Dashboard_Customers_Description" xml:space="preserve"><value>ਗਾਹਕ ਪ੍ਰੋਫਾਈਲਾਂ, ਸੰਪਰਕਾਂ ਅਤੇ ਖਾਤਾ ਇਤਿਹਾਸ ਨੂੰ ਬਣਾਈ ਰੱਖੋ</value></data>
+  <data name="Dashboard_Customers_TotalChip" xml:space="preserve"><value>{0} ਕੁੱਲ</value></data>
+  <data name="Dashboard_Customers_ViewButton" xml:space="preserve"><value>ਗਾਹਕ ਵੇਖੋ</value></data>
+  <data name="Dashboard_Activities_Title" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ</value></data>
+  <data name="Dashboard_Activities_Description" xml:space="preserve"><value>ਕਾਲਾਂ, ਮੀਟਿੰਗਾਂ, ਈਮੇਲਾਂ ਅਤੇ ਹੋਰ ਗਾਹਕ ਪਰਸਪਰ ਕ੍ਰਿਆਵਾਂ ਦਰਜ ਕਰੋ</value></data>
+  <data name="Dashboard_LiveChip" xml:space="preserve"><value>✓ ਲਾਈਵ</value></data>
+  <data name="Dashboard_Activities_ViewButton" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ ਵੇਖੋ</value></data>
+  <data name="Dashboard_EmailTemplates_Title" xml:space="preserve"><value>ਈਮੇਲ ਟੈਮਪਲੇਟ</value></data>
+  <data name="Dashboard_EmailTemplates_Description" xml:space="preserve"><value>ਤੇਜ਼, ਵਿਅਕਤੀਗਤ ਸੰਪਰਕ ਲਈ ਮਰਜ ਫੀਲਡਾਂ ਵਾਲੇ ਮੁੜ ਵਰਤੋਂ ਯੋਗ ਸੁਨੇਹੇ</value></data>
+  <data name="Dashboard_EmailTemplates_ManageButton" xml:space="preserve"><value>ਟੈਮਪਲੇਟਾਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Dashboard_Reports_Title" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Dashboard_Reports_Description" xml:space="preserve"><value>ਵਿਕਰੀ ਭਵਿੱਖਬਾਣੀ, ਪਾਈਪਲਾਈਨ ਵਿਸ਼ਲੇਸ਼ਣ ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਮੈਟ੍ਰਿਕਸ</value></data>
+  <data name="Dashboard_Reports_ViewButton" xml:space="preserve"><value>ਰਿਪੋਰਟਾਂ ਵੇਖੋ</value></data>
+  <data name="Dashboard_Settings_Title" xml:space="preserve"><value>ਸੈਟਿੰਗਾਂ</value></data>
+  <data name="Dashboard_Settings_Description" xml:space="preserve"><value>ਪੜਾਅ, ਸਥਿਤੀਆਂ, ਫੀਲਡ ਅਤੇ CRM ਤਰਜੀਹਾਂ ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_Settings_ComingSoonChip" xml:space="preserve"><value>ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="Dashboard_Settings_ConfigureButton" xml:space="preserve"><value>ਸੰਰਚਿਤ ਕਰੋ</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>ਤੁਰੰਤ ਅੰਕੜੇ</value></data>
+  <data name="Dashboard_QuickStats_TotalLeads" xml:space="preserve"><value>ਕੁੱਲ ਲੀਡਾਂ</value></data>
+  <data name="Dashboard_QuickStats_ActiveOpportunities" xml:space="preserve"><value>ਸਰਗਰਮ ਮੌਕੇ</value></data>
+  <data name="Dashboard_QuickStats_TotalCustomers" xml:space="preserve"><value>ਕੁੱਲ ਗਾਹਕ</value></data>
+  <data name="Dashboard_QuickStats_PipelineValue" xml:space="preserve"><value>ਪਾਈਪਲਾਈਨ ਮੁੱਲ</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>CRM ਮੌਡਿਊਲ ਬਾਰੇ</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>ਗਾਹਕ ਸੰਬੰਧ ਪ੍ਰਬੰਧਨ ਮੌਡਿਊਲ ਵਿਆਪਕ ਵਿਕਰੀ ਅਤੇ ਗਾਹਕ ਪ੍ਰਬੰਧਨ ਸਮਰੱਥਾਵਾਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ ਜਿਸ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ:</value></data>
+  <data name="Dashboard_About_LeadManagement_Title" xml:space="preserve"><value>ਲੀਡ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="Dashboard_About_LeadManagement_Description" xml:space="preserve"><value>ਕਈ ਸਰੋਤਾਂ ਤੋਂ ਲੀਡਾਂ ਕੈਪਚਰ ਕਰੋ ਅਤੇ ਯੋਗਤਾ ਤਰੱਕੀ ਨੂੰ ਟ੍ਰੈਕ ਕਰੋ</value></data>
+  <data name="Dashboard_About_SalesPipeline_Title" xml:space="preserve"><value>ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ</value></data>
+  <data name="Dashboard_About_SalesPipeline_Description" xml:space="preserve"><value>ਸੰਭਾਵਨਾ ਟ੍ਰੈਕਿੰਗ ਨਾਲ ਹਰੇਕ ਪੜਾਅ ਰਾਹੀਂ ਮੌਕਿਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="Dashboard_About_CustomerManagement_Title" xml:space="preserve"><value>ਗਾਹਕ ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="Dashboard_About_CustomerManagement_Description" xml:space="preserve"><value>ਵਿਸਤ੍ਰਿਤ ਗਾਹਕ ਪ੍ਰੋਫਾਈਲਾਂ ਅਤੇ ਪਰਸਪਰ ਕ੍ਰਿਆ ਇਤਿਹਾਸ ਬਣਾਈ ਰੱਖੋ</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>ਰਿਪੋਰਟਿੰਗ ਅਤੇ ਵਿਸ਼ਲੇਸ਼ਣ</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>ਵਿਕਰੀ ਪਾਈਪਲਾਈਨ, ਭਵਿੱਖਬਾਣੀਆਂ ਅਤੇ KPI ਨਾਲ ਇੰਟਰਐਕਟਿਵ ਚਾਰਟ ✓</value></data>
+  <data name="Dashboard_About_ActivityTracking_Title" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਟ੍ਰੈਕਿੰਗ</value></data>
+  <data name="Dashboard_About_ActivityTracking_Description" xml:space="preserve"><value>ਕਾਲਾਂ, ਮੀਟਿੰਗਾਂ, ਈਮੇਲਾਂ ਅਤੇ ਕਾਰਜਾਂ ਨਾਲ ਟਾਈਮਲਾਈਨ ਦ੍ਰਿਸ਼ ✓</value></data>
+  <data name="Dashboard_About_EmailTemplates_Title" xml:space="preserve"><value>ਈਮੇਲ ਟੈਮਪਲੇਟ</value></data>
+  <data name="Dashboard_About_EmailTemplates_Description" xml:space="preserve"><value>ਮਾਰਕੀਟਿੰਗ ਮੁਹਿੰਮਾਂ ਅਤੇ ਆਟੋਮੈਟਿਕ ਫਾਲੋ-ਅੱਪ (ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ)</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>ਇਹ ਮੌਡਿਊਲ ਮੌਡਿਊਲ ਰਜਿਸਟਰੀ ਸੇਵਾ ਰਾਹੀਂ ਗਤੀਸ਼ੀਲ ਰੂਪ ਵਿੱਚ ਲੋਡ ਕੀਤਾ ਜਾਂਦਾ ਹੈ ਅਤੇ ਵੈੱਬ UI ਅਤੇ ਮੋਬਾਈਲ API ਇਕਰਾਰਨਾਮੇ ਦੋਵੇਂ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>ਮੌਡਿਊਲ ਜਾਣਕਾਰੀ</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>ਮੌਡਿਊਲ ਆਈਡੀ</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>ਵਰਜਨ</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPages" xml:space="preserve"><value>ਕੁੱਲ ਪੰਨੇ</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPagesValue" xml:space="preserve"><value>10 ਪੰਨੇ</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>API ਪੋਰਟ</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>ਵੈੱਬ UI ਪੋਰਟ</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>ਮੋਬਾਈਲ ਸਹਿਯੋਗ</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupportYes" xml:space="preserve"><value>ਹਾਂ</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Dashboard_ModuleInfo_StatusInDevelopment" xml:space="preserve"><value>ਵਿਕਾਸ ਅਧੀਨ</value></data>
+  <data name="Activities_Breadcrumb_Activities" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ</value></data>
+  <data name="Activities_Title" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ ਅਤੇ ਟਾਈਮਲਾਈਨ</value></data>
+  <data name="Activities_AddButton" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Activities_Filter_StatusLabel" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Activities_Filter_StatusAll" xml:space="preserve"><value>ਸਾਰੀਆਂ ਗਤੀਵਿਧੀਆਂ</value></data>
+  <data name="Activities_Filter_StatusUpcoming" xml:space="preserve"><value>ਆਉਣ ਵਾਲੀਆਂ</value></data>
+  <data name="Activities_Filter_StatusOverdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Activities_Filter_StatusCompleted" xml:space="preserve"><value>ਪੂਰੀ ਹੋਈ</value></data>
+  <data name="Activities_Filter_StatusPending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Activities_Filter_TypeLabel" xml:space="preserve"><value>ਕਿਸਮ</value></data>
+  <data name="Activities_Filter_TypeAll" xml:space="preserve"><value>ਸਾਰੀਆਂ ਕਿਸਮਾਂ</value></data>
+  <data name="Activities_Filter_TypeCalls" xml:space="preserve"><value>ਕਾਲਾਂ</value></data>
+  <data name="Activities_Filter_TypeMeetings" xml:space="preserve"><value>ਮੀਟਿੰਗਾਂ</value></data>
+  <data name="Activities_Filter_TypeEmails" xml:space="preserve"><value>ਈਮੇਲਾਂ</value></data>
+  <data name="Activities_Filter_TypeTasks" xml:space="preserve"><value>ਕਾਰਜ</value></data>
+  <data name="Activities_Filter_PriorityLabel" xml:space="preserve"><value>ਤਰਜੀਹ</value></data>
+  <data name="Activities_Filter_PriorityAll" xml:space="preserve"><value>ਸਾਰੀਆਂ ਤਰਜੀਹਾਂ</value></data>
+  <data name="Activities_Filter_PriorityHigh" xml:space="preserve"><value>ਉੱਚ</value></data>
+  <data name="Activities_Filter_PriorityMedium" xml:space="preserve"><value>ਮੱਧਮ</value></data>
+  <data name="Activities_Filter_PriorityLow" xml:space="preserve"><value>ਘੱਟ</value></data>
+  <data name="Activities_Filter_ApplyButton" xml:space="preserve"><value>ਫਿਲਟਰ ਲਾਗੂ ਕਰੋ</value></data>
+  <data name="Activities_Stats_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Activities_Stats_ThisWeek" xml:space="preserve"><value>ਇਸ ਹਫ਼ਤੇ</value></data>
+  <data name="Activities_Stats_Pending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Activities_Stats_Completed" xml:space="preserve"><value>ਪੂਰੀ ਹੋਈ</value></data>
+  <data name="Activities_Timeline_Title" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਟਾਈਮਲਾਈਨ</value></data>
+  <data name="Activities_Timeline_NoResults" xml:space="preserve"><value>ਚੁਣੇ ਫਿਲਟਰਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੀ ਕੋਈ ਗਤੀਵਿਧੀ ਨਹੀਂ ਮਿਲੀ।</value></data>
+  <data name="Activities_Chip_Completed" xml:space="preserve"><value>ਪੂਰੀ ਹੋਈ</value></data>
+  <data name="Activities_Chip_Overdue" xml:space="preserve"><value>ਮਿਆਦ ਪੁੱਗੀ</value></data>
+  <data name="Activities_Chip_Pending" xml:space="preserve"><value>ਬਕਾਇਆ</value></data>
+  <data name="Activities_Chip_PriorityFormat" xml:space="preserve"><value>{0} ਤਰਜੀਹ</value></data>
+  <data name="Activities_Chip_DurationMinutes" xml:space="preserve"><value>{0} ਮਿੰਟ</value></data>
+  <data name="Activities_Chip_DueFormat" xml:space="preserve"><value>{0} ਤੱਕ ਬਕਾਇਆ</value></data>
+  <data name="Activities_Outcome_Label" xml:space="preserve"><value>ਨਤੀਜਾ:</value></data>
+  <data name="Activities_NextSteps_Label" xml:space="preserve"><value>ਅਗਲੇ ਕਦਮ:</value></data>
+  <data name="Activities_Action_Complete" xml:space="preserve"><value>ਪੂਰਾ ਕਰੋ</value></data>
+  <data name="Activities_Action_Edit" xml:space="preserve"><value>ਸੋਧੋ</value></data>
+  <data name="Activities_Action_Delete" xml:space="preserve"><value>ਮਿਟਾਓ</value></data>
+  <data name="Activities_Message_LoadError" xml:space="preserve"><value>ਗਤੀਵਿਧੀਆਂ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Activities_Message_CompletedSuccess" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਨੂੰ ਪੂਰੀ ਹੋਈ ਵਜੋਂ ਚਿੰਨ੍ਹਿਤ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="Activities_Message_CompleteError" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਪੂਰੀ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Activities_Message_EditComingSoon" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸੋਧ ਸੰਵਾਦ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="Activities_Message_DeleteSuccess" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਈ ਗਈ</value></data>
+  <data name="Activities_Message_DeleteError" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਮਿਟਾਉਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Activities_Message_AddComingSoon" xml:space="preserve"><value>ਗਤੀਵਿਧੀ ਸ਼ਾਮਲ ਕਰੋ ਸੰਵਾਦ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="CustomerDetail_Breadcrumb_Customers" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="CustomerDetail_Breadcrumb_Details" xml:space="preserve"><value>ਵੇਰਵੇ</value></data>
+  <data name="CustomerDetail_Breadcrumb_New" xml:space="preserve"><value>ਨਵਾਂ</value></data>
+  <data name="CustomerDetail_Title_Edit" xml:space="preserve"><value>ਗਾਹਕ ਵੇਰਵੇ</value></data>
+  <data name="CustomerDetail_Title_New" xml:space="preserve"><value>ਨਵਾਂ ਗਾਹਕ</value></data>
+  <data name="CustomerDetail_NotFound" xml:space="preserve"><value>ਗਾਹਕ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="CustomerDetail_BasicInformation" xml:space="preserve"><value>ਮੁੱਢਲੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="CustomerDetail_Field_Name" xml:space="preserve"><value>ਗਾਹਕ ਦਾ ਨਾਮ</value></data>
+  <data name="CustomerDetail_Field_CompanyName" xml:space="preserve"><value>ਕੰਪਨੀ ਦਾ ਨਾਮ</value></data>
+  <data name="CustomerDetail_Field_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="CustomerDetail_Field_Phone" xml:space="preserve"><value>ਫ਼ੋਨ</value></data>
+  <data name="CustomerDetail_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="CustomerDetail_Status_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="CustomerDetail_Status_Inactive" xml:space="preserve"><value>ਨਿਸ਼ਕਿਰਿਆ</value></data>
+  <data name="CustomerDetail_Status_Prospect" xml:space="preserve"><value>ਸੰਭਾਵੀ</value></data>
+  <data name="CustomerDetail_Field_Segment" xml:space="preserve"><value>ਹਿੱਸਾ</value></data>
+  <data name="CustomerDetail_Field_SegmentPlaceholder" xml:space="preserve"><value>ਜਿਵੇਂ, ਐਂਟਰਪ੍ਰਾਈਜ਼, SMB</value></data>
+  <data name="CustomerDetail_DescriptionHeading" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="CustomerDetail_Field_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="CustomerDetail_Button_Update" xml:space="preserve"><value>ਅੱਪਡੇਟ ਕਰੋ</value></data>
+  <data name="CustomerDetail_Button_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="CustomerDetail_Button_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="CustomerDetail_Message_UpdateSuccess" xml:space="preserve"><value>ਗਾਹਕ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="CustomerDetail_Message_UpdateFailed" xml:space="preserve"><value>ਗਾਹਕ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="CustomerDetail_Message_CreateSuccess" xml:space="preserve"><value>ਗਾਹਕ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="CustomerDetail_Message_CreateFailed" xml:space="preserve"><value>ਗਾਹਕ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="CustomerDetail_Message_Error" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+  <data name="Customers_Breadcrumb_Customers" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Customers_Title" xml:space="preserve"><value>ਗਾਹਕ</value></data>
+  <data name="Customers_AddButton" xml:space="preserve"><value>ਗਾਹਕ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Customers_Summary_TotalCustomers" xml:space="preserve"><value>ਕੁੱਲ ਗਾਹਕ</value></data>
+  <data name="Customers_Summary_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Customers_Summary_TotalLifetimeValue" xml:space="preserve"><value>ਕੁੱਲ ਜੀਵਨ ਕਾਲ ਮੁੱਲ</value></data>
+  <data name="Customers_Summary_AvgLifetimeValue" xml:space="preserve"><value>ਔਸਤ ਜੀਵਨ ਕਾਲ ਮੁੱਲ</value></data>
+  <data name="Customers_Grid_Title" xml:space="preserve"><value>ਗਾਹਕ ਸੂਚੀ</value></data>
+  <data name="Customers_Grid_SearchPlaceholder" xml:space="preserve"><value>ਗਾਹਕ ਖੋਜੋ...</value></data>
+  <data name="Customers_Filter_StatusLabel" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Customers_Filter_StatusAll" xml:space="preserve"><value>ਸਾਰੀਆਂ ਸਥਿਤੀਆਂ</value></data>
+  <data name="Customers_Filter_StatusActive" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Customers_Filter_StatusInactive" xml:space="preserve"><value>ਨਿਸ਼ਕਿਰਿਆ</value></data>
+  <data name="Customers_Filter_StatusProspect" xml:space="preserve"><value>ਸੰਭਾਵੀ</value></data>
+  <data name="Customers_Column_Company" xml:space="preserve"><value>ਕੰਪਨੀ</value></data>
+  <data name="Customers_Column_ContactPerson" xml:space="preserve"><value>ਸੰਪਰਕ ਵਿਅਕਤੀ</value></data>
+  <data name="Customers_Column_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="Customers_Column_Phone" xml:space="preserve"><value>ਫ਼ੋਨ</value></data>
+  <data name="Customers_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="Customers_Column_Segment" xml:space="preserve"><value>ਹਿੱਸਾ</value></data>
+  <data name="Customers_Column_LifetimeValue" xml:space="preserve"><value>ਜੀਵਨ ਕਾਲ ਮੁੱਲ</value></data>
+  <data name="Customers_Column_Opportunities" xml:space="preserve"><value>ਮੌਕੇ</value></data>
+  <data name="Customers_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="Customers_Message_DeleteSuccess" xml:space="preserve"><value>ਗਾਹਕ ਸਫਲਤਾਪੂਰਵਕ ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Name" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਨਾਮ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_NameRequired" xml:space="preserve"><value>ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Category" xml:space="preserve"><value>ਸ਼੍ਰੇਣੀ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_CategoryRequired" xml:space="preserve"><value>ਸ਼੍ਰੇਣੀ ਲੋੜੀਂਦੀ ਹੈ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Subject" xml:space="preserve"><value>ਵਿਸ਼ਾ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_SubjectRequired" xml:space="preserve"><value>ਵਿਸ਼ਾ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Body" xml:space="preserve"><value>ਮੁੱਖ ਭਾਗ</value></data>
+  <data name="EmailTemplateEditorDialog_Field_BodyRequired" xml:space="preserve"><value>ਮੁੱਖ ਭਾਗ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmailTemplateEditorDialog_MergeFieldLabel" xml:space="preserve"><value>ਮਰਜ ਫੀਲਡ ਸ਼ਾਮਲ ਕਰੋ:</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Save" xml:space="preserve"><value>ਸੰਭਾਲੋ</value></data>
+  <data name="EmailTemplateEditorDialog_Message_Saved" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਸੰਭਾਲਿਆ ਗਿਆ</value></data>
+  <data name="EmailTemplates_Breadcrumb_EmailTemplates" xml:space="preserve"><value>ਈਮੇਲ ਟੈਮਪਲੇਟ</value></data>
+  <data name="EmailTemplates_Title" xml:space="preserve"><value>ਈਮੇਲ ਟੈਮਪਲੇਟ</value></data>
+  <data name="EmailTemplates_Subtitle" xml:space="preserve"><value>ਤੇਜ਼, ਵਿਅਕਤੀਗਤ ਸੰਪਰਕ ਲਈ ਮਰਜ ਫੀਲਡਾਂ ਵਾਲੇ ਮੁੜ ਵਰਤੋਂ ਯੋਗ ਸੁਨੇਹੇ।</value></data>
+  <data name="EmailTemplates_NewButton" xml:space="preserve"><value>ਨਵਾਂ ਟੈਮਪਲੇਟ</value></data>
+  <data name="EmailTemplates_SearchPlaceholder" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਖੋਜੋ...</value></data>
+  <data name="EmailTemplates_CategoryLabel" xml:space="preserve"><value>ਸ਼੍ਰੇਣੀ</value></data>
+  <data name="EmailTemplates_CategoryAll" xml:space="preserve"><value>ਸਾਰੀਆਂ ਸ਼੍ਰੇਣੀਆਂ</value></data>
+  <data name="EmailTemplates_NoResults" xml:space="preserve"><value>ਤੁਹਾਡੇ ਫਿਲਟਰਾਂ ਨਾਲ ਕੋਈ ਟੈਮਪਲੇਟ ਮੇਲ ਨਹੀਂ ਖਾਂਦਾ।</value></data>
+  <data name="EmailTemplates_InactiveChip" xml:space="preserve"><value>ਨਿਸ਼ਕਿਰਿਆ</value></data>
+  <data name="EmailTemplates_EditButton" xml:space="preserve"><value>ਸੋਧੋ</value></data>
+  <data name="EmailTemplates_DialogTitle_New" xml:space="preserve"><value>ਨਵਾਂ ਟੈਮਪਲੇਟ</value></data>
+  <data name="EmailTemplates_DialogTitle_Edit" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਸੋਧੋ</value></data>
+  <data name="EmailTemplates_Message_Saved" xml:space="preserve"><value>ਟੈਮਪਲੇਟ ਸੰਭਾਲਿਆ ਗਿਆ</value></data>
+  <data name="EmailTemplates_Message_Deleted" xml:space="preserve"><value>'{0}' ਮਿਟਾਇਆ ਗਿਆ</value></data>
+  <data name="LeadForm_Breadcrumb_Leads" xml:space="preserve"><value>ਲੀਡਾਂ</value></data>
+  <data name="LeadForm_Breadcrumb_Edit" xml:space="preserve"><value>ਸੋਧੋ</value></data>
+  <data name="LeadForm_Breadcrumb_New" xml:space="preserve"><value>ਨਵਾਂ</value></data>
+  <data name="LeadForm_Title_Edit" xml:space="preserve"><value>ਲੀਡ ਸੋਧੋ</value></data>
+  <data name="LeadForm_Title_New" xml:space="preserve"><value>ਨਵੀਂ ਲੀਡ</value></data>
+  <data name="LeadForm_NotFound" xml:space="preserve"><value>ਲੀਡ ਨਹੀਂ ਮਿਲੀ।</value></data>
+  <data name="LeadForm_PersonalInformation" xml:space="preserve"><value>ਨਿੱਜੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="LeadForm_Field_FirstName" xml:space="preserve"><value>ਪਹਿਲਾ ਨਾਮ</value></data>
+  <data name="LeadForm_Field_LastName" xml:space="preserve"><value>ਅੰਤਿਮ ਨਾਮ</value></data>
+  <data name="LeadForm_Field_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="LeadForm_Field_Phone" xml:space="preserve"><value>ਫ਼ੋਨ</value></data>
+  <data name="LeadForm_CompanyInformation" xml:space="preserve"><value>ਕੰਪਨੀ ਦੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="LeadForm_Field_Company" xml:space="preserve"><value>ਕੰਪਨੀ</value></data>
+  <data name="LeadForm_Field_JobTitle" xml:space="preserve"><value>ਅਹੁਦੇ ਦਾ ਨਾਮ</value></data>
+  <data name="LeadForm_LeadDetails" xml:space="preserve"><value>ਲੀਡ ਵੇਰਵੇ</value></data>
+  <data name="LeadForm_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="LeadForm_Field_Source" xml:space="preserve"><value>ਸਰੋਤ</value></data>
+  <data name="LeadForm_Field_EstimatedValue" xml:space="preserve"><value>ਅਨੁਮਾਨਿਤ ਮੁੱਲ</value></data>
+  <data name="LeadForm_Address" xml:space="preserve"><value>ਪਤਾ</value></data>
+  <data name="LeadForm_Field_StreetAddress" xml:space="preserve"><value>ਗਲੀ ਦਾ ਪਤਾ</value></data>
+  <data name="LeadForm_Field_City" xml:space="preserve"><value>ਸ਼ਹਿਰ</value></data>
+  <data name="LeadForm_Field_State" xml:space="preserve"><value>ਰਾਜ</value></data>
+  <data name="LeadForm_Field_PostalCode" xml:space="preserve"><value>ਡਾਕ ਕੋਡ</value></data>
+  <data name="LeadForm_Field_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="LeadForm_Button_Update" xml:space="preserve"><value>ਅੱਪਡੇਟ ਕਰੋ</value></data>
+  <data name="LeadForm_Button_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="LeadForm_Button_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="LeadForm_Message_UpdateSuccess" xml:space="preserve"><value>ਲੀਡ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਕੀਤੀ ਗਈ</value></data>
+  <data name="LeadForm_Message_UpdateFailed" xml:space="preserve"><value>ਲੀਡ ਅੱਪਡੇਟ ਕਰਨ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="LeadForm_Message_CreateSuccess" xml:space="preserve"><value>ਲੀਡ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਈ ਗਈ</value></data>
+  <data name="LeadForm_Message_CreateFailed" xml:space="preserve"><value>ਲੀਡ ਬਣਾਉਣ ਵਿੱਚ ਅਸਫਲ</value></data>
+  <data name="LeadForm_Message_Error" xml:space="preserve"><value>ਗਲਤੀ: {0}</value></data>
+</root>

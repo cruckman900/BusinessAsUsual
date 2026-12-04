@@ -1,4 +1,5 @@
 using BusinessAsUsual.Core.Events;
+using BusinessAsUsual.Core.Events.Integration;
 using HR.Domain.Entities;
 using HR.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -7,11 +8,11 @@ using Microsoft.Extensions.Logging;
 namespace HR.Application.EventHandlers;
 
 /// <summary>
-/// Handles CourseCompletedEvent from LMS and records training completion in HR system.
-/// Creates a TrainingCompletion record linked to the employee, enabling training
-/// history tracking and compliance reporting.
+/// Handles TrainingCompletedIntegrationEvent from LMS and records training completion
+/// in the HR system. Creates a TrainingCompletion record linked to the employee,
+/// enabling training history tracking and compliance reporting.
 /// </summary>
-public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<CourseCompletedEvent>
+public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<TrainingCompletedIntegrationEvent>
 {
     private readonly HRDbContext _context;
     private readonly ILogger<CourseCompletedEventHandler> _logger;
@@ -22,7 +23,7 @@ public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<Cours
         _logger = logger;
     }
 
-    public async Task HandleAsync(CourseCompletedEvent @event, CancellationToken cancellationToken = default)
+    public async Task HandleAsync(TrainingCompletedIntegrationEvent @event, CancellationToken cancellationToken = default)
     {
         try
         {
@@ -33,18 +34,17 @@ public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<Cours
             if (existing != null)
             {
                 _logger.LogInformation(
-                    "Skipping duplicate CourseCompletedEvent {EventId} for user {UserId} and course {CourseId}",
-                    @event.EventId, @event.UserId, @event.CourseId);
+                    "Skipping duplicate TrainingCompletedIntegrationEvent {EventId} for employee {EmployeeId} and course {CourseId}",
+                    @event.EventId, @event.EmployeeId, @event.CourseId);
                 return;
             }
 
             // Verify employee exists in HR system
-            // Parse the UserId string to Guid
-            if (!Guid.TryParse(@event.UserId, out var employeeId))
+            if (!Guid.TryParse(@event.EmployeeId, out var employeeId))
             {
                 _logger.LogWarning(
-                    "Invalid UserId format {UserId} for course completion event {EventId}",
-                    @event.UserId, @event.EventId);
+                    "Invalid EmployeeId format {EmployeeId} for course completion event {EventId}",
+                    @event.EmployeeId, @event.EventId);
                 return;
             }
 
@@ -54,21 +54,21 @@ public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<Cours
             if (employee == null)
             {
                 _logger.LogWarning(
-                    "Employee {UserId} not found in HR system for course completion event {EventId}",
-                    @event.UserId, @event.EventId);
+                    "Employee {EmployeeId} not found in HR system for course completion event {EventId}",
+                    @event.EmployeeId, @event.EventId);
                 return;
             }
 
             // Create training completion record
             var completion = new TrainingCompletion
             {
+                CompanyId = employee.CompanyId,
                 EmployeeId = employeeId,
                 CourseId = @event.CourseId,
-                CourseName = @event.CourseName,
-                CompletionDate = @event.CompletionDate,
-                Score = @event.Score,
-                CertificateNumber = @event.CertificateNumber,
-                TimeSpentMinutes = @event.TimeSpentMinutes,
+                CourseName = @event.CourseTitle,
+                CompletionDate = @event.CompletedDate,
+                Score = @event.FinalScore,
+                TimeSpentMinutes = @event.DurationMinutes,
                 SourceEventId = @event.EventId,
                 RecordedAt = DateTime.UtcNow
             };
@@ -77,30 +77,15 @@ public sealed class CourseCompletedEventHandler : IIntegrationEventHandler<Cours
             await _context.SaveChangesAsync(cancellationToken);
 
             _logger.LogInformation(
-                "Recorded training completion for employee {EmployeeName} ({EmployeeId}) - Course: {CourseName}, Score: {Score}%, Certificate: {CertificateNumber}",
-                employee.FullName, @event.UserId, @event.CourseName, @event.Score, @event.CertificateNumber ?? "N/A");
+                "Recorded training completion for employee {EmployeeName} ({EmployeeId}) - Course: {CourseName}, Score: {Score}%, Passed: {Passed}",
+                employee.FullName, @event.EmployeeId, @event.CourseTitle, @event.FinalScore, @event.Passed);
         }
         catch (Exception ex)
         {
             _logger.LogError(ex,
-                "Error handling CourseCompletedEvent {EventId} for user {UserId} and course {CourseId}",
-                @event.EventId, @event.UserId, @event.CourseId);
+                "Error handling TrainingCompletedIntegrationEvent {EventId} for employee {EmployeeId} and course {CourseId}",
+                @event.EventId, @event.EmployeeId, @event.CourseId);
             throw;
         }
     }
-}
-
-/// <summary>
-/// CourseCompletedEvent from LMS - copy of the event definition for HR consumption.
-/// In a real microservices architecture, this would be in a shared contracts library.
-/// </summary>
-public class CourseCompletedEvent : IntegrationEvent
-{
-    public string UserId { get; set; } = string.Empty;
-    public Guid CourseId { get; set; }
-    public string CourseName { get; set; } = string.Empty;
-    public DateTime CompletionDate { get; set; }
-    public decimal Score { get; set; }
-    public string? CertificateNumber { get; set; }
-    public int TimeSpentMinutes { get; set; }
 }

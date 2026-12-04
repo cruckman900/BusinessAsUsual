@@ -5,17 +5,37 @@ using BusinessAsUsual.Application.Services;
 
 namespace LMS.Infrastructure.Persistence;
 
-public class LMSDbContext : DbContext
+/// <summary>
+/// LMS Database Context (provider-agnostic base). Concrete provider-specific subclasses
+/// (<see cref="LMSSqliteDbContext"/> for demo persistence, <see cref="LMSSqlServerDbContext"/>
+/// for production) each carry their own EF Core migrations, since migrations are tied to a
+/// specific provider. Repositories and other consumers depend only on this base type.
+/// </summary>
+public abstract class LMSDbContext : DbContext
 {
-    private readonly ITenantContext? _tenantContext;
+    private ITenantContext? _tenantContext;
 
-    public LMSDbContext(DbContextOptions<LMSDbContext> options) : base(options)
+    // This constructor intentionally takes ONLY (non-generic) DbContextOptions. ITenantContext
+    // must NOT be a constructor parameter (even as an optional one), because
+    // IDbContextFactory<T> is registered as a singleton and creates instances using the
+    // application's ROOT service provider. ActivatorUtilities still attempts to resolve any
+    // DI-registered service type for constructor parameters (including optional ones) before
+    // falling back to the default value, and resolving a scoped service (ITenantContext) from
+    // the root provider throws InvalidOperationException ("Cannot resolve scoped service ...
+    // from root provider") rather than yielding null. Callers must set TenantContext explicitly
+    // after construction instead (see the property below), using an ITenantContext resolved
+    // from their own scope.
+    protected LMSDbContext(DbContextOptions options) : base(options)
     {
     }
 
-    public LMSDbContext(DbContextOptions<LMSDbContext> options, ITenantContext tenantContext) : base(options)
+    // Allows repositories that create this context via IDbContextFactory to supply the
+    // current scope's tenant context after construction, since it cannot be injected through
+    // the constructor in that path (see constructor remarks above).
+    public ITenantContext? TenantContext
     {
-        _tenantContext = tenantContext;
+        get => _tenantContext;
+        set => _tenantContext = value;
     }
 
     public DbSet<Course> Courses => Set<Course>();
@@ -88,7 +108,11 @@ public class LMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade);
         });
 
-        // ContentBlock configuration
+        // ContentBlock configuration: a ContentBlock can reach Lessons via two paths -
+        // directly through LessonId (Cascade), and indirectly through QuizId -> Quiz.LessonId
+        // (also Cascade). SQL Server treats SetNull as a cascading action too, so having
+        // both reach Lessons triggers "multiple cascade paths". The Quiz link is set to
+        // NoAction since the Lesson link is the primary ownership relationship.
         modelBuilder.Entity<ContentBlock>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -100,10 +124,16 @@ public class LMSDbContext : DbContext
             entity.HasOne(e => e.Quiz)
                 .WithMany()
                 .HasForeignKey(e => e.QuizId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
-        // Quiz configuration
+        // Quiz configuration: a Quiz can reach Courses via two paths - directly through
+        // CourseId, and indirectly through LessonId -> Modules -> Courses. SQL Server
+        // rejects having both paths cascade (multiple cascade paths), so the direct
+        // Course link is set to NoAction; deleting a Course still removes its Quizzes
+        // via the Lesson -> Module -> Course cascade chain when LessonId is set, and
+        // via the Lesson cascade when CourseId-only quizzes exist, callers must clean
+        // up as needed.
         modelBuilder.Entity<Quiz>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -114,10 +144,26 @@ public class LMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.Cascade)
                 .IsRequired(false);
             entity.HasOne(e => e.Course)
+                .WithMany(e => e.Quizzes)
+                .HasForeignKey(e => e.CourseId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .IsRequired(false);
+        });
+
+        // CoursePrerequisite configuration: both FKs point to Courses, so at least one
+        // must use NoAction (rather than the Cascade convention default for required
+        // relationships) to avoid SQL Server's "multiple cascade paths" schema-creation
+        // error when both relationships would otherwise cascade into the same table.
+        modelBuilder.Entity<CoursePrerequisite>(entity =>
+        {
+            entity.HasOne(e => e.Course)
                 .WithMany()
                 .HasForeignKey(e => e.CourseId)
-                .OnDelete(DeleteBehavior.Cascade)
-                .IsRequired(false);
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne(e => e.PrerequisiteCourse)
+                .WithMany()
+                .HasForeignKey(e => e.PrerequisiteCourseId)
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         // Question configuration
@@ -171,7 +217,9 @@ public class LMSDbContext : DbContext
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
-        // Assignment configuration
+        // Assignment configuration: reaches Courses both directly (Cascade) and indirectly
+        // via Completion -> CourseCompletion -> Course (Cascade). The Completion link is
+        // set to NoAction to avoid multiple cascade paths.
         modelBuilder.Entity<Assignment>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -183,10 +231,13 @@ public class LMSDbContext : DbContext
             entity.HasOne(e => e.Completion)
                 .WithMany()
                 .HasForeignKey(e => e.CompletionId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
-        // CourseCompletion configuration
+        // CourseCompletion configuration: reaches Courses both directly (Cascade) and
+        // indirectly via FinalAssessmentAttempt -> QuizAttempt -> Quiz -> Course/Lesson
+        // (cascading). The FinalAssessmentAttempt link is set to NoAction to avoid the
+        // resulting multiple cascade paths.
         modelBuilder.Entity<CourseCompletion>(entity =>
         {
             entity.HasKey(e => e.Id);
@@ -199,7 +250,7 @@ public class LMSDbContext : DbContext
             entity.HasOne(e => e.FinalAssessmentAttempt)
                 .WithMany()
                 .HasForeignKey(e => e.FinalAssessmentAttemptId)
-                .OnDelete(DeleteBehavior.SetNull);
+                .OnDelete(DeleteBehavior.NoAction);
         });
 
         // LearnerProgress configuration
@@ -250,7 +301,13 @@ public class LMSDbContext : DbContext
             {
                 var parameter = System.Linq.Expressions.Expression.Parameter(entityType.ClrType, "e");
                 var property = System.Linq.Expressions.Expression.Property(parameter, nameof(BaseEntity.CompanyId));
-                var contextConst = System.Linq.Expressions.Expression.Constant(this);
+                // Explicitly type the constant as LMSDbContext (not the runtime-derived provider
+                // subclass, e.g. LMSSqlServerDbContext) since CurrentCompanyId is a private property
+                // declared only on this base class. Expression.Constant(this) would otherwise infer
+                // the subclass's runtime type via this.GetType(), and private members declared on a
+                // base class cannot be found via reflection against a derived type, causing
+                // "Instance property 'CurrentCompanyId' is not defined for type '...'" at model-build time.
+                var contextConst = System.Linq.Expressions.Expression.Constant(this, typeof(LMSDbContext));
                 var currentCompanyIdProp = System.Linq.Expressions.Expression.Property(contextConst, nameof(CurrentCompanyId));
                 var body = System.Linq.Expressions.Expression.Equal(property, currentCompanyIdProp);
                 var lambda = System.Linq.Expressions.Expression.Lambda(body, parameter);

@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="MainLayout_SkipToMainContent" xml:space="preserve">
+    <value>メインコンテンツへスキップ</value>
+  </data>
+  <data name="Shell_BrandName" xml:space="preserve">
+    <value>Business As Usual</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>ダッシュボード</value>
+  </data>
+  <data name="MainTopBar_CloseMenuAriaLabel" xml:space="preserve">
+    <value>メニューを閉じる</value>
+  </data>
+  <data name="AppBottomBar_CopyrightText" xml:space="preserve">
+    <value>© {0} Business As Usual</value>
+  </data>
+  <data name="AppBottomBar_PoweredByText" xml:space="preserve">
+    <value>Powered by LinearDescent</value>
+  </data>
+  <data name="Sidebar_NoNavigationItems" xml:space="preserve">
+    <value>利用可能なナビゲーション項目がありません</value>
+  </data>
+  <data name="UserMenu_UserMenuTitle" xml:space="preserve">
+    <value>ユーザーメニュー</value>
+  </data>
+  <data name="UserMenu_MyProfile" xml:space="preserve">
+    <value>マイプロフィール</value>
+  </data>
+  <data name="UserMenu_CustomThemes" xml:space="preserve">
+    <value>カスタムテーマ</value>
+  </data>
+  <data name="UserMenu_Notifications" xml:space="preserve">
+    <value>通知 ({0})</value>
+  </data>
+  <data name="UserMenu_HelpAndSupport" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="UserMenu_Logout" xml:space="preserve">
+    <value>ログアウト</value>
+  </data>
+  <data name="UserMenu_Login" xml:space="preserve">
+    <value>ログイン</value>
+  </data>
+  <data name="TimeClock_PunchFailedTooltip" xml:space="preserve">
+    <value>最後の打刻を保存できませんでした。再試行するか、人事部にお問い合わせください。</value>
+  </data>
+  <data name="ThemeChooser_ThemeLabel" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="ThemeChooser_DarkModeLabel" xml:space="preserve">
+    <value>ダークモード</value>
+  </data>
+  <data name="ThemeChooser_Theme_light" xml:space="preserve">
+    <value>ライト</value>
+  </data>
+  <data name="ThemeChooser_Theme_hazard" xml:space="preserve">
+    <value>ハザード</value>
+  </data>
+  <data name="ThemeChooser_Theme_midnight" xml:space="preserve">
+    <value>ミッドナイト</value>
+  </data>
+  <data name="ThemeChooser_Theme_brownstone" xml:space="preserve">
+    <value>ブラウンストーン</value>
+  </data>
+  <data name="ThemeChooser_Theme_slate" xml:space="preserve">
+    <value>スレート</value>
+  </data>
+  <data name="ThemeChooser_Theme_purple" xml:space="preserve">
+    <value>パープル</value>
+  </data>
+  <data name="ThemeChooser_Theme_pink" xml:space="preserve">
+    <value>ピンク</value>
+  </data>
+  <data name="ThemeChooser_Theme_emerald" xml:space="preserve">
+    <value>エメラルド</value>
+  </data>
+  <data name="ThemeChooser_Theme_ocean" xml:space="preserve">
+    <value>オーシャン</value>
+  </data>
+  <data name="ThemeChooser_Theme_sunset" xml:space="preserve">
+    <value>サンセット</value>
+  </data>
+  <data name="ThemeChooser_Theme_steel" xml:space="preserve">
+    <value>スチール</value>
+  </data>
+  <data name="ThemeChooser_Theme_forest" xml:space="preserve">
+    <value>フォレスト</value>
+  </data>
+  <data name="ThemeChooser_Theme_ice" xml:space="preserve">
+    <value>アイス</value>
+  </data>
+  <data name="ThemeChooser_Theme_crimson" xml:space="preserve">
+    <value>クリムゾン</value>
+  </data>
+  <data name="ThemeChooser_Theme_gold" xml:space="preserve">
+    <value>ゴールド</value>
+  </data>
+  <data name="ThemeChooser_Theme_teal" xml:space="preserve">
+    <value>ティール</value>
+  </data>
+  <data name="ThemeChooser_Theme_copper" xml:space="preserve">
+    <value>カッパー</value>
+  </data>
+  <data name="ThemeChooser_Theme_indigo" xml:space="preserve">
+    <value>インディゴ</value>
+  </data>
+  <data name="ThemeChooser_Theme_ruby" xml:space="preserve">
+    <value>ルビー</value>
+  </data>
+  <data name="ThemeChooser_Theme_sky" xml:space="preserve">
+    <value>スカイ</value>
+  </data>
+  <data name="ThemeChooser_Theme_amber" xml:space="preserve">
+    <value>アンバー</value>
+  </data>
+  <data name="ThemeChooser_Theme_jade" xml:space="preserve">
+    <value>ジェイド</value>
+  </data>
+  <data name="TimeClock_TooltipClockIn" xml:space="preserve">
+    <value>出勤打刻</value>
+  </data>
+  <data name="TimeClock_TooltipClockOut" xml:space="preserve">
+    <value>退勤打刻</value>
+  </data>
+  <data name="TimeClock_ButtonClockIn" xml:space="preserve">
+    <value>出勤</value>
+  </data>
+  <data name="TimeClock_ButtonClockOut" xml:space="preserve">
+    <value>退勤</value>
+  </data>
+  <data name="TimeClock_CancelButton" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="TimeClock_StatusNotStarted" xml:space="preserve">
+    <value>未開始</value>
+  </data>
+  <data name="TimeClock_StatusClockedIn" xml:space="preserve">
+    <value>出勤済み</value>
+  </data>
+  <data name="TimeClock_StatusOnBreak" xml:space="preserve">
+    <value>休憩中</value>
+  </data>
+  <data name="TimeClock_StatusAtLunch" xml:space="preserve">
+    <value>昼食中</value>
+  </data>
+  <data name="TimeClock_StatusDayEnded" xml:space="preserve">
+    <value>勤務終了</value>
+  </data>
+  <data name="TimeClock_StatusExtraHours" xml:space="preserve">
+    <value>時間外勤務</value>
+  </data>
+  <data name="TimeClock_StatusClockedOut" xml:space="preserve">
+    <value>退勤済み</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockIn" xml:space="preserve">
+    <value>何のために出勤打刻しますか?</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockOut" xml:space="preserve">
+    <value>何のために退勤打刻しますか?</value>
+  </data>
+  <data name="TimeClock_LimitReachedTooltip" xml:space="preserve">
+    <value>本日は8時間に達しました</value>
+  </data>
+  <data name="TimeClock_LimitApproachingTooltip" xml:space="preserve">
+    <value>8時間に近づいています(残り{0})</value>
+  </data>
+  <data name="TimeClock_Action_StartOfDay" xml:space="preserve">
+    <value>勤務開始</value>
+  </data>
+  <data name="TimeClock_Action_BackFromBreak" xml:space="preserve">
+    <value>休憩から戻る</value>
+  </data>
+  <data name="TimeClock_Action_BackFromLunch" xml:space="preserve">
+    <value>昼食から戻る</value>
+  </data>
+  <data name="TimeClock_Action_StartExtraHours" xml:space="preserve">
+    <value>時間外勤務を開始</value>
+  </data>
+  <data name="TimeClock_Action_TakeABreak" xml:space="preserve">
+    <value>休憩を取る</value>
+  </data>
+  <data name="TimeClock_Action_GoToLunch" xml:space="preserve">
+    <value>昼食へ行く</value>
+  </data>
+  <data name="TimeClock_Action_ClockOutForDay" xml:space="preserve">
+    <value>本日の退勤打刻をする</value>
+  </data>
+  <data name="NotificationCard_ImportantChip" xml:space="preserve">
+    <value>重要</value>
+  </data>
+  <data name="NotificationCard_NewChip" xml:space="preserve">
+    <value>新着</value>
+  </data>
+  <data name="NotificationCard_MarkAsReadButton" xml:space="preserve">
+    <value>既読にする</value>
+  </data>
+  <data name="NotificationCard_DeleteButton" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="NotificationCard_TimeAgoJustNow" xml:space="preserve">
+    <value>たった今</value>
+  </data>
+  <data name="NotificationCard_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}分前</value>
+  </data>
+  <data name="NotificationCard_TimeAgoHours" xml:space="preserve">
+    <value>{0}時間前</value>
+  </data>
+  <data name="NotificationCard_TimeAgoDays" xml:space="preserve">
+    <value>{0}日前</value>
+  </data>
+  <data name="NotificationBell_Title" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="NotificationBell_MarkAllReadButton" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
+  <data name="NotificationBell_NoNotifications" xml:space="preserve">
+    <value>通知はまだありません</value>
+  </data>
+  <data name="NotificationBell_TimeAgoJustNow" xml:space="preserve">
+    <value>たった今</value>
+  </data>
+  <data name="NotificationBell_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}分前</value>
+  </data>
+  <data name="NotificationBell_TimeAgoHours" xml:space="preserve">
+    <value>{0}時間前</value>
+  </data>
+  <data name="NotificationBell_TimeAgoDays" xml:space="preserve">
+    <value>{0}日前</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyTitle" xml:space="preserve">
+    <value>会社を切り替える</value>
+  </data>
+  <data name="TenantDisplay_SelectCompanyPlaceholder" xml:space="preserve">
+    <value>会社を選択</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyHeading" xml:space="preserve">
+    <value>会社を切り替える</value>
+  </data>
+  <data name="TenantDisplay_CancelButton" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="TenantDisplay_SwitchButton" xml:space="preserve">
+    <value>切り替え</value>
+  </data>
+  <data name="TenantDisplay_SwitchedToMessage" xml:space="preserve">
+    <value>{0}に切り替えました</value>
+  </data>
+  <data name="CompanyPicker_CompanyLabel" xml:space="preserve">
+    <value>会社</value>
+  </data>
+  <data name="CompanyPicker_SearchPlaceholder" xml:space="preserve">
+    <value>会社を検索...</value>
+  </data>
+  <data name="CompanyPicker_NoMatchingCompanies" xml:space="preserve">
+    <value>一致する会社が見つかりません。</value>
+  </data>
+  <data name="AiAssistant_ToggleTitle" xml:space="preserve">
+    <value>AIアシスタント</value>
+  </data>
+  <data name="AiAssistant_ToggleAriaLabel" xml:space="preserve">
+    <value>AIアシスタントの切り替え</value>
+  </data>
+  <data name="AiAssistant_Title" xml:space="preserve">
+    <value>AIアシスタント</value>
+  </data>
+  <data name="AiAssistant_Online" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="AiAssistant_CloseAriaLabel" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="AiAssistant_HowCanIHelp" xml:space="preserve">
+    <value>何かお手伝いできますか?</value>
+  </data>
+  <data name="AiAssistant_EmptyHint" xml:space="preserve">
+    <value>リード、顧客、またはアプリ内の何についても質問してください。</value>
+  </data>
+  <data name="CustomThemes_PageHeading" xml:space="preserve">
+    <value>カスタムテーマ</value>
+  </data>
+  <data name="CustomThemes_PageSubtitle" xml:space="preserve">
+    <value>ワークスペースの外観をカスタマイズします。まず基本テーマを選び、カラーホイールを使用するか、Hex/RGB/HSL値を入力して以下の各色を調整してください。パレットに満足したら、コントラスト監査ツールで読みやすさを確認してください。</value>
+  </data>
+  <data name="CustomThemes_StartingPointHeading" xml:space="preserve">
+    <value>出発点</value>
+  </data>
+  <data name="CustomThemes_BaseThemeLabel" xml:space="preserve">
+    <value>基本テーマ</value>
+  </data>
+  <data name="CustomThemes_PreviewDarkModeLabel" xml:space="preserve">
+    <value>ダークモードをプレビュー</value>
+  </data>
+  <data name="CustomThemes_ThemeNameLabel" xml:space="preserve">
+    <value>テーマ名</value>
+  </data>
+  <data name="CustomThemes_PaletteColorsHeading" xml:space="preserve">
+    <value>パレットの色</value>
+  </data>
+  <data name="CustomThemes_TextInputFormatLabel" xml:space="preserve">
+    <value>テキスト入力形式:</value>
+  </data>
+  <data name="CustomThemes_HexButton" xml:space="preserve">
+    <value>Hex</value>
+  </data>
+  <data name="CustomThemes_RgbButton" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="CustomThemes_HslButton" xml:space="preserve">
+    <value>HSL</value>
+  </data>
+  <data name="CustomThemes_SaveThemeButton" xml:space="preserve">
+    <value>テーマを保存</value>
+  </data>
+  <data name="CustomThemes_PreviewButton" xml:space="preserve">
+    <value>プレビュー</value>
+  </data>
+  <data name="CustomThemes_OpenContrastAuditButton" xml:space="preserve">
+    <value>コントラスト監査を開く</value>
+  </data>
+  <data name="CustomThemes_InvalidColorValueMessage" xml:space="preserve">
+    <value>{1}の{0}カラー値が無効です。</value>
+  </data>
+  <data name="CustomThemes_PreviewAppliedMessage" xml:space="preserve">
+    <value>プレビューが適用されました。</value>
+  </data>
+  <data name="CustomThemes_ThemeSavedMessage" xml:space="preserve">
+    <value>テーマが保存されました。</value>
+  </data>
+  <data name="CustomThemes_FailedToSaveThemeMessage" xml:space="preserve">
+    <value>テーマの保存に失敗しました: {0}</value>
+  </data>
+  <data name="ContrastAudit_BackButton" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="ContrastAudit_PageHeading" xml:space="preserve">
+    <value>コントラスト監査ページ</value>
+  </data>
+  <data name="ContrastAudit_AppbarExampleHeading" xml:space="preserve">
+    <value>アプリバーの例</value>
+  </data>
+  <data name="ContrastAudit_ActionButton" xml:space="preserve">
+    <value>アクション</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemA" xml:space="preserve">
+    <value>ドロワー項目A</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemB" xml:space="preserve">
+    <value>ドロワー項目B</value>
+  </data>
+  <data name="ContrastAudit_ButtonsHeading" xml:space="preserve">
+    <value>ボタン</value>
+  </data>
+  <data name="ContrastAudit_PrimaryButton" xml:space="preserve">
+    <value>プライマリ</value>
+  </data>
+  <data name="ContrastAudit_OutlinedButton" xml:space="preserve">
+    <value>アウトライン</value>
+  </data>
+  <data name="ContrastAudit_TextButton" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="ContrastAudit_TabA" xml:space="preserve">
+    <value>タブA</value>
+  </data>
+  <data name="ContrastAudit_TabB" xml:space="preserve">
+    <value>タブB</value>
+  </data>
+  <data name="ContrastAudit_ContentA" xml:space="preserve">
+    <value>コンテンツA</value>
+  </data>
+  <data name="ContrastAudit_ContentB" xml:space="preserve">
+    <value>コンテンツB</value>
+  </data>
+  <data name="ContrastAudit_TenantLabel" xml:space="preserve">
+    <value>テナント</value>
+  </data>
+  <data name="ContrastAudit_TenantA" xml:space="preserve">
+    <value>テナントA</value>
+  </data>
+  <data name="ContrastAudit_TenantB" xml:space="preserve">
+    <value>テナントB</value>
+  </data>
+  <data name="ContrastAudit_ChipA" xml:space="preserve">
+    <value>チップA</value>
+  </data>
+  <data name="ContrastAudit_ChipB" xml:space="preserve">
+    <value>チップB</value>
+  </data>
+  <data name="ContrastAudit_CardHeaderHeading" xml:space="preserve">
+    <value>カードヘッダー</value>
+  </data>
+  <data name="ContrastAudit_CardSubtitle" xml:space="preserve">
+    <value>サブタイトル</value>
+  </data>
+  <data name="ContrastAudit_CardBodyText" xml:space="preserve">
+    <value>カード本文テキストがここに入ります。</value>
+  </data>
+  <data name="ContrastAudit_HeadingExample" xml:space="preserve">
+    <value>見出しの例</value>
+  </data>
+  <data name="ContrastAudit_BodyTextExample" xml:space="preserve">
+    <value>本文テキストの例</value>
+  </data>
+  <data name="ContrastAudit_CaptionExample" xml:space="preserve">
+    <value>キャプションの例</value>
+  </data>
+  <data name="ContrastAudit_NameLabel" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="ContrastAudit_EmailLabel" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="ContrastAudit_ItemA" xml:space="preserve">
+    <value>項目A</value>
+  </data>
+  <data name="ContrastAudit_ItemB" xml:space="preserve">
+    <value>項目B</value>
+  </data>
+  <data name="Notifications_PageTitle" xml:space="preserve">
+    <value>通知 - Business As Usual</value>
+  </data>
+  <data name="Notifications_BreadcrumbCurrent" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notifications_PageHeading" xml:space="preserve">
+    <value>通知</value>
+  </data>
+  <data name="Notifications_PageSubtitle" xml:space="preserve">
+    <value>最近のアクティビティを常に把握しましょう</value>
+  </data>
+  <data name="Notifications_MarkAllAsReadButton" xml:space="preserve">
+    <value>すべて既読にする</value>
+  </data>
+  <data name="Notifications_ClearAllButton" xml:space="preserve">
+    <value>すべてクリア</value>
+  </data>
+  <data name="Notifications_TabAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="Notifications_TabUnread" xml:space="preserve">
+    <value>未読</value>
+  </data>
+  <data name="Notifications_TabImportant" xml:space="preserve">
+    <value>重要</value>
+  </data>
+  <data name="Notifications_NoUnreadNotifications" xml:space="preserve">
+    <value>未読の通知はありません</value>
+  </data>
+  <data name="Notifications_NoImportantNotifications" xml:space="preserve">
+    <value>重要な通知はありません</value>
+  </data>
+  <data name="Notifications_NotLoggedInWarning" xml:space="preserve">
+    <value>このページを表示するにはログインが必要です。</value>
+  </data>
+  <data name="Notifications_GoToLoginButton" xml:space="preserve">
+    <value>ログインへ</value>
+  </data>
+  <data name="Notifications_MarkedAsReadMessage" xml:space="preserve">
+    <value>既読にしました</value>
+  </data>
+  <data name="Notifications_NotificationDeletedMessage" xml:space="preserve">
+    <value>通知を削除しました</value>
+  </data>
+  <data name="Notifications_AllMarkedAsReadMessage" xml:space="preserve">
+    <value>すべての通知を既読にしました</value>
+  </data>
+  <data name="Notifications_AllClearedMessage" xml:space="preserve">
+    <value>すべての通知をクリアしました</value>
+  </data>
+  <data name="Notifications_TimeJustNow" xml:space="preserve">
+    <value>たった今</value>
+  </data>
+  <data name="Notifications_TimeMinutesAgo" xml:space="preserve">
+    <value>{0}分前</value>
+  </data>
+  <data name="Notifications_TimeHoursAgo" xml:space="preserve">
+    <value>{0}時間前</value>
+  </data>
+  <data name="Notifications_TimeDaysAgo" xml:space="preserve">
+    <value>{0}日前</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedTitle" xml:space="preserve">
+    <value>新しい請求書が作成されました</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedMessage" xml:space="preserve">
+    <value>請求書 #INV-2024-001 がAcme Corp向けに作成されました</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedTitle" xml:space="preserve">
+    <value>支払いを受領しました</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedMessage" xml:space="preserve">
+    <value>Tech Solutions Inc.から$5,000の支払いを受領しました</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedTitle" xml:space="preserve">
+    <value>タイムシートが承認されました</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedMessage" xml:space="preserve">
+    <value>1月15日の週のタイムシートが承認されました</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledTitle" xml:space="preserve">
+    <value>システムメンテナンスが予定されています</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledMessage" xml:space="preserve">
+    <value>日曜日の午前2時から4時までシステムメンテナンスのため停止します</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedTitle" xml:space="preserve">
+    <value>新しいリードが割り当てられました</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedMessage" xml:space="preserve">
+    <value>リード「Enterprise Solutions Co.」があなたに割り当てられました</value>
+  </data>
+  <data name="Help_PageTitle" xml:space="preserve">
+    <value>ヘルプとサポート - Business As Usual</value>
+  </data>
+  <data name="Help_BreadcrumbCurrent" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="Help_PageHeading" xml:space="preserve">
+    <value>ヘルプとサポート</value>
+  </data>
+  <data name="Help_PageSubtitle" xml:space="preserve">
+    <value>回答、チュートリアルを見つけ、サポートに問い合わせる</value>
+  </data>
+  <data name="Help_DocumentationHeading" xml:space="preserve">
+    <value>ドキュメント</value>
+  </data>
+  <data name="Help_DocumentationDescription" xml:space="preserve">
+    <value>包括的なガイドとチュートリアルを参照する</value>
+  </data>
+  <data name="Help_ViewDocsButton" xml:space="preserve">
+    <value>ドキュメントを見る</value>
+  </data>
+  <data name="Help_VideoTutorialsHeading" xml:space="preserve">
+    <value>ビデオチュートリアル</value>
+  </data>
+  <data name="Help_VideoTutorialsDescription" xml:space="preserve">
+    <value>ステップバイステップのビデオガイドを見る</value>
+  </data>
+  <data name="Help_WatchVideosButton" xml:space="preserve">
+    <value>ビデオを見る</value>
+  </data>
+  <data name="Help_CommunityForumHeading" xml:space="preserve">
+    <value>コミュニティフォーラム</value>
+  </data>
+  <data name="Help_CommunityForumDescription" xml:space="preserve">
+    <value>他のユーザーとつながり、ヒントを共有する</value>
+  </data>
+  <data name="Help_JoinForumButton" xml:space="preserve">
+    <value>フォーラムに参加</value>
+  </data>
+  <data name="Help_FaqHeading" xml:space="preserve">
+    <value>よくある質問</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceQuestion" xml:space="preserve">
+    <value>新しい請求書を作成するには?</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceAnswer" xml:space="preserve">
+    <value>財務 &gt; 売掛金 &gt; 請求書に移動し、「請求書を作成」ボタンをクリックします。顧客の詳細、明細項目、支払条件を入力し、保存します。</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsQuestion" xml:space="preserve">
+    <value>従業員のタイムシートを管理するには?</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsAnswer" xml:space="preserve">
+    <value>人事 &gt; 勤怠管理に移動して従業員のタイムシートを表示・承認します。タイムシートが承認された後、給与セクションから給与計算を実行することもできます。</value>
+  </data>
+  <data name="Help_FaqGenerateReportsQuestion" xml:space="preserve">
+    <value>財務報告書を生成するには?</value>
+  </data>
+  <data name="Help_FaqGenerateReportsAnswer" xml:space="preserve">
+    <value>財務 &gt; 総勘定元帳 &gt; 試算表または財務諸表にアクセスします。日付範囲を選択し、「レポートを生成」をクリックします。ExcelまたはPDFにエクスポートできます。</value>
+  </data>
+  <data name="Help_FaqAddUsersQuestion" xml:space="preserve">
+    <value>システムに新しいユーザーを追加するには?</value>
+  </data>
+  <data name="Help_FaqAddUsersAnswer" xml:space="preserve">
+    <value>管理者は設定 &gt; ユーザー管理からユーザーを追加できます。ユーザーの詳細を入力し、役割と権限を割り当て、招待メールを送信します。</value>
+  </data>
+  <data name="Help_FaqChangePasswordQuestion" xml:space="preserve">
+    <value>パスワードを変更するには?</value>
+  </data>
+  <data name="Help_FaqChangePasswordAnswer" xml:space="preserve">
+    <value>右上のプロフィールアイコンをクリックし、マイプロフィールに移動して、セキュリティタブを選択します。現在のパスワードと新しいパスワードを入力し、「パスワードを更新」をクリックします。</value>
+  </data>
+  <data name="Help_ContactSupportHeading" xml:space="preserve">
+    <value>サポートに問い合わせる</value>
+  </data>
+  <data name="Help_ContactSupportSubtitle" xml:space="preserve">
+    <value>お探しのものが見つかりませんか?サポートチームがお手伝いします。</value>
+  </data>
+  <data name="Help_EmailSupportLabel" xml:space="preserve">
+    <value>メールサポート</value>
+  </data>
+  <data name="Help_PhoneSupportLabel" xml:space="preserve">
+    <value>電話サポート</value>
+  </data>
+  <data name="Help_StartLiveChatButton" xml:space="preserve">
+    <value>ライブチャットを開始</value>
+  </data>
+  <data name="Help_SystemStatusHeading" xml:space="preserve">
+    <value>システムステータス</value>
+  </data>
+  <data name="Help_AllSystemsOperational" xml:space="preserve">
+    <value>すべてのシステムが稼働中</value>
+  </data>
+  <data name="Help_LastUpdatedLabel" xml:space="preserve">
+    <value>最終更新: {0}</value>
+  </data>
+  <data name="Help_VersionInformationHeading" xml:space="preserve">
+    <value>バージョン情報</value>
+  </data>
+  <data name="Help_VersionLabel" xml:space="preserve">
+    <value>バージョン: {0}</value>
+  </data>
+  <data name="Help_BuildLabel" xml:space="preserve">
+    <value>ビルド: {0}</value>
+  </data>
+  <data name="Help_ReleasedLabel" xml:space="preserve">
+    <value>リリース日: {0}</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>BusinessAsUsualについて</value>
+  </data>
+  <data name="About_MetaDescription" xml:space="preserve">
+    <value>顧客向けAPIスイートを備えたエンドツーエンドのビジネス管理ソリューション、BusinessAsUsualについて学びましょう。</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>BusinessAsUsualについて</value>
+  </data>
+  <data name="About_Subtitle" xml:space="preserve">
+    <value>BusinessAsUsualは、モジュール式でスケーラブル、かつコントリビューターに優しいフルスタックのビジネス管理ソリューションです。</value>
+  </data>
+  <data name="About_WhatMakesItDifferentHeading" xml:space="preserve">
+    <value>🚀 何が違うのか</value>
+  </data>
+  <data name="About_DashboardFeatureTitle" xml:space="preserve">
+    <value>ひと目でわかるダッシュボード:</value>
+  </data>
+  <data name="About_DashboardFeatureDescription" xml:space="preserve">
+    <value>注文、従業員、在庫、サービスに関するリアルタイムのインサイト。</value>
+  </data>
+  <data name="About_ModularSuiteFeatureTitle" xml:space="preserve">
+    <value>モジュール式管理スイート:</value>
+  </data>
+  <data name="About_ModularSuiteFeatureDescription" xml:space="preserve">
+    <value>従業員のオンボーディング、在庫追跡、製品カタログ、注文ライフサイクル管理。</value>
+  </data>
+  <data name="About_ApiSuiteFeatureTitle" xml:space="preserve">
+    <value>顧客向けAPIスイート:</value>
+  </data>
+  <data name="About_ApiSuiteFeatureDescription" xml:space="preserve">
+    <value>顧客が独自のバックエンドを構築することなく、直接バックエンドと統合できるようにします。</value>
+  </data>
+  <data name="About_BuiltForContributorsHeading" xml:space="preserve">
+    <value>🧠 コントリビューターのために構築</value>
+  </data>
+  <data name="About_BuiltForContributorsIntro" xml:space="preserve">
+    <value>BusinessAsUsualは、オンボーディングの明確さとレガシー級のドキュメントを備えて設計されています:</value>
+  </data>
+  <data name="About_XmlDocumentedServices" xml:space="preserve">
+    <value>XMLで文書化されたサービスとエンティティ</value>
+  </data>
+  <data name="About_SmartCommitTagging" xml:space="preserve">
+    <value>ワークフローの透明性のためのSmart Commitタグ付け</value>
+  </data>
+  <data name="About_ModularArchitecture" xml:space="preserve">
+    <value>将来の拡張のためのモジュールアーキテクチャ</value>
+  </data>
+  <data name="About_WhoItsForHeading" xml:space="preserve">
+    <value>🌐 対象ユーザー</value>
+  </data>
+  <data name="About_WhoItsForIntro" xml:space="preserve">
+    <value>このプラットフォームは以下のために構築されています:</value>
+  </data>
+  <data name="About_SmallBusinesses" xml:space="preserve">
+    <value>複雑さを増やすことなく業務を拡大する中小企業</value>
+  </data>
+  <data name="About_EnterpriseTeams" xml:space="preserve">
+    <value>明確さと管理を求めるエンタープライズチーム</value>
+  </data>
+  <data name="About_Developers" xml:space="preserve">
+    <value>バックエンドを再発明することなく構築したい開発者</value>
+  </data>
+  <data name="About_Visionaries" xml:space="preserve">
+    <value>表現力豊かなインフラと教育的な成果を重視するビジョナリー</value>
+  </data>
+  <data name="AppDownload_PlatformAppSuffix" xml:space="preserve">
+    <value>{0}アプリ</value>
+  </data>
+  <data name="AppDownload_VersionLabel" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="AppDownload_RequiresLabel" xml:space="preserve">
+    <value>必要条件</value>
+  </data>
+  <data name="AppDownload_SizeLabel" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="AppDownload_DescriptionText" xml:space="preserve">
+    <value>Business As Usualを持ち歩きましょう。{0}デバイスでWeb版と同じリアルタイムモジュールを使用して、人事、CRMなどを管理できます。</value>
+  </data>
+  <data name="AppDownload_DownloadAndInstallButton" xml:space="preserve">
+    <value>ダウンロードしてインストール</value>
+  </data>
+  <data name="AppDownload_QrCaption" xml:space="preserve">
+    <value>またはスキャンしてデバイスにインストール</value>
+  </data>
+  <data name="AppDownload_QrAltText" xml:space="preserve">
+    <value>アプリをインストールするQRコード</value>
+  </data>
+  <data name="AppDownload_ComingSoonMessage" xml:space="preserve">
+    <value>{0}アプリは近日公開予定です。また確認してください!</value>
+  </data>
+  <data name="NotFound_PageTitle" xml:space="preserve">
+    <value>404 - ページが見つかりません</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>おっと!ページが見つかりません</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>お探しのページはデジタルの虚無に迷い込んでしまったようです。ご心配なく、正しい道に戻れるようお手伝いします!</value>
+  </data>
+  <data name="NotFound_SuggestionsHeading" xml:space="preserve">
+    <value>役に立つ提案はこちらです:</value>
+  </data>
+  <data name="NotFound_GoToDashboardButton" xml:space="preserve">
+    <value>ダッシュボードへ</value>
+  </data>
+  <data name="NotFound_GoBackButton" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="NotFound_ExploreModulesHeading" xml:space="preserve">
+    <value>または人気のモジュールを探索してください:</value>
+  </data>
+  <data name="NotFound_PlatformModule" xml:space="preserve">
+    <value>プラットフォーム</value>
+  </data>
+  <data name="NotFound_HrModule" xml:space="preserve">
+    <value>人事</value>
+  </data>
+  <data name="NotFound_FinanceModule" xml:space="preserve">
+    <value>財務</value>
+  </data>
+  <data name="NotFound_InventoryModule" xml:space="preserve">
+    <value>在庫</value>
+  </data>
+  <data name="AiAssistant_SuggestionSummarizeLeads" xml:space="preserve">
+    <value>未処理のリードを要約して</value>
+  </data>
+  <data name="AiAssistant_SuggestionTopCustomers" xml:space="preserve">
+    <value>トップ顧客は誰ですか?</value>
+  </data>
+  <data name="AiAssistant_SuggestionWhatCanYouDo" xml:space="preserve">
+    <value>何ができますか?</value>
+  </data>
+  <data name="AiAssistant_InputPlaceholder" xml:space="preserve">
+    <value>何でも聞いてください...</value>
+  </data>
+  <data name="AiAssistant_SendAriaLabel" xml:space="preserve">
+    <value>送信</value>
+  </data>
+  <data name="AiAssistant_RateLimited" xml:space="preserve">
+    <value>⏳ メッセージの送信が速すぎます。少しお待ちいただいてから再試行してください。</value>
+  </data>
+  <data name="AiAssistant_ServiceUnavailable" xml:space="preserve">
+    <value>⚠️ AIサービスが利用できません ({0})。後でもう一度お試しください。</value>
+  </data>
+  <data name="AiAssistant_NoAnswerReturned" xml:space="preserve">
+    <value>回答が返されませんでした。</value>
+  </data>
+  <data name="AiAssistant_ServiceOffline" xml:space="preserve">
+    <value>⚠️ 現在AIサービスはオフラインです。AI.Apiを起動するか、後でもう一度お試しください。</value>
+  </data>
+  <data name="AiAssistant_UnexpectedError" xml:space="preserve">
+    <value>⚠️ AIサービスへの接続中に問題が発生しました。</value>
+  </data>
+  <data name="LanguageSelector_LanguageLabel" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Home_HeroTagline" xml:space="preserve">
+    <value>エンタープライズ管理をシンプルに</value>
+  </data>
+  <data name="Home_HeroDescription" xml:space="preserve">
+    <value>現代のビジネスのためのオールインワンプラットフォーム。インテリジェントなワークフローとリアルタイムのインサイトで人事、財務、CRMなどを管理します。</value>
+  </data>
+  <data name="Home_StartFreeTrial" xml:space="preserve">
+    <value>無料トライアルを開始</value>
+  </data>
+  <data name="Home_WatchDemo" xml:space="preserve">
+    <value>デモを見る</value>
+  </data>
+  <data name="Home_GetAndroidApp" xml:space="preserve">
+    <value>Androidアプリを入手</value>
+  </data>
+  <data name="Home_GetIosApp" xml:space="preserve">
+    <value>iOSアプリを入手</value>
+  </data>
+  <data name="Home_StatCompanies" xml:space="preserve">
+    <value>企業</value>
+  </data>
+  <data name="Home_StatActiveUsers" xml:space="preserve">
+    <value>アクティブユーザー</value>
+  </data>
+  <data name="Home_StatUptime" xml:space="preserve">
+    <value>稼働率</value>
+  </data>
+  <data name="Home_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Home_UsernameLabel" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Home_PasswordLabel" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Home_InvalidCredentials" xml:space="preserve">
+    <value>ユーザー名またはパスワードが無効です</value>
+  </data>
+  <data name="Home_SigningInText" xml:space="preserve">
+    <value>サインイン中...</value>
+  </data>
+  <data name="Home_SignUpPrompt" xml:space="preserve">
+    <value>アカウントをお持ちでないですか?</value>
+  </data>
+  <data name="Home_SignUpForFree" xml:space="preserve">
+    <value>無料登録</value>
+  </data>
+  <data name="Home_FeaturesSectionTitle" xml:space="preserve">
+    <value>ビジネスに必要なすべて</value>
+  </data>
+  <data name="Home_FeaturesSectionSubtitle" xml:space="preserve">
+    <value>シームレスに連携する強力なモジュール</value>
+  </data>
+  <data name="Home_FeatureHrTitle" xml:space="preserve">
+    <value>人事</value>
+  </data>
+  <data name="Home_FeatureHrDescription" xml:space="preserve">
+    <value>従業員、採用、オンボーディング、業績評価、福利厚生を一元管理します。</value>
+  </data>
+  <data name="Home_FeatureFinanceTitle" xml:space="preserve">
+    <value>財務・会計</value>
+  </data>
+  <data name="Home_FeatureFinanceDescription" xml:space="preserve">
+    <value>経費を追跡し、請求書を管理し、口座を照合し、財務報告書を簡単に生成します。</value>
+  </data>
+  <data name="Home_FeatureCrmTitle" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Home_FeatureCrmDescription" xml:space="preserve">
+    <value>包括的な連絡先管理と販売追跡で、より強固な顧客関係を構築します。</value>
+  </data>
+  <data name="Home_FeatureOperationsTitle" xml:space="preserve">
+    <value>オペレーション</value>
+  </data>
+  <data name="Home_FeatureOperationsDescription" xml:space="preserve">
+    <value>ワークフローを効率化し、プロジェクトを管理し、資産を追跡し、ビジネスプロセスを最適化します。</value>
+  </data>
+  <data name="Home_FeatureAnalyticsTitle" xml:space="preserve">
+    <value>分析</value>
+  </data>
+  <data name="Home_FeatureAnalyticsDescription" xml:space="preserve">
+    <value>リアルタイムダッシュボード、カスタムレポート、予測インサイトでデータに基づいた意思決定を行います。</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>セキュリティとコンプライアンス</value>
+  </data>
+  <data name="Home_FeatureSecurityDescription" xml:space="preserve">
+    <value>役割ベースのアクセス、監査証跡、コンプライアンス管理を備えたエンタープライズグレードのセキュリティ。</value>
+  </data>
+  <data name="Home_CtaTitle" xml:space="preserve">
+    <value>ビジネスを変革する準備はできましたか?</value>
+  </data>
+  <data name="Home_CtaSubtitle" xml:space="preserve">
+    <value>業務をすでに効率化している何百もの企業にご参加ください</value>
+  </data>
+  <data name="Home_CtaButton" xml:space="preserve">
+    <value>無料で始める</value>
+  </data>
+  <data name="Home_FooterCopyright" xml:space="preserve">
+    <value>© {0} Business As Usual. Powered by LinearDescent. 無断転載を禁じます。</value>
+  </data>
+  <data name="Signup_PageTitle" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Signup_PageSubtitle" xml:space="preserve">
+    <value>数ステップでBusiness As Usualを始めましょう</value>
+  </data>
+  <data name="Signup_Step1Title" xml:space="preserve">
+    <value>会社情報</value>
+  </data>
+  <data name="Signup_Step1Heading" xml:space="preserve">
+    <value>貴社について教えてください</value>
+  </data>
+  <data name="Signup_CompanyNameLabel" xml:space="preserve">
+    <value>会社名</value>
+  </data>
+  <data name="Signup_IndustryLabel" xml:space="preserve">
+    <value>業種</value>
+  </data>
+  <data name="Signup_CompanySizeLabel" xml:space="preserve">
+    <value>会社規模</value>
+  </data>
+  <data name="Signup_CompanySize1To10" xml:space="preserve">
+    <value>1~10人</value>
+  </data>
+  <data name="Signup_CompanySize11To50" xml:space="preserve">
+    <value>11~50人</value>
+  </data>
+  <data name="Signup_CompanySize51To200" xml:space="preserve">
+    <value>51~200人</value>
+  </data>
+  <data name="Signup_CompanySize201To500" xml:space="preserve">
+    <value>201~500人</value>
+  </data>
+  <data name="Signup_CompanySize500Plus" xml:space="preserve">
+    <value>500人以上</value>
+  </data>
+  <data name="Signup_WebsiteOptionalLabel" xml:space="preserve">
+    <value>ウェブサイト(任意)</value>
+  </data>
+  <data name="Signup_Step2Title" xml:space="preserve">
+    <value>管理者アカウント</value>
+  </data>
+  <data name="Signup_Step2Heading" xml:space="preserve">
+    <value>管理者アカウントを作成</value>
+  </data>
+  <data name="Signup_FirstNameLabel" xml:space="preserve">
+    <value>名</value>
+  </data>
+  <data name="Signup_LastNameLabel" xml:space="preserve">
+    <value>姓</value>
+  </data>
+  <data name="Signup_EmailLabel" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Signup_PasswordLabel" xml:space="preserve">
+    <value>パスワード</value>
+  </data>
+  <data name="Signup_ConfirmPasswordLabel" xml:space="preserve">
+    <value>パスワードの確認</value>
+  </data>
+  <data name="Signup_PasswordMismatch" xml:space="preserve">
+    <value>パスワードが一致しません</value>
+  </data>
+  <data name="Signup_Step3Title" xml:space="preserve">
+    <value>モジュールを選択</value>
+  </data>
+  <data name="Signup_Step3Heading" xml:space="preserve">
+    <value>必要なモジュールを選択してください</value>
+  </data>
+  <data name="Signup_Step3Subtitle" xml:space="preserve">
+    <value>貴社のニーズに最も適した機能を選択してください。後でいつでも追加できます。</value>
+  </data>
+  <data name="Signup_SelectAtLeastOneModule" xml:space="preserve">
+    <value>続行するには少なくとも1つのモジュールを選択してください</value>
+  </data>
+  <data name="Signup_Step4Title" xml:space="preserve">
+    <value>確認して確定</value>
+  </data>
+  <data name="Signup_Step4Heading" xml:space="preserve">
+    <value>情報を確認してください</value>
+  </data>
+  <data name="Signup_CompanyInformationHeading" xml:space="preserve">
+    <value>会社情報</value>
+  </data>
+  <data name="Signup_CompanyNameRowLabel" xml:space="preserve">
+    <value>会社名:</value>
+  </data>
+  <data name="Signup_IndustryRowLabel" xml:space="preserve">
+    <value>業種:</value>
+  </data>
+  <data name="Signup_CompanySizeRowLabel" xml:space="preserve">
+    <value>会社規模:</value>
+  </data>
+  <data name="Signup_WebsiteRowLabel" xml:space="preserve">
+    <value>ウェブサイト:</value>
+  </data>
+  <data name="Signup_AdminAccountHeading" xml:space="preserve">
+    <value>管理者アカウント</value>
+  </data>
+  <data name="Signup_NameRowLabel" xml:space="preserve">
+    <value>名前:</value>
+  </data>
+  <data name="Signup_EmailRowLabel" xml:space="preserve">
+    <value>メール:</value>
+  </data>
+  <data name="Signup_SelectedModulesHeading" xml:space="preserve">
+    <value>選択されたモジュール ({0})</value>
+  </data>
+  <data name="Signup_AgreeToTermsLabel" xml:space="preserve">
+    <value>利用規約とプライバシーポリシーに同意します</value>
+  </data>
+  <data name="Signup_CreateMyAccountButton" xml:space="preserve">
+    <value>アカウントを作成</value>
+  </data>
+  <data name="Signup_FallbackModuleHrName" xml:space="preserve">
+    <value>人事</value>
+  </data>
+  <data name="Signup_FallbackModuleHrDescription" xml:space="preserve">
+    <value>従業員、オンボーディング、福利厚生を管理</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceName" xml:space="preserve">
+    <value>財務</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceDescription" xml:space="preserve">
+    <value>経費を追跡し、請求書を管理</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmName" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmDescription" xml:space="preserve">
+    <value>顧客関係を構築</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsName" xml:space="preserve">
+    <value>オペレーション</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsDescription" xml:space="preserve">
+    <value>ワークフローとプロジェクトを効率化</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsName" xml:space="preserve">
+    <value>分析</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsDescription" xml:space="preserve">
+    <value>データに基づくインサイト</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityName" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityDescription" xml:space="preserve">
+    <value>エンタープライズグレードのセキュリティ</value>
+  </data>
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>ダッシュボード - BusinessAsUsual</value>
+  </data>
+  <data name="Dashboard_WelcomeHeading" xml:space="preserve">
+    <value>Business As Usualへようこそ</value>
+  </data>
+  <data name="Dashboard_WelcomeSubheading" xml:space="preserve">
+    <value>あなたのエンタープライズ管理プラットフォーム</value>
+  </data>
+  <data name="Dashboard_ActiveModulesLabel" xml:space="preserve">
+    <value>アクティブなモジュール</value>
+  </data>
+  <data name="Dashboard_AllSystemsOperational" xml:space="preserve">
+    <value>すべてのシステムが稼働中</value>
+  </data>
+  <data name="Dashboard_RecentActivityLabel" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Dashboard_Last24Hours" xml:space="preserve">
+    <value>過去24時間</value>
+  </data>
+  <data name="Dashboard_SystemHealthLabel" xml:space="preserve">
+    <value>システムの状態</value>
+  </data>
+  <data name="Dashboard_Excellent" xml:space="preserve">
+    <value>優秀</value>
+  </data>
+  <data name="Dashboard_QuickActionsLabel" xml:space="preserve">
+    <value>クイックアクション</value>
+  </data>
+  <data name="Dashboard_Available" xml:space="preserve">
+    <value>利用可能</value>
+  </data>
+  <data name="Dashboard_LoadingModules" xml:space="preserve">
+    <value>モジュールを読み込み中...</value>
+  </data>
+  <data name="Dashboard_AvailableModulesHeading" xml:space="preserve">
+    <value>利用可能なモジュール</value>
+  </data>
+  <data name="Dashboard_OpenModuleButton" xml:space="preserve">
+    <value>モジュールを開く</value>
+  </data>
+  <data name="Dashboard_NoModulesAvailable" xml:space="preserve">
+    <value>現在利用可能なモジュールはありません。</value>
+  </data>
+  <data name="Dashboard_NoModulesHint" xml:space="preserve">
+    <value>モジュールレジストリサービスが実行されているか、設定を確認してください。</value>
+  </data>
+  <data name="Dashboard_SystemStatusHeading" xml:space="preserve">
+    <value>システムステータス</value>
+  </data>
+  <data name="Dashboard_PlatformInfoHeading" xml:space="preserve">
+    <value>プラットフォーム情報</value>
+  </data>
+  <data name="Dashboard_VersionLabel" xml:space="preserve">
+    <value>バージョン</value>
+  </data>
+  <data name="Dashboard_EnvironmentLabel" xml:space="preserve">
+    <value>環境</value>
+  </data>
+  <data name="Dashboard_EnvironmentDevelopment" xml:space="preserve">
+    <value>開発</value>
+  </data>
+  <data name="Dashboard_FrameworkLabel" xml:space="preserve">
+    <value>フレームワーク</value>
+  </data>
+  <data name="Dashboard_LastUpdatedLabel" xml:space="preserve">
+    <value>最終更新</value>
+  </data>
+  <data name="Dashboard_GreetingMorning" xml:space="preserve">
+    <value>おはようございます</value>
+  </data>
+  <data name="Dashboard_GreetingAfternoon" xml:space="preserve">
+    <value>こんにちは</value>
+  </data>
+  <data name="Dashboard_GreetingEvening" xml:space="preserve">
+    <value>こんばんは</value>
+  </data>
+  <data name="Dashboard_GreetingWelcome" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="Dashboard_GreetingSuffix" xml:space="preserve">
+    <value>{0}さん!準備はいいですか?</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportTitle" xml:space="preserve">
+    <value>プラットフォームSQLインポート</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportDescription" xml:space="preserve">
+    <value>SQLスクリプトでデータをインポート</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeTitle" xml:space="preserve">
+    <value>従業員を追加</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeDescription" xml:space="preserve">
+    <value>新しい従業員を素早く追加</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderTitle" xml:space="preserve">
+    <value>新規販売注文</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderDescription" xml:space="preserve">
+    <value>新しい顧客注文を作成</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementTitle" xml:space="preserve">
+    <value>在庫管理</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementDescription" xml:space="preserve">
+    <value>在庫を表示・調整</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesTitle" xml:space="preserve">
+    <value>販売見積もり</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesDescription" xml:space="preserve">
+    <value>見積もりを作成・管理</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineTitle" xml:space="preserve">
+    <value>CRMパイプライン</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineDescription" xml:space="preserve">
+    <value>販売機会を追跡</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsTitle" xml:space="preserve">
+    <value>部門</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsDescription" xml:space="preserve">
+    <value>部門を管理</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesTitle" xml:space="preserve">
+    <value>研修コース</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesDescription" xml:space="preserve">
+    <value>研修コースを閲覧</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersTitle" xml:space="preserve">
+    <value>発注書</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersDescription" xml:space="preserve">
+    <value>サプライヤーの発注書を管理</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesTitle" xml:space="preserve">
+    <value>売掛金</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesDescription" xml:space="preserve">
+    <value>売掛金を表示</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersTitle" xml:space="preserve">
+    <value>ユーザーを管理</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersDescription" xml:space="preserve">
+    <value>プラットフォームユーザー管理</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryTitle" xml:space="preserve">
+    <value>インポート履歴</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryDescription" xml:space="preserve">
+    <value>過去のデータインポートを確認</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedTitle" xml:space="preserve">
+    <value>従業員が追加されました</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedDescription" xml:space="preserve">
+    <value>John Smithがエンジニアリングに加わりました</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedTitle" xml:space="preserve">
+    <value>レポートが生成されました</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedDescription" xml:space="preserve">
+    <value>月次人事分析が完了しました</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateTitle" xml:space="preserve">
+    <value>システムアップデート</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateDescription" xml:space="preserve">
+    <value>プラットフォームがv1.0.0に更新されました</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedTitle" xml:space="preserve">
+    <value>部門が作成されました</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedDescription" xml:space="preserve">
+    <value>新しいマーケティング部門</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledTitle" xml:space="preserve">
+    <value>福利厚生に登録されました</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledDescription" xml:space="preserve">
+    <value>3人の従業員が健康プランに登録しました</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedTitle" xml:space="preserve">
+    <value>評価が完了しました</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedDescription" xml:space="preserve">
+    <value>第4四半期の業績評価が確定しました</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledTitle" xml:space="preserve">
+    <value>研修が予定されました</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledDescription" xml:space="preserve">
+    <value>リーダーシップワークショップが予定されました</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedTitle" xml:space="preserve">
+    <value>モジュールがデプロイされました</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedDescription" xml:space="preserve">
+    <value>人事モジュールv2.0がデプロイされました</value>
+  </data>
+  <data name="Dashboard_TimeMinutesAgo" xml:space="preserve">
+    <value>{0}分前</value>
+  </data>
+  <data name="Dashboard_TimeHourAgo" xml:space="preserve">
+    <value>1時間前</value>
+  </data>
+  <data name="Dashboard_TimeHoursAgo" xml:space="preserve">
+    <value>{0}時間前</value>
+  </data>
+  <data name="Dashboard_TimeYesterday" xml:space="preserve">
+    <value>昨日</value>
+  </data>
+  <data name="Dashboard_ServiceHrName" xml:space="preserve">
+    <value>人事サービス</value>
+  </data>
+  <data name="Dashboard_ServiceModuleRegistryName" xml:space="preserve">
+    <value>モジュールレジストリ</value>
+  </data>
+  <data name="Dashboard_ServiceAuthenticationName" xml:space="preserve">
+    <value>認証</value>
+  </data>
+  <data name="Dashboard_ServiceDatabaseName" xml:space="preserve">
+    <value>データベース</value>
+  </data>
+  <data name="Dashboard_ServiceApiGatewayName" xml:space="preserve">
+    <value>APIゲートウェイ</value>
+  </data>
+  <data name="Dashboard_ServiceStatusOnline" xml:space="preserve">
+    <value>オンライン</value>
+  </data>
+  <data name="Breadcrumb_Dashboard" xml:space="preserve">
+    <value>ダッシュボード</value>
+  </data>
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>設定 - Business As Usual</value>
+  </data>
+  <data name="Settings_BreadcrumbCurrent" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_PageHeading" xml:space="preserve">
+    <value>アプリケーション設定</value>
+  </data>
+  <data name="Settings_PageSubtitle" xml:space="preserve">
+    <value>アプリケーションの操作性を設定します</value>
+  </data>
+  <data name="Settings_DisplaySettingsHeading" xml:space="preserve">
+    <value>表示設定</value>
+  </data>
+  <data name="Settings_CompactModeLabel" xml:space="preserve">
+    <value>コンパクトモード</value>
+  </data>
+  <data name="Settings_EnableAnimationsLabel" xml:space="preserve">
+    <value>アニメーションを有効にする</value>
+  </data>
+  <data name="Settings_HighContrastModeLabel" xml:space="preserve">
+    <value>ハイコントラストモード</value>
+  </data>
+  <data name="Settings_FontSizeLabel" xml:space="preserve">
+    <value>フォントサイズ: {0} px</value>
+  </data>
+  <data name="Settings_DashboardSettingsHeading" xml:space="preserve">
+    <value>ダッシュボード設定</value>
+  </data>
+  <data name="Settings_ShowDashboardWidgetsLabel" xml:space="preserve">
+    <value>ダッシュボードウィジェットを表示</value>
+  </data>
+  <data name="Settings_AutoRefreshDataLabel" xml:space="preserve">
+    <value>データを自動更新</value>
+  </data>
+  <data name="Settings_RefreshIntervalLabel" xml:space="preserve">
+    <value>更新間隔(秒)</value>
+  </data>
+  <data name="Settings_PrivacySettingsHeading" xml:space="preserve">
+    <value>プライバシー設定</value>
+  </data>
+  <data name="Settings_ShareAnalyticsLabel" xml:space="preserve">
+    <value>匿名の分析データを共有</value>
+  </data>
+  <data name="Settings_AllowTrackingLabel" xml:space="preserve">
+    <value>アクティビティ追跡を許可</value>
+  </data>
+  <data name="Settings_ShowOnlineStatusLabel" xml:space="preserve">
+    <value>オンラインステータスを表示</value>
+  </data>
+  <data name="Settings_CommunicationSettingsHeading" xml:space="preserve">
+    <value>コミュニケーション設定</value>
+  </data>
+  <data name="Settings_DailyEmailDigestLabel" xml:space="preserve">
+    <value>日次メールダイジェスト</value>
+  </data>
+  <data name="Settings_WeeklySummaryReportLabel" xml:space="preserve">
+    <value>週次サマリーレポート</value>
+  </data>
+  <data name="Settings_InstantAlertsLabel" xml:space="preserve">
+    <value>重要項目の即時アラート</value>
+  </data>
+  <data name="Settings_IntegrationsHeading" xml:space="preserve">
+    <value>連携</value>
+  </data>
+  <data name="Settings_IntegrationsSubtitle" xml:space="preserve">
+    <value>外部サービスとアプリケーションを接続</value>
+  </data>
+  <data name="Settings_Microsoft365Label" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="Settings_NotConnectedLabel" xml:space="preserve">
+    <value>未接続</value>
+  </data>
+  <data name="Settings_ConnectButton" xml:space="preserve">
+    <value>接続</value>
+  </data>
+  <data name="Settings_GoogleWorkspaceLabel" xml:space="preserve">
+    <value>Google Workspace</value>
+  </data>
+  <data name="Settings_CalendarSyncLabel" xml:space="preserve">
+    <value>カレンダー同期</value>
+  </data>
+  <data name="Settings_ConnectedLabel" xml:space="preserve">
+    <value>接続済み</value>
+  </data>
+  <data name="Settings_DisconnectButton" xml:space="preserve">
+    <value>切断</value>
+  </data>
+  <data name="Settings_AdvancedSettingsHeading" xml:space="preserve">
+    <value>詳細設定</value>
+  </data>
+  <data name="Settings_DeveloperModeLabel" xml:space="preserve">
+    <value>開発者モード</value>
+  </data>
+  <data name="Settings_DebugLoggingLabel" xml:space="preserve">
+    <value>デバッグログを有効にする</value>
+  </data>
+  <data name="Settings_DataManagementLabel" xml:space="preserve">
+    <value>データ管理</value>
+  </data>
+  <data name="Settings_ExportMyDataButton" xml:space="preserve">
+    <value>データをエクスポート</value>
+  </data>
+  <data name="Settings_ClearCacheButton" xml:space="preserve">
+    <value>キャッシュをクリア</value>
+  </data>
+  <data name="Settings_SaveChangesPrompt" xml:space="preserve">
+    <value>設定の変更を保存してください</value>
+  </data>
+  <data name="Settings_LastSavedLabel" xml:space="preserve">
+    <value>最終保存: {0}</value>
+  </data>
+  <data name="Settings_ResetToDefaultsButton" xml:space="preserve">
+    <value>デフォルトに戻す</value>
+  </data>
+  <data name="Settings_SaveAllSettingsButton" xml:space="preserve">
+    <value>すべての設定を保存</value>
+  </data>
+  <data name="Settings_NotLoggedInWarning" xml:space="preserve">
+    <value>このページを表示するにはログインが必要です。</value>
+  </data>
+  <data name="Settings_GoToLoginButton" xml:space="preserve">
+    <value>ログインへ</value>
+  </data>
+  <data name="Settings_SavedSuccessMessage" xml:space="preserve">
+    <value>すべての設定が正常に保存されました</value>
+  </data>
+  <data name="Settings_ResetToDefaultsMessage" xml:space="preserve">
+    <value>設定がデフォルトにリセットされました</value>
+  </data>
+  <data name="Settings_ExportDataMessage" xml:space="preserve">
+    <value>データのエクスポートがまもなく開始されます</value>
+  </data>
+  <data name="Settings_ClearCacheMessage" xml:space="preserve">
+    <value>キャッシュが正常にクリアされました</value>
+  </data>
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>ユーザープロフィール - Business As Usual</value>
+  </data>
+  <data name="Profile_BreadcrumbCurrent" xml:space="preserve">
+    <value>ユーザープロフィール</value>
+  </data>
+  <data name="Profile_PageHeading" xml:space="preserve">
+    <value>ユーザープロフィール</value>
+  </data>
+  <data name="Profile_PageSubtitle" xml:space="preserve">
+    <value>アカウント設定と環境設定を管理します</value>
+  </data>
+  <data name="Profile_TabPersonalInformation" xml:space="preserve">
+    <value>個人情報</value>
+  </data>
+  <data name="Profile_ActiveStatus" xml:space="preserve">
+    <value>● アクティブ</value>
+  </data>
+  <data name="Profile_PersonalDetailsHeading" xml:space="preserve">
+    <value>個人詳細</value>
+  </data>
+  <data name="Profile_FullNameLabel" xml:space="preserve">
+    <value>氏名</value>
+  </data>
+  <data name="Profile_EmailAddressLabel" xml:space="preserve">
+    <value>メールアドレス</value>
+  </data>
+  <data name="Profile_PhoneNumberLabel" xml:space="preserve">
+    <value>電話番号</value>
+  </data>
+  <data name="Profile_UsernameLabel" xml:space="preserve">
+    <value>ユーザー名</value>
+  </data>
+  <data name="Profile_JobTitleLabel" xml:space="preserve">
+    <value>役職</value>
+  </data>
+  <data name="Profile_DepartmentLabel" xml:space="preserve">
+    <value>部門</value>
+  </data>
+  <data name="Profile_SaveChangesButton" xml:space="preserve">
+    <value>変更を保存</value>
+  </data>
+  <data name="Profile_TabPreferences" xml:space="preserve">
+    <value>環境設定</value>
+  </data>
+  <data name="Profile_UserPreferencesHeading" xml:space="preserve">
+    <value>ユーザー環境設定</value>
+  </data>
+  <data name="Profile_LanguageLabel" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Profile_TimeZoneLabel" xml:space="preserve">
+    <value>タイムゾーン</value>
+  </data>
+  <data name="Profile_TimeZoneUtc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Profile_TimeZoneEastern" xml:space="preserve">
+    <value>東部標準時</value>
+  </data>
+  <data name="Profile_TimeZoneCentral" xml:space="preserve">
+    <value>中部標準時</value>
+  </data>
+  <data name="Profile_TimeZoneMountain" xml:space="preserve">
+    <value>山岳標準時</value>
+  </data>
+  <data name="Profile_TimeZonePacific" xml:space="preserve">
+    <value>太平洋標準時</value>
+  </data>
+  <data name="Profile_TimeZoneLondon" xml:space="preserve">
+    <value>ロンドン</value>
+  </data>
+  <data name="Profile_TimeZoneParis" xml:space="preserve">
+    <value>パリ</value>
+  </data>
+  <data name="Profile_TimeZoneTokyo" xml:space="preserve">
+    <value>東京</value>
+  </data>
+  <data name="Profile_DateFormatLabel" xml:space="preserve">
+    <value>日付形式</value>
+  </data>
+  <data name="Profile_TimeFormatLabel" xml:space="preserve">
+    <value>時刻形式</value>
+  </data>
+  <data name="Profile_TimeFormat12Hour" xml:space="preserve">
+    <value>12時間制(AM/PM)</value>
+  </data>
+  <data name="Profile_TimeFormat24Hour" xml:space="preserve">
+    <value>24時間制</value>
+  </data>
+  <data name="Profile_ItemsPerPageLabel" xml:space="preserve">
+    <value>1ページあたりの項目数</value>
+  </data>
+  <data name="Profile_NotificationSettingsHeading" xml:space="preserve">
+    <value>通知設定</value>
+  </data>
+  <data name="Profile_EmailNotificationsLabel" xml:space="preserve">
+    <value>メール通知</value>
+  </data>
+  <data name="Profile_PushNotificationsLabel" xml:space="preserve">
+    <value>プッシュ通知</value>
+  </data>
+  <data name="Profile_SavePreferencesButton" xml:space="preserve">
+    <value>環境設定を保存</value>
+  </data>
+  <data name="Profile_TabSecurity" xml:space="preserve">
+    <value>セキュリティ</value>
+  </data>
+  <data name="Profile_SecuritySettingsHeading" xml:space="preserve">
+    <value>セキュリティ設定</value>
+  </data>
+  <data name="Profile_ChangePasswordHeading" xml:space="preserve">
+    <value>パスワードを変更</value>
+  </data>
+  <data name="Profile_ChangePasswordSubtitle" xml:space="preserve">
+    <value>アカウントを安全に保つためにパスワードを更新してください</value>
+  </data>
+  <data name="Profile_CurrentPasswordLabel" xml:space="preserve">
+    <value>現在のパスワード</value>
+  </data>
+  <data name="Profile_NewPasswordLabel" xml:space="preserve">
+    <value>新しいパスワード</value>
+  </data>
+  <data name="Profile_ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>新しいパスワードの確認</value>
+  </data>
+  <data name="Profile_UpdatePasswordButton" xml:space="preserve">
+    <value>パスワードを更新</value>
+  </data>
+  <data name="Profile_TwoFactorAuthHeading" xml:space="preserve">
+    <value>二要素認証</value>
+  </data>
+  <data name="Profile_TwoFactorAuthSubtitle" xml:space="preserve">
+    <value>アカウントにさらなるセキュリティ層を追加します</value>
+  </data>
+  <data name="Profile_EnableTwoFactorAuthLabel" xml:space="preserve">
+    <value>二要素認証を有効にする</value>
+  </data>
+  <data name="Profile_ActiveSessionsHeading" xml:space="preserve">
+    <value>アクティブセッション</value>
+  </data>
+  <data name="Profile_LoggedInSinceLabel" xml:space="preserve">
+    <value>ログイン日時: {0}</value>
+  </data>
+  <data name="Profile_LogoutAllOtherSessionsButton" xml:space="preserve">
+    <value>他のすべてのセッションをログアウト</value>
+  </data>
+  <data name="Profile_TabActivity" xml:space="preserve">
+    <value>アクティビティ</value>
+  </data>
+  <data name="Profile_RecentActivityHeading" xml:space="preserve">
+    <value>最近のアクティビティ</value>
+  </data>
+  <data name="Profile_ActivityLoggedInChrome" xml:space="preserve">
+    <value>WindowsのChromeからログインしました</value>
+  </data>
+  <data name="Profile_ActivityIpAddressLabel" xml:space="preserve">
+    <value>IP: {0}</value>
+  </data>
+  <data name="Profile_ActivityUpdatedProfile" xml:space="preserve">
+    <value>プロフィール情報を更新しました</value>
+  </data>
+  <data name="Profile_ActivityPasswordChanged" xml:space="preserve">
+    <value>パスワードが正常に変更されました</value>
+  </data>
+  <data name="Profile_ActivityLoggedInMobile" xml:space="preserve">
+    <value>モバイルアプリからログインしました</value>
+  </data>
+  <data name="Profile_TimeHoursAgo" xml:space="preserve">
+    <value>{0}時間前</value>
+  </data>
+  <data name="Profile_TimeDayAgo" xml:space="preserve">
+    <value>1日前</value>
+  </data>
+  <data name="Profile_TimeDaysAgo" xml:space="preserve">
+    <value>{0}日前</value>
+  </data>
+  <data name="Profile_NotLoggedInWarning" xml:space="preserve">
+    <value>このページを表示するにはログインが必要です。</value>
+  </data>
+  <data name="Profile_GoToLoginButton" xml:space="preserve">
+    <value>ログインへ</value>
+  </data>
+  <data name="Profile_PersonalInfoUpdatedMessage" xml:space="preserve">
+    <value>個人情報が正常に更新されました</value>
+  </data>
+  <data name="Profile_PreferencesSavedMessage" xml:space="preserve">
+    <value>環境設定が正常に保存されました</value>
+  </data>
+  <data name="Profile_FillAllPasswordFieldsMessage" xml:space="preserve">
+    <value>すべてのパスワードフィールドに入力してください</value>
+  </data>
+  <data name="Profile_PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>新しいパスワードが一致しません</value>
+  </data>
+  <data name="Profile_PasswordTooShortMessage" xml:space="preserve">
+    <value>パスワードは8文字以上である必要があります</value>
+  </data>
+  <data name="Profile_PasswordChangedMessage" xml:space="preserve">
+    <value>パスワードが正常に変更されました</value>
+  </data>
+  <data name="Profile_AllOtherSessionsLoggedOutMessage" xml:space="preserve">
+    <value>他のすべてのセッションがログアウトされました</value>
+  </data>
+</root>

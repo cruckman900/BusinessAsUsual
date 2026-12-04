@@ -271,8 +271,6 @@ namespace HR.Infrastructure.Migrations.Sqlite
 
                     b.HasKey("DepartmentId", "ManagerId");
 
-                    b.HasIndex("EndDate");
-
                     b.HasIndex("IsPrimary");
 
                     b.HasIndex("ManagerId");
@@ -542,6 +540,51 @@ namespace HR.Infrastructure.Migrations.Sqlite
                     b.ToTable("PerformanceReviews");
                 });
 
+            modelBuilder.Entity("HR.Domain.Entities.TimeEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("IsClockIn")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("PunchedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("TimesheetId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("WorkDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PunchedAtUtc");
+
+                    b.HasIndex("TimesheetId");
+
+                    b.HasIndex("CompanyId", "EmployeeId", "WorkDate");
+
+                    b.ToTable("TimeEntries");
+                });
+
             modelBuilder.Entity("HR.Domain.Entities.TimeOffRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -595,6 +638,50 @@ namespace HR.Infrastructure.Migrations.Sqlite
                     b.HasIndex("Status");
 
                     b.ToTable("TimeOffRequests");
+                });
+
+            modelBuilder.Entity("HR.Domain.Entities.Timesheet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("SubmittedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<decimal>("TotalWorkedHours")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("WorkDate")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("CompanyId", "EmployeeId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Timesheets_CompanyId_EmployeeId_OpenSession")
+                        .HasFilter("\"Status\" = 'Open'");
+
+                    b.HasIndex("CompanyId", "EmployeeId", "WorkDate");
+
+                    b.ToTable("Timesheets");
                 });
 
             modelBuilder.Entity("HR.Domain.Entities.TrainingCompletion", b =>
@@ -748,6 +835,14 @@ namespace HR.Infrastructure.Migrations.Sqlite
                     b.Navigation("Employee");
                 });
 
+            modelBuilder.Entity("HR.Domain.Entities.TimeEntry", b =>
+                {
+                    b.HasOne("HR.Domain.Entities.Timesheet", null)
+                        .WithMany("Entries")
+                        .HasForeignKey("TimesheetId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("HR.Domain.Entities.TimeOffRequest", b =>
                 {
                     b.HasOne("HR.Domain.Entities.Employee", "Employee")
@@ -788,6 +883,11 @@ namespace HR.Infrastructure.Migrations.Sqlite
                     b.Navigation("ManagedDepartments");
 
                     b.Navigation("TrainingCompletions");
+                });
+
+            modelBuilder.Entity("HR.Domain.Entities.Timesheet", b =>
+                {
+                    b.Navigation("Entries");
                 });
 #pragma warning restore 612, 618
         }

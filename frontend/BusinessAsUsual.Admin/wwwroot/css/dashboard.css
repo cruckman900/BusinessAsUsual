@@ -119,3 +119,45 @@
 .cta-buttons .btn:hover {
     background-color: var(--navbar-link-hover);
 }
+
+/* Dependency & Vulnerability Dashboard */
+.severity-badge {
+    text-transform: capitalize;
+    font-weight: 600;
+}
+
+.severity-critical {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.severity-high {
+    background-color: #fd7e14;
+    color: #fff;
+}
+
+.severity-medium {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.severity-low {
+    background-color: #6c757d;
+    color: #fff;
+}
+
+.status-dot-critical {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #dc3545;
+}
+
+/* Theme-aware muted text: Bootstrap's .text-muted is a fixed gray that can
+   become unreadable against dark theme backgrounds. Use this instead of
+   .text-muted anywhere theme-sensitive secondary text is needed. */
+.text-muted-theme {
+    color: var(--content-text, inherit);
+    opacity: 0.75;
+}

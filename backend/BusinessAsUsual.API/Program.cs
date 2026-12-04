@@ -82,12 +82,19 @@ namespace BusinessAsUsual.API
             }
             else
             {
+                // Connect to 'master' (not the not-yet-existing 'BusinessAsUsual' database) while
+                // waiting for SQL Server to come up, since opening a connection with an explicit,
+                // missing InitialCatalog fails the login outright (error 18456, state 38) rather
+                // than just being unreachable. This matters on a fresh/empty volume (e.g. after
+                // `docker compose down -v`), where the 'BusinessAsUsual' database does not exist yet.
+                var masterConnString = connString.Replace("Database=BusinessAsUsual", "Database=master");
+
                 var retries = 10;
                 while (retries > 0)
                 {
                     try
                     {
-                        using var conn = new SqlConnection(connString);
+                        using var conn = new SqlConnection(masterConnString);
                         await conn.OpenAsync();
                         Console.WriteLine("✅ SQL Server is ready.");
                         break;
@@ -103,6 +110,22 @@ namespace BusinessAsUsual.API
                 if (retries == 0)
                 {
                     Console.WriteLine("❌ SQL Server did not become ready in time.");
+                }
+                else
+                {
+                    // Now that SQL Server itself is reachable, ensure the 'BusinessAsUsual' master
+                    // database (and its Companies table) exists before the app starts serving
+                    // requests, since nothing else creates it automatically at startup.
+                    try
+                    {
+                        var provisioningDb = new ProvisioningDb();
+                        await provisioningDb.EnsureMasterDatabaseExistsAsync();
+                        Console.WriteLine("✅ BusinessAsUsual master database is ready.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine($"❌ Failed to ensure master database exists: {ex.Message}");
+                    }
                 }
             }
 
@@ -143,7 +166,6 @@ namespace BusinessAsUsual.API
                 app.UseHsts();
             }
 
-            app.UseHttpsRedirection();
             app.UseRouting();
             app.UseAuthorization();
             app.UseCors("AllowAdmin");

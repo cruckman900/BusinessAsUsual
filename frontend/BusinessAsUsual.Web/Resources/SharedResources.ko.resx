@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="MainLayout_SkipToMainContent" xml:space="preserve">
+    <value>주요 콘텐츠로 건너뛰기</value>
+  </data>
+  <data name="Shell_BrandName" xml:space="preserve">
+    <value>Business As Usual</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>대시보드</value>
+  </data>
+  <data name="MainTopBar_CloseMenuAriaLabel" xml:space="preserve">
+    <value>메뉴 닫기</value>
+  </data>
+  <data name="AppBottomBar_CopyrightText" xml:space="preserve">
+    <value>© {0} Business As Usual</value>
+  </data>
+  <data name="AppBottomBar_PoweredByText" xml:space="preserve">
+    <value>Powered by LinearDescent</value>
+  </data>
+  <data name="Sidebar_NoNavigationItems" xml:space="preserve">
+    <value>사용 가능한 탐색 항목이 없습니다</value>
+  </data>
+  <data name="UserMenu_UserMenuTitle" xml:space="preserve">
+    <value>사용자 메뉴</value>
+  </data>
+  <data name="UserMenu_MyProfile" xml:space="preserve">
+    <value>내 프로필</value>
+  </data>
+  <data name="UserMenu_CustomThemes" xml:space="preserve">
+    <value>사용자 지정 테마</value>
+  </data>
+  <data name="UserMenu_Notifications" xml:space="preserve">
+    <value>알림 ({0})</value>
+  </data>
+  <data name="UserMenu_HelpAndSupport" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="UserMenu_Logout" xml:space="preserve">
+    <value>로그아웃</value>
+  </data>
+  <data name="UserMenu_Login" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="TimeClock_PunchFailedTooltip" xml:space="preserve">
+    <value>마지막 타임 클럭 기록을 저장할 수 없습니다. 다시 시도하거나 인사팀에 문의하세요.</value>
+  </data>
+  <data name="ThemeChooser_ThemeLabel" xml:space="preserve">
+    <value>테마</value>
+  </data>
+  <data name="ThemeChooser_DarkModeLabel" xml:space="preserve">
+    <value>다크 모드</value>
+  </data>
+  <data name="ThemeChooser_Theme_light" xml:space="preserve">
+    <value>라이트</value>
+  </data>
+  <data name="ThemeChooser_Theme_hazard" xml:space="preserve">
+    <value>해저드</value>
+  </data>
+  <data name="ThemeChooser_Theme_midnight" xml:space="preserve">
+    <value>미드나이트</value>
+  </data>
+  <data name="ThemeChooser_Theme_brownstone" xml:space="preserve">
+    <value>브라운스톤</value>
+  </data>
+  <data name="ThemeChooser_Theme_slate" xml:space="preserve">
+    <value>슬레이트</value>
+  </data>
+  <data name="ThemeChooser_Theme_purple" xml:space="preserve">
+    <value>퍼플</value>
+  </data>
+  <data name="ThemeChooser_Theme_pink" xml:space="preserve">
+    <value>핑크</value>
+  </data>
+  <data name="ThemeChooser_Theme_emerald" xml:space="preserve">
+    <value>에메랄드</value>
+  </data>
+  <data name="ThemeChooser_Theme_ocean" xml:space="preserve">
+    <value>오션</value>
+  </data>
+  <data name="ThemeChooser_Theme_sunset" xml:space="preserve">
+    <value>선셋</value>
+  </data>
+  <data name="ThemeChooser_Theme_steel" xml:space="preserve">
+    <value>스틸</value>
+  </data>
+  <data name="ThemeChooser_Theme_forest" xml:space="preserve">
+    <value>포레스트</value>
+  </data>
+  <data name="ThemeChooser_Theme_ice" xml:space="preserve">
+    <value>아이스</value>
+  </data>
+  <data name="ThemeChooser_Theme_crimson" xml:space="preserve">
+    <value>크림슨</value>
+  </data>
+  <data name="ThemeChooser_Theme_gold" xml:space="preserve">
+    <value>골드</value>
+  </data>
+  <data name="ThemeChooser_Theme_teal" xml:space="preserve">
+    <value>틸</value>
+  </data>
+  <data name="ThemeChooser_Theme_copper" xml:space="preserve">
+    <value>코퍼</value>
+  </data>
+  <data name="ThemeChooser_Theme_indigo" xml:space="preserve">
+    <value>인디고</value>
+  </data>
+  <data name="ThemeChooser_Theme_ruby" xml:space="preserve">
+    <value>루비</value>
+  </data>
+  <data name="ThemeChooser_Theme_sky" xml:space="preserve">
+    <value>스카이</value>
+  </data>
+  <data name="ThemeChooser_Theme_amber" xml:space="preserve">
+    <value>앰버</value>
+  </data>
+  <data name="ThemeChooser_Theme_jade" xml:space="preserve">
+    <value>제이드</value>
+  </data>
+  <data name="TimeClock_TooltipClockIn" xml:space="preserve">
+    <value>출근 기록</value>
+  </data>
+  <data name="TimeClock_TooltipClockOut" xml:space="preserve">
+    <value>퇴근 기록</value>
+  </data>
+  <data name="TimeClock_ButtonClockIn" xml:space="preserve">
+    <value>출근</value>
+  </data>
+  <data name="TimeClock_ButtonClockOut" xml:space="preserve">
+    <value>퇴근</value>
+  </data>
+  <data name="TimeClock_CancelButton" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="TimeClock_StatusNotStarted" xml:space="preserve">
+    <value>시작 안 함</value>
+  </data>
+  <data name="TimeClock_StatusClockedIn" xml:space="preserve">
+    <value>출근함</value>
+  </data>
+  <data name="TimeClock_StatusOnBreak" xml:space="preserve">
+    <value>휴식 중</value>
+  </data>
+  <data name="TimeClock_StatusAtLunch" xml:space="preserve">
+    <value>점심 식사 중</value>
+  </data>
+  <data name="TimeClock_StatusDayEnded" xml:space="preserve">
+    <value>근무 종료</value>
+  </data>
+  <data name="TimeClock_StatusExtraHours" xml:space="preserve">
+    <value>초과 근무 중</value>
+  </data>
+  <data name="TimeClock_StatusClockedOut" xml:space="preserve">
+    <value>퇴근함</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockIn" xml:space="preserve">
+    <value>무엇을 위해 출근 기록을 하시나요?</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockOut" xml:space="preserve">
+    <value>무엇을 위해 퇴근 기록을 하시나요?</value>
+  </data>
+  <data name="TimeClock_LimitReachedTooltip" xml:space="preserve">
+    <value>오늘 8시간에 도달했습니다</value>
+  </data>
+  <data name="TimeClock_LimitApproachingTooltip" xml:space="preserve">
+    <value>8시간에 가까워지고 있습니다 ({0} 남음)</value>
+  </data>
+  <data name="TimeClock_Action_StartOfDay" xml:space="preserve">
+    <value>하루 시작</value>
+  </data>
+  <data name="TimeClock_Action_BackFromBreak" xml:space="preserve">
+    <value>휴식 복귀</value>
+  </data>
+  <data name="TimeClock_Action_BackFromLunch" xml:space="preserve">
+    <value>점심 식사 복귀</value>
+  </data>
+  <data name="TimeClock_Action_StartExtraHours" xml:space="preserve">
+    <value>초과 근무 시작</value>
+  </data>
+  <data name="TimeClock_Action_TakeABreak" xml:space="preserve">
+    <value>휴식 취하기</value>
+  </data>
+  <data name="TimeClock_Action_GoToLunch" xml:space="preserve">
+    <value>점심 식사하러 가기</value>
+  </data>
+  <data name="TimeClock_Action_ClockOutForDay" xml:space="preserve">
+    <value>하루 퇴근 기록하기</value>
+  </data>
+  <data name="NotificationCard_ImportantChip" xml:space="preserve">
+    <value>중요</value>
+  </data>
+  <data name="NotificationCard_NewChip" xml:space="preserve">
+    <value>신규</value>
+  </data>
+  <data name="NotificationCard_MarkAsReadButton" xml:space="preserve">
+    <value>읽음으로 표시</value>
+  </data>
+  <data name="NotificationCard_DeleteButton" xml:space="preserve">
+    <value>삭제</value>
+  </data>
+  <data name="NotificationCard_TimeAgoJustNow" xml:space="preserve">
+    <value>방금 전</value>
+  </data>
+  <data name="NotificationCard_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}분 전</value>
+  </data>
+  <data name="NotificationCard_TimeAgoHours" xml:space="preserve">
+    <value>{0}시간 전</value>
+  </data>
+  <data name="NotificationCard_TimeAgoDays" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
+  <data name="NotificationBell_Title" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="NotificationBell_MarkAllReadButton" xml:space="preserve">
+    <value>모두 읽음으로 표시</value>
+  </data>
+  <data name="NotificationBell_NoNotifications" xml:space="preserve">
+    <value>아직 알림이 없습니다</value>
+  </data>
+  <data name="NotificationBell_TimeAgoJustNow" xml:space="preserve">
+    <value>방금 전</value>
+  </data>
+  <data name="NotificationBell_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}분 전</value>
+  </data>
+  <data name="NotificationBell_TimeAgoHours" xml:space="preserve">
+    <value>{0}시간 전</value>
+  </data>
+  <data name="NotificationBell_TimeAgoDays" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyTitle" xml:space="preserve">
+    <value>회사 전환</value>
+  </data>
+  <data name="TenantDisplay_SelectCompanyPlaceholder" xml:space="preserve">
+    <value>회사 선택</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyHeading" xml:space="preserve">
+    <value>회사 전환</value>
+  </data>
+  <data name="TenantDisplay_CancelButton" xml:space="preserve">
+    <value>취소</value>
+  </data>
+  <data name="TenantDisplay_SwitchButton" xml:space="preserve">
+    <value>전환</value>
+  </data>
+  <data name="TenantDisplay_SwitchedToMessage" xml:space="preserve">
+    <value>{0}(으)로 전환되었습니다</value>
+  </data>
+  <data name="CompanyPicker_CompanyLabel" xml:space="preserve">
+    <value>회사</value>
+  </data>
+  <data name="CompanyPicker_SearchPlaceholder" xml:space="preserve">
+    <value>회사 검색...</value>
+  </data>
+  <data name="CompanyPicker_NoMatchingCompanies" xml:space="preserve">
+    <value>일치하는 회사를 찾을 수 없습니다.</value>
+  </data>
+  <data name="AiAssistant_ToggleTitle" xml:space="preserve">
+    <value>AI 어시스턴트</value>
+  </data>
+  <data name="AiAssistant_ToggleAriaLabel" xml:space="preserve">
+    <value>AI 어시스턴트 전환</value>
+  </data>
+  <data name="AiAssistant_Title" xml:space="preserve">
+    <value>AI 어시스턴트</value>
+  </data>
+  <data name="AiAssistant_Online" xml:space="preserve">
+    <value>온라인</value>
+  </data>
+  <data name="AiAssistant_CloseAriaLabel" xml:space="preserve">
+    <value>닫기</value>
+  </data>
+  <data name="AiAssistant_HowCanIHelp" xml:space="preserve">
+    <value>무엇을 도와드릴까요?</value>
+  </data>
+  <data name="AiAssistant_EmptyHint" xml:space="preserve">
+    <value>리드, 고객 또는 앱 내 모든 것에 대해 물어보세요.</value>
+  </data>
+  <data name="CustomThemes_PageHeading" xml:space="preserve">
+    <value>사용자 지정 테마</value>
+  </data>
+  <data name="CustomThemes_PageSubtitle" xml:space="preserve">
+    <value>작업 공간의 모양과 느낌을 개인화하세요. 시작 테마를 선택한 다음, 색상환을 사용하거나 Hex/RGB/HSL 값을 입력하여 아래의 각 색상을 미세 조정하세요. 팔레트가 마음에 들면 대비 감사 도구로 가독성을 확인하세요.</value>
+  </data>
+  <data name="CustomThemes_StartingPointHeading" xml:space="preserve">
+    <value>시작점</value>
+  </data>
+  <data name="CustomThemes_BaseThemeLabel" xml:space="preserve">
+    <value>기본 테마</value>
+  </data>
+  <data name="CustomThemes_PreviewDarkModeLabel" xml:space="preserve">
+    <value>다크 모드 미리보기</value>
+  </data>
+  <data name="CustomThemes_ThemeNameLabel" xml:space="preserve">
+    <value>테마 이름</value>
+  </data>
+  <data name="CustomThemes_PaletteColorsHeading" xml:space="preserve">
+    <value>팔레트 색상</value>
+  </data>
+  <data name="CustomThemes_TextInputFormatLabel" xml:space="preserve">
+    <value>텍스트 입력 형식:</value>
+  </data>
+  <data name="CustomThemes_HexButton" xml:space="preserve">
+    <value>Hex</value>
+  </data>
+  <data name="CustomThemes_RgbButton" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="CustomThemes_HslButton" xml:space="preserve">
+    <value>HSL</value>
+  </data>
+  <data name="CustomThemes_SaveThemeButton" xml:space="preserve">
+    <value>테마 저장</value>
+  </data>
+  <data name="CustomThemes_PreviewButton" xml:space="preserve">
+    <value>미리보기</value>
+  </data>
+  <data name="CustomThemes_OpenContrastAuditButton" xml:space="preserve">
+    <value>대비 감사 열기</value>
+  </data>
+  <data name="CustomThemes_InvalidColorValueMessage" xml:space="preserve">
+    <value>{1}에 대한 {0} 색상 값이 유효하지 않습니다.</value>
+  </data>
+  <data name="CustomThemes_PreviewAppliedMessage" xml:space="preserve">
+    <value>미리보기가 적용되었습니다.</value>
+  </data>
+  <data name="CustomThemes_ThemeSavedMessage" xml:space="preserve">
+    <value>테마가 저장되었습니다.</value>
+  </data>
+  <data name="CustomThemes_FailedToSaveThemeMessage" xml:space="preserve">
+    <value>테마 저장에 실패했습니다: {0}</value>
+  </data>
+  <data name="ContrastAudit_BackButton" xml:space="preserve">
+    <value>뒤로</value>
+  </data>
+  <data name="ContrastAudit_PageHeading" xml:space="preserve">
+    <value>대비 감사 페이지</value>
+  </data>
+  <data name="ContrastAudit_AppbarExampleHeading" xml:space="preserve">
+    <value>앱바 예시</value>
+  </data>
+  <data name="ContrastAudit_ActionButton" xml:space="preserve">
+    <value>작업</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemA" xml:space="preserve">
+    <value>드로어 항목 A</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemB" xml:space="preserve">
+    <value>드로어 항목 B</value>
+  </data>
+  <data name="ContrastAudit_ButtonsHeading" xml:space="preserve">
+    <value>버튼</value>
+  </data>
+  <data name="ContrastAudit_PrimaryButton" xml:space="preserve">
+    <value>기본</value>
+  </data>
+  <data name="ContrastAudit_OutlinedButton" xml:space="preserve">
+    <value>아웃라인</value>
+  </data>
+  <data name="ContrastAudit_TextButton" xml:space="preserve">
+    <value>텍스트</value>
+  </data>
+  <data name="ContrastAudit_TabA" xml:space="preserve">
+    <value>탭 A</value>
+  </data>
+  <data name="ContrastAudit_TabB" xml:space="preserve">
+    <value>탭 B</value>
+  </data>
+  <data name="ContrastAudit_ContentA" xml:space="preserve">
+    <value>콘텐츠 A</value>
+  </data>
+  <data name="ContrastAudit_ContentB" xml:space="preserve">
+    <value>콘텐츠 B</value>
+  </data>
+  <data name="ContrastAudit_TenantLabel" xml:space="preserve">
+    <value>테넌트</value>
+  </data>
+  <data name="ContrastAudit_TenantA" xml:space="preserve">
+    <value>테넌트 A</value>
+  </data>
+  <data name="ContrastAudit_TenantB" xml:space="preserve">
+    <value>테넌트 B</value>
+  </data>
+  <data name="ContrastAudit_ChipA" xml:space="preserve">
+    <value>칩 A</value>
+  </data>
+  <data name="ContrastAudit_ChipB" xml:space="preserve">
+    <value>칩 B</value>
+  </data>
+  <data name="ContrastAudit_CardHeaderHeading" xml:space="preserve">
+    <value>카드 헤더</value>
+  </data>
+  <data name="ContrastAudit_CardSubtitle" xml:space="preserve">
+    <value>부제목</value>
+  </data>
+  <data name="ContrastAudit_CardBodyText" xml:space="preserve">
+    <value>카드 본문 텍스트가 여기에 표시됩니다.</value>
+  </data>
+  <data name="ContrastAudit_HeadingExample" xml:space="preserve">
+    <value>제목 예시</value>
+  </data>
+  <data name="ContrastAudit_BodyTextExample" xml:space="preserve">
+    <value>본문 텍스트 예시</value>
+  </data>
+  <data name="ContrastAudit_CaptionExample" xml:space="preserve">
+    <value>캡션 예시</value>
+  </data>
+  <data name="ContrastAudit_NameLabel" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="ContrastAudit_EmailLabel" xml:space="preserve">
+    <value>이메일</value>
+  </data>
+  <data name="ContrastAudit_ItemA" xml:space="preserve">
+    <value>항목 A</value>
+  </data>
+  <data name="ContrastAudit_ItemB" xml:space="preserve">
+    <value>항목 B</value>
+  </data>
+  <data name="Notifications_PageTitle" xml:space="preserve">
+    <value>알림 - Business As Usual</value>
+  </data>
+  <data name="Notifications_BreadcrumbCurrent" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="Notifications_PageHeading" xml:space="preserve">
+    <value>알림</value>
+  </data>
+  <data name="Notifications_PageSubtitle" xml:space="preserve">
+    <value>최근 활동을 최신 상태로 유지하세요</value>
+  </data>
+  <data name="Notifications_MarkAllAsReadButton" xml:space="preserve">
+    <value>모두 읽음으로 표시</value>
+  </data>
+  <data name="Notifications_ClearAllButton" xml:space="preserve">
+    <value>모두 지우기</value>
+  </data>
+  <data name="Notifications_TabAll" xml:space="preserve">
+    <value>전체</value>
+  </data>
+  <data name="Notifications_TabUnread" xml:space="preserve">
+    <value>읽지 않음</value>
+  </data>
+  <data name="Notifications_TabImportant" xml:space="preserve">
+    <value>중요</value>
+  </data>
+  <data name="Notifications_NoUnreadNotifications" xml:space="preserve">
+    <value>읽지 않은 알림이 없습니다</value>
+  </data>
+  <data name="Notifications_NoImportantNotifications" xml:space="preserve">
+    <value>중요한 알림이 없습니다</value>
+  </data>
+  <data name="Notifications_NotLoggedInWarning" xml:space="preserve">
+    <value>이 페이지를 보려면 로그인해야 합니다.</value>
+  </data>
+  <data name="Notifications_GoToLoginButton" xml:space="preserve">
+    <value>로그인으로 이동</value>
+  </data>
+  <data name="Notifications_MarkedAsReadMessage" xml:space="preserve">
+    <value>읽음으로 표시되었습니다</value>
+  </data>
+  <data name="Notifications_NotificationDeletedMessage" xml:space="preserve">
+    <value>알림이 삭제되었습니다</value>
+  </data>
+  <data name="Notifications_AllMarkedAsReadMessage" xml:space="preserve">
+    <value>모든 알림이 읽음으로 표시되었습니다</value>
+  </data>
+  <data name="Notifications_AllClearedMessage" xml:space="preserve">
+    <value>모든 알림이 지워졌습니다</value>
+  </data>
+  <data name="Notifications_TimeJustNow" xml:space="preserve">
+    <value>방금 전</value>
+  </data>
+  <data name="Notifications_TimeMinutesAgo" xml:space="preserve">
+    <value>{0}분 전</value>
+  </data>
+  <data name="Notifications_TimeHoursAgo" xml:space="preserve">
+    <value>{0}시간 전</value>
+  </data>
+  <data name="Notifications_TimeDaysAgo" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedTitle" xml:space="preserve">
+    <value>새 청구서가 생성되었습니다</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedMessage" xml:space="preserve">
+    <value>Acme Corp에 대한 청구서 #INV-2024-001이 생성되었습니다</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedTitle" xml:space="preserve">
+    <value>결제가 수신되었습니다</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedMessage" xml:space="preserve">
+    <value>Tech Solutions Inc.로부터 $5,000의 결제가 수신되었습니다</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedTitle" xml:space="preserve">
+    <value>근무표가 승인되었습니다</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedMessage" xml:space="preserve">
+    <value>1월 15일 주의 근무표가 승인되었습니다</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledTitle" xml:space="preserve">
+    <value>시스템 유지보수가 예약되었습니다</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledMessage" xml:space="preserve">
+    <value>일요일 오전 2시~4시에 유지보수로 인해 시스템이 중단됩니다</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedTitle" xml:space="preserve">
+    <value>새 리드가 할당되었습니다</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedMessage" xml:space="preserve">
+    <value>'Enterprise Solutions Co.' 리드가 귀하에게 할당되었습니다</value>
+  </data>
+  <data name="Help_PageTitle" xml:space="preserve">
+    <value>도움말 및 지원 - Business As Usual</value>
+  </data>
+  <data name="Help_BreadcrumbCurrent" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="Help_PageHeading" xml:space="preserve">
+    <value>도움말 및 지원</value>
+  </data>
+  <data name="Help_PageSubtitle" xml:space="preserve">
+    <value>답변, 튜토리얼을 찾고 지원팀에 문의하세요</value>
+  </data>
+  <data name="Help_DocumentationHeading" xml:space="preserve">
+    <value>설명서</value>
+  </data>
+  <data name="Help_DocumentationDescription" xml:space="preserve">
+    <value>포괄적인 가이드와 튜토리얼을 둘러보세요</value>
+  </data>
+  <data name="Help_ViewDocsButton" xml:space="preserve">
+    <value>설명서 보기</value>
+  </data>
+  <data name="Help_VideoTutorialsHeading" xml:space="preserve">
+    <value>비디오 튜토리얼</value>
+  </data>
+  <data name="Help_VideoTutorialsDescription" xml:space="preserve">
+    <value>단계별 비디오 가이드를 시청하세요</value>
+  </data>
+  <data name="Help_WatchVideosButton" xml:space="preserve">
+    <value>비디오 시청</value>
+  </data>
+  <data name="Help_CommunityForumHeading" xml:space="preserve">
+    <value>커뮤니티 포럼</value>
+  </data>
+  <data name="Help_CommunityForumDescription" xml:space="preserve">
+    <value>다른 사용자와 연결하고 팁을 공유하세요</value>
+  </data>
+  <data name="Help_JoinForumButton" xml:space="preserve">
+    <value>포럼 참여</value>
+  </data>
+  <data name="Help_FaqHeading" xml:space="preserve">
+    <value>자주 묻는 질문</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceQuestion" xml:space="preserve">
+    <value>새 청구서는 어떻게 만드나요?</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceAnswer" xml:space="preserve">
+    <value>재무 &gt; 매출채권 &gt; 청구서로 이동하여 "청구서 만들기" 버튼을 클릭하세요. 고객 세부정보, 품목, 결제 조건을 입력한 다음 저장하세요.</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsQuestion" xml:space="preserve">
+    <value>직원 근무표는 어떻게 관리하나요?</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsAnswer" xml:space="preserve">
+    <value>인사 &gt; 근태 관리로 이동하여 직원 근무표를 보고 승인하세요. 근무표가 승인된 후 급여 섹션에서 급여를 실행할 수도 있습니다.</value>
+  </data>
+  <data name="Help_FaqGenerateReportsQuestion" xml:space="preserve">
+    <value>재무 보고서는 어떻게 생성하나요?</value>
+  </data>
+  <data name="Help_FaqGenerateReportsAnswer" xml:space="preserve">
+    <value>재무 &gt; 총계정원장 &gt; 시산표 또는 재무제표에 접속하세요. 날짜 범위를 선택하고 "보고서 생성"을 클릭하세요. Excel 또는 PDF로 내보낼 수 있습니다.</value>
+  </data>
+  <data name="Help_FaqAddUsersQuestion" xml:space="preserve">
+    <value>시스템에 새 사용자를 추가하려면 어떻게 하나요?</value>
+  </data>
+  <data name="Help_FaqAddUsersAnswer" xml:space="preserve">
+    <value>관리자는 설정 &gt; 사용자 관리에서 사용자를 추가할 수 있습니다. 사용자 세부정보를 입력하고 역할 및 권한을 할당한 다음 초대 이메일을 보내세요.</value>
+  </data>
+  <data name="Help_FaqChangePasswordQuestion" xml:space="preserve">
+    <value>비밀번호는 어떻게 변경하나요?</value>
+  </data>
+  <data name="Help_FaqChangePasswordAnswer" xml:space="preserve">
+    <value>오른쪽 상단의 프로필 아이콘을 클릭하고 내 프로필로 이동한 다음 보안 탭을 선택하세요. 현재 비밀번호와 새 비밀번호를 입력한 다음 "비밀번호 업데이트"를 클릭하세요.</value>
+  </data>
+  <data name="Help_ContactSupportHeading" xml:space="preserve">
+    <value>지원팀에 문의</value>
+  </data>
+  <data name="Help_ContactSupportSubtitle" xml:space="preserve">
+    <value>찾으시는 것을 찾을 수 없나요? 저희 지원팀이 도와드리겠습니다.</value>
+  </data>
+  <data name="Help_EmailSupportLabel" xml:space="preserve">
+    <value>이메일 지원</value>
+  </data>
+  <data name="Help_PhoneSupportLabel" xml:space="preserve">
+    <value>전화 지원</value>
+  </data>
+  <data name="Help_StartLiveChatButton" xml:space="preserve">
+    <value>실시간 채팅 시작</value>
+  </data>
+  <data name="Help_SystemStatusHeading" xml:space="preserve">
+    <value>시스템 상태</value>
+  </data>
+  <data name="Help_AllSystemsOperational" xml:space="preserve">
+    <value>모든 시스템 정상 작동 중</value>
+  </data>
+  <data name="Help_LastUpdatedLabel" xml:space="preserve">
+    <value>마지막 업데이트: {0}</value>
+  </data>
+  <data name="Help_VersionInformationHeading" xml:space="preserve">
+    <value>버전 정보</value>
+  </data>
+  <data name="Help_VersionLabel" xml:space="preserve">
+    <value>버전: {0}</value>
+  </data>
+  <data name="Help_BuildLabel" xml:space="preserve">
+    <value>빌드: {0}</value>
+  </data>
+  <data name="Help_ReleasedLabel" xml:space="preserve">
+    <value>출시일: {0}</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>BusinessAsUsual 소개</value>
+  </data>
+  <data name="About_MetaDescription" xml:space="preserve">
+    <value>고객 대면 API 제품군을 갖춘 엔드투엔드 비즈니스 관리 솔루션, BusinessAsUsual에 대해 알아보세요.</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>BusinessAsUsual 소개</value>
+  </data>
+  <data name="About_Subtitle" xml:space="preserve">
+    <value>BusinessAsUsual은 모듈식이며, 확장 가능하고, 기여자 친화적인 풀스택 비즈니스 관리 솔루션입니다.</value>
+  </data>
+  <data name="About_WhatMakesItDifferentHeading" xml:space="preserve">
+    <value>🚀 차별화 요소</value>
+  </data>
+  <data name="About_DashboardFeatureTitle" xml:space="preserve">
+    <value>한눈에 보는 대시보드:</value>
+  </data>
+  <data name="About_DashboardFeatureDescription" xml:space="preserve">
+    <value>주문, 직원, 재고 및 서비스에 대한 실시간 통찰력.</value>
+  </data>
+  <data name="About_ModularSuiteFeatureTitle" xml:space="preserve">
+    <value>모듈식 관리 제품군:</value>
+  </data>
+  <data name="About_ModularSuiteFeatureDescription" xml:space="preserve">
+    <value>직원 온보딩, 재고 추적, 제품 카탈로그 및 주문 생명주기 관리.</value>
+  </data>
+  <data name="About_ApiSuiteFeatureTitle" xml:space="preserve">
+    <value>고객 대면 API 제품군:</value>
+  </data>
+  <data name="About_ApiSuiteFeatureDescription" xml:space="preserve">
+    <value>고객이 자체 백엔드를 구축할 필요 없이 귀하의 백엔드와 직접 통합할 수 있도록 하세요.</value>
+  </data>
+  <data name="About_BuiltForContributorsHeading" xml:space="preserve">
+    <value>🧠 기여자를 위해 구축됨</value>
+  </data>
+  <data name="About_BuiltForContributorsIntro" xml:space="preserve">
+    <value>BusinessAsUsual은 온보딩 명확성과 레거시급 문서화를 갖추어 설계되었습니다:</value>
+  </data>
+  <data name="About_XmlDocumentedServices" xml:space="preserve">
+    <value>XML로 문서화된 서비스 및 엔터티</value>
+  </data>
+  <data name="About_SmartCommitTagging" xml:space="preserve">
+    <value>워크플로 투명성을 위한 스마트 커밋 태깅</value>
+  </data>
+  <data name="About_ModularArchitecture" xml:space="preserve">
+    <value>향후 확장을 위한 모듈식 아키텍처</value>
+  </data>
+  <data name="About_WhoItsForHeading" xml:space="preserve">
+    <value>🌐 대상 사용자</value>
+  </data>
+  <data name="About_WhoItsForIntro" xml:space="preserve">
+    <value>이 플랫폼은 다음과 같은 분들을 위해 구축되었습니다:</value>
+  </data>
+  <data name="About_SmallBusinesses" xml:space="preserve">
+    <value>복잡성을 늘리지 않고 운영을 확장하는 소규모 비즈니스</value>
+  </data>
+  <data name="About_EnterpriseTeams" xml:space="preserve">
+    <value>명확성과 통제력을 추구하는 엔터프라이즈 팀</value>
+  </data>
+  <data name="About_Developers" xml:space="preserve">
+    <value>백엔드를 재발명하지 않고 구축하고 싶은 개발자</value>
+  </data>
+  <data name="About_Visionaries" xml:space="preserve">
+    <value>표현력 있는 인프라와 교육적인 성과를 중시하는 비전가</value>
+  </data>
+  <data name="AppDownload_PlatformAppSuffix" xml:space="preserve">
+    <value>{0} 앱</value>
+  </data>
+  <data name="AppDownload_VersionLabel" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="AppDownload_RequiresLabel" xml:space="preserve">
+    <value>요구 사항</value>
+  </data>
+  <data name="AppDownload_SizeLabel" xml:space="preserve">
+    <value>크기</value>
+  </data>
+  <data name="AppDownload_DescriptionText" xml:space="preserve">
+    <value>Business As Usual을 휴대하세요. 웹에서 사용하는 것과 동일한 실시간 모듈로 {0} 기기에서 인사, CRM 등을 관리하세요.</value>
+  </data>
+  <data name="AppDownload_DownloadAndInstallButton" xml:space="preserve">
+    <value>다운로드 및 설치</value>
+  </data>
+  <data name="AppDownload_QrCaption" xml:space="preserve">
+    <value>또는 스캔하여 기기에 설치하세요</value>
+  </data>
+  <data name="AppDownload_QrAltText" xml:space="preserve">
+    <value>앱 설치를 위한 QR 코드</value>
+  </data>
+  <data name="AppDownload_ComingSoonMessage" xml:space="preserve">
+    <value>{0} 앱이 곧 출시됩니다. 조만간 다시 확인해 주세요!</value>
+  </data>
+  <data name="NotFound_PageTitle" xml:space="preserve">
+    <value>404 - 페이지를 찾을 수 없습니다</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>이런! 페이지를 찾을 수 없습니다</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>찾으시는 페이지가 디지털 공허 속으로 사라진 것 같습니다. 걱정하지 마세요, 올바른 길로 돌아가도록 도와드리겠습니다!</value>
+  </data>
+  <data name="NotFound_SuggestionsHeading" xml:space="preserve">
+    <value>다음은 유용한 제안입니다:</value>
+  </data>
+  <data name="NotFound_GoToDashboardButton" xml:space="preserve">
+    <value>대시보드로 이동</value>
+  </data>
+  <data name="NotFound_GoBackButton" xml:space="preserve">
+    <value>뒤로 가기</value>
+  </data>
+  <data name="NotFound_ExploreModulesHeading" xml:space="preserve">
+    <value>또는 인기 모듈을 살펴보세요:</value>
+  </data>
+  <data name="NotFound_PlatformModule" xml:space="preserve">
+    <value>플랫폼</value>
+  </data>
+  <data name="NotFound_HrModule" xml:space="preserve">
+    <value>인사</value>
+  </data>
+  <data name="NotFound_FinanceModule" xml:space="preserve">
+    <value>재무</value>
+  </data>
+  <data name="NotFound_InventoryModule" xml:space="preserve">
+    <value>재고</value>
+  </data>
+  <data name="AiAssistant_SuggestionSummarizeLeads" xml:space="preserve">
+    <value>진행 중인 리드를 요약해 주세요</value>
+  </data>
+  <data name="AiAssistant_SuggestionTopCustomers" xml:space="preserve">
+    <value>제 최우수 고객은 누구인가요?</value>
+  </data>
+  <data name="AiAssistant_SuggestionWhatCanYouDo" xml:space="preserve">
+    <value>무엇을 할 수 있나요?</value>
+  </data>
+  <data name="AiAssistant_InputPlaceholder" xml:space="preserve">
+    <value>무엇이든 물어보세요...</value>
+  </data>
+  <data name="AiAssistant_SendAriaLabel" xml:space="preserve">
+    <value>보내기</value>
+  </data>
+  <data name="AiAssistant_RateLimited" xml:space="preserve">
+    <value>⏳ 메시지를 너무 빨리 보내고 있습니다. 잠시 기다렸다가 다시 시도하세요.</value>
+  </data>
+  <data name="AiAssistant_ServiceUnavailable" xml:space="preserve">
+    <value>⚠️ AI 서비스를 사용할 수 없습니다 ({0}). 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="AiAssistant_NoAnswerReturned" xml:space="preserve">
+    <value>반환된 답변이 없습니다.</value>
+  </data>
+  <data name="AiAssistant_ServiceOffline" xml:space="preserve">
+    <value>⚠️ AI 서비스가 현재 오프라인 상태입니다. AI.Api를 시작하거나 나중에 다시 시도하세요.</value>
+  </data>
+  <data name="AiAssistant_UnexpectedError" xml:space="preserve">
+    <value>⚠️ AI 서비스에 연결하는 중 문제가 발생했습니다.</value>
+  </data>
+  <data name="LanguageSelector_LanguageLabel" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Home_HeroTagline" xml:space="preserve">
+    <value>기업 관리, 간편해지다</value>
+  </data>
+  <data name="Home_HeroDescription" xml:space="preserve">
+    <value>현대 비즈니스를 위한 올인원 플랫폼. 지능형 워크플로와 실시간 통찰력으로 인사, 재무, CRM 등을 관리하세요.</value>
+  </data>
+  <data name="Home_StartFreeTrial" xml:space="preserve">
+    <value>무료 체험 시작</value>
+  </data>
+  <data name="Home_WatchDemo" xml:space="preserve">
+    <value>데모 보기</value>
+  </data>
+  <data name="Home_GetAndroidApp" xml:space="preserve">
+    <value>Android 앱 받기</value>
+  </data>
+  <data name="Home_GetIosApp" xml:space="preserve">
+    <value>iOS 앱 받기</value>
+  </data>
+  <data name="Home_StatCompanies" xml:space="preserve">
+    <value>회사</value>
+  </data>
+  <data name="Home_StatActiveUsers" xml:space="preserve">
+    <value>활성 사용자</value>
+  </data>
+  <data name="Home_StatUptime" xml:space="preserve">
+    <value>가동 시간</value>
+  </data>
+  <data name="Home_SignIn" xml:space="preserve">
+    <value>로그인</value>
+  </data>
+  <data name="Home_UsernameLabel" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="Home_PasswordLabel" xml:space="preserve">
+    <value>비밀번호</value>
+  </data>
+  <data name="Home_InvalidCredentials" xml:space="preserve">
+    <value>사용자 이름 또는 비밀번호가 올바르지 않습니다</value>
+  </data>
+  <data name="Home_SigningInText" xml:space="preserve">
+    <value>로그인 중...</value>
+  </data>
+  <data name="Home_SignUpPrompt" xml:space="preserve">
+    <value>계정이 없으신가요?</value>
+  </data>
+  <data name="Home_SignUpForFree" xml:space="preserve">
+    <value>무료로 가입하기</value>
+  </data>
+  <data name="Home_FeaturesSectionTitle" xml:space="preserve">
+    <value>비즈니스에 필요한 모든 것</value>
+  </data>
+  <data name="Home_FeaturesSectionSubtitle" xml:space="preserve">
+    <value>원활하게 함께 작동하는 강력한 모듈</value>
+  </data>
+  <data name="Home_FeatureHrTitle" xml:space="preserve">
+    <value>인사</value>
+  </data>
+  <data name="Home_FeatureHrDescription" xml:space="preserve">
+    <value>직원, 채용, 온보딩, 성과 평가, 복리후생을 한 곳에서 관리하세요.</value>
+  </data>
+  <data name="Home_FeatureFinanceTitle" xml:space="preserve">
+    <value>재무 및 회계</value>
+  </data>
+  <data name="Home_FeatureFinanceDescription" xml:space="preserve">
+    <value>경비를 추적하고, 청구서를 관리하고, 계정을 조정하며, 재무 보고서를 손쉽게 생성하세요.</value>
+  </data>
+  <data name="Home_FeatureCrmTitle" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Home_FeatureCrmDescription" xml:space="preserve">
+    <value>포괄적인 연락처 관리와 영업 추적으로 더 강력한 고객 관계를 구축하세요.</value>
+  </data>
+  <data name="Home_FeatureOperationsTitle" xml:space="preserve">
+    <value>운영</value>
+  </data>
+  <data name="Home_FeatureOperationsDescription" xml:space="preserve">
+    <value>워크플로를 간소화하고, 프로젝트를 관리하고, 자산을 추적하고, 비즈니스 프로세스를 최적화하세요.</value>
+  </data>
+  <data name="Home_FeatureAnalyticsTitle" xml:space="preserve">
+    <value>분석</value>
+  </data>
+  <data name="Home_FeatureAnalyticsDescription" xml:space="preserve">
+    <value>실시간 대시보드, 맞춤 보고서, 예측 통찰력으로 데이터 기반 결정을 내리세요.</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>보안 및 규정 준수</value>
+  </data>
+  <data name="Home_FeatureSecurityDescription" xml:space="preserve">
+    <value>역할 기반 액세스, 감사 추적 및 규정 준수 관리를 갖춘 엔터프라이즈급 보안.</value>
+  </data>
+  <data name="Home_CtaTitle" xml:space="preserve">
+    <value>비즈니스를 혁신할 준비가 되셨나요?</value>
+  </data>
+  <data name="Home_CtaSubtitle" xml:space="preserve">
+    <value>이미 운영을 간소화하고 있는 수백 개의 회사에 합류하세요</value>
+  </data>
+  <data name="Home_CtaButton" xml:space="preserve">
+    <value>무료로 시작하기</value>
+  </data>
+  <data name="Home_FooterCopyright" xml:space="preserve">
+    <value>© {0} Business As Usual. Powered by LinearDescent. 모든 권리 보유.</value>
+  </data>
+  <data name="Signup_PageTitle" xml:space="preserve">
+    <value>계정 만들기</value>
+  </data>
+  <data name="Signup_PageSubtitle" xml:space="preserve">
+    <value>몇 단계만에 Business As Usual을 시작하세요</value>
+  </data>
+  <data name="Signup_Step1Title" xml:space="preserve">
+    <value>회사 정보</value>
+  </data>
+  <data name="Signup_Step1Heading" xml:space="preserve">
+    <value>귀사에 대해 알려주세요</value>
+  </data>
+  <data name="Signup_CompanyNameLabel" xml:space="preserve">
+    <value>회사 이름</value>
+  </data>
+  <data name="Signup_IndustryLabel" xml:space="preserve">
+    <value>업종</value>
+  </data>
+  <data name="Signup_CompanySizeLabel" xml:space="preserve">
+    <value>회사 규모</value>
+  </data>
+  <data name="Signup_CompanySize1To10" xml:space="preserve">
+    <value>1~10명</value>
+  </data>
+  <data name="Signup_CompanySize11To50" xml:space="preserve">
+    <value>11~50명</value>
+  </data>
+  <data name="Signup_CompanySize51To200" xml:space="preserve">
+    <value>51~200명</value>
+  </data>
+  <data name="Signup_CompanySize201To500" xml:space="preserve">
+    <value>201~500명</value>
+  </data>
+  <data name="Signup_CompanySize500Plus" xml:space="preserve">
+    <value>500명 이상</value>
+  </data>
+  <data name="Signup_WebsiteOptionalLabel" xml:space="preserve">
+    <value>웹사이트(선택사항)</value>
+  </data>
+  <data name="Signup_Step2Title" xml:space="preserve">
+    <value>관리자 계정</value>
+  </data>
+  <data name="Signup_Step2Heading" xml:space="preserve">
+    <value>관리자 계정 만들기</value>
+  </data>
+  <data name="Signup_FirstNameLabel" xml:space="preserve">
+    <value>이름</value>
+  </data>
+  <data name="Signup_LastNameLabel" xml:space="preserve">
+    <value>성</value>
+  </data>
+  <data name="Signup_EmailLabel" xml:space="preserve">
+    <value>이메일</value>
+  </data>
+  <data name="Signup_PasswordLabel" xml:space="preserve">
+    <value>비밀번호</value>
+  </data>
+  <data name="Signup_ConfirmPasswordLabel" xml:space="preserve">
+    <value>비밀번호 확인</value>
+  </data>
+  <data name="Signup_PasswordMismatch" xml:space="preserve">
+    <value>비밀번호가 일치하지 않습니다</value>
+  </data>
+  <data name="Signup_Step3Title" xml:space="preserve">
+    <value>모듈 선택</value>
+  </data>
+  <data name="Signup_Step3Heading" xml:space="preserve">
+    <value>필요한 모듈을 선택하세요</value>
+  </data>
+  <data name="Signup_Step3Subtitle" xml:space="preserve">
+    <value>귀사의 요구사항에 가장 적합한 기능을 선택하세요. 나중에 언제든지 추가할 수 있습니다.</value>
+  </data>
+  <data name="Signup_SelectAtLeastOneModule" xml:space="preserve">
+    <value>계속하려면 하나 이상의 모듈을 선택하세요</value>
+  </data>
+  <data name="Signup_Step4Title" xml:space="preserve">
+    <value>검토 및 확인</value>
+  </data>
+  <data name="Signup_Step4Heading" xml:space="preserve">
+    <value>정보를 검토하세요</value>
+  </data>
+  <data name="Signup_CompanyInformationHeading" xml:space="preserve">
+    <value>회사 정보</value>
+  </data>
+  <data name="Signup_CompanyNameRowLabel" xml:space="preserve">
+    <value>회사 이름:</value>
+  </data>
+  <data name="Signup_IndustryRowLabel" xml:space="preserve">
+    <value>업종:</value>
+  </data>
+  <data name="Signup_CompanySizeRowLabel" xml:space="preserve">
+    <value>회사 규모:</value>
+  </data>
+  <data name="Signup_WebsiteRowLabel" xml:space="preserve">
+    <value>웹사이트:</value>
+  </data>
+  <data name="Signup_AdminAccountHeading" xml:space="preserve">
+    <value>관리자 계정</value>
+  </data>
+  <data name="Signup_NameRowLabel" xml:space="preserve">
+    <value>이름:</value>
+  </data>
+  <data name="Signup_EmailRowLabel" xml:space="preserve">
+    <value>이메일:</value>
+  </data>
+  <data name="Signup_SelectedModulesHeading" xml:space="preserve">
+    <value>선택된 모듈 ({0})</value>
+  </data>
+  <data name="Signup_AgreeToTermsLabel" xml:space="preserve">
+    <value>서비스 약관 및 개인정보 처리방침에 동의합니다</value>
+  </data>
+  <data name="Signup_CreateMyAccountButton" xml:space="preserve">
+    <value>내 계정 만들기</value>
+  </data>
+  <data name="Signup_FallbackModuleHrName" xml:space="preserve">
+    <value>인사</value>
+  </data>
+  <data name="Signup_FallbackModuleHrDescription" xml:space="preserve">
+    <value>직원, 온보딩 및 복리후생 관리</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceName" xml:space="preserve">
+    <value>재무</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceDescription" xml:space="preserve">
+    <value>경비 추적 및 청구서 관리</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmName" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmDescription" xml:space="preserve">
+    <value>고객 관계 구축</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsName" xml:space="preserve">
+    <value>운영</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsDescription" xml:space="preserve">
+    <value>워크플로 및 프로젝트 간소화</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsName" xml:space="preserve">
+    <value>분석</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsDescription" xml:space="preserve">
+    <value>데이터 기반 통찰력</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityName" xml:space="preserve">
+    <value>보안</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityDescription" xml:space="preserve">
+    <value>엔터프라이즈급 보안</value>
+  </data>
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>대시보드 - BusinessAsUsual</value>
+  </data>
+  <data name="Dashboard_WelcomeHeading" xml:space="preserve">
+    <value>Business As Usual에 오신 것을 환영합니다</value>
+  </data>
+  <data name="Dashboard_WelcomeSubheading" xml:space="preserve">
+    <value>귀하의 기업 관리 플랫폼</value>
+  </data>
+  <data name="Dashboard_ActiveModulesLabel" xml:space="preserve">
+    <value>활성 모듈</value>
+  </data>
+  <data name="Dashboard_AllSystemsOperational" xml:space="preserve">
+    <value>모든 시스템 정상 작동 중</value>
+  </data>
+  <data name="Dashboard_RecentActivityLabel" xml:space="preserve">
+    <value>최근 활동</value>
+  </data>
+  <data name="Dashboard_Last24Hours" xml:space="preserve">
+    <value>지난 24시간</value>
+  </data>
+  <data name="Dashboard_SystemHealthLabel" xml:space="preserve">
+    <value>시스템 상태</value>
+  </data>
+  <data name="Dashboard_Excellent" xml:space="preserve">
+    <value>우수</value>
+  </data>
+  <data name="Dashboard_QuickActionsLabel" xml:space="preserve">
+    <value>빠른 작업</value>
+  </data>
+  <data name="Dashboard_Available" xml:space="preserve">
+    <value>사용 가능</value>
+  </data>
+  <data name="Dashboard_LoadingModules" xml:space="preserve">
+    <value>모듈 로드 중...</value>
+  </data>
+  <data name="Dashboard_AvailableModulesHeading" xml:space="preserve">
+    <value>사용 가능한 모듈</value>
+  </data>
+  <data name="Dashboard_OpenModuleButton" xml:space="preserve">
+    <value>모듈 열기</value>
+  </data>
+  <data name="Dashboard_NoModulesAvailable" xml:space="preserve">
+    <value>현재 사용 가능한 모듈이 없습니다.</value>
+  </data>
+  <data name="Dashboard_NoModulesHint" xml:space="preserve">
+    <value>모듈 레지스트리 서비스가 실행 중인지 확인하거나 구성을 확인하세요.</value>
+  </data>
+  <data name="Dashboard_SystemStatusHeading" xml:space="preserve">
+    <value>시스템 상태</value>
+  </data>
+  <data name="Dashboard_PlatformInfoHeading" xml:space="preserve">
+    <value>플랫폼 정보</value>
+  </data>
+  <data name="Dashboard_VersionLabel" xml:space="preserve">
+    <value>버전</value>
+  </data>
+  <data name="Dashboard_EnvironmentLabel" xml:space="preserve">
+    <value>환경</value>
+  </data>
+  <data name="Dashboard_EnvironmentDevelopment" xml:space="preserve">
+    <value>개발</value>
+  </data>
+  <data name="Dashboard_FrameworkLabel" xml:space="preserve">
+    <value>프레임워크</value>
+  </data>
+  <data name="Dashboard_LastUpdatedLabel" xml:space="preserve">
+    <value>마지막 업데이트</value>
+  </data>
+  <data name="Dashboard_GreetingMorning" xml:space="preserve">
+    <value>좋은 아침입니다</value>
+  </data>
+  <data name="Dashboard_GreetingAfternoon" xml:space="preserve">
+    <value>안녕하세요</value>
+  </data>
+  <data name="Dashboard_GreetingEvening" xml:space="preserve">
+    <value>좋은 저녁입니다</value>
+  </data>
+  <data name="Dashboard_GreetingWelcome" xml:space="preserve">
+    <value>환영합니다</value>
+  </data>
+  <data name="Dashboard_GreetingSuffix" xml:space="preserve">
+    <value>{0}님! 업무를 처리할 준비가 되셨나요?</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportTitle" xml:space="preserve">
+    <value>플랫폼 SQL 가져오기</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportDescription" xml:space="preserve">
+    <value>SQL 스크립트를 통해 데이터 가져오기</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeTitle" xml:space="preserve">
+    <value>직원 추가</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeDescription" xml:space="preserve">
+    <value>새 직원을 빠르게 추가하세요</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderTitle" xml:space="preserve">
+    <value>신규 판매 주문</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderDescription" xml:space="preserve">
+    <value>새 고객 주문 생성</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementTitle" xml:space="preserve">
+    <value>재고 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementDescription" xml:space="preserve">
+    <value>재고를 보고 조정하세요</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesTitle" xml:space="preserve">
+    <value>판매 견적</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesDescription" xml:space="preserve">
+    <value>견적 작성 및 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineTitle" xml:space="preserve">
+    <value>CRM 파이프라인</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineDescription" xml:space="preserve">
+    <value>영업 기회 추적</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsTitle" xml:space="preserve">
+    <value>부서</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsDescription" xml:space="preserve">
+    <value>부서 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesTitle" xml:space="preserve">
+    <value>교육 과정</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesDescription" xml:space="preserve">
+    <value>교육 과정 둘러보기</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersTitle" xml:space="preserve">
+    <value>구매 주문</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersDescription" xml:space="preserve">
+    <value>공급업체 구매 주문 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesTitle" xml:space="preserve">
+    <value>매출채권</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesDescription" xml:space="preserve">
+    <value>매출채권 보기</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersTitle" xml:space="preserve">
+    <value>사용자 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersDescription" xml:space="preserve">
+    <value>플랫폼 사용자 관리</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryTitle" xml:space="preserve">
+    <value>가져오기 기록</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryDescription" xml:space="preserve">
+    <value>과거 데이터 가져오기 검토</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedTitle" xml:space="preserve">
+    <value>직원이 추가되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedDescription" xml:space="preserve">
+    <value>John Smith가 엔지니어링 부서에 합류했습니다</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedTitle" xml:space="preserve">
+    <value>보고서가 생성되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedDescription" xml:space="preserve">
+    <value>월간 인사 분석이 완료되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateTitle" xml:space="preserve">
+    <value>시스템 업데이트</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateDescription" xml:space="preserve">
+    <value>플랫폼이 v1.0.0으로 업데이트되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedTitle" xml:space="preserve">
+    <value>부서가 생성되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedDescription" xml:space="preserve">
+    <value>새 마케팅 부서</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledTitle" xml:space="preserve">
+    <value>복리후생에 등록되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledDescription" xml:space="preserve">
+    <value>3명의 직원이 건강 플랜에 등록했습니다</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedTitle" xml:space="preserve">
+    <value>평가가 완료되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedDescription" xml:space="preserve">
+    <value>4분기 성과 평가가 마무리되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledTitle" xml:space="preserve">
+    <value>교육이 예약되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledDescription" xml:space="preserve">
+    <value>리더십 워크숍이 예약되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedTitle" xml:space="preserve">
+    <value>모듈이 배포되었습니다</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedDescription" xml:space="preserve">
+    <value>인사 모듈 v2.0이 배포되었습니다</value>
+  </data>
+  <data name="Dashboard_TimeMinutesAgo" xml:space="preserve">
+    <value>{0}분 전</value>
+  </data>
+  <data name="Dashboard_TimeHourAgo" xml:space="preserve">
+    <value>1시간 전</value>
+  </data>
+  <data name="Dashboard_TimeHoursAgo" xml:space="preserve">
+    <value>{0}시간 전</value>
+  </data>
+  <data name="Dashboard_TimeYesterday" xml:space="preserve">
+    <value>어제</value>
+  </data>
+  <data name="Dashboard_ServiceHrName" xml:space="preserve">
+    <value>인사 서비스</value>
+  </data>
+  <data name="Dashboard_ServiceModuleRegistryName" xml:space="preserve">
+    <value>모듈 레지스트리</value>
+  </data>
+  <data name="Dashboard_ServiceAuthenticationName" xml:space="preserve">
+    <value>인증</value>
+  </data>
+  <data name="Dashboard_ServiceDatabaseName" xml:space="preserve">
+    <value>데이터베이스</value>
+  </data>
+  <data name="Dashboard_ServiceApiGatewayName" xml:space="preserve">
+    <value>API 게이트웨이</value>
+  </data>
+  <data name="Dashboard_ServiceStatusOnline" xml:space="preserve">
+    <value>온라인</value>
+  </data>
+  <data name="Breadcrumb_Dashboard" xml:space="preserve">
+    <value>대시보드</value>
+  </data>
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>설정 - Business As Usual</value>
+  </data>
+  <data name="Settings_BreadcrumbCurrent" xml:space="preserve">
+    <value>설정</value>
+  </data>
+  <data name="Settings_PageHeading" xml:space="preserve">
+    <value>애플리케이션 설정</value>
+  </data>
+  <data name="Settings_PageSubtitle" xml:space="preserve">
+    <value>애플리케이션 환경을 구성하세요</value>
+  </data>
+  <data name="Settings_DisplaySettingsHeading" xml:space="preserve">
+    <value>디스플레이 설정</value>
+  </data>
+  <data name="Settings_CompactModeLabel" xml:space="preserve">
+    <value>컴팩트 모드</value>
+  </data>
+  <data name="Settings_EnableAnimationsLabel" xml:space="preserve">
+    <value>애니메이션 활성화</value>
+  </data>
+  <data name="Settings_HighContrastModeLabel" xml:space="preserve">
+    <value>고대비 모드</value>
+  </data>
+  <data name="Settings_FontSizeLabel" xml:space="preserve">
+    <value>글꼴 크기: {0} px</value>
+  </data>
+  <data name="Settings_DashboardSettingsHeading" xml:space="preserve">
+    <value>대시보드 설정</value>
+  </data>
+  <data name="Settings_ShowDashboardWidgetsLabel" xml:space="preserve">
+    <value>대시보드 위젯 표시</value>
+  </data>
+  <data name="Settings_AutoRefreshDataLabel" xml:space="preserve">
+    <value>데이터 자동 새로고침</value>
+  </data>
+  <data name="Settings_RefreshIntervalLabel" xml:space="preserve">
+    <value>새로고침 간격(초)</value>
+  </data>
+  <data name="Settings_PrivacySettingsHeading" xml:space="preserve">
+    <value>개인정보 설정</value>
+  </data>
+  <data name="Settings_ShareAnalyticsLabel" xml:space="preserve">
+    <value>익명 분석 공유</value>
+  </data>
+  <data name="Settings_AllowTrackingLabel" xml:space="preserve">
+    <value>활동 추적 허용</value>
+  </data>
+  <data name="Settings_ShowOnlineStatusLabel" xml:space="preserve">
+    <value>온라인 상태 표시</value>
+  </data>
+  <data name="Settings_CommunicationSettingsHeading" xml:space="preserve">
+    <value>커뮤니케이션 설정</value>
+  </data>
+  <data name="Settings_DailyEmailDigestLabel" xml:space="preserve">
+    <value>일일 이메일 다이제스트</value>
+  </data>
+  <data name="Settings_WeeklySummaryReportLabel" xml:space="preserve">
+    <value>주간 요약 보고서</value>
+  </data>
+  <data name="Settings_InstantAlertsLabel" xml:space="preserve">
+    <value>중요 항목에 대한 즉시 알림</value>
+  </data>
+  <data name="Settings_IntegrationsHeading" xml:space="preserve">
+    <value>통합</value>
+  </data>
+  <data name="Settings_IntegrationsSubtitle" xml:space="preserve">
+    <value>외부 서비스 및 애플리케이션 연결</value>
+  </data>
+  <data name="Settings_Microsoft365Label" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="Settings_NotConnectedLabel" xml:space="preserve">
+    <value>연결되지 않음</value>
+  </data>
+  <data name="Settings_ConnectButton" xml:space="preserve">
+    <value>연결</value>
+  </data>
+  <data name="Settings_GoogleWorkspaceLabel" xml:space="preserve">
+    <value>Google Workspace</value>
+  </data>
+  <data name="Settings_CalendarSyncLabel" xml:space="preserve">
+    <value>캘린더 동기화</value>
+  </data>
+  <data name="Settings_ConnectedLabel" xml:space="preserve">
+    <value>연결됨</value>
+  </data>
+  <data name="Settings_DisconnectButton" xml:space="preserve">
+    <value>연결 해제</value>
+  </data>
+  <data name="Settings_AdvancedSettingsHeading" xml:space="preserve">
+    <value>고급 설정</value>
+  </data>
+  <data name="Settings_DeveloperModeLabel" xml:space="preserve">
+    <value>개발자 모드</value>
+  </data>
+  <data name="Settings_DebugLoggingLabel" xml:space="preserve">
+    <value>디버그 로깅 활성화</value>
+  </data>
+  <data name="Settings_DataManagementLabel" xml:space="preserve">
+    <value>데이터 관리</value>
+  </data>
+  <data name="Settings_ExportMyDataButton" xml:space="preserve">
+    <value>내 데이터 내보내기</value>
+  </data>
+  <data name="Settings_ClearCacheButton" xml:space="preserve">
+    <value>캐시 지우기</value>
+  </data>
+  <data name="Settings_SaveChangesPrompt" xml:space="preserve">
+    <value>설정 변경 사항을 저장하세요</value>
+  </data>
+  <data name="Settings_LastSavedLabel" xml:space="preserve">
+    <value>마지막 저장: {0}</value>
+  </data>
+  <data name="Settings_ResetToDefaultsButton" xml:space="preserve">
+    <value>기본값으로 재설정</value>
+  </data>
+  <data name="Settings_SaveAllSettingsButton" xml:space="preserve">
+    <value>모든 설정 저장</value>
+  </data>
+  <data name="Settings_NotLoggedInWarning" xml:space="preserve">
+    <value>이 페이지를 보려면 로그인해야 합니다.</value>
+  </data>
+  <data name="Settings_GoToLoginButton" xml:space="preserve">
+    <value>로그인으로 이동</value>
+  </data>
+  <data name="Settings_SavedSuccessMessage" xml:space="preserve">
+    <value>모든 설정이 성공적으로 저장되었습니다</value>
+  </data>
+  <data name="Settings_ResetToDefaultsMessage" xml:space="preserve">
+    <value>설정이 기본값으로 재설정되었습니다</value>
+  </data>
+  <data name="Settings_ExportDataMessage" xml:space="preserve">
+    <value>데이터 내보내기가 곧 시작됩니다</value>
+  </data>
+  <data name="Settings_ClearCacheMessage" xml:space="preserve">
+    <value>캐시가 성공적으로 지워졌습니다</value>
+  </data>
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>사용자 프로필 - Business As Usual</value>
+  </data>
+  <data name="Profile_BreadcrumbCurrent" xml:space="preserve">
+    <value>사용자 프로필</value>
+  </data>
+  <data name="Profile_PageHeading" xml:space="preserve">
+    <value>사용자 프로필</value>
+  </data>
+  <data name="Profile_PageSubtitle" xml:space="preserve">
+    <value>계정 설정 및 환경설정을 관리하세요</value>
+  </data>
+  <data name="Profile_TabPersonalInformation" xml:space="preserve">
+    <value>개인 정보</value>
+  </data>
+  <data name="Profile_ActiveStatus" xml:space="preserve">
+    <value>● 활성</value>
+  </data>
+  <data name="Profile_PersonalDetailsHeading" xml:space="preserve">
+    <value>개인 세부정보</value>
+  </data>
+  <data name="Profile_FullNameLabel" xml:space="preserve">
+    <value>전체 이름</value>
+  </data>
+  <data name="Profile_EmailAddressLabel" xml:space="preserve">
+    <value>이메일 주소</value>
+  </data>
+  <data name="Profile_PhoneNumberLabel" xml:space="preserve">
+    <value>전화번호</value>
+  </data>
+  <data name="Profile_UsernameLabel" xml:space="preserve">
+    <value>사용자 이름</value>
+  </data>
+  <data name="Profile_JobTitleLabel" xml:space="preserve">
+    <value>직책</value>
+  </data>
+  <data name="Profile_DepartmentLabel" xml:space="preserve">
+    <value>부서</value>
+  </data>
+  <data name="Profile_SaveChangesButton" xml:space="preserve">
+    <value>변경 사항 저장</value>
+  </data>
+  <data name="Profile_TabPreferences" xml:space="preserve">
+    <value>환경설정</value>
+  </data>
+  <data name="Profile_UserPreferencesHeading" xml:space="preserve">
+    <value>사용자 환경설정</value>
+  </data>
+  <data name="Profile_LanguageLabel" xml:space="preserve">
+    <value>언어</value>
+  </data>
+  <data name="Profile_TimeZoneLabel" xml:space="preserve">
+    <value>시간대</value>
+  </data>
+  <data name="Profile_TimeZoneUtc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Profile_TimeZoneEastern" xml:space="preserve">
+    <value>동부 표준시</value>
+  </data>
+  <data name="Profile_TimeZoneCentral" xml:space="preserve">
+    <value>중부 표준시</value>
+  </data>
+  <data name="Profile_TimeZoneMountain" xml:space="preserve">
+    <value>산악 표준시</value>
+  </data>
+  <data name="Profile_TimeZonePacific" xml:space="preserve">
+    <value>태평양 표준시</value>
+  </data>
+  <data name="Profile_TimeZoneLondon" xml:space="preserve">
+    <value>런던</value>
+  </data>
+  <data name="Profile_TimeZoneParis" xml:space="preserve">
+    <value>파리</value>
+  </data>
+  <data name="Profile_TimeZoneTokyo" xml:space="preserve">
+    <value>도쿄</value>
+  </data>
+  <data name="Profile_DateFormatLabel" xml:space="preserve">
+    <value>날짜 형식</value>
+  </data>
+  <data name="Profile_TimeFormatLabel" xml:space="preserve">
+    <value>시간 형식</value>
+  </data>
+  <data name="Profile_TimeFormat12Hour" xml:space="preserve">
+    <value>12시간제(오전/오후)</value>
+  </data>
+  <data name="Profile_TimeFormat24Hour" xml:space="preserve">
+    <value>24시간제</value>
+  </data>
+  <data name="Profile_ItemsPerPageLabel" xml:space="preserve">
+    <value>페이지당 항목 수</value>
+  </data>
+  <data name="Profile_NotificationSettingsHeading" xml:space="preserve">
+    <value>알림 설정</value>
+  </data>
+  <data name="Profile_EmailNotificationsLabel" xml:space="preserve">
+    <value>이메일 알림</value>
+  </data>
+  <data name="Profile_PushNotificationsLabel" xml:space="preserve">
+    <value>푸시 알림</value>
+  </data>
+  <data name="Profile_SavePreferencesButton" xml:space="preserve">
+    <value>환경설정 저장</value>
+  </data>
+  <data name="Profile_TabSecurity" xml:space="preserve">
+    <value>보안</value>
+  </data>
+  <data name="Profile_SecuritySettingsHeading" xml:space="preserve">
+    <value>보안 설정</value>
+  </data>
+  <data name="Profile_ChangePasswordHeading" xml:space="preserve">
+    <value>비밀번호 변경</value>
+  </data>
+  <data name="Profile_ChangePasswordSubtitle" xml:space="preserve">
+    <value>계정을 안전하게 유지하기 위해 비밀번호를 업데이트하세요</value>
+  </data>
+  <data name="Profile_CurrentPasswordLabel" xml:space="preserve">
+    <value>현재 비밀번호</value>
+  </data>
+  <data name="Profile_NewPasswordLabel" xml:space="preserve">
+    <value>새 비밀번호</value>
+  </data>
+  <data name="Profile_ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>새 비밀번호 확인</value>
+  </data>
+  <data name="Profile_UpdatePasswordButton" xml:space="preserve">
+    <value>비밀번호 업데이트</value>
+  </data>
+  <data name="Profile_TwoFactorAuthHeading" xml:space="preserve">
+    <value>이중 인증</value>
+  </data>
+  <data name="Profile_TwoFactorAuthSubtitle" xml:space="preserve">
+    <value>계정에 추가 보안 계층을 추가하세요</value>
+  </data>
+  <data name="Profile_EnableTwoFactorAuthLabel" xml:space="preserve">
+    <value>이중 인증 활성화</value>
+  </data>
+  <data name="Profile_ActiveSessionsHeading" xml:space="preserve">
+    <value>활성 세션</value>
+  </data>
+  <data name="Profile_LoggedInSinceLabel" xml:space="preserve">
+    <value>로그인 시간: {0}</value>
+  </data>
+  <data name="Profile_LogoutAllOtherSessionsButton" xml:space="preserve">
+    <value>다른 모든 세션 로그아웃</value>
+  </data>
+  <data name="Profile_TabActivity" xml:space="preserve">
+    <value>활동</value>
+  </data>
+  <data name="Profile_RecentActivityHeading" xml:space="preserve">
+    <value>최근 활동</value>
+  </data>
+  <data name="Profile_ActivityLoggedInChrome" xml:space="preserve">
+    <value>Windows의 Chrome에서 로그인함</value>
+  </data>
+  <data name="Profile_ActivityIpAddressLabel" xml:space="preserve">
+    <value>IP: {0}</value>
+  </data>
+  <data name="Profile_ActivityUpdatedProfile" xml:space="preserve">
+    <value>프로필 정보가 업데이트되었습니다</value>
+  </data>
+  <data name="Profile_ActivityPasswordChanged" xml:space="preserve">
+    <value>비밀번호가 성공적으로 변경되었습니다</value>
+  </data>
+  <data name="Profile_ActivityLoggedInMobile" xml:space="preserve">
+    <value>모바일 앱에서 로그인함</value>
+  </data>
+  <data name="Profile_TimeHoursAgo" xml:space="preserve">
+    <value>{0}시간 전</value>
+  </data>
+  <data name="Profile_TimeDayAgo" xml:space="preserve">
+    <value>1일 전</value>
+  </data>
+  <data name="Profile_TimeDaysAgo" xml:space="preserve">
+    <value>{0}일 전</value>
+  </data>
+  <data name="Profile_NotLoggedInWarning" xml:space="preserve">
+    <value>이 페이지를 보려면 로그인해야 합니다.</value>
+  </data>
+  <data name="Profile_GoToLoginButton" xml:space="preserve">
+    <value>로그인으로 이동</value>
+  </data>
+  <data name="Profile_PersonalInfoUpdatedMessage" xml:space="preserve">
+    <value>개인 정보가 성공적으로 업데이트되었습니다</value>
+  </data>
+  <data name="Profile_PreferencesSavedMessage" xml:space="preserve">
+    <value>환경설정이 성공적으로 저장되었습니다</value>
+  </data>
+  <data name="Profile_FillAllPasswordFieldsMessage" xml:space="preserve">
+    <value>모든 비밀번호 필드를 입력하세요</value>
+  </data>
+  <data name="Profile_PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>새 비밀번호가 일치하지 않습니다</value>
+  </data>
+  <data name="Profile_PasswordTooShortMessage" xml:space="preserve">
+    <value>비밀번호는 최소 8자 이상이어야 합니다</value>
+  </data>
+  <data name="Profile_PasswordChangedMessage" xml:space="preserve">
+    <value>비밀번호가 성공적으로 변경되었습니다</value>
+  </data>
+  <data name="Profile_AllOtherSessionsLoggedOutMessage" xml:space="preserve">
+    <value>다른 모든 세션이 로그아웃되었습니다</value>
+  </data>
+</root>

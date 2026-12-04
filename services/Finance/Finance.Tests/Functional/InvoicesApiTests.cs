@@ -1,21 +1,30 @@
 using System.Net;
 using System.Net.Http.Json;
 using Finance.Application.DTOs;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Finance.Tests.Functional;
 
-public class InvoicesApiTests : IClassFixture<WebApplicationFactory<Program>>
+public class InvoicesApiTests : IClassFixture<FinanceApiFactory>
 {
-    private readonly WebApplicationFactory<Program> _factory;
+    private readonly FinanceApiFactory _factory;
+    private static readonly Guid TestCompanyId = Guid.Parse("11111111-1111-1111-1111-111111111111");
+    private const string TestTenantDb = "TestTenant";
 
-    public InvoicesApiTests(WebApplicationFactory<Program> factory) => _factory = factory;
+    public InvoicesApiTests(FinanceApiFactory factory) => _factory = factory;
+
+    private HttpClient CreateClientWithTenantHeaders()
+    {
+        var client = _factory.CreateClient();
+        client.DefaultRequestHeaders.Add("X-Company-Id", TestCompanyId.ToString());
+        client.DefaultRequestHeaders.Add("X-Tenant-Db", TestTenantDb);
+        return client;
+    }
 
     [Trait("Category", "Functional")]
     [Fact]
     public async Task GetInvoices_ReturnsOk()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var response = await client.GetAsync("/api/invoices");
 
@@ -28,7 +37,7 @@ public class InvoicesApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task GetMobileUiSpec_ReturnsFinanceSpec()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var response = await client.GetAsync("/api/finance/mobile/ui-spec");
 
@@ -41,7 +50,7 @@ public class InvoicesApiTests : IClassFixture<WebApplicationFactory<Program>>
     [Fact]
     public async Task CreateInvoice_ReturnsCreated()
     {
-        var client = _factory.CreateClient();
+        var client = CreateClientWithTenantHeaders();
 
         var response = await client.PostAsJsonAsync("/api/invoices", new CreateInvoiceRequest
         {
@@ -55,3 +64,4 @@ public class InvoicesApiTests : IClassFixture<WebApplicationFactory<Program>>
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
     }
 }
+

@@ -124,7 +124,10 @@ public static class EventBusServiceCollectionExtensions
             });
         });
 
-        services.TryAddSingleton<IEventBus, MassTransitEventBus>();
+        // Scoped, not singleton: MassTransitEventBus depends on MassTransit's
+        // IPublishEndpoint, which is itself registered as scoped. A singleton
+        // cannot consume a scoped service (DI validates this at startup).
+        services.TryAddScoped<IEventBus, MassTransitEventBus>();
     }
 }
 

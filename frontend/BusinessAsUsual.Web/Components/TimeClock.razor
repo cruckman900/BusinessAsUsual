@@ -6,6 +6,7 @@
 @inject IHttpClientFactory HttpClientFactory
 @inject ILogger<TimeClock> Logger
 @inject IStringLocalizer<SharedResources> Localizer
+@inject BusinessAsUsual.Web.Services.AuthenticationService AuthService
 
 <style>
     /* Footer sits at the bottom of the viewport, so its tooltips must open
@@ -42,6 +43,13 @@
                 <MudIcon Icon="@Icons.Material.Filled.Warning" Color="@TimeColor" Size="Size.Small" />
             </MudTooltip>
         }
+
+        @if (_punchError)
+        {
+            <MudTooltip Text="@Localizer["TimeClock_PunchFailedTooltip"].Value" Placement="Placement.Top" Class="footer-timeclock-tooltip">
+                <MudIcon Icon="@Icons.Material.Filled.ErrorOutline" Color="Color.Error" Size="Size.Small" />
+            </MudTooltip>
+        }
     </MudStack>
 </div>
 
@@ -64,6 +72,7 @@
                 <MudButton Variant="Variant.Outlined"
                            Color="@action.Color"
                            FullWidth="true"
+                           Disabled="@_punchInFlight"
                            StartIcon="@action.Icon"
                            OnClick="@(() => SelectAction(action))">
                     @Localizer[action.LabelKey]
@@ -151,6 +160,15 @@
 
     private void SelectAction(ClockAction action)
     {
+        // Guard against double-clicks/rapid re-selection firing two concurrent
+        // punch requests for the same employee/day, which can race on the
+        // server (two requests reading the same "open timesheet not found
+        // yet" state) and surface as a DbUpdateConcurrencyException.
+        if (_punchInFlight)
+        {
+            return;
+        }
+
         if (_clockedIn)
         {
             _accumulated += DateTime.Now - _sessionStart;
@@ -177,43 +195,81 @@
         _ = SendPunchAsync(action);
     }
 
-    // No real auth yet — punch under the admin/password test account so the
-    // clock -> HR timesheet -> Finance payroll flow can be exercised end-to-end.
-    private const string PlaceholderEmployeeId = "admin";
-    private const string PlaceholderEmployeeName = "Administrator";
+    private bool _punchError;
+    private bool _punchInFlight;
 
     private async Task SendPunchAsync(ClockAction action)
     {
+        var employeeId = AuthService.CurrentUser?.EmployeeId;
+        if (employeeId is null || employeeId == Guid.Empty)
+        {
+            // No HR Employee is linked to this account yet — do not silently
+            // pretend the punch succeeded; surface it so the gap gets fixed.
+            _punchError = true;
+            Logger.LogWarning(
+                "Time-clock punch '{Action}' skipped: current user has no linked HR EmployeeId",
+                action.PunchAction);
+            await InvokeAsync(StateHasChanged);
+            return;
+        }
+
+        _punchInFlight = true;
+        await InvokeAsync(StateHasChanged);
+
         try
         {
             var client = HttpClientFactory.CreateClient("HrApi");
             var payload = new PunchPayload
             {
-                EmployeeId = PlaceholderEmployeeId,
-                EmployeeName = PlaceholderEmployeeName,
+                EmployeeId = employeeId.Value,
+                EmployeeName = AuthService.CurrentUser?.FullName ?? string.Empty,
                 Action = action.PunchAction,
                 IsClockIn = action.IsClockIn
             };
 
             var response = await client.PostAsJsonAsync("api/hr/timeclock/punch", payload);
-            if (!response.IsSuccessStatusCode)
+            if (response.StatusCode == System.Net.HttpStatusCode.Conflict)
             {
+                // A racing request (double click, retry, another tab) already
+                // submitted this session's end-day first. The optimistic local
+                // state applied in SelectAction is now wrong (e.g. it may think
+                // the day just ended when the server actually closed it via the
+                // other request, or vice versa) - re-sync from the server
+                // instead of showing a generic punch-failed icon.
+                Logger.LogInformation(
+                    "Time-clock punch '{Action}' conflicted with an already-submitted session; reconciling from server",
+                    action.PunchAction);
+                _punchError = false;
+                await TryReconcileFromServerAsync();
+            }
+            else if (!response.IsSuccessStatusCode)
+            {
+                _punchError = true;
                 Logger.LogWarning(
                     "Time-clock punch '{Action}' failed with status {StatusCode}",
                     action.PunchAction, (int)response.StatusCode);
             }
+            else
+            {
+                _punchError = false;
+            }
         }
         catch (Exception ex)
         {
-            // The clock's local UI state is authoritative for the widget; a failed
-            // punch post should not break the user's experience.
+            _punchError = true;
             Logger.LogWarning(ex, "Time-clock punch '{Action}' could not reach HR.API", action.PunchAction);
         }
+        finally
+        {
+            _punchInFlight = false;
+        }
+
+        await InvokeAsync(StateHasChanged);
     }
 
     private sealed class PunchPayload
     {
-        public string EmployeeId { get; set; } = string.Empty;
+        public Guid EmployeeId { get; set; }
         public string EmployeeName { get; set; } = string.Empty;
         public string Action { get; set; } = string.Empty;
         public bool IsClockIn { get; set; }
@@ -226,12 +282,41 @@
             null,
             TimeSpan.FromSeconds(1),
             TimeSpan.FromSeconds(1));
+
+        StartReconcileTimer();
     }
 
     private void StopTimer()
     {
         _timer?.Dispose();
         _timer = null;
+
+        StopReconcileTimer();
+    }
+
+    // While clocked in, periodically re-sync from HR.API so this device picks
+    // up a punch made elsewhere (e.g. clocked in on web, clocked out on
+    // mobile) without requiring a page reload. localStorage remains only an
+    // offline fallback for when HR.API is briefly unreachable (see
+    // LoadStateAsync/TryReconcileFromServerAsync) — it is never the
+    // authoritative source while the server can be reached.
+    private System.Threading.Timer? _reconcileTimer;
+
+    private void StartReconcileTimer()
+    {
+        _reconcileTimer ??= new System.Threading.Timer(
+            _ => _ = TryReconcileFromServerAsync().ContinueWith(
+                t => InvokeAsync(StateHasChanged),
+                TaskScheduler.Default),
+            null,
+            TimeSpan.FromSeconds(30),
+            TimeSpan.FromSeconds(30));
+    }
+
+    private void StopReconcileTimer()
+    {
+        _reconcileTimer?.Dispose();
+        _reconcileTimer = null;
     }
 
     private static string FormatElapsed(TimeSpan value)
@@ -256,6 +341,18 @@
 
     private async Task LoadStateAsync()
     {
+        // The server (HRDbContext Timesheets/TimeEntries) is the source of truth
+        // for whether the employee is actually clocked in; localStorage is only
+        // a cache to survive page reloads/navigation without a round-trip. If
+        // the server is reachable, always reconcile against it so a database
+        // reset, a failed punch, or state from another device/browser doesn't
+        // leave this widget showing a stale "clocked in" status indefinitely.
+        if (await TryReconcileFromServerAsync())
+        {
+            StateHasChanged();
+            return;
+        }
+
         TimeClockState? state = null;
         try
         {
@@ -287,6 +384,119 @@
         }
 
         StateHasChanged();
+    }
+
+    /// <summary>
+    /// Fetches today's timesheet for the current employee from HR.API and uses it
+    /// as the authoritative clocked-in state, overriding whatever is cached in
+    /// localStorage. Returns false (so the caller falls back to localStorage) only
+    /// when the server can't be reached or there is no linked employee to query.
+    /// </summary>
+    private async Task<bool> TryReconcileFromServerAsync()
+    {
+        var employeeId = AuthService.CurrentUser?.EmployeeId;
+        if (employeeId is null || employeeId == Guid.Empty)
+        {
+            return false;
+        }
+
+        try
+        {
+            var client = HttpClientFactory.CreateClient("HrApi");
+            var timesheets = await client.GetFromJsonAsync<List<ServerTimesheetDto>>(
+                $"api/hr/timeclock/timesheets?employeeId={employeeId.Value}");
+
+            // Each Timesheet is now a single work session/shift rather than a
+            // whole calendar day, so an employee can have more than one row
+            // for today (split shifts) and an overnight shift that started
+            // yesterday may still be the one that's relevant "right now".
+            // Prefer whichever session is currently Open (there can be at
+            // most one, enforced server-side); if none is open, fall back to
+            // the most recently submitted session so the widget still shows
+            // "day ended" immediately after an end-day punch.
+            var relevantSheet = timesheets?.FirstOrDefault(t => t.Status == "Open")
+                ?? timesheets?.OrderByDescending(t => t.SubmittedAtUtc ?? t.WorkDate).FirstOrDefault();
+
+            ApplyServerTimesheet(relevantSheet);
+            await SaveStateAsync();
+            return true;
+        }
+        catch (Exception ex)
+        {
+            // HR.API unreachable — fall back to the local cache rather than
+            // showing a hard failure for what is just a footer status widget.
+            Logger.LogWarning(ex, "Could not reconcile time-clock state from HR.API; using local cache");
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Derives _clockedIn/_accumulated/_phase/_sessionStart from the authoritative
+    /// server timesheet (or resets to "not started" when there is none), using the
+    /// same clock-in/clock-out pairing rules as TimekeepingService.CalculateWorkedHours
+    /// so the client and server agree on total worked time.
+    /// </summary>
+    private void ApplyServerTimesheet(ServerTimesheetDto? sheet)
+    {
+        StopTimer();
+        _accumulated = TimeSpan.Zero;
+        _clockedIn = false;
+        _phase = ClockPhase.NotStarted;
+
+        if (sheet is null || sheet.Entries.Count == 0)
+        {
+            return;
+        }
+
+        var ordered = sheet.Entries.OrderBy(e => e.PunchedAtUtc).ToList();
+        DateTime? openedAt = null;
+
+        foreach (var entry in ordered)
+        {
+            if (entry.IsClockIn)
+            {
+                openedAt ??= entry.PunchedAtUtc;
+            }
+            else if (openedAt is not null)
+            {
+                _accumulated += entry.PunchedAtUtc - openedAt.Value;
+                openedAt = null;
+            }
+        }
+
+        var lastEntry = ordered[^1];
+        var allActions = ClockInActions.Concat(ClockOutActions);
+        var matchedAction = allActions.FirstOrDefault(a => a.PunchAction == lastEntry.Action);
+        _phase = matchedAction?.ResultPhase ?? (lastEntry.IsClockIn ? ClockPhase.Working : ClockPhase.DayEnded);
+
+        if (lastEntry.IsClockIn)
+        {
+            _clockedIn = true;
+            _sessionStart = lastEntry.PunchedAtUtc.ToLocalTime();
+            StartTimer();
+        }
+    }
+
+    /// <summary>
+    /// Mirrors the subset of HR.API's TimesheetDto/TimeEntryDto (HR.Application.DTOs)
+    /// needed by this widget. Kept local since BusinessAsUsual.Web only talks to
+    /// HR.API over HTTP and does not reference HR.Application directly.
+    /// </summary>
+    private sealed class ServerTimesheetDto
+    {
+        public Guid Id { get; set; }
+        public Guid EmployeeId { get; set; }
+        public DateTime WorkDate { get; set; }
+        public string Status { get; set; } = string.Empty;
+        public DateTime? SubmittedAtUtc { get; set; }
+        public List<ServerTimeEntryDto> Entries { get; set; } = new();
+    }
+
+    private sealed class ServerTimeEntryDto
+    {
+        public DateTime PunchedAtUtc { get; set; }
+        public string Action { get; set; } = string.Empty;
+        public bool IsClockIn { get; set; }
     }
 
     private async Task SaveStateAsync()
@@ -331,5 +541,9 @@
 
     private sealed record ClockAction(string LabelKey, string Icon, Color Color, ClockPhase ResultPhase, string PunchAction, bool IsClockIn);
 
-    public void Dispose() => StopTimer();
+    public void Dispose()
+    {
+        StopTimer();
+        StopReconcileTimer();
+    }
 }

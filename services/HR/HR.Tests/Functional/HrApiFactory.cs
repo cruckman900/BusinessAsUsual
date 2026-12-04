@@ -1,5 +1,7 @@
+using BusinessAsUsual.Infrastructure.Testing;
 using HR.Application.Services;
 using HR.Infrastructure.Persistence;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
@@ -52,6 +54,18 @@ public class HrApiFactory : WebApplicationFactory<Program>
             // Replace the real registration service with a no-op stub.
             RemoveAll(services, typeof(IModuleRegistrationService));
             services.AddScoped<IModuleRegistrationService, NoOpModuleRegistrationService>();
+
+            // Replace real JWT bearer authentication with a fake scheme that always
+            // authenticates the caller, so [Authorize]-protected endpoints (enforced by
+            // the shared fallback authorization policy) work without issuing real tokens.
+            services.AddAuthentication(TestAuthHandler.SchemeName)
+                .AddScheme<AuthenticationSchemeOptions, TestAuthHandler>(TestAuthHandler.SchemeName, _ => { });
+            services.PostConfigure<AuthenticationOptions>(options =>
+            {
+                options.DefaultAuthenticateScheme = TestAuthHandler.SchemeName;
+                options.DefaultChallengeScheme = TestAuthHandler.SchemeName;
+                options.DefaultScheme = TestAuthHandler.SchemeName;
+            });
         });
     }
 

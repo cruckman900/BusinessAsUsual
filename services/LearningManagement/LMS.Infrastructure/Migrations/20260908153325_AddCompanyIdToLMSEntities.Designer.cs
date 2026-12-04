@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace LMS.Infrastructure.Migrations
 {
-    [DbContext(typeof(LMSDbContext))]
+    [DbContext(typeof(LMSSqliteDbContext))]
     [Migration("20260908153325_AddCompanyIdToLMSEntities")]
     partial class AddCompanyIdToLMSEntities
     {

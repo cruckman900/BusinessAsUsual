@@ -1,6 +1,8 @@
 @page "/crm/opportunities/new"
 @page "/crm/opportunities/create"
 @page "/crm/opportunities/{Id}"
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject IOpportunityService OpportunityService
 @inject ICustomerService CustomerService
 @inject NavigationManager Navigation
@@ -10,15 +12,7 @@
 <PageTitle>@(IsEditMode ? Localizer["OpportunityForm_Title_Edit"] : Localizer["OpportunityForm_Title_New"])</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm/opportunities">@Localizer["OpportunityForm_Breadcrumb_Opportunities"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? Localizer["OpportunityForm_Breadcrumb_Edit"] : Localizer["OpportunityForm_Breadcrumb_New"])</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <!-- Header -->
     <MudText Typo="Typo.h4" Class="mb-4">
@@ -145,6 +139,12 @@
     private List<CustomerDto> _customers = new();
 
     private bool IsEditMode => !string.IsNullOrEmpty(Id) && Id != "new" && Id != "create";
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.BuildForDetail(
+        CrmModuleRegistry.Definition,
+        Localizer["OpportunityForm_Breadcrumb_Opportunities"].Value,
+        "/crm/opportunities",
+        (IsEditMode ? Localizer["OpportunityForm_Breadcrumb_Edit"] : Localizer["OpportunityForm_Breadcrumb_New"]).Value);
 
     protected override async Task OnInitializedAsync()
     {

@@ -5,20 +5,60 @@ using HR.Infrastructure.Persistence;
 using HR.Infrastructure.Repositories;
 using HR.Infrastructure.Extensions;
 using Microsoft.EntityFrameworkCore;
+using MudBlazor;
 using MudBlazor.Services;
 using BusinessAsUsual.Application.Services;
 using BusinessAsUsual.Infrastructure.Http;
+using BusinessAsUsual.Shared.Auth;
+using BusinessAsUsual.Shared.UI.Localization;
 using HR.Web.Services;
 using Platform.Infrastructure;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.Extensions.DependencyInjection.Extensions;
+using System.Globalization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddHttpContextAccessor();
 
 // Add services to the container - using Blazor Server to match shell
 builder.Services.AddRazorPages();
 builder.Services.AddServerSideBlazor();
 
+// Localization infrastructure for HR.Web's own pages (HR.Web.Resources.SharedResources) as
+// well as shared UI components (e.g. BusinessAsUsual.Shared.UI's CustomDataGrid, which injects
+// IStringLocalizer<SharedUIResources>). Mirrors CRM.Web/Finance.Web's setup.
+builder.Services.AddLocalization();
+
+// Kept in sync with BusinessAsUsual.Web.Program.SupportedCultures and the LanguageSelector
+// component's language list; used both for RequestLocalizationOptions and to validate incoming
+// /culture/set requests below.
+var hrSupportedCultureCodes = new[]
+{
+    "en-US", "en-GB", "es", "fr", "de", "it", "pt-BR", "ja", "zh-CN", "ko"
+};
+
+var hrSupportedCultures = hrSupportedCultureCodes.Select(c => new CultureInfo(c)).ToArray();
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("en-US");
+    options.SupportedCultures = hrSupportedCultures;
+    options.SupportedUICultures = hrSupportedCultures;
+    options.RequestCultureProviders = new List<IRequestCultureProvider>
+    {
+        new CookieRequestCultureProvider(),
+        new AcceptLanguageHeaderRequestCultureProvider()
+    };
+});
+
 // Add MudBlazor services
 builder.Services.AddMudServices();
+
+// Override MudBlazor's built-in component strings (grid pager, filters, column menu, etc.)
+// so they follow the explicitly selected UI culture (the .AspNetCore.Culture cookie) instead
+// of whatever MudBlazor would otherwise default to.
+builder.Services.Replace(ServiceDescriptor.Scoped<MudLocalizer, BauMudLocalizer>());
 
 // Database configuration - SQLite for demo persistence (default), SQL Server for production
 builder.Services.AddHRDbContext(builder.Configuration);
@@ -33,6 +73,16 @@ builder.Services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 builder.Services.AddScoped<TenantContextCircuitHandler>();
 builder.Services.AddScoped<Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler>(sp => 
     sp.GetRequiredService<TenantContextCircuitHandler>());
+
+// Singleton AsyncLocal-backed accessor for the Platform-issued JWT preserved in the shared auth
+// cookie (access_token claim, set by the shell's /account/login). AccessTokenCircuitHandler
+// re-asserts it on every circuit activity; BearerTokenPropagationHandler reads it to attach
+// Authorization: Bearer to outgoing HrApi calls, satisfying HR.API's JWT fallback authorization
+// policy. See docs/JWT_AUTHENTICATION.md.
+builder.Services.AddSharedAccessTokenAccessor();
+builder.Services.AddScoped<SharedAccessTokenCircuitHandler>();
+builder.Services.AddScoped<Microsoft.AspNetCore.Components.Server.Circuits.CircuitHandler>(sp =>
+    sp.GetRequiredService<SharedAccessTokenCircuitHandler>());
 
 // Register repositories
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
@@ -64,11 +114,13 @@ ImportServiceExtensions.RegisterHRTablesForImport();
 // Named HTTP client for the HR API so the Timesheets page can read live
 // punch-based timesheets recorded by the time clock.
 builder.Services.AddTransient<TenantPropagationHandler>();
+builder.Services.AddTransient<BearerTokenPropagationHandler>();
 var hrApiUrl = builder.Configuration["HrService:Url"] ?? "http://localhost:5041";
 builder.Services.AddHttpClient("HrApi", client =>
 {
     client.BaseAddress = new Uri(hrApiUrl);
-}).AddHttpMessageHandler<TenantPropagationHandler>();
+}).AddHttpMessageHandler<TenantPropagationHandler>()
+  .AddHttpMessageHandler<BearerTokenPropagationHandler>();
 
 // CORS configuration for iframe embedding
 builder.Services.AddCors(options =>
@@ -111,14 +163,54 @@ app.UseCors("AllowWebShell");
 
 app.UseRouting();
 
+app.UseRequestLocalization();
 app.UseAntiforgery();
 
 app.MapBlazorHub();
 app.MapFallbackToPage("/_Host");
 
+// Culture-switching endpoint (mirrors BusinessAsUsual.Web.Program.MapCultureEndpoints). The
+// culture cookie written here (CookieRequestCultureProvider.DefaultCookieName, no explicit
+// Domain) is a host-only cookie, so it is automatically shared across all module hosts
+// (CRM.Web, HR.Web, Finance.Web, etc.) running under the same hostname regardless of port,
+// since cookie domain-matching ignores port per RFC 6265. This endpoint exists so HR.Web can
+// also set/accept the culture directly if a user lands here without going through the host
+// shell first.
+app.MapGet("/culture/set", (string culture, string? returnUrl, HttpContext httpContext) =>
+    SetHrCultureAndRedirect(httpContext, culture, returnUrl, hrSupportedCultureCodes));
+
+app.MapPost("/culture/set", (
+    [Microsoft.AspNetCore.Mvc.FromForm] string culture,
+    [Microsoft.AspNetCore.Mvc.FromForm] string? returnUrl,
+    HttpContext httpContext) => SetHrCultureAndRedirect(httpContext, culture, returnUrl, hrSupportedCultureCodes))
+    .DisableAntiforgery();
+
 Console.WriteLine("✓ HR Web UI ready on http://localhost:5002");
 
 app.Run();
+
+static IResult SetHrCultureAndRedirect(HttpContext httpContext, string culture, string? returnUrl, string[] supportedCultures)
+{
+    var safeCulture = supportedCultures.Contains(culture, StringComparer.OrdinalIgnoreCase)
+        ? culture
+        : "en-US";
+
+    httpContext.Response.Cookies.Append(
+        CookieRequestCultureProvider.DefaultCookieName,
+        CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(safeCulture)),
+        new CookieOptions
+        {
+            Expires = DateTimeOffset.UtcNow.AddYears(1),
+            IsEssential = true,
+            SameSite = SameSiteMode.Lax
+        });
+
+    var redirectTarget = !string.IsNullOrEmpty(returnUrl) && returnUrl.StartsWith('/')
+        ? returnUrl
+        : "/";
+
+    return Results.Redirect(redirectTarget);
+}
 
 #pragma warning disable CS0618 // Type or member is obsolete - intentionally using legacy fields for seed data
 async Task SeedSampleData(HRDbContext context)

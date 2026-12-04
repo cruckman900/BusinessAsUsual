@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SendEmailDialog_StartFromTemplate" xml:space="preserve"><value>テンプレートから開始</value></data>
+  <data name="SendEmailDialog_To" xml:space="preserve"><value>宛先</value></data>
+  <data name="SendEmailDialog_Subject" xml:space="preserve"><value>件名</value></data>
+  <data name="SendEmailDialog_Message" xml:space="preserve"><value>メッセージ</value></data>
+  <data name="SendEmailDialog_MergeFieldsCaption" xml:space="preserve"><value>結合フィールドは、プレビューまたは送信時にリンクされたレコードから自動的に解決されます。</value></data>
+  <data name="SendEmailDialog_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="SendEmailDialog_ResolveFields" xml:space="preserve"><value>フィールドを解決</value></data>
+  <data name="SendEmailDialog_Send" xml:space="preserve"><value>送信</value></data>
+  <data name="SendEmailDialog_SubjectRequired" xml:space="preserve"><value>件名は必須です</value></data>
+  <data name="SendEmailDialog_SentSuccess" xml:space="preserve"><value>メールが送信され、タイムラインに記録されました</value></data>
+  <data name="SendEmailDialog_DefaultSenderName" xml:space="preserve"><value>営業チーム</value></data>
+  <data name="Settings_Breadcrumb_Settings" xml:space="preserve"><value>設定</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>CRM設定</value></data>
+  <data name="Settings_General_Title" xml:space="preserve"><value>一般設定</value></data>
+  <data name="Settings_General_CompanyName" xml:space="preserve"><value>会社名</value></data>
+  <data name="Settings_General_DefaultCurrency" xml:space="preserve"><value>デフォルト通貨</value></data>
+  <data name="Settings_General_DateFormat" xml:space="preserve"><value>日付形式</value></data>
+  <data name="Settings_General_ComingSoon" xml:space="preserve"><value>設定オプションは近日公開予定</value></data>
+  <data name="Settings_Lead_Title" xml:space="preserve"><value>リード設定</value></data>
+  <data name="Settings_Lead_Description" xml:space="preserve"><value>リードのステータス、ソース、割り当てルールを設定します</value></data>
+  <data name="Settings_Lead_ManageStatuses" xml:space="preserve"><value>リードステータスの管理</value></data>
+  <data name="Settings_Lead_ManageSources" xml:space="preserve"><value>リードソースの管理</value></data>
+  <data name="Settings_Lead_AutoAssignmentRules" xml:space="preserve"><value>自動割り当てルール</value></data>
+  <data name="Settings_Opportunity_Title" xml:space="preserve"><value>商談設定</value></data>
+  <data name="Settings_Opportunity_Description" xml:space="preserve"><value>営業ステージ、確度、予測を設定します</value></data>
+  <data name="Settings_Opportunity_ManageSalesStages" xml:space="preserve"><value>営業ステージの管理</value></data>
+  <data name="Settings_Opportunity_StageProbabilities" xml:space="preserve"><value>ステージ確度</value></data>
+  <data name="Settings_Opportunity_ForecastSettings" xml:space="preserve"><value>予測設定</value></data>
+  <data name="Settings_Customer_Title" xml:space="preserve"><value>顧客設定</value></data>
+  <data name="Settings_Customer_Description" xml:space="preserve"><value>顧客セグメント、カテゴリー、フィールドを設定します</value></data>
+  <data name="Settings_Customer_ManageSegments" xml:space="preserve"><value>セグメントの管理</value></data>
+  <data name="Settings_Customer_CustomFields" xml:space="preserve"><value>カスタムフィールド</value></data>
+  <data name="Settings_Customer_AccountManagers" xml:space="preserve"><value>アカウントマネージャー</value></data>
+  <data name="Settings_Notifications_Title" xml:space="preserve"><value>通知とアラート</value></data>
+  <data name="Settings_Notifications_Description" xml:space="preserve"><value>メール通知とリマインダーを設定します</value></data>
+  <data name="Settings_Notifications_EmailTemplates" xml:space="preserve"><value>メールテンプレート</value></data>
+  <data name="Settings_Notifications_NotificationRules" xml:space="preserve"><value>通知ルール</value></data>
+  <data name="Settings_Notifications_ReminderSettings" xml:space="preserve"><value>リマインダー設定</value></data>
+  <data name="Settings_Integrations_Title" xml:space="preserve"><value>連携</value></data>
+  <data name="Settings_Integrations_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="Settings_Integrations_Calendar" xml:space="preserve"><value>カレンダー</value></data>
+  <data name="Settings_Integrations_Phone" xml:space="preserve"><value>電話</value></data>
+  <data name="Settings_Integrations_Api" xml:space="preserve"><value>API</value></data>
+  <data name="Settings_Integrations_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="LeadStatus_New" xml:space="preserve"><value>新規</value></data>
+  <data name="LeadStatus_Contacted" xml:space="preserve"><value>連絡済み</value></data>
+  <data name="LeadStatus_Qualified" xml:space="preserve"><value>適格</value></data>
+  <data name="LeadStatus_Unqualified" xml:space="preserve"><value>不適格</value></data>
+  <data name="LeadStatus_Converted" xml:space="preserve"><value>転換済み</value></data>
+  <data name="LeadSource_Website" xml:space="preserve"><value>ウェブサイト</value></data>
+  <data name="LeadSource_Referral" xml:space="preserve"><value>紹介</value></data>
+  <data name="LeadSource_SocialMedia" xml:space="preserve"><value>ソーシャルメディア</value></data>
+  <data name="LeadSource_EmailCampaign" xml:space="preserve"><value>メールキャンペーン</value></data>
+  <data name="LeadSource_Event" xml:space="preserve"><value>イベント</value></data>
+  <data name="LeadSource_Partner" xml:space="preserve"><value>パートナー</value></data>
+  <data name="LeadSource_DirectCall" xml:space="preserve"><value>直接電話</value></data>
+  <data name="LeadSource_Other" xml:space="preserve"><value>その他</value></data>
+  <data name="Leads_Breadcrumb_Leads" xml:space="preserve"><value>リード</value></data>
+  <data name="Leads_Title" xml:space="preserve"><value>リード</value></data>
+  <data name="Leads_AddButton" xml:space="preserve"><value>リードを追加</value></data>
+  <data name="Leads_GridTitle" xml:space="preserve"><value>リード一覧</value></data>
+  <data name="Leads_SearchPlaceholder" xml:space="preserve"><value>リードを検索...</value></data>
+  <data name="Leads_Filter_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Leads_Filter_AllStatuses" xml:space="preserve"><value>すべてのステータス</value></data>
+  <data name="Leads_Filter_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="Leads_Filter_AllSources" xml:space="preserve"><value>すべてのソース</value></data>
+  <data name="Leads_Source_ColdCall" xml:space="preserve"><value>コールドコール</value></data>
+  <data name="Leads_Source_TradeShow" xml:space="preserve"><value>展示会</value></data>
+  <data name="Leads_Column_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Leads_Column_Company" xml:space="preserve"><value>会社</value></data>
+  <data name="Leads_Column_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="Leads_Column_Phone" xml:space="preserve"><value>電話</value></data>
+  <data name="Leads_Column_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Leads_Column_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="Leads_Column_Value" xml:space="preserve"><value>金額</value></data>
+  <data name="Leads_Column_Created" xml:space="preserve"><value>作成日</value></data>
+  <data name="Leads_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Leads_ConvertTooltip" xml:space="preserve"><value>顧客に変換</value></data>
+  <data name="Leads_Message_DeleteSuccess" xml:space="preserve"><value>リードが正常に削除されました</value></data>
+  <data name="Leads_Message_ConvertSuccess" xml:space="preserve"><value>リードが正常に顧客に変換されました</value></data>
+  <data name="Leads_Message_ConvertFailed" xml:space="preserve"><value>リードの変換に失敗しました</value></data>
+  <data name="LeadScoring_Breadcrumb_LeadScoring" xml:space="preserve"><value>リードスコアリング</value></data>
+  <data name="LeadScoring_Title" xml:space="preserve"><value>リードスコアリング</value></data>
+  <data name="LeadScoring_Subtitle" xml:space="preserve"><value>エンゲージメントと適合性に基づいてリードに優先順位を付けます</value></data>
+  <data name="LeadScoring_ConfigButton" xml:space="preserve"><value>スコアリング設定</value></data>
+  <data name="LeadScoring_Tab_HotLeads" xml:space="preserve"><value>ホットリード</value></data>
+  <data name="LeadScoring_Tab_AllScores" xml:space="preserve"><value>すべてのリードスコア</value></data>
+  <data name="LeadScoring_Tab_ScoringRules" xml:space="preserve"><value>スコアリングルール</value></data>
+  <data name="LeadScoring_Column_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="LeadScoring_Column_Company" xml:space="preserve"><value>会社</value></data>
+  <data name="LeadScoring_Column_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="LeadScoring_Column_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="LeadScoring_Column_EstimatedValue" xml:space="preserve"><value>見積り金額</value></data>
+  <data name="LeadScoring_Column_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="LeadScoring_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="LeadScoring_NoHotLeads" xml:space="preserve"><value>現在ホットリードはありません。</value></data>
+  <data name="LeadScoring_Column_LeadId" xml:space="preserve"><value>リードID</value></data>
+  <data name="LeadScoring_Column_Score" xml:space="preserve"><value>スコア</value></data>
+  <data name="LeadScoring_Points" xml:space="preserve"><value>pt</value></data>
+  <data name="LeadScoring_Column_Level" xml:space="preserve"><value>レベル</value></data>
+  <data name="LeadScoring_Column_TopReasons" xml:space="preserve"><value>主な理由</value></data>
+  <data name="LeadScoring_Column_Calculated" xml:space="preserve"><value>計算日時</value></data>
+  <data name="LeadScoring_Thresholds" xml:space="preserve"><value>しきい値</value></data>
+  <data name="LeadScoring_HotThresholdLabel" xml:space="preserve"><value>ホットリードのしきい値:</value></data>
+  <data name="LeadScoring_PointsSuffix" xml:space="preserve"><value>+ ポイント</value></data>
+  <data name="LeadScoring_WarmThresholdLabel" xml:space="preserve"><value>ウォームリードのしきい値:</value></data>
+  <data name="LeadScoring_ScoreDecayLabel" xml:space="preserve"><value>スコア減衰:</value></data>
+  <data name="LeadScoring_ScoreDecayValue" xml:space="preserve"><value>{1}日後から月{0}%減衰</value></data>
+  <data name="LeadScoring_ActiveRules" xml:space="preserve"><value>有効なスコアリングルール</value></data>
+  <data name="LeadScoring_Column_RuleName" xml:space="preserve"><value>ルール名</value></data>
+  <data name="LeadScoring_Column_Category" xml:space="preserve"><value>カテゴリー</value></data>
+  <data name="LeadScoring_Column_Points" xml:space="preserve"><value>ポイント</value></data>
+  <data name="LeadScoring_Column_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="LeadScoring_Dialog_Title" xml:space="preserve"><value>スコアリング設定</value></data>
+  <data name="LeadScoring_Dialog_HotThreshold" xml:space="preserve"><value>ホットリードのしきい値</value></data>
+  <data name="LeadScoring_Dialog_WarmThreshold" xml:space="preserve"><value>ウォームリードのしきい値</value></data>
+  <data name="LeadScoring_Dialog_DecayDays" xml:space="preserve"><value>スコア減衰の開始日数</value></data>
+  <data name="LeadScoring_Dialog_DecayPercent" xml:space="preserve"><value>月あたりの減衰率</value></data>
+  <data name="LeadScoring_Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="LeadScoring_Button_SaveConfig" xml:space="preserve"><value>設定を保存</value></data>
+  <data name="LeadScoring_Message_HotLeadsFailed" xml:space="preserve"><value>ホットリードの読み込みに失敗しました: {0}</value></data>
+  <data name="LeadScoring_Message_ScoresFailed" xml:space="preserve"><value>リードスコアの読み込みに失敗しました: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigLoadFailed" xml:space="preserve"><value>設定の読み込みに失敗しました: {0}</value></data>
+  <data name="LeadScoring_Message_ConfigSaved" xml:space="preserve"><value>設定が保存されました</value></data>
+  <data name="LeadScoring_Message_ConfigSaveFailed" xml:space="preserve"><value>設定の保存に失敗しました: {0}</value></data>
+  <data name="LeadsHub_Breadcrumb_LeadManagement" xml:space="preserve"><value>リード管理</value></data>
+  <data name="LeadsHub_Title" xml:space="preserve"><value>リード管理</value></data>
+  <data name="LeadsHub_Subtitle" xml:space="preserve"><value>営業ファネルを通じて見込み客を獲得、選別、育成します</value></data>
+  <data name="LeadsHub_AllLeads_Title" xml:space="preserve"><value>すべてのリード</value></data>
+  <data name="LeadsHub_AllLeads_Description" xml:space="preserve"><value>高度なフィルタリングと検索でパイプライン内のすべてのリードを表示・管理します</value></data>
+  <data name="LeadsHub_AllLeads_ViewButton" xml:space="preserve"><value>リードを表示 →</value></data>
+  <data name="LeadsHub_AddLead_Title" xml:space="preserve"><value>新しいリードを追加</value></data>
+  <data name="LeadsHub_AddLead_Description" xml:space="preserve"><value>マーケティングキャンペーン、紹介、または直接のアプローチから新しいリードを獲得します</value></data>
+  <data name="LeadsHub_AddLead_Button" xml:space="preserve"><value>リードを追加 →</value></data>
+  <data name="LeadsHub_LeadScoring_Title" xml:space="preserve"><value>リードスコアリング</value></data>
+  <data name="LeadsHub_LeadScoring_Description" xml:space="preserve"><value>エンゲージメント、属性、行動シグナルに基づいてリードに優先順位を付けます</value></data>
+  <data name="LeadsHub_LeadScoring_Button" xml:space="preserve"><value>スコアを表示 →</value></data>
+  <data name="LeadsHub_LeadSources_Title" xml:space="preserve"><value>リードソース</value></data>
+  <data name="LeadsHub_LeadSources_Description" xml:space="preserve"><value>どのマーケティングチャネルとキャンペーンが最も多くのリードを生み出しているかを追跡します</value></data>
+  <data name="LeadsHub_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="LeadsHub_LeadAssignment_Title" xml:space="preserve"><value>リード割り当て</value></data>
+  <data name="LeadsHub_LeadAssignment_Description" xml:space="preserve"><value>ルールに基づいて営業担当者にリードを自動または手動で割り当てます</value></data>
+  <data name="LeadsHub_LeadNurturing_Title" xml:space="preserve"><value>リード育成</value></data>
+  <data name="LeadsHub_LeadNurturing_Description" xml:space="preserve"><value>コールドリード向けの自動メールシーケンスとフォローアップワークフローを設定します</value></data>
+  <data name="LeadsHub_QuickActions_Title" xml:space="preserve"><value>クイックアクション</value></data>
+  <data name="LeadsHub_CommonTasks_Title" xml:space="preserve"><value>よくあるタスク</value></data>
+  <data name="LeadsHub_Task_AddNewLead" xml:space="preserve"><value>新しいリードを追加</value></data>
+  <data name="LeadsHub_Task_ViewAllLeads" xml:space="preserve"><value>すべてのリードを表示</value></data>
+  <data name="LeadsHub_Task_ReviewScores" xml:space="preserve"><value>リードスコアを確認</value></data>
+  <data name="LeadsHub_Task_ImportCsv" xml:space="preserve"><value>CSVからリードをインポート</value></data>
+  <data name="LeadsHub_Insights_Title" xml:space="preserve"><value>リードインサイト</value></data>
+  <data name="LeadsHub_Insights_HotLeadsLabel" xml:space="preserve"><value>ホットリード:</value></data>
+  <data name="LeadsHub_Insights_HotLeadsText" xml:space="preserve"><value>スコア80超のリードが{0}件</value></data>
+  <data name="LeadsHub_Insights_NewTodayLabel" xml:space="preserve"><value>本日の新規:</value></data>
+  <data name="LeadsHub_Insights_NewTodayText" xml:space="preserve"><value>新規リード{0}件を獲得</value></data>
+  <data name="LeadsHub_Insights_FollowUpLabel" xml:space="preserve"><value>フォローアップが必要:</value></data>
+  <data name="LeadsHub_Insights_FollowUpText" xml:space="preserve"><value>{0}件のリードに連絡が必要です</value></data>
+  <data name="Opportunities_Breadcrumb_Opportunities" xml:space="preserve"><value>商談</value></data>
+  <data name="Opportunities_Title" xml:space="preserve"><value>商談</value></data>
+  <data name="Opportunities_AddButton" xml:space="preserve"><value>商談を追加</value></data>
+  <data name="Opportunities_Summary_TotalValue" xml:space="preserve"><value>合計金額</value></data>
+  <data name="Opportunities_Summary_WeightedValue" xml:space="preserve"><value>加重金額</value></data>
+  <data name="Opportunities_Summary_Won" xml:space="preserve"><value>受注</value></data>
+  <data name="Opportunities_Summary_Active" xml:space="preserve"><value>進行中</value></data>
+  <data name="Opportunities_GridTitle" xml:space="preserve"><value>商談一覧</value></data>
+  <data name="Opportunities_SearchPlaceholder" xml:space="preserve"><value>商談を検索...</value></data>
+  <data name="Opportunities_Filter_Stage" xml:space="preserve"><value>ステージ</value></data>
+  <data name="Opportunities_Filter_AllStages" xml:space="preserve"><value>すべてのステージ</value></data>
+  <data name="Opportunities_Stage_Prospecting" xml:space="preserve"><value>見込み調査</value></data>
+  <data name="Opportunities_Stage_Qualification" xml:space="preserve"><value>選別</value></data>
+  <data name="Opportunities_Stage_Proposal" xml:space="preserve"><value>提案</value></data>
+  <data name="Opportunities_Stage_Negotiation" xml:space="preserve"><value>交渉</value></data>
+  <data name="Opportunities_Stage_ClosedWon" xml:space="preserve"><value>受注</value></data>
+  <data name="Opportunities_Stage_ClosedLost" xml:space="preserve"><value>失注</value></data>
+  <data name="Opportunities_Column_Name" xml:space="preserve"><value>名前</value></data>
+  <data name="Opportunities_Column_Customer" xml:space="preserve"><value>顧客</value></data>
+  <data name="Opportunities_Column_Stage" xml:space="preserve"><value>ステージ</value></data>
+  <data name="Opportunities_Column_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="Opportunities_Column_Probability" xml:space="preserve"><value>確度</value></data>
+  <data name="Opportunities_Column_Weighted" xml:space="preserve"><value>加重</value></data>
+  <data name="Opportunities_Column_CloseDate" xml:space="preserve"><value>完了予定日</value></data>
+  <data name="Opportunities_NotAvailable" xml:space="preserve"><value>該当なし</value></data>
+  <data name="Opportunities_Column_DaysInStage" xml:space="preserve"><value>ステージ滞在日数</value></data>
+  <data name="Opportunities_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Opportunities_Message_DeleteSuccess" xml:space="preserve"><value>商談が正常に削除されました</value></data>
+  <data name="OpportunitiesHub_Breadcrumb_OpportunityManagement" xml:space="preserve"><value>商談管理</value></data>
+  <data name="OpportunitiesHub_Title" xml:space="preserve"><value>商談管理</value></data>
+  <data name="OpportunitiesHub_Subtitle" xml:space="preserve"><value>適格な商談を追跡し、営業パイプラインを通じて案件を管理します</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Title" xml:space="preserve"><value>すべての商談</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Description" xml:space="preserve"><value>詳細な追跡と分析ですべての商談を表示・管理します</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Button" xml:space="preserve"><value>商談を表示 →</value></data>
+  <data name="OpportunitiesHub_Create_Title" xml:space="preserve"><value>商談を作成</value></data>
+  <data name="OpportunitiesHub_Create_Description" xml:space="preserve"><value>適格なリードまたは顧客からの要望から新しい商談を追加します</value></data>
+  <data name="OpportunitiesHub_Create_Button" xml:space="preserve"><value>商談を作成 →</value></data>
+  <data name="OpportunitiesHub_Pipeline_Title" xml:space="preserve"><value>パイプラインボード</value></data>
+  <data name="OpportunitiesHub_Pipeline_Description" xml:space="preserve"><value>商談を営業ステージ間でドラッグ&amp;ドロップできるビジュアルなカンバンボード</value></data>
+  <data name="OpportunitiesHub_Pipeline_Button" xml:space="preserve"><value>パイプラインを開く →</value></data>
+  <data name="OpportunitiesHub_Stages_Title" xml:space="preserve"><value>商談ステージ</value></data>
+  <data name="OpportunitiesHub_Stages_Description" xml:space="preserve"><value>営業パイプラインのステージ、確度、遷移を設定・管理します</value></data>
+  <data name="OpportunitiesHub_ComingSoon" xml:space="preserve"><value>近日公開</value></data>
+  <data name="OpportunitiesHub_WinLoss_Title" xml:space="preserve"><value>受注/失注分析</value></data>
+  <data name="OpportunitiesHub_WinLoss_Description" xml:space="preserve"><value>終了した案件を分析し、勝率、失注理由、傾向を把握します</value></data>
+  <data name="OpportunitiesHub_Forecasting_Title" xml:space="preserve"><value>売上予測</value></data>
+  <data name="OpportunitiesHub_Forecasting_Description" xml:space="preserve"><value>パイプラインステージ、確度、完了予定日に基づき将来の収益を予測します</value></data>
+  <data name="OpportunitiesHub_QuickActions_Title" xml:space="preserve"><value>クイックアクション</value></data>
+  <data name="OpportunitiesHub_CommonTasks_Title" xml:space="preserve"><value>よくあるタスク</value></data>
+  <data name="OpportunitiesHub_Task_CreateNew" xml:space="preserve"><value>新しい商談を作成</value></data>
+  <data name="OpportunitiesHub_Task_OpenPipeline" xml:space="preserve"><value>パイプラインボードを開く</value></data>
+  <data name="OpportunitiesHub_Task_ViewAll" xml:space="preserve"><value>すべての商談を表示</value></data>
+  <data name="OpportunitiesHub_Task_ViewReports" xml:space="preserve"><value>売上レポートを表示</value></data>
+  <data name="OpportunitiesHub_Insights_Title" xml:space="preserve"><value>パイプラインインサイト</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonLabel" xml:space="preserve"><value>間もなくクローズ:</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonText" xml:space="preserve"><value>最終ステージの商談が{0}件</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterLabel" xml:space="preserve"><value>今四半期:</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterText" xml:space="preserve"><value>予測収益{0}</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionLabel" xml:space="preserve"><value>要注意:</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionText" xml:space="preserve"><value>停滞中の案件が{0}件</value></data>
+  <data name="OpportunityStage_Prospecting" xml:space="preserve"><value>見込み調査</value></data>
+  <data name="OpportunityStage_Qualification" xml:space="preserve"><value>選別</value></data>
+  <data name="OpportunityStage_NeedsAnalysis" xml:space="preserve"><value>ニーズ分析</value></data>
+  <data name="OpportunityStage_Proposal" xml:space="preserve"><value>提案</value></data>
+  <data name="OpportunityStage_Negotiation" xml:space="preserve"><value>交渉</value></data>
+  <data name="OpportunityStage_ClosedWon" xml:space="preserve"><value>受注</value></data>
+  <data name="OpportunityStage_ClosedLost" xml:space="preserve"><value>失注</value></data>
+  <data name="OpportunityForm_Breadcrumb_Opportunities" xml:space="preserve"><value>商談</value></data>
+  <data name="OpportunityForm_Breadcrumb_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="OpportunityForm_Breadcrumb_New" xml:space="preserve"><value>新規</value></data>
+  <data name="OpportunityForm_Title_Edit" xml:space="preserve"><value>商談を編集</value></data>
+  <data name="OpportunityForm_Title_New" xml:space="preserve"><value>新しい商談</value></data>
+  <data name="OpportunityForm_NotFound" xml:space="preserve"><value>商談が見つかりません。</value></data>
+  <data name="OpportunityForm_BasicInformation" xml:space="preserve"><value>基本情報</value></data>
+  <data name="OpportunityForm_Field_Name" xml:space="preserve"><value>商談名</value></data>
+  <data name="OpportunityForm_Field_Customer" xml:space="preserve"><value>顧客</value></data>
+  <data name="OpportunityForm_SelectCustomer" xml:space="preserve"><value>顧客を選択...</value></data>
+  <data name="OpportunityForm_FinancialDetails" xml:space="preserve"><value>財務詳細</value></data>
+  <data name="OpportunityForm_Field_Amount" xml:space="preserve"><value>金額</value></data>
+  <data name="OpportunityForm_Field_Probability" xml:space="preserve"><value>確度 (%)</value></data>
+  <data name="OpportunityForm_StageTimeline" xml:space="preserve"><value>ステージとタイムライン</value></data>
+  <data name="OpportunityForm_Field_Stage" xml:space="preserve"><value>ステージ</value></data>
+  <data name="OpportunityForm_Field_ExpectedCloseDate" xml:space="preserve"><value>完了予定日</value></data>
+  <data name="OpportunityForm_Field_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="OpportunityForm_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="OpportunityForm_Button_Create" xml:space="preserve"><value>作成</value></data>
+  <data name="OpportunityForm_Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="OpportunityForm_Message_UpdateSuccess" xml:space="preserve"><value>商談が正常に更新されました</value></data>
+  <data name="OpportunityForm_Message_UpdateFailed" xml:space="preserve"><value>商談の更新に失敗しました</value></data>
+  <data name="OpportunityForm_Message_CreateSuccess" xml:space="preserve"><value>商談が正常に作成されました</value></data>
+  <data name="OpportunityForm_Message_CreateFailed" xml:space="preserve"><value>商談の作成に失敗しました</value></data>
+  <data name="OpportunityForm_Message_Error" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Pipeline_Breadcrumb_Pipeline" xml:space="preserve"><value>パイプライン</value></data>
+  <data name="Pipeline_Title" xml:space="preserve"><value>営業パイプライン</value></data>
+  <data name="Pipeline_SearchPlaceholder" xml:space="preserve"><value>商談を検索...</value></data>
+  <data name="Pipeline_Filter_Owner" xml:space="preserve"><value>担当者</value></data>
+  <data name="Pipeline_Filter_AllOwners" xml:space="preserve"><value>すべての担当者</value></data>
+  <data name="Pipeline_Filter_CloseDate" xml:space="preserve"><value>完了予定日</value></data>
+  <data name="Pipeline_Filter_AnyTime" xml:space="preserve"><value>いつでも</value></data>
+  <data name="Pipeline_Filter_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Pipeline_Filter_Next30" xml:space="preserve"><value>今後30日</value></data>
+  <data name="Pipeline_Filter_Next90" xml:space="preserve"><value>今後90日</value></data>
+  <data name="Pipeline_AddButton" xml:space="preserve"><value>商談を追加</value></data>
+  <data name="Pipeline_DragHint" xml:space="preserve"><value>商談カードを列間でドラッグして、営業ステージを移動させます。</value></data>
+  <data name="Pipeline_Menu_View" xml:space="preserve"><value>表示</value></data>
+  <data name="Pipeline_Menu_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Pipeline_Menu_SendEmail" xml:space="preserve"><value>メールを送信</value></data>
+  <data name="Pipeline_Menu_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Pipeline_Unassigned" xml:space="preserve"><value>未割り当て</value></data>
+  <data name="Pipeline_DaysSuffix" xml:space="preserve"><value>{0}日</value></data>
+  <data name="Pipeline_Message_MovedSuccess" xml:space="preserve"><value>「{0}」を{1}に移動しました</value></data>
+  <data name="Pipeline_Message_MoveFailed" xml:space="preserve"><value>商談の移動に失敗しました。もう一度お試しください。</value></data>
+  <data name="Pipeline_Message_DeleteSuccess" xml:space="preserve"><value>「{0}」を削除しました</value></data>
+  <data name="Pipeline_Message_DeleteFailed" xml:space="preserve"><value>商談の削除に失敗しました。</value></data>
+  <data name="Pipeline_EmailDialogTitle" xml:space="preserve"><value>メール — {0}</value></data>
+  <data name="Reports_Breadcrumb_Reports" xml:space="preserve"><value>レポート</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>CRMレポートと分析</value></data>
+  <data name="Reports_DateRange_Label" xml:space="preserve"><value>期間</value></data>
+  <data name="Reports_DateRange_Last30" xml:space="preserve"><value>過去30日間</value></data>
+  <data name="Reports_DateRange_Last60" xml:space="preserve"><value>過去60日間</value></data>
+  <data name="Reports_DateRange_Last90" xml:space="preserve"><value>過去90日間</value></data>
+  <data name="Reports_DateRange_Last6Months" xml:space="preserve"><value>過去6か月間</value></data>
+  <data name="Reports_DateRange_LastYear" xml:space="preserve"><value>過去1年間</value></data>
+  <data name="Reports_DateRange_AllTime" xml:space="preserve"><value>全期間</value></data>
+  <data name="Reports_RefreshTooltip" xml:space="preserve"><value>レポートを更新</value></data>
+  <data name="Reports_Loading" xml:space="preserve"><value>レポートを読み込み中...</value></data>
+  <data name="Reports_Kpi_PipelineValue" xml:space="preserve"><value>パイプライン金額</value></data>
+  <data name="Reports_Kpi_Weighted" xml:space="preserve"><value>加重: {0}</value></data>
+  <data name="Reports_Kpi_WinRate" xml:space="preserve"><value>勝率</value></data>
+  <data name="Reports_Kpi_AvgDeal" xml:space="preserve"><value>平均案件: {0}</value></data>
+  <data name="Reports_Kpi_ActivePipeline" xml:space="preserve"><value>進行中パイプライン</value></data>
+  <data name="Reports_Kpi_Opportunities" xml:space="preserve"><value>商談</value></data>
+  <data name="Reports_Kpi_LeadConversion" xml:space="preserve"><value>リード転換率</value></data>
+  <data name="Reports_Kpi_TotalLeads" xml:space="preserve"><value>合計リード数 {0} 件</value></data>
+  <data name="Reports_DetailedAnalytics" xml:space="preserve"><value>詳細分析</value></data>
+  <data name="Reports_PipelineChart_Title" xml:space="preserve"><value>ステージ別営業パイプライン</value></data>
+  <data name="Reports_PipelineChart_ApexTitle" xml:space="preserve"><value>ステージ別商談</value></data>
+  <data name="Reports_Series_Opportunities" xml:space="preserve"><value>商談</value></data>
+  <data name="Reports_PipelineChart_Summary" xml:space="preserve"><value>合計: {0} | 加重: {1}</value></data>
+  <data name="Reports_NoPipelineData" xml:space="preserve"><value>パイプラインデータがありません</value></data>
+  <data name="Reports_LeadSourceChart_Title" xml:space="preserve"><value>リードソース</value></data>
+  <data name="Reports_LeadSourceChart_ApexTitle" xml:space="preserve"><value>ソース別リード</value></data>
+  <data name="Reports_Series_Leads" xml:space="preserve"><value>リード</value></data>
+  <data name="Reports_LeadSourceChart_Summary" xml:space="preserve"><value>合計リード数: {0}</value></data>
+  <data name="Reports_NoLeadSourceData" xml:space="preserve"><value>リードソースデータがありません</value></data>
+  <data name="Reports_WinLossChart_Title" xml:space="preserve"><value>受注/失注分析</value></data>
+  <data name="Reports_WinLossChart_ApexTitle" xml:space="preserve"><value>終了済み商談</value></data>
+  <data name="Reports_Series_Revenue" xml:space="preserve"><value>収益</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedWon" xml:space="preserve"><value>受注</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedLost" xml:space="preserve"><value>失注</value></data>
+  <data name="Reports_WinLossChart_WinRateLabel" xml:space="preserve"><value>勝率:</value></data>
+  <data name="Reports_WinLossChart_AvgDealLabel" xml:space="preserve"><value>平均案件:</value></data>
+  <data name="Reports_NoClosedOpportunities" xml:space="preserve"><value>まだ終了した商談がありません</value></data>
+  <data name="Reports_ForecastChart_Title" xml:space="preserve"><value>収益予測（6か月）</value></data>
+  <data name="Reports_ForecastChart_ApexTitle" xml:space="preserve"><value>収益予測</value></data>
+  <data name="Reports_Series_Forecast" xml:space="preserve"><value>予測</value></data>
+  <data name="Reports_Series_Actual" xml:space="preserve"><value>実績</value></data>
+  <data name="Reports_ForecastChart_Summary" xml:space="preserve"><value>合計予測: {0} | 実績: {1}</value></data>
+  <data name="Reports_NoForecastData" xml:space="preserve"><value>予測データがありません</value></data>
+  <data name="Reports_TopCustomersChart_Title" xml:space="preserve"><value>収益上位10顧客</value></data>
+  <data name="Reports_TopCustomersChart_ApexTitle" xml:space="preserve"><value>顧客生涯価値</value></data>
+  <data name="Reports_Series_LifetimeValue" xml:space="preserve"><value>生涯価値</value></data>
+  <data name="Reports_NoCustomerData" xml:space="preserve"><value>顧客データがありません</value></data>
+  <data name="Reports_ConversionFunnel_Title" xml:space="preserve"><value>コンバージョンファネル</value></data>
+  <data name="Reports_Funnel_LeadToOpportunity" xml:space="preserve"><value>リード → 商談</value></data>
+  <data name="Reports_Funnel_LeadsCount" xml:space="preserve"><value>リード {0} 件</value></data>
+  <data name="Reports_Funnel_OpportunityToCustomer" xml:space="preserve"><value>商談 → 顧客</value></data>
+  <data name="Reports_Funnel_OpportunitiesCount" xml:space="preserve"><value>商談 {0} 件</value></data>
+  <data name="Reports_Funnel_OverallConversion" xml:space="preserve"><value>全体コンバージョン率</value></data>
+  <data name="Reports_Funnel_AvgDaysToConvert" xml:space="preserve"><value>平均 {0} 日</value></data>
+  <data name="Reports_Message_LoadSuccess" xml:space="preserve"><value>レポートが正常に読み込まれました</value></data>
+  <data name="Reports_Message_LoadFailed" xml:space="preserve"><value>レポートの読み込みエラー: {0}</value></data>
+  <data name="Dashboard_Breadcrumb_Dashboard" xml:space="preserve"><value>ダッシュボード</value></data>
+  <data name="Dashboard_Breadcrumb_Crm" xml:space="preserve"><value>CRM</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>顧客関係管理</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>リードを管理し、商談を追跡し、顧客関係を育みます</value></data>
+  <data name="Dashboard_Leads_Title" xml:space="preserve"><value>リード</value></data>
+  <data name="Dashboard_Leads_Description" xml:space="preserve"><value>見込み客を獲得・選別し、リードスコアリングと育成を管理します</value></data>
+  <data name="Dashboard_Leads_ActiveChip" xml:space="preserve"><value>{0} 件 進行中</value></data>
+  <data name="Dashboard_Leads_ManageButton" xml:space="preserve"><value>リードを管理 →</value></data>
+  <data name="Dashboard_Opportunities_Title" xml:space="preserve"><value>商談</value></data>
+  <data name="Dashboard_Opportunities_Description" xml:space="preserve"><value>営業パイプラインを通じて適格な案件を追跡し、収益を予測します</value></data>
+  <data name="Dashboard_Opportunities_ActiveChip" xml:space="preserve"><value>{0} 件 進行中</value></data>
+  <data name="Dashboard_Opportunities_ManageButton" xml:space="preserve"><value>商談を管理 →</value></data>
+  <data name="Dashboard_Customers_Title" xml:space="preserve"><value>顧客</value></data>
+  <data name="Dashboard_Customers_Description" xml:space="preserve"><value>顧客プロファイル、連絡先、アカウント履歴を維持します</value></data>
+  <data name="Dashboard_Customers_TotalChip" xml:space="preserve"><value>合計 {0} 件</value></data>
+  <data name="Dashboard_Customers_ViewButton" xml:space="preserve"><value>顧客を表示</value></data>
+  <data name="Dashboard_Activities_Title" xml:space="preserve"><value>活動</value></data>
+  <data name="Dashboard_Activities_Description" xml:space="preserve"><value>通話、会議、メールなどの顧客とのやり取りを記録します</value></data>
+  <data name="Dashboard_LiveChip" xml:space="preserve"><value>✓ ライブ</value></data>
+  <data name="Dashboard_Activities_ViewButton" xml:space="preserve"><value>活動を表示</value></data>
+  <data name="Dashboard_EmailTemplates_Title" xml:space="preserve"><value>メールテンプレート</value></data>
+  <data name="Dashboard_EmailTemplates_Description" xml:space="preserve"><value>結合フィールド付きの再利用可能なメッセージで、迅速でパーソナライズされたアウトリーチを実現します</value></data>
+  <data name="Dashboard_EmailTemplates_ManageButton" xml:space="preserve"><value>テンプレートを管理</value></data>
+  <data name="Dashboard_Reports_Title" xml:space="preserve"><value>レポートと分析</value></data>
+  <data name="Dashboard_Reports_Description" xml:space="preserve"><value>売上予測、パイプライン分析、パフォーマンス指標</value></data>
+  <data name="Dashboard_Reports_ViewButton" xml:space="preserve"><value>レポートを表示</value></data>
+  <data name="Dashboard_Settings_Title" xml:space="preserve"><value>設定</value></data>
+  <data name="Dashboard_Settings_Description" xml:space="preserve"><value>ステージ、ステータス、フィールド、CRM設定を構成します</value></data>
+  <data name="Dashboard_Settings_ComingSoonChip" xml:space="preserve"><value>近日公開</value></data>
+  <data name="Dashboard_Settings_ConfigureButton" xml:space="preserve"><value>設定</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>クイック統計</value></data>
+  <data name="Dashboard_QuickStats_TotalLeads" xml:space="preserve"><value>合計リード数</value></data>
+  <data name="Dashboard_QuickStats_ActiveOpportunities" xml:space="preserve"><value>進行中の商談</value></data>
+  <data name="Dashboard_QuickStats_TotalCustomers" xml:space="preserve"><value>合計顧客数</value></data>
+  <data name="Dashboard_QuickStats_PipelineValue" xml:space="preserve"><value>パイプライン金額</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>CRMモジュールについて</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>顧客関係管理モジュールは、次のような包括的な営業・顧客管理機能を提供します:</value></data>
+  <data name="Dashboard_About_LeadManagement_Title" xml:space="preserve"><value>リード管理</value></data>
+  <data name="Dashboard_About_LeadManagement_Description" xml:space="preserve"><value>複数のソースからリードを獲得し、選別の進捗を追跡します</value></data>
+  <data name="Dashboard_About_SalesPipeline_Title" xml:space="preserve"><value>営業パイプライン</value></data>
+  <data name="Dashboard_About_SalesPipeline_Description" xml:space="preserve"><value>確度の追跡とともに各ステージの商談を管理します</value></data>
+  <data name="Dashboard_About_CustomerManagement_Title" xml:space="preserve"><value>顧客管理</value></data>
+  <data name="Dashboard_About_CustomerManagement_Description" xml:space="preserve"><value>詳細な顧客プロファイルとやり取りの履歴を維持します</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>レポートと分析</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>営業パイプライン、予測、KPIを含むインタラクティブなグラフ ✓</value></data>
+  <data name="Dashboard_About_ActivityTracking_Title" xml:space="preserve"><value>活動追跡</value></data>
+  <data name="Dashboard_About_ActivityTracking_Description" xml:space="preserve"><value>通話、会議、メール、タスクのタイムラインビュー ✓</value></data>
+  <data name="Dashboard_About_EmailTemplates_Title" xml:space="preserve"><value>メールテンプレート</value></data>
+  <data name="Dashboard_About_EmailTemplates_Description" xml:space="preserve"><value>マーケティングキャンペーンと自動フォローアップ（近日公開）</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>このモジュールはモジュールレジストリサービスを通じて動的に読み込まれ、Web UIとモバイルAPIの両方の契約を提供します。</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>モジュール情報</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>モジュールID</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>バージョン</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPages" xml:space="preserve"><value>合計ページ数</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPagesValue" xml:space="preserve"><value>10ページ</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>APIポート</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>Web UIポート</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>モバイル対応</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupportYes" xml:space="preserve"><value>はい</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Dashboard_ModuleInfo_StatusInDevelopment" xml:space="preserve"><value>開発中</value></data>
+  <data name="Activities_Breadcrumb_Activities" xml:space="preserve"><value>活動</value></data>
+  <data name="Activities_Title" xml:space="preserve"><value>活動とタイムライン</value></data>
+  <data name="Activities_AddButton" xml:space="preserve"><value>活動を追加</value></data>
+  <data name="Activities_Filter_StatusLabel" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Activities_Filter_StatusAll" xml:space="preserve"><value>すべての活動</value></data>
+  <data name="Activities_Filter_StatusUpcoming" xml:space="preserve"><value>今後の予定</value></data>
+  <data name="Activities_Filter_StatusOverdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Activities_Filter_StatusCompleted" xml:space="preserve"><value>完了</value></data>
+  <data name="Activities_Filter_StatusPending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Activities_Filter_TypeLabel" xml:space="preserve"><value>種類</value></data>
+  <data name="Activities_Filter_TypeAll" xml:space="preserve"><value>すべての種類</value></data>
+  <data name="Activities_Filter_TypeCalls" xml:space="preserve"><value>通話</value></data>
+  <data name="Activities_Filter_TypeMeetings" xml:space="preserve"><value>会議</value></data>
+  <data name="Activities_Filter_TypeEmails" xml:space="preserve"><value>メール</value></data>
+  <data name="Activities_Filter_TypeTasks" xml:space="preserve"><value>タスク</value></data>
+  <data name="Activities_Filter_PriorityLabel" xml:space="preserve"><value>優先度</value></data>
+  <data name="Activities_Filter_PriorityAll" xml:space="preserve"><value>すべての優先度</value></data>
+  <data name="Activities_Filter_PriorityHigh" xml:space="preserve"><value>高</value></data>
+  <data name="Activities_Filter_PriorityMedium" xml:space="preserve"><value>中</value></data>
+  <data name="Activities_Filter_PriorityLow" xml:space="preserve"><value>低</value></data>
+  <data name="Activities_Filter_ApplyButton" xml:space="preserve"><value>フィルターを適用</value></data>
+  <data name="Activities_Stats_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Activities_Stats_ThisWeek" xml:space="preserve"><value>今週</value></data>
+  <data name="Activities_Stats_Pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Activities_Stats_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="Activities_Timeline_Title" xml:space="preserve"><value>活動タイムライン</value></data>
+  <data name="Activities_Timeline_NoResults" xml:space="preserve"><value>選択したフィルターに一致する活動が見つかりません。</value></data>
+  <data name="Activities_Chip_Completed" xml:space="preserve"><value>完了</value></data>
+  <data name="Activities_Chip_Overdue" xml:space="preserve"><value>期限超過</value></data>
+  <data name="Activities_Chip_Pending" xml:space="preserve"><value>保留中</value></data>
+  <data name="Activities_Chip_PriorityFormat" xml:space="preserve"><value>優先度: {0}</value></data>
+  <data name="Activities_Chip_DurationMinutes" xml:space="preserve"><value>{0} 分</value></data>
+  <data name="Activities_Chip_DueFormat" xml:space="preserve"><value>期限 {0}</value></data>
+  <data name="Activities_Outcome_Label" xml:space="preserve"><value>結果:</value></data>
+  <data name="Activities_NextSteps_Label" xml:space="preserve"><value>次のステップ:</value></data>
+  <data name="Activities_Action_Complete" xml:space="preserve"><value>完了</value></data>
+  <data name="Activities_Action_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="Activities_Action_Delete" xml:space="preserve"><value>削除</value></data>
+  <data name="Activities_Message_LoadError" xml:space="preserve"><value>活動の読み込みエラー: {0}</value></data>
+  <data name="Activities_Message_CompletedSuccess" xml:space="preserve"><value>活動を完了としてマークしました</value></data>
+  <data name="Activities_Message_CompleteError" xml:space="preserve"><value>活動の完了処理エラー: {0}</value></data>
+  <data name="Activities_Message_EditComingSoon" xml:space="preserve"><value>活動編集ダイアログは近日公開予定です</value></data>
+  <data name="Activities_Message_DeleteSuccess" xml:space="preserve"><value>活動が正常に削除されました</value></data>
+  <data name="Activities_Message_DeleteError" xml:space="preserve"><value>活動の削除エラー: {0}</value></data>
+  <data name="Activities_Message_AddComingSoon" xml:space="preserve"><value>活動追加ダイアログは近日公開予定です</value></data>
+  <data name="CustomerDetail_Breadcrumb_Customers" xml:space="preserve"><value>顧客</value></data>
+  <data name="CustomerDetail_Breadcrumb_Details" xml:space="preserve"><value>詳細</value></data>
+  <data name="CustomerDetail_Breadcrumb_New" xml:space="preserve"><value>新規</value></data>
+  <data name="CustomerDetail_Title_Edit" xml:space="preserve"><value>顧客詳細</value></data>
+  <data name="CustomerDetail_Title_New" xml:space="preserve"><value>新しい顧客</value></data>
+  <data name="CustomerDetail_NotFound" xml:space="preserve"><value>顧客が見つかりません。</value></data>
+  <data name="CustomerDetail_BasicInformation" xml:space="preserve"><value>基本情報</value></data>
+  <data name="CustomerDetail_Field_Name" xml:space="preserve"><value>顧客名</value></data>
+  <data name="CustomerDetail_Field_CompanyName" xml:space="preserve"><value>会社名</value></data>
+  <data name="CustomerDetail_Field_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="CustomerDetail_Field_Phone" xml:space="preserve"><value>電話</value></data>
+  <data name="CustomerDetail_Field_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="CustomerDetail_Status_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="CustomerDetail_Status_Inactive" xml:space="preserve"><value>無効</value></data>
+  <data name="CustomerDetail_Status_Prospect" xml:space="preserve"><value>見込み客</value></data>
+  <data name="CustomerDetail_Field_Segment" xml:space="preserve"><value>セグメント</value></data>
+  <data name="CustomerDetail_Field_SegmentPlaceholder" xml:space="preserve"><value>例: エンタープライズ、中小企業</value></data>
+  <data name="CustomerDetail_DescriptionHeading" xml:space="preserve"><value>説明</value></data>
+  <data name="CustomerDetail_Field_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="CustomerDetail_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="CustomerDetail_Button_Create" xml:space="preserve"><value>作成</value></data>
+  <data name="CustomerDetail_Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="CustomerDetail_Message_UpdateSuccess" xml:space="preserve"><value>顧客が正常に更新されました</value></data>
+  <data name="CustomerDetail_Message_UpdateFailed" xml:space="preserve"><value>顧客の更新に失敗しました</value></data>
+  <data name="CustomerDetail_Message_CreateSuccess" xml:space="preserve"><value>顧客が正常に作成されました</value></data>
+  <data name="CustomerDetail_Message_CreateFailed" xml:space="preserve"><value>顧客の作成に失敗しました</value></data>
+  <data name="CustomerDetail_Message_Error" xml:space="preserve"><value>エラー: {0}</value></data>
+  <data name="Customers_Breadcrumb_Customers" xml:space="preserve"><value>顧客</value></data>
+  <data name="Customers_Title" xml:space="preserve"><value>顧客</value></data>
+  <data name="Customers_AddButton" xml:space="preserve"><value>顧客を追加</value></data>
+  <data name="Customers_Summary_TotalCustomers" xml:space="preserve"><value>合計顧客数</value></data>
+  <data name="Customers_Summary_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="Customers_Summary_TotalLifetimeValue" xml:space="preserve"><value>合計生涯価値</value></data>
+  <data name="Customers_Summary_AvgLifetimeValue" xml:space="preserve"><value>平均生涯価値</value></data>
+  <data name="Customers_Grid_Title" xml:space="preserve"><value>顧客一覧</value></data>
+  <data name="Customers_Grid_SearchPlaceholder" xml:space="preserve"><value>顧客を検索...</value></data>
+  <data name="Customers_Filter_StatusLabel" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Customers_Filter_StatusAll" xml:space="preserve"><value>すべてのステータス</value></data>
+  <data name="Customers_Filter_StatusActive" xml:space="preserve"><value>有効</value></data>
+  <data name="Customers_Filter_StatusInactive" xml:space="preserve"><value>無効</value></data>
+  <data name="Customers_Filter_StatusProspect" xml:space="preserve"><value>見込み客</value></data>
+  <data name="Customers_Column_Company" xml:space="preserve"><value>会社</value></data>
+  <data name="Customers_Column_ContactPerson" xml:space="preserve"><value>担当者</value></data>
+  <data name="Customers_Column_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="Customers_Column_Phone" xml:space="preserve"><value>電話</value></data>
+  <data name="Customers_Column_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="Customers_Column_Segment" xml:space="preserve"><value>セグメント</value></data>
+  <data name="Customers_Column_LifetimeValue" xml:space="preserve"><value>生涯価値</value></data>
+  <data name="Customers_Column_Opportunities" xml:space="preserve"><value>商談</value></data>
+  <data name="Customers_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Customers_Message_DeleteSuccess" xml:space="preserve"><value>顧客が正常に削除されました</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Name" xml:space="preserve"><value>テンプレート名</value></data>
+  <data name="EmailTemplateEditorDialog_Field_NameRequired" xml:space="preserve"><value>名前は必須です</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Category" xml:space="preserve"><value>カテゴリー</value></data>
+  <data name="EmailTemplateEditorDialog_Field_CategoryRequired" xml:space="preserve"><value>カテゴリーは必須です</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Subject" xml:space="preserve"><value>件名</value></data>
+  <data name="EmailTemplateEditorDialog_Field_SubjectRequired" xml:space="preserve"><value>件名は必須です</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Body" xml:space="preserve"><value>本文</value></data>
+  <data name="EmailTemplateEditorDialog_Field_BodyRequired" xml:space="preserve"><value>本文は必須です</value></data>
+  <data name="EmailTemplateEditorDialog_MergeFieldLabel" xml:space="preserve"><value>結合フィールドを挿入:</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Active" xml:space="preserve"><value>有効</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="EmailTemplateEditorDialog_Message_Saved" xml:space="preserve"><value>テンプレートが保存されました</value></data>
+  <data name="EmailTemplates_Breadcrumb_EmailTemplates" xml:space="preserve"><value>メールテンプレート</value></data>
+  <data name="EmailTemplates_Title" xml:space="preserve"><value>メールテンプレート</value></data>
+  <data name="EmailTemplates_Subtitle" xml:space="preserve"><value>迅速でパーソナライズされたアウトリーチのための結合フィールド付き再利用可能なメッセージ。</value></data>
+  <data name="EmailTemplates_NewButton" xml:space="preserve"><value>新しいテンプレート</value></data>
+  <data name="EmailTemplates_SearchPlaceholder" xml:space="preserve"><value>テンプレートを検索...</value></data>
+  <data name="EmailTemplates_CategoryLabel" xml:space="preserve"><value>カテゴリー</value></data>
+  <data name="EmailTemplates_CategoryAll" xml:space="preserve"><value>すべてのカテゴリー</value></data>
+  <data name="EmailTemplates_NoResults" xml:space="preserve"><value>フィルターに一致するテンプレートがありません。</value></data>
+  <data name="EmailTemplates_InactiveChip" xml:space="preserve"><value>無効</value></data>
+  <data name="EmailTemplates_EditButton" xml:space="preserve"><value>編集</value></data>
+  <data name="EmailTemplates_DialogTitle_New" xml:space="preserve"><value>新しいテンプレート</value></data>
+  <data name="EmailTemplates_DialogTitle_Edit" xml:space="preserve"><value>テンプレートを編集</value></data>
+  <data name="EmailTemplates_Message_Saved" xml:space="preserve"><value>テンプレートが保存されました</value></data>
+  <data name="EmailTemplates_Message_Deleted" xml:space="preserve"><value>「{0}」を削除しました</value></data>
+  <data name="LeadForm_Breadcrumb_Leads" xml:space="preserve"><value>リード</value></data>
+  <data name="LeadForm_Breadcrumb_Edit" xml:space="preserve"><value>編集</value></data>
+  <data name="LeadForm_Breadcrumb_New" xml:space="preserve"><value>新規</value></data>
+  <data name="LeadForm_Title_Edit" xml:space="preserve"><value>リードを編集</value></data>
+  <data name="LeadForm_Title_New" xml:space="preserve"><value>新しいリード</value></data>
+  <data name="LeadForm_NotFound" xml:space="preserve"><value>リードが見つかりません。</value></data>
+  <data name="LeadForm_PersonalInformation" xml:space="preserve"><value>個人情報</value></data>
+  <data name="LeadForm_Field_FirstName" xml:space="preserve"><value>名</value></data>
+  <data name="LeadForm_Field_LastName" xml:space="preserve"><value>姓</value></data>
+  <data name="LeadForm_Field_Email" xml:space="preserve"><value>メール</value></data>
+  <data name="LeadForm_Field_Phone" xml:space="preserve"><value>電話</value></data>
+  <data name="LeadForm_CompanyInformation" xml:space="preserve"><value>会社情報</value></data>
+  <data name="LeadForm_Field_Company" xml:space="preserve"><value>会社</value></data>
+  <data name="LeadForm_Field_JobTitle" xml:space="preserve"><value>役職</value></data>
+  <data name="LeadForm_LeadDetails" xml:space="preserve"><value>リード詳細</value></data>
+  <data name="LeadForm_Field_Status" xml:space="preserve"><value>ステータス</value></data>
+  <data name="LeadForm_Field_Source" xml:space="preserve"><value>ソース</value></data>
+  <data name="LeadForm_Field_EstimatedValue" xml:space="preserve"><value>見積り金額</value></data>
+  <data name="LeadForm_Address" xml:space="preserve"><value>住所</value></data>
+  <data name="LeadForm_Field_StreetAddress" xml:space="preserve"><value>住所</value></data>
+  <data name="LeadForm_Field_City" xml:space="preserve"><value>市区町村</value></data>
+  <data name="LeadForm_Field_State" xml:space="preserve"><value>都道府県</value></data>
+  <data name="LeadForm_Field_PostalCode" xml:space="preserve"><value>郵便番号</value></data>
+  <data name="LeadForm_Field_Description" xml:space="preserve"><value>説明</value></data>
+  <data name="LeadForm_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="LeadForm_Button_Create" xml:space="preserve"><value>作成</value></data>
+  <data name="LeadForm_Button_Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="LeadForm_Message_UpdateSuccess" xml:space="preserve"><value>リードが正常に更新されました</value></data>
+  <data name="LeadForm_Message_UpdateFailed" xml:space="preserve"><value>リードの更新に失敗しました</value></data>
+  <data name="LeadForm_Message_CreateSuccess" xml:space="preserve"><value>リードが正常に作成されました</value></data>
+  <data name="LeadForm_Message_CreateFailed" xml:space="preserve"><value>リードの作成に失敗しました</value></data>
+  <data name="LeadForm_Message_Error" xml:space="preserve"><value>エラー: {0}</value></data>
+</root>

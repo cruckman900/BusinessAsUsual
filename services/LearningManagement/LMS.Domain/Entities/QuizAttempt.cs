@@ -27,5 +27,11 @@ public enum QuizAttemptStatus
 {
     InProgress,
     Completed,
-    Abandoned
+    Abandoned,
+
+    // Set when the attempt contains one or more ShortAnswer questions whose text didn't match any
+    // accepted answer and therefore couldn't be auto-graded. Score/Passed reflect only the
+    // auto-graded answers until an instructor/admin grades the remaining ones via
+    // GradeAnswerCommand, at which point the attempt is recalculated and moved to Completed.
+    PendingManualGrading
 }

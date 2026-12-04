@@ -32,8 +32,10 @@ builder.Services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 builder.Services.AddScoped<IQuoteService, QuoteService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 
-// Register event bus for cross-module integration events
-builder.Services.AddInProcessEventBus();
+// Event bus (in-process by default, or a real broker when EventBus:Provider=Broker).
+// Sales currently only publishes integration events (e.g. OrderConfirmed to Finance,
+// OrderCreated to CRM, OrderShipped to Inventory) and has no local handlers.
+builder.Services.AddEventBus(builder.Configuration, bus => { });
 
 // Register tenant-aware HTTP clients used for cross-module seed data fetches
 builder.Services.AddTransient<TenantPropagationHandler>();
@@ -66,7 +68,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // Health checks
 builder.Services.AddHealthChecks();
@@ -94,12 +97,11 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseCors("AllowAll");
-
-app.UseHttpsRedirection();
 
 // Tenant resolution middleware - must come before controllers so repositories can filter by CompanyId
 app.UseMiddleware<TenantResolutionMiddleware>();

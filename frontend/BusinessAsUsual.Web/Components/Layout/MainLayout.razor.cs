@@ -175,31 +175,23 @@ namespace BusinessAsUsual.Web.Components.Layout
                 }
             }
 
-            // Legacy hardcoded routes
-            if (path.StartsWith("/hr"))
-                _currentModule = "HR";
-            else if (path.StartsWith("/finance"))
-                _currentModule = "Finance";
-            else if (path.StartsWith("/crm"))
-                _currentModule = "CRM";
-            else if (path.StartsWith("/inventory"))
-                _currentModule = "Inventory";
-            else if (path.StartsWith("/sales"))
-                _currentModule = "Sales";
-            else if (path.StartsWith("/services"))
-                _currentModule = "Services";
-            else if (path.StartsWith("/lms"))
-                _currentModule = "Learning";
-            else if (path.StartsWith("/platform"))
-                _currentModule = "Platform";
-            else if (path.StartsWith("/timekeeping"))
-                _currentModule = "Timekeeping";
-            else if (path.StartsWith("/contractaudit"))
-                _currentModule = "Contract Audit";
-            else if (path.StartsWith("/admin"))
-                _currentModule = "Admin";
+            // Resolve module by matching the first URI segment against each
+            // discovered module's Key (e.g., "lms" -> ModuleDefinition.Key == "lms").
+            // This replaces the old hardcoded Name-based mapping, which broke
+            // whenever a module's registry DisplayName didn't match the
+            // hardcoded string (e.g., LMS = "Learning Management" vs "Learning").
+            var segments = path.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (segments.Length > 0 && Modules.Any())
+            {
+                var moduleKey = segments[0];
+                var module = Modules.FirstOrDefault(m =>
+                    string.Equals(m.Key, moduleKey, StringComparison.OrdinalIgnoreCase));
+                _currentModule = module?.Name;
+            }
             else
+            {
                 _currentModule = null;
+            }
         }
 
         private void SelectModule(string module)

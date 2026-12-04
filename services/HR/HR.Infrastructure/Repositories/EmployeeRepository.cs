@@ -59,12 +59,14 @@ public class EmployeeRepository : IEmployeeRepository
 
     public async Task<Employee> UpdateAsync(Employee employee)
     {
-        // Validate tenant ownership
-        var existing = await _context.Employees
+        // Validate tenant ownership without tracking a duplicate instance (AsNoTracking),
+        // since the caller's 'employee' instance is what we actually want EF to track/update.
+        var exists = await _context.Employees
+            .AsNoTracking()
             .Where(e => e.Id == employee.Id && e.CompanyId == _tenantContext.CompanyId)
-            .FirstOrDefaultAsync();
+            .AnyAsync();
 
-        if (existing == null)
+        if (!exists)
             throw new UnauthorizedAccessException($"Employee {employee.Id} not found or access denied.");
 
         _context.Employees.Update(employee);

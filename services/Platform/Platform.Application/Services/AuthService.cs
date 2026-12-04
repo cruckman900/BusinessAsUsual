@@ -121,7 +121,22 @@ public class AuthService : IAuthService
         var jwtSection = _configuration.GetSection("Jwt");
         var issuer = jwtSection["Issuer"] ?? throw new InvalidOperationException("Jwt:Issuer is not configured.");
         var audience = jwtSection["Audience"] ?? throw new InvalidOperationException("Jwt:Audience is not configured.");
-        var key = jwtSection["Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured.");
+
+        // Prefer JWT_SIGNING_KEY from the environment (populated via .env.local/.env.ci or AWS
+        // Secrets Manager by ConfigLoader.LoadEnvironmentVariables) so the real signing key is
+        // never committed to appsettings.json. Must match the key every other service validates
+        // against (see BusinessAsUsual.Infrastructure.Extensions.JwtAuthenticationExtensions).
+        var key = Environment.GetEnvironmentVariable("JWT_SIGNING_KEY");
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            key = jwtSection["Key"];
+        }
+        if (string.IsNullOrWhiteSpace(key))
+        {
+            throw new InvalidOperationException(
+                "JWT signing key is not configured. Set the JWT_SIGNING_KEY environment variable " +
+                "(via .env.local/.env.ci or AWS Secrets Manager) or Jwt:Key in configuration.");
+        }
         var expiryMinutes = int.TryParse(jwtSection["ExpiryMinutes"], out var minutes) ? minutes : 60;
 
         var claims = new List<Claim>

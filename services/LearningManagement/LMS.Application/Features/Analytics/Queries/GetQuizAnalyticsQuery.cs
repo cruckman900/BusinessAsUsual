@@ -153,8 +153,8 @@ public class GetQuizAnalyticsQueryHandler : IQueryHandler<GetQuizAnalyticsQuery,
                 continue;
             }
 
-            var correctCount = questionAnswers.Count(a => a.IsCorrect);
-            var incorrectCount = questionAnswers.Count(a => !a.IsCorrect);
+            var correctCount = questionAnswers.Count(a => a.IsCorrect == true);
+            var incorrectCount = questionAnswers.Count(a => a.IsCorrect == false);
             var successRate = Math.Round((decimal)correctCount / questionAnswers.Count * 100, 2);
 
             var metric = new QuestionMetricsDto
@@ -181,7 +181,7 @@ public class GetQuizAnalyticsQueryHandler : IQueryHandler<GetQuizAnalyticsQuery,
                     .ToDictionary(g => g.Key, g => g.Count());
 
                 // Find common wrong answers
-                var incorrectAnswers = questionAnswers.Where(a => !a.IsCorrect && a.SelectedOptionId.HasValue).ToList();
+                var incorrectAnswers = questionAnswers.Where(a => a.IsCorrect == false && a.SelectedOptionId.HasValue).ToList();
                 if (incorrectAnswers.Any())
                 {
                     metric.CommonWrongAnswers = incorrectAnswers

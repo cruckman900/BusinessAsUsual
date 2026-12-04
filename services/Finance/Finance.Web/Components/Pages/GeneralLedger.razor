@@ -1,25 +1,24 @@
 @page "/finance/gl"
 @page "/finance/gl/dashboard"
 @rendermode InteractiveServer
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject NavigationManager Navigation
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>General Ledger - Finance</PageTitle>
+<PageTitle>@Localizer["GeneralLedger_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">General Ledger</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.AccountTree" Class="mr-2" />
-        General Ledger
+        @Localizer["GeneralLedger_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Manage chart of accounts, journal entries, and financial reporting
+        @Localizer["GeneralLedger_Subtitle"]
     </MudText>
 
     <!-- Main GL Module Cards -->
@@ -29,15 +28,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.AccountTree" Size="Size.Large" Color="Color.Success" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Chart of Accounts</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_ChartOfAccounts"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Manage account hierarchy and structure
+                        @Localizer["GeneralLedger_ChartOfAccounts_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["GeneralLedger_Live"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/gl/chart-of-accounts">
-                        Manage Accounts
+                        @Localizer["GeneralLedger_ManageAccounts"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -48,15 +47,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Receipt" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Journal Entries</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_JournalEntries"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Record manual entries and adjustments
+                        @Localizer["GeneralLedger_JournalEntries_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["GeneralLedger_Live"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/gl/journal-entries">
-                        View Entries
+                        @Localizer["GeneralLedger_ViewEntries"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -67,15 +66,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.BarChart" Size="Size.Large" Color="Color.Info" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Trial Balance</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_TrialBalance"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Verify ledger balance integrity
+                        @Localizer["GeneralLedger_TrialBalance_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">✓ Live</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Text">@Localizer["GeneralLedger_Live"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/gl/trial-balance">
-                        View Report
+                        @Localizer["GeneralLedger_ViewReport"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -86,15 +85,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.History" Size="Size.Large" Color="Color.Secondary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Account History</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_AccountHistory"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        View detailed transaction history for any account
+                        @Localizer["GeneralLedger_AccountHistory_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@Localizer["GeneralLedger_ComingSoon"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Disabled="true">
-                        View History
+                        @Localizer["GeneralLedger_ViewHistory"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -105,15 +104,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Assessment" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Financial Statements</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_FinancialStatements"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        P&L, Balance Sheet, and Cash Flow reports
+                        @Localizer["GeneralLedger_FinancialStatements_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@Localizer["GeneralLedger_ComingSoon"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Disabled="true">
-                        View Statements
+                        @Localizer["GeneralLedger_ViewStatements"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -124,15 +123,15 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Size="Size.Large" Color="Color.Tertiary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Budgets</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["GeneralLedger_Budgets"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Budget planning and variance analysis
+                        @Localizer["GeneralLedger_Budgets_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Secondary" Variant="Variant.Text">@Localizer["GeneralLedger_ComingSoon"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Disabled="true">
-                        Manage Budgets
+                        @Localizer["GeneralLedger_ManageBudgets"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -143,52 +142,53 @@
     <MudPaper Class="pa-4" Elevation="1">
         <MudText Typo="Typo.h6" GutterBottom="true">
             <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
-            About General Ledger
+            @Localizer["GeneralLedger_About"]
         </MudText>
         <MudText Typo="Typo.body2" Class="mb-4">
-            The General Ledger is the core of your accounting system, providing a complete record of all financial transactions.
+            @Localizer["GeneralLedger_About_Description"]
         </MudText>
         <MudList T="string" Dense="true">
             <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                <strong>Chart of Accounts</strong> - Define and organize your account structure across all five account types (Assets, Liabilities, Equity, Revenue, Expenses)
+                @Localizer["GeneralLedger_About_ChartOfAccounts"]
             </MudListItem>
             <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                <strong>Journal Entries</strong> - Record manual entries, adjustments, and corrections with full debit/credit validation
+                @Localizer["GeneralLedger_About_JournalEntries"]
             </MudListItem>
             <MudListItem T="string" Icon="@Icons.Material.Filled.Check">
-                <strong>Trial Balance</strong> - Verify your books are in balance with real-time debit and credit totals
+                @Localizer["GeneralLedger_About_TrialBalance"]
             </MudListItem>
             <MudListItem T="string" Icon="@Icons.Material.Filled.Schedule">
-                <strong>Account History</strong> - Drill down into any account to see detailed transaction history (Coming Soon)
+                @Localizer["GeneralLedger_About_AccountHistory"]
             </MudListItem>
             <MudListItem T="string" Icon="@Icons.Material.Filled.Schedule">
-                <strong>Financial Statements</strong> - Generate P&L, Balance Sheet, and Cash Flow statements (Coming Soon)
+                @Localizer["GeneralLedger_About_FinancialStatements"]
             </MudListItem>
             <MudListItem T="string" Icon="@Icons.Material.Filled.Schedule">
-                <strong>Budgets</strong> - Create budgets and track actual vs. budgeted performance (Coming Soon)
+                @Localizer["GeneralLedger_About_Budgets"]
             </MudListItem>
         </MudList>
 
         <MudDivider Class="my-4" />
 
         <MudText Typo="Typo.body2" Color="Color.Secondary">
-            <strong>Key Features:</strong>
+            <strong>@Localizer["GeneralLedger_KeyFeatures"]</strong>
         </MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-2">
-            • <strong>Double-Entry Accounting</strong> - Every transaction maintains the fundamental accounting equation
+            • @Localizer["GeneralLedger_Feature_DoubleEntry"]
         </MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary">
-            • <strong>Auto-Posting</strong> - Invoices, bills, and payments automatically create journal entries
+            • @Localizer["GeneralLedger_Feature_AutoPosting"]
         </MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary">
-            • <strong>Real-Time Balances</strong> - Account balances update instantly as entries are posted
+            • @Localizer["GeneralLedger_Feature_RealTimeBalances"]
         </MudText>
         <MudText Typo="Typo.body2" Color="Color.Secondary">
-            • <strong>Audit Trail</strong> - Complete history of all entries with source tracking and void capability
+            • @Localizer["GeneralLedger_Feature_AuditTrail"]
         </MudText>
     </MudPaper>
 </MudContainer>
 
 @code {
-    // No code needed for dashboard
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "General Ledger");
 }

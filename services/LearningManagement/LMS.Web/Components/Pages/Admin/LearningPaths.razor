@@ -1,0 +1,287 @@
+@page "/admin/learning-paths"
+@page "/lms/admin/learning-paths"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.LearningPaths.Commands
+@using LMS.Application.Features.LearningPaths.Queries
+@using LMS.Domain.DTOs
+@using LMS.Domain.Entities
+@using LMS.Domain.Repositories
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQueryHandler<GetLearningPathsQuery, Result<List<LearningPathDto>>> GetLearningPathsQueryHandler
+@inject ICommandHandler<CreateLearningPathCommand, Result<Guid>> CreateLearningPathCommandHandler
+@inject ICourseRepository CourseRepository
+@inject ISnackbar Snackbar
+
+<PageTitle>Learning Paths - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" Class="mb-4">
+        <MudIcon Icon="@Icons.Material.Filled.AltRoute" Class="mr-2" />
+        Learning Paths
+    </MudText>
+
+    <MudButton Variant="Variant.Filled" Color="Color.Primary" Class="mb-4"
+               StartIcon="@Icons.Material.Filled.Add"
+               OnClick="@OpenCreateDialog">
+        Create New Learning Path
+    </MudButton>
+
+    @if (_loading)
+    {
+        <MudProgressCircular Color="Color.Primary" Indeterminate="true" />
+    }
+    else if (_paths != null && _paths.Any())
+    {
+        <MudGrid>
+            @foreach (var path in _paths)
+            {
+                <MudItem xs="12" md="6" lg="4">
+                    <MudCard>
+                        <MudCardHeader>
+                            <CardHeaderContent>
+                                <MudText Typo="Typo.h6">@path.Title</MudText>
+                                <MudText Typo="Typo.body2" Color="Color.Secondary">@path.Category | @path.Difficulty</MudText>
+                            </CardHeaderContent>
+                        </MudCardHeader>
+                        <MudCardContent>
+                            <MudText>@path.Description</MudText>
+                            <MudText Typo="Typo.body2" Class="mt-2">
+                                <strong>Courses:</strong> @path.CourseCount
+                            </MudText>
+                            <MudText Typo="Typo.body2">
+                                <strong>Estimated:</strong> @path.EstimatedHours hours
+                            </MudText>
+                            <MudChip T="string" Size="Size.Small" Color="@(path.IsPublished ? Color.Success : Color.Default)">
+                                @(path.IsPublished ? "Published" : "Draft")
+                            </MudChip>
+                        </MudCardContent>
+                        <MudCardActions>
+                            <MudButton Variant="Variant.Text"
+                                       Color="Color.Primary"
+                                       StartIcon="@Icons.Material.Filled.Visibility"
+                                       Href="@($"/lms/admin/learning-paths/{path.Id}")">
+                                View Details
+                            </MudButton>
+                        </MudCardActions>
+                    </MudCard>
+                </MudItem>
+            }
+        </MudGrid>
+    }
+    else
+    {
+        <MudAlert Severity="Severity.Info">No learning paths found. Create your first learning path to get started!</MudAlert>
+    }
+</MudContainer>
+
+<MudDialog @bind-Visible="_showCreateDialog" Options="_dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">Create Learning Path</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="_form">
+            <MudTextField @bind-Value="_model.Title"
+                          Label="Title"
+                          Required="true"
+                          RequiredError="Title is required"
+                          Class="mb-3" />
+
+            <MudTextField @bind-Value="_model.Description"
+                          Label="Description"
+                          Lines="3"
+                          Class="mb-3" />
+
+            <MudTextField @bind-Value="_model.Category"
+                          Label="Category"
+                          Class="mb-3" />
+
+            <MudSelect T="string" @bind-Value="_model.Difficulty" Label="Difficulty" Class="mb-3">
+                @foreach (var difficulty in Enum.GetValues<CourseDifficulty>())
+                {
+                    <MudSelectItem T="string" Value="@difficulty.ToString()">@difficulty.ToString()</MudSelectItem>
+                }
+            </MudSelect>
+
+            <MudNumericField @bind-Value="_model.EstimatedHours"
+                              Label="Estimated Hours"
+                              Min="0"
+                              Class="mb-3" />
+
+            <MudDivider Class="my-3" />
+            <MudText Typo="Typo.subtitle1" Class="mb-2">Courses</MudText>
+
+            @if (_availableCourses == null)
+            {
+                <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Small" />
+            }
+            else if (!_availableCourses.Any())
+            {
+                <MudAlert Severity="Severity.Warning" Dense="true">No courses available. Create a course first.</MudAlert>
+            }
+            else
+            {
+                <MudSelect T="Guid" Label="Add a course" Value="Guid.Empty" ValueChanged="@AddCourse" Class="mb-3">
+                    @foreach (var course in _availableCourses.Where(c => _selectedCourses.All(sc => sc.CourseId != c.Id)))
+                    {
+                        <MudSelectItem T="Guid" Value="@course.Id">@course.Title</MudSelectItem>
+                    }
+                </MudSelect>
+
+                @if (_selectedCourses.Any())
+                {
+                    <MudList T="string" Dense="true">
+                        @foreach (var selected in _selectedCourses.OrderBy(c => c.OrderIndex))
+                        {
+                            <MudListItem T="string">
+                                <div class="d-flex align-center justify-space-between" style="width: 100%;">
+                                    <MudText>@(selected.OrderIndex + 1). @GetCourseTitle(selected.CourseId)</MudText>
+                                    <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                                   Size="Size.Small"
+                                                   Color="Color.Error"
+                                                   OnClick="@(() => RemoveCourse(selected))" />
+                                </div>
+                            </MudListItem>
+                        }
+                    </MudList>
+                }
+            }
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showCreateDialog = false)">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" Disabled="@_isSaving" OnClick="@CreatePathAsync">
+            Create
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Learning Paths");
+
+    private List<LearningPathDto>? _paths;
+    private List<Course>? _availableCourses;
+    private readonly List<PathCourseInput> _selectedCourses = new();
+    private bool _loading = true;
+    private bool _isSaving;
+    private bool _showCreateDialog;
+    private MudForm _form = new();
+    private CreateLearningPathRequest _model = new();
+    private readonly DialogOptions _dialogOptions = new() { MaxWidth = MaxWidth.Medium, FullWidth = true };
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadPathsAsync();
+    }
+
+    private async Task LoadPathsAsync()
+    {
+        _loading = true;
+
+        var result = await GetLearningPathsQueryHandler.HandleAsync(new GetLearningPathsQuery { PublishedOnly = false }, CancellationToken.None);
+        if (result.Success)
+        {
+            _paths = result.Data;
+        }
+        else
+        {
+            Snackbar.Add($"❌ Failed to load learning paths: {result.ErrorMessage}", Severity.Error);
+        }
+
+        _loading = false;
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        _model = new CreateLearningPathRequest { Difficulty = CourseDifficulty.Beginner.ToString() };
+        _selectedCourses.Clear();
+        _showCreateDialog = true;
+
+        if (_availableCourses == null)
+        {
+            _availableCourses = (await CourseRepository.GetAllAsync()).ToList();
+        }
+    }
+
+    private string GetCourseTitle(Guid courseId)
+    {
+        return _availableCourses?.FirstOrDefault(c => c.Id == courseId)?.Title ?? "(unknown course)";
+    }
+
+    private void AddCourse(Guid courseId)
+    {
+        if (courseId == Guid.Empty || _selectedCourses.Any(c => c.CourseId == courseId))
+        {
+            return;
+        }
+
+        _selectedCourses.Add(new PathCourseInput
+        {
+            CourseId = courseId,
+            OrderIndex = _selectedCourses.Count,
+            IsRequired = true
+        });
+    }
+
+    private void RemoveCourse(PathCourseInput course)
+    {
+        _selectedCourses.Remove(course);
+
+        // Re-number remaining courses so OrderIndex stays contiguous.
+        for (var i = 0; i < _selectedCourses.Count; i++)
+        {
+            _selectedCourses[i].OrderIndex = i;
+        }
+    }
+
+    private async Task CreatePathAsync()
+    {
+        await _form.Validate();
+        if (!_form.IsValid)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_model.Title))
+        {
+            Snackbar.Add("⚠️ Title is required.", Severity.Warning);
+            return;
+        }
+
+        _model.Courses = _selectedCourses;
+
+        _isSaving = true;
+        try
+        {
+            var command = new CreateLearningPathCommand
+            {
+                Request = _model,
+                CreatedBy = "admin" // TODO: Get from auth context once shell auth flows into LMS.Web.
+            };
+
+            var result = await CreateLearningPathCommandHandler.HandleAsync(command, CancellationToken.None);
+            if (result.Success)
+            {
+                Snackbar.Add("✅ Learning path created!", Severity.Success);
+                _showCreateDialog = false;
+                await LoadPathsAsync();
+            }
+            else
+            {
+                Snackbar.Add($"❌ {result.ErrorMessage}", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"❌ Failed to create learning path: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _isSaving = false;
+        }
+    }
+}

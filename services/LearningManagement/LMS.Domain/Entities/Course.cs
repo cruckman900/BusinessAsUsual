@@ -31,6 +31,12 @@ public class Course : BaseEntity
     public ICollection<Module> Modules { get; set; } = new List<Module>();
     public ICollection<Assignment> Assignments { get; set; } = new List<Assignment>();
     public ICollection<CourseCompletion> Completions { get; set; } = new List<CourseCompletion>();
+
+    /// <summary>
+    /// Course-level quizzes (e.g. a final test covering the whole course), as opposed
+    /// to <see cref="Lesson.Quizzes"/> which are inline within a single lesson.
+    /// </summary>
+    public ICollection<Quiz> Quizzes { get; set; } = new List<Quiz>();
 }
 
 public enum CourseStatus

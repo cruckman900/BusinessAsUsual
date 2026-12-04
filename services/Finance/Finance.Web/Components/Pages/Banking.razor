@@ -3,36 +3,34 @@
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Banking</PageTitle>
+<PageTitle>@Localizer["Banking_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Banking</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => _createAccountDialogVisible = true)">
+                @Localizer["Banking_AddBankAccount"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.AccountBalance" Class="mr-2" />
-                Banking
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Manage bank accounts and transactions</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => _createAccountDialogVisible = true)">
-            Add Bank Account
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.AccountBalance" Class="mr-2" />
+        @Localizer["Banking_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["Banking_Subtitle"]</MudText>
 
     @if (_loadingAccounts)
     {
@@ -52,22 +50,22 @@
                             </CardHeaderContent>
                             <CardHeaderActions>
                                 <MudChip T="string" Size="Size.Small" Color="@(account.IsActive ? Color.Success : Color.Default)">
-                                    @(account.IsActive ? "Active" : "Inactive")
+                                    @(account.IsActive ? Localizer["Banking_Status_Active"] : Localizer["Banking_Status_Inactive"])
                                 </MudChip>
                             </CardHeaderActions>
                         </MudCardHeader>
                         <MudCardContent>
                             <MudText Typo="Typo.body2" Color="Color.Secondary">@account.AccountType - @account.AccountNumber</MudText>
                             <MudText Typo="Typo.h5" Class="mt-2" Color="Color.Primary">@account.CurrentBalance.ToString("C2")</MudText>
-                            <MudText Typo="Typo.caption">Available: @account.AvailableBalance.ToString("C2")</MudText>
+                            <MudText Typo="Typo.caption">@Localizer["Banking_Available", account.AvailableBalance.ToString("C2")]</MudText>
                             @if (account.LastReconciledDate.HasValue)
                             {
-                                <MudText Typo="Typo.caption" Class="mt-2">Last reconciled: @account.LastReconciledDate.Value.ToString("MMM dd, yyyy")</MudText>
+                                <MudText Typo="Typo.caption" Class="mt-2">@Localizer["Banking_LastReconciled", account.LastReconciledDate.Value.ToString("MMM dd, yyyy")]</MudText>
                             }
                         </MudCardContent>
                         <MudCardActions>
-                            <MudButton Size="Size.Small" Color="Color.Primary" OnClick="@(() => ViewTransactions(account.Id))">View Transactions</MudButton>
-                            <MudButton Size="Size.Small" Color="Color.Secondary" OnClick="@(() => AddTransaction(account.Id))">Add Transaction</MudButton>
+                            <MudButton Size="Size.Small" Color="Color.Primary" OnClick="@(() => ViewTransactions(account.Id))">@Localizer["Banking_ViewTransactions"]</MudButton>
+                            <MudButton Size="Size.Small" Color="Color.Secondary" OnClick="@(() => AddTransaction(account.Id))">@Localizer["Banking_AddTransaction"]</MudButton>
                         </MudCardActions>
                     </MudCard>
                 </MudItem>
@@ -79,8 +77,8 @@
         {
             <MudPaper Class="mt-4 pa-4" Elevation="2">
                 <div class="d-flex justify-space-between align-center mb-3">
-                    <MudText Typo="Typo.h6">Transactions - @_accounts.FirstOrDefault(a => a.Id == _selectedAccountId)?.AccountName</MudText>
-                    <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="@(() => _selectedAccountId = null)">Close</MudButton>
+                    <MudText Typo="Typo.h6">@Localizer["Banking_TransactionsFor", _accounts.FirstOrDefault(a => a.Id == _selectedAccountId)?.AccountName ?? string.Empty]</MudText>
+                    <MudButton Size="Size.Small" Variant="Variant.Text" OnClick="@(() => _selectedAccountId = null)">@Localizer["Banking_Close"]</MudButton>
                 </div>
 
                 @if (_loadingTransactions)
@@ -97,37 +95,37 @@
                                     ShowToolbar="false"
                                     ShowSearch="false">
                         <ChildContent>
-                            <PropertyColumn Property="x => x.TransactionDate" Title="Date" Format="MMM dd, yyyy" T="BankTransactionDto" TProperty="DateTime" />
-                            <PropertyColumn Property="x => x.Description" Title="Description" T="BankTransactionDto" TProperty="string" />
-                            <PropertyColumn Property="x => x.Reference" Title="Reference" T="BankTransactionDto" TProperty="string">
+                            <PropertyColumn Property="x => x.TransactionDate" Title="@Localizer["Banking_Column_Date"]" Format="MMM dd, yyyy" T="BankTransactionDto" TProperty="DateTime" />
+                            <PropertyColumn Property="x => x.Description" Title="@Localizer["Banking_Column_Description"]" T="BankTransactionDto" TProperty="string" />
+                            <PropertyColumn Property="x => x.Reference" Title="@Localizer["Banking_Column_Reference"]" T="BankTransactionDto" TProperty="string">
                                 <CellTemplate>
                                     @(context.Item.Reference ?? "-")
                                 </CellTemplate>
                             </PropertyColumn>
-                            <PropertyColumn Property="x => x.Type" Title="Type" T="BankTransactionDto" TProperty="string" />
-                            <PropertyColumn Property="x => x.Amount" Title="Amount" T="BankTransactionDto" TProperty="decimal">
+                            <PropertyColumn Property="x => x.Type" Title="@Localizer["Banking_Column_Type"]" T="BankTransactionDto" TProperty="string" />
+                            <PropertyColumn Property="x => x.Amount" Title="@Localizer["Banking_Column_Amount"]" T="BankTransactionDto" TProperty="decimal">
                                 <CellTemplate>
                                     <MudText Color="@(context.Item.Amount > 0 ? Color.Success : Color.Error)">
                                         @context.Item.Amount.ToString("C2")
                                     </MudText>
                                 </CellTemplate>
                             </PropertyColumn>
-                            <PropertyColumn Property="x => x.RunningBalance" Title="Balance" Format="C2" T="BankTransactionDto" TProperty="decimal" />
-                            <PropertyColumn Property="x => x.IsReconciled" Title="Status" T="BankTransactionDto" TProperty="bool">
+                            <PropertyColumn Property="x => x.RunningBalance" Title="@Localizer["Banking_Column_Balance"]" Format="C2" T="BankTransactionDto" TProperty="decimal" />
+                            <PropertyColumn Property="x => x.IsReconciled" Title="@Localizer["Banking_Column_Status"]" T="BankTransactionDto" TProperty="bool">
                                 <CellTemplate>
                                     <MudChip T="string" Size="Size.Small" Color="@(context.Item.IsReconciled ? Color.Success : Color.Warning)">
-                                        @(context.Item.IsReconciled ? "Reconciled" : "Pending")
+                                        @(context.Item.IsReconciled ? Localizer["Banking_Status_Reconciled"] : Localizer["Banking_Status_Pending"])
                                     </MudChip>
                                 </CellTemplate>
                             </PropertyColumn>
-                            <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="BankTransactionDto">
+                            <TemplateColumn Title="@Localizer["Banking_Column_Actions"]" Sortable="false" Filterable="false" T="BankTransactionDto">
                                 <CellTemplate>
                                      @if (!context.Item.IsReconciled)
                                     {
                                         <MudIconButton Icon="@Icons.Material.Filled.CheckCircle"
                                                        Color="Color.Success"
                                                        Size="Size.Small"
-                                                       title="Reconcile"
+                                                       title="@Localizer["Banking_Reconcile"]"
                                                        OnClick="@(() => ReconcileTransaction(context.Item.Id))" />
                                     }
                                     <MudIconButton Icon="@Icons.Material.Filled.Delete"
@@ -141,7 +139,7 @@
                 }
                 else
                 {
-                    <MudAlert Severity="Severity.Info">No transactions found for this account.</MudAlert>
+                    <MudAlert Severity="Severity.Info">@Localizer["Banking_NoTransactions"]</MudAlert>
                 }
             </MudPaper>
         }
@@ -149,7 +147,7 @@
     else
     {
         <MudAlert Severity="Severity.Info" Variant="Variant.Filled">
-            No bank accounts found. Add your first bank account to get started.
+            @Localizer["Banking_NoAccounts"]
         </MudAlert>
     }
 </MudContainer>
@@ -157,27 +155,27 @@
 <!-- Create Account Dialog -->
 <MudDialog @bind-Visible="_createAccountDialogVisible" Options="new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true }">
     <DialogContent>
-        <MudText Typo="Typo.h6" Class="mb-4">Add Bank Account</MudText>
+        <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Banking_Dialog_AddAccount_Title"]</MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12">
-                <MudTextField @bind-Value="_accountName" Label="Account Name" Required="true" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_accountName" Label="@Localizer["Banking_Dialog_AccountName"]" Required="true" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudTextField @bind-Value="_bankName" Label="Bank Name" Required="true" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_bankName" Label="@Localizer["Banking_Dialog_BankName"]" Required="true" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudTextField @bind-Value="_accountNumber" Label="Account Number" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_accountNumber" Label="@Localizer["Banking_Dialog_AccountNumber"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudSelect T="string" @bind-Value="_accountType" Label="Account Type" Variant="Variant.Outlined">
-                    <MudSelectItem Value="@("Checking")">Checking</MudSelectItem>
-                    <MudSelectItem Value="@("Savings")">Savings</MudSelectItem>
-                    <MudSelectItem Value="@("Credit Card")">Credit Card</MudSelectItem>
-                    <MudSelectItem Value="@("Line of Credit")">Line of Credit</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_accountType" Label="@Localizer["Banking_Dialog_AccountType"]" Variant="Variant.Outlined">
+                    <MudSelectItem Value="@("Checking")">@Localizer["Banking_Dialog_AccountType_Checking"]</MudSelectItem>
+                    <MudSelectItem Value="@("Savings")">@Localizer["Banking_Dialog_AccountType_Savings"]</MudSelectItem>
+                    <MudSelectItem Value="@("Credit Card")">@Localizer["Banking_Dialog_AccountType_CreditCard"]</MudSelectItem>
+                    <MudSelectItem Value="@("Line of Credit")">@Localizer["Banking_Dialog_AccountType_LineOfCredit"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudNumericField @bind-Value="_openingBalance" Label="Opening Balance" Variant="Variant.Outlined" Format="C2" />
+                <MudNumericField @bind-Value="_openingBalance" Label="@Localizer["Banking_Dialog_OpeningBalance"]" Variant="Variant.Outlined" Format="C2" />
             </MudItem>
         </MudGrid>
         @if (!string.IsNullOrEmpty(_error))
@@ -186,9 +184,9 @@
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _createAccountDialogVisible = false)">Cancel</MudButton>
+        <MudButton OnClick="@(() => _createAccountDialogVisible = false)">@Localizer["Banking_Dialog_Cancel"]</MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="CreateAccountAsync" Disabled="_submitting">
-            @(_submitting ? "Creating..." : "Create Account")
+            @(_submitting ? Localizer["Banking_Dialog_Creating"] : Localizer["Banking_Dialog_CreateAccount"])
         </MudButton>
     </DialogActions>
 </MudDialog>
@@ -196,28 +194,28 @@
 <!-- Add Transaction Dialog -->
 <MudDialog @bind-Visible="_addTransactionDialogVisible" Options="new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true }">
     <DialogContent>
-        <MudText Typo="Typo.h6" Class="mb-4">Add Transaction</MudText>
+        <MudText Typo="Typo.h6" Class="mb-4">@Localizer["Banking_Dialog_AddTransaction_Title"]</MudText>
         <MudGrid Spacing="2">
             <MudItem xs="12" md="6">
-                <MudDatePicker @bind-Date="_transactionDate" Label="Transaction Date" Variant="Variant.Outlined" />
+                <MudDatePicker @bind-Date="_transactionDate" Label="@Localizer["Banking_Dialog_TransactionDate"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudSelect T="string" @bind-Value="_transactionType" Label="Type" Variant="Variant.Outlined">
-                    <MudSelectItem Value="@("Credit")">Deposit (Credit)</MudSelectItem>
-                    <MudSelectItem Value="@("Debit")">Withdrawal (Debit)</MudSelectItem>
+                <MudSelect T="string" @bind-Value="_transactionType" Label="@Localizer["Banking_Dialog_Type"]" Variant="Variant.Outlined">
+                    <MudSelectItem Value="@("Credit")">@Localizer["Banking_Dialog_Type_Deposit"]</MudSelectItem>
+                    <MudSelectItem Value="@("Debit")">@Localizer["Banking_Dialog_Type_Withdrawal"]</MudSelectItem>
                 </MudSelect>
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_description" Label="Description" Required="true" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_description" Label="@Localizer["Banking_Dialog_Description"]" Required="true" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudNumericField @bind-Value="_transactionAmount" Label="Amount" Min="0m" Required="true" Variant="Variant.Outlined" Format="C2" />
+                <MudNumericField @bind-Value="_transactionAmount" Label="@Localizer["Banking_Dialog_Amount"]" Min="0m" Required="true" Variant="Variant.Outlined" Format="C2" />
             </MudItem>
             <MudItem xs="12" md="6">
-                <MudTextField @bind-Value="_reference" Label="Reference" Variant="Variant.Outlined" />
+                <MudTextField @bind-Value="_reference" Label="@Localizer["Banking_Dialog_Reference"]" Variant="Variant.Outlined" />
             </MudItem>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_category" Label="Category" Variant="Variant.Outlined" Placeholder="e.g., Customer Payment, Vendor Payment, Payroll..." />
+                <MudTextField @bind-Value="_category" Label="@Localizer["Banking_Dialog_Category"]" Variant="Variant.Outlined" Placeholder="@Localizer["Banking_Dialog_Category_Placeholder"]" />
             </MudItem>
         </MudGrid>
         @if (!string.IsNullOrEmpty(_error))
@@ -226,14 +224,17 @@
         }
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="@(() => _addTransactionDialogVisible = false)">Cancel</MudButton>
+        <MudButton OnClick="@(() => _addTransactionDialogVisible = false)">@Localizer["Banking_Dialog_Cancel"]</MudButton>
         <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="CreateTransactionAsync" Disabled="_submitting">
-            @(_submitting ? "Adding..." : "Add Transaction")
+            @(_submitting ? Localizer["Banking_Dialog_Adding"] : Localizer["Banking_AddTransaction"])
         </MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "Banking");
+
     private bool _loadingAccounts = true;
     private bool _loadingTransactions;
     private List<BankAccountDto> _accounts = new();
@@ -274,7 +275,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load bank accounts: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Banking_Error_LoadAccounts", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -294,7 +295,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load transactions: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Banking_Error_LoadTransactions", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -313,7 +314,7 @@
         _error = null;
         if (string.IsNullOrWhiteSpace(_accountName))
         {
-            _error = "Account name is required.";
+            _error = Localizer["Banking_Error_AccountNameRequired"];
             return;
         }
 
@@ -334,19 +335,19 @@
             var response = await http.PostAsJsonAsync("api/banking/accounts", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Bank account created successfully", Severity.Success);
+                Snackbar.Add(Localizer["Banking_Success_AccountCreated"], Severity.Success);
                 _createAccountDialogVisible = false;
                 ResetAccountForm();
                 await LoadAccountsAsync();
             }
             else
             {
-                _error = $"Failed to create account: {response.StatusCode}";
+                _error = Localizer["Banking_Error_CreateAccount", response.StatusCode];
             }
         }
         catch (Exception ex)
         {
-            _error = $"Error: {ex.Message}";
+            _error = Localizer["Banking_Error_Generic", ex.Message];
         }
         finally
         {
@@ -359,7 +360,7 @@
         _error = null;
         if (string.IsNullOrWhiteSpace(_description))
         {
-            _error = "Description is required.";
+            _error = Localizer["Banking_Error_DescriptionRequired"];
             return;
         }
 
@@ -383,7 +384,7 @@
             var response = await http.PostAsJsonAsync("api/banking/transactions", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Transaction added successfully", Severity.Success);
+                Snackbar.Add(Localizer["Banking_Success_TransactionAdded"], Severity.Success);
                 _addTransactionDialogVisible = false;
                 ResetTransactionForm();
                 await LoadAccountsAsync();
@@ -394,12 +395,12 @@
             }
             else
             {
-                _error = $"Failed to add transaction: {response.StatusCode}";
+                _error = Localizer["Banking_Error_CreateTransaction", response.StatusCode];
             }
         }
         catch (Exception ex)
         {
-            _error = $"Error: {ex.Message}";
+            _error = Localizer["Banking_Error_Generic", ex.Message];
         }
         finally
         {
@@ -417,7 +418,7 @@
             var response = await http.PostAsJsonAsync("api/banking/reconcile", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Transaction reconciled", Severity.Success);
+                Snackbar.Add(Localizer["Banking_Success_TransactionReconciled"], Severity.Success);
                 if (!string.IsNullOrEmpty(_selectedAccountId))
                 {
                     await ViewTransactions(_selectedAccountId);
@@ -425,12 +426,12 @@
             }
             else
             {
-                Snackbar.Add("Failed to reconcile transaction", Severity.Error);
+                Snackbar.Add(Localizer["Banking_Error_ReconcileTransaction"], Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Banking_Error_Generic", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -442,7 +443,7 @@
             var response = await http.DeleteAsync($"api/banking/transactions/{transactionId}");
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Transaction deleted", Severity.Success);
+                Snackbar.Add(Localizer["Banking_Success_TransactionDeleted"], Severity.Success);
                 await LoadAccountsAsync();
                 if (!string.IsNullOrEmpty(_selectedAccountId))
                 {
@@ -451,12 +452,12 @@
             }
             else
             {
-                Snackbar.Add("Failed to delete transaction", Severity.Error);
+                Snackbar.Add(Localizer["Banking_Error_DeleteTransaction"], Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Banking_Error_Generic", ex.Message].Value, Severity.Error);
         }
     }
 

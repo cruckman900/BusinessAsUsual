@@ -1,0 +1,784 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Dashboard_Card_Receivables_Title" xml:space="preserve"><value>Crediti verso Clienti</value></data>
+  <data name="Dashboard_Card_Receivables_Description" xml:space="preserve"><value>Gestisci le fatture dei clienti e gli incassi.</value></data>
+  <data name="Dashboard_Card_Receivables_Button" xml:space="preserve"><value>Gestisci Crediti</value></data>
+  <data name="Dashboard_Card_Receivables_StatSuffix" xml:space="preserve"><value>In Sospeso</value></data>
+  <data name="Dashboard_Card_Payables_Title" xml:space="preserve"><value>Debiti verso Fornitori</value></data>
+  <data name="Dashboard_Card_Payables_Description" xml:space="preserve"><value>Monitora le fatture dei fornitori e i pagamenti in uscita.</value></data>
+  <data name="Dashboard_Card_Payables_Button" xml:space="preserve"><value>Gestisci Debiti</value></data>
+  <data name="Dashboard_Card_Payables_StatSuffix" xml:space="preserve"><value>Scaduto</value></data>
+  <data name="Dashboard_Card_Payments_Title" xml:space="preserve"><value>Pagamenti</value></data>
+  <data name="Dashboard_Card_Payments_Description" xml:space="preserve"><value>Registra e riconcilia i pagamenti in entrata.</value></data>
+  <data name="Dashboard_Card_Payments_Button" xml:space="preserve"><value>Visualizza Pagamenti</value></data>
+  <data name="Dashboard_Card_Payments_StatSuffix" xml:space="preserve"><value>Questo Mese</value></data>
+  <data name="Dashboard_Card_Payroll_Title" xml:space="preserve"><value>Buste Paga</value></data>
+  <data name="Dashboard_Card_Payroll_Description" xml:space="preserve"><value>Esegui i cicli di pagamento e gestisci le trattenute.</value></data>
+  <data name="Dashboard_Card_Payroll_Button" xml:space="preserve"><value>Gestisci Buste Paga</value></data>
+  <data name="Dashboard_Card_Banking_Title" xml:space="preserve"><value>Banca</value></data>
+  <data name="Dashboard_Card_Banking_Description" xml:space="preserve"><value>Conti bancari, transazioni, riconciliazione.</value></data>
+  <data name="Dashboard_Card_Banking_Button" xml:space="preserve"><value>Gestisci Banca</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Title" xml:space="preserve"><value>Libro Mastro</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Description" xml:space="preserve"><value>Piano dei conti, registrazioni contabili, bilancio di verifica.</value></data>
+  <data name="Dashboard_Card_GeneralLedger_Button" xml:space="preserve"><value>Gestisci Libro Mastro</value></data>
+  <data name="Dashboard_Card_Reports_Title" xml:space="preserve"><value>Report e Analisi</value></data>
+  <data name="Dashboard_Card_Reports_Description" xml:space="preserve"><value>Tendenze dei ricavi e report finanziari.</value></data>
+  <data name="Dashboard_Card_Reports_Button" xml:space="preserve"><value>Visualizza Report</value></data>
+  <data name="Dashboard_PageTitle" xml:space="preserve"><value>Finanza</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>Finanza</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>Gestisci crediti, debiti, buste paga e monitora i ricavi</value></data>
+  <data name="Dashboard_CardButton_ViewFeature" xml:space="preserve"><value>Visualizza {0} →</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>Statistiche Rapide</value></data>
+  <data name="Dashboard_QuickStats_Outstanding" xml:space="preserve"><value>In Sospeso</value></data>
+  <data name="Dashboard_QuickStats_Overdue" xml:space="preserve"><value>Scaduto</value></data>
+  <data name="Dashboard_QuickStats_PaidThisMonth" xml:space="preserve"><value>Pagato Questo Mese</value></data>
+  <data name="Dashboard_QuickStats_OverdueInvoices" xml:space="preserve"><value>Fatture Scadute</value></data>
+  <data name="Dashboard_LoadSummaryError" xml:space="preserve"><value>Impossibile caricare il riepilogo finanziario: {0}</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>Informazioni sul Modulo Finanza</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>Il modulo Finanza offre funzionalità complete di gestione finanziaria, tra cui:</value></data>
+  <data name="Dashboard_About_Receivables_Title" xml:space="preserve"><value>Crediti verso Clienti</value></data>
+  <data name="Dashboard_About_Receivables_Description" xml:space="preserve"><value>Gestisci le fatture dei clienti e gli incassi</value></data>
+  <data name="Dashboard_About_Payables_Title" xml:space="preserve"><value>Debiti verso Fornitori</value></data>
+  <data name="Dashboard_About_Payables_Description" xml:space="preserve"><value>Monitora le fatture dei fornitori e i pagamenti in uscita</value></data>
+  <data name="Dashboard_About_Invoicing_Title" xml:space="preserve"><value>Fatturazione</value></data>
+  <data name="Dashboard_About_Invoicing_Description" xml:space="preserve"><value>Crea, invia e monitora le fatture dei clienti</value></data>
+  <data name="Dashboard_About_Payments_Title" xml:space="preserve"><value>Pagamenti</value></data>
+  <data name="Dashboard_About_Payments_Description" xml:space="preserve"><value>Registra e riconcilia i pagamenti in entrata</value></data>
+  <data name="Dashboard_About_Payroll_Title" xml:space="preserve"><value>Buste Paga</value></data>
+  <data name="Dashboard_About_Payroll_Description" xml:space="preserve"><value>Esegui i cicli di pagamento e gestisci le trattenute</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>Report e Analisi</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>Tendenze dei ricavi e report finanziari</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>Questo modulo viene caricato dinamicamente tramite il Servizio di Registro dei Moduli e fornisce contratti sia per l'interfaccia web che per l'API mobile.</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>Informazioni sul Modulo</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>ID Modulo</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>Versione</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>Porta API</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>Porta Interfaccia Web</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>Supporto Mobile</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport_Yes" xml:space="preserve"><value>Sì</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Dashboard_ModuleInfo_Status_Active" xml:space="preserve"><value>Attivo</value></data>
+  <data name="Banking_PageTitle" xml:space="preserve"><value>Banca</value></data>
+  <data name="Banking_Title" xml:space="preserve"><value>Banca</value></data>
+  <data name="Banking_Subtitle" xml:space="preserve"><value>Gestisci conti bancari e transazioni</value></data>
+  <data name="Banking_AddBankAccount" xml:space="preserve"><value>Aggiungi Conto Bancario</value></data>
+  <data name="Banking_Status_Active" xml:space="preserve"><value>Attivo</value></data>
+  <data name="Banking_Status_Inactive" xml:space="preserve"><value>Inattivo</value></data>
+  <data name="Banking_Available" xml:space="preserve"><value>Disponibile: {0}</value></data>
+  <data name="Banking_LastReconciled" xml:space="preserve"><value>Ultima riconciliazione: {0}</value></data>
+  <data name="Banking_ViewTransactions" xml:space="preserve"><value>Visualizza Transazioni</value></data>
+  <data name="Banking_AddTransaction" xml:space="preserve"><value>Aggiungi Transazione</value></data>
+  <data name="Banking_TransactionsFor" xml:space="preserve"><value>Transazioni - {0}</value></data>
+  <data name="Banking_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="Banking_Column_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="Banking_Column_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="Banking_Column_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="Banking_Column_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Banking_Column_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="Banking_Column_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Banking_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Banking_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="Banking_Status_Reconciled" xml:space="preserve"><value>Riconciliato</value></data>
+  <data name="Banking_Status_Pending" xml:space="preserve"><value>In Sospeso</value></data>
+  <data name="Banking_Reconcile" xml:space="preserve"><value>Riconcilia</value></data>
+  <data name="Banking_NoTransactions" xml:space="preserve"><value>Nessuna transazione trovata per questo conto.</value></data>
+  <data name="Banking_NoAccounts" xml:space="preserve"><value>Nessun conto bancario trovato. Aggiungi il tuo primo conto bancario per iniziare.</value></data>
+  <data name="Banking_Dialog_AddAccount_Title" xml:space="preserve"><value>Aggiungi Conto Bancario</value></data>
+  <data name="Banking_Dialog_AccountName" xml:space="preserve"><value>Nome Conto</value></data>
+  <data name="Banking_Dialog_BankName" xml:space="preserve"><value>Nome Banca</value></data>
+  <data name="Banking_Dialog_AccountNumber" xml:space="preserve"><value>Numero Conto</value></data>
+  <data name="Banking_Dialog_AccountType" xml:space="preserve"><value>Tipo di Conto</value></data>
+  <data name="Banking_Dialog_AccountType_Checking" xml:space="preserve"><value>Conto Corrente</value></data>
+  <data name="Banking_Dialog_AccountType_Savings" xml:space="preserve"><value>Risparmio</value></data>
+  <data name="Banking_Dialog_AccountType_CreditCard" xml:space="preserve"><value>Carta di Credito</value></data>
+  <data name="Banking_Dialog_AccountType_LineOfCredit" xml:space="preserve"><value>Linea di Credito</value></data>
+  <data name="Banking_Dialog_OpeningBalance" xml:space="preserve"><value>Saldo Iniziale</value></data>
+  <data name="Banking_Dialog_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Banking_Dialog_CreateAccount" xml:space="preserve"><value>Crea Conto</value></data>
+  <data name="Banking_Dialog_Creating" xml:space="preserve"><value>Creazione in corso...</value></data>
+  <data name="Banking_Dialog_AddTransaction_Title" xml:space="preserve"><value>Aggiungi Transazione</value></data>
+  <data name="Banking_Dialog_TransactionDate" xml:space="preserve"><value>Data Transazione</value></data>
+  <data name="Banking_Dialog_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Banking_Dialog_Type_Deposit" xml:space="preserve"><value>Deposito (Credito)</value></data>
+  <data name="Banking_Dialog_Type_Withdrawal" xml:space="preserve"><value>Prelievo (Debito)</value></data>
+  <data name="Banking_Dialog_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="Banking_Dialog_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="Banking_Dialog_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="Banking_Dialog_Category" xml:space="preserve"><value>Categoria</value></data>
+  <data name="Banking_Dialog_Category_Placeholder" xml:space="preserve"><value>es. Pagamento Cliente, Pagamento Fornitore, Buste Paga...</value></data>
+  <data name="Banking_Dialog_Adding" xml:space="preserve"><value>Aggiunta in corso...</value></data>
+  <data name="Banking_Error_AccountNameRequired" xml:space="preserve"><value>Il nome del conto è obbligatorio.</value></data>
+  <data name="Banking_Error_DescriptionRequired" xml:space="preserve"><value>La descrizione è obbligatoria.</value></data>
+  <data name="Banking_Error_LoadAccounts" xml:space="preserve"><value>Impossibile caricare i conti bancari: {0}</value></data>
+  <data name="Banking_Error_LoadTransactions" xml:space="preserve"><value>Impossibile caricare le transazioni: {0}</value></data>
+  <data name="Banking_Error_CreateAccount" xml:space="preserve"><value>Impossibile creare il conto: {0}</value></data>
+  <data name="Banking_Error_CreateTransaction" xml:space="preserve"><value>Impossibile aggiungere la transazione: {0}</value></data>
+  <data name="Banking_Error_Generic" xml:space="preserve"><value>Errore: {0}</value></data>
+  <data name="Banking_Success_AccountCreated" xml:space="preserve"><value>Conto bancario creato con successo</value></data>
+  <data name="Banking_Success_TransactionAdded" xml:space="preserve"><value>Transazione aggiunta con successo</value></data>
+  <data name="Banking_Success_TransactionReconciled" xml:space="preserve"><value>Transazione riconciliata</value></data>
+  <data name="Banking_Error_ReconcileTransaction" xml:space="preserve"><value>Impossibile riconciliare la transazione</value></data>
+  <data name="Banking_Success_TransactionDeleted" xml:space="preserve"><value>Transazione eliminata</value></data>
+  <data name="Banking_Error_DeleteTransaction" xml:space="preserve"><value>Impossibile eliminare la transazione</value></data>
+  <data name="BillCreate_PageTitle" xml:space="preserve"><value>Crea Fattura Fornitore</value></data>
+  <data name="BillCreate_Title" xml:space="preserve"><value>Crea Fattura Fornitore</value></data>
+  <data name="BillCreate_VendorInformation" xml:space="preserve"><value>Informazioni Fornitore</value></data>
+  <data name="BillCreate_VendorName" xml:space="preserve"><value>Nome Fornitore</value></data>
+  <data name="BillCreate_VendorEmail" xml:space="preserve"><value>Email Fornitore</value></data>
+  <data name="BillCreate_BillDetails" xml:space="preserve"><value>Dettagli Fattura</value></data>
+  <data name="BillCreate_Currency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="BillCreate_Currency_USD" xml:space="preserve"><value>USD - Dollaro USA</value></data>
+  <data name="BillCreate_Currency_EUR" xml:space="preserve"><value>EUR - Euro</value></data>
+  <data name="BillCreate_Currency_GBP" xml:space="preserve"><value>GBP - Sterlina Britannica</value></data>
+  <data name="BillCreate_Currency_CAD" xml:space="preserve"><value>CAD - Dollaro Canadese</value></data>
+  <data name="BillCreate_DueDate" xml:space="preserve"><value>Data di Scadenza</value></data>
+  <data name="BillCreate_AssignedTo" xml:space="preserve"><value>Assegnato A (ID Dipendente)</value></data>
+  <data name="BillCreate_LineItems" xml:space="preserve"><value>Voci</value></data>
+  <data name="BillCreate_AddItem" xml:space="preserve"><value>Aggiungi Voce</value></data>
+  <data name="BillCreate_LineItem_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="BillCreate_LineItem_Qty" xml:space="preserve"><value>Qtà</value></data>
+  <data name="BillCreate_LineItem_UnitPrice" xml:space="preserve"><value>Prezzo Unitario</value></data>
+  <data name="BillCreate_LineItem_TaxPercent" xml:space="preserve"><value>Imposta %</value></data>
+  <data name="BillCreate_NoLineItems" xml:space="preserve"><value>Aggiungi almeno una voce per creare la fattura.</value></data>
+  <data name="BillCreate_Subtotal" xml:space="preserve"><value>Subtotale:</value></data>
+  <data name="BillCreate_Tax" xml:space="preserve"><value>Imposta:</value></data>
+  <data name="BillCreate_Total" xml:space="preserve"><value>Totale:</value></data>
+  <data name="BillCreate_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="BillCreate_PaymentTerms" xml:space="preserve"><value>Termini di Pagamento</value></data>
+  <data name="BillCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>es. Netto 30, Pagamento alla ricezione...</value></data>
+  <data name="BillCreate_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="BillCreate_Creating" xml:space="preserve"><value>Creazione in corso...</value></data>
+  <data name="BillCreate_CreateBill" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="BillCreate_Error_VendorNameRequired" xml:space="preserve"><value>Il nome del fornitore è obbligatorio.</value></data>
+  <data name="BillCreate_Error_LineItemRequired" xml:space="preserve"><value>Aggiungi almeno una voce con una descrizione.</value></data>
+  <data name="BillCreate_Success_Created" xml:space="preserve"><value>Fattura creata con successo</value></data>
+  <data name="BillCreate_Error_Create" xml:space="preserve"><value>Impossibile creare la fattura: {0}</value></data>
+  <data name="BillCreate_Error_Generic" xml:space="preserve"><value>Errore durante la creazione della fattura: {0}</value></data>
+  <data name="BillEdit_PageTitle" xml:space="preserve"><value>Modifica Fattura Fornitore</value></data>
+  <data name="BillEdit_NotFound" xml:space="preserve"><value>Fattura non trovata.</value></data>
+  <data name="BillEdit_Title" xml:space="preserve"><value>Modifica Fattura {0}</value></data>
+  <data name="BillEdit_VendorInformation" xml:space="preserve"><value>Informazioni Fornitore</value></data>
+  <data name="BillEdit_VendorName" xml:space="preserve"><value>Nome Fornitore</value></data>
+  <data name="BillEdit_VendorEmail" xml:space="preserve"><value>Email Fornitore</value></data>
+  <data name="BillEdit_BillDetails" xml:space="preserve"><value>Dettagli Fattura</value></data>
+  <data name="BillEdit_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="BillEdit_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="BillEdit_Status_Received" xml:space="preserve"><value>Ricevuta</value></data>
+  <data name="BillEdit_Status_PartiallyPaid" xml:space="preserve"><value>Parzialmente Pagata</value></data>
+  <data name="BillEdit_Status_Paid" xml:space="preserve"><value>Pagata</value></data>
+  <data name="BillEdit_Status_Overdue" xml:space="preserve"><value>Scaduta</value></data>
+  <data name="BillEdit_Status_Cancelled" xml:space="preserve"><value>Annullata</value></data>
+  <data name="BillEdit_Currency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="BillEdit_DueDate" xml:space="preserve"><value>Data di Scadenza</value></data>
+  <data name="BillEdit_AssignedTo" xml:space="preserve"><value>Assegnato A (ID Dipendente)</value></data>
+  <data name="BillEdit_LineItems" xml:space="preserve"><value>Voci</value></data>
+  <data name="BillEdit_AddItem" xml:space="preserve"><value>Aggiungi Voce</value></data>
+  <data name="BillEdit_LineItem_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="BillEdit_LineItem_Qty" xml:space="preserve"><value>Qtà</value></data>
+  <data name="BillEdit_LineItem_UnitPrice" xml:space="preserve"><value>Prezzo Unitario</value></data>
+  <data name="BillEdit_LineItem_TaxPercent" xml:space="preserve"><value>Imposta %</value></data>
+  <data name="BillEdit_Subtotal" xml:space="preserve"><value>Subtotale:</value></data>
+  <data name="BillEdit_Tax" xml:space="preserve"><value>Imposta:</value></data>
+  <data name="BillEdit_Total" xml:space="preserve"><value>Totale:</value></data>
+  <data name="BillEdit_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="BillEdit_PaymentTerms" xml:space="preserve"><value>Termini di Pagamento</value></data>
+  <data name="BillEdit_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="BillEdit_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="BillEdit_Saving" xml:space="preserve"><value>Salvataggio in corso...</value></data>
+  <data name="BillEdit_SaveChanges" xml:space="preserve"><value>Salva Modifiche</value></data>
+  <data name="BillEdit_Error_LoadBill" xml:space="preserve"><value>Impossibile caricare la fattura: {0}</value></data>
+  <data name="BillEdit_Error_VendorNameRequired" xml:space="preserve"><value>Il nome del fornitore è obbligatorio.</value></data>
+  <data name="BillEdit_Error_LineItemRequired" xml:space="preserve"><value>Aggiungi almeno una voce.</value></data>
+  <data name="BillEdit_Success_Updated" xml:space="preserve"><value>Fattura aggiornata con successo</value></data>
+  <data name="BillEdit_Error_Update" xml:space="preserve"><value>Impossibile aggiornare la fattura: {0}</value></data>
+  <data name="BillEdit_Error_Generic" xml:space="preserve"><value>Errore durante l'aggiornamento della fattura: {0}</value></data>
+  <data name="BillEdit_Success_Deleted" xml:space="preserve"><value>Fattura eliminata con successo</value></data>
+  <data name="BillEdit_Error_Delete" xml:space="preserve"><value>Impossibile eliminare la fattura: {0}</value></data>
+  <data name="BillEdit_Error_DeleteGeneric" xml:space="preserve"><value>Errore durante l'eliminazione della fattura: {0}</value></data>
+  <data name="Bills_PageTitle" xml:space="preserve"><value>Fatture Fornitori</value></data>
+  <data name="Bills_Title" xml:space="preserve"><value>Fatture Fornitori</value></data>
+  <data name="Bills_Subtitle" xml:space="preserve"><value>Registra e gestisci le fatture dei fornitori</value></data>
+  <data name="Bills_CreateBill" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="Bills_Grid_Title" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Bills_Grid_SearchPlaceholder" xml:space="preserve"><value>Cerca fatture...</value></data>
+  <data name="Bills_Column_BillNumber" xml:space="preserve"><value>Numero Fattura</value></data>
+  <data name="Bills_Column_Vendor" xml:space="preserve"><value>Fornitore</value></data>
+  <data name="Bills_Column_Total" xml:space="preserve"><value>Totale</value></data>
+  <data name="Bills_Column_BalanceDue" xml:space="preserve"><value>Saldo Dovuto</value></data>
+  <data name="Bills_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Bills_Column_DueDate" xml:space="preserve"><value>Data di Scadenza</value></data>
+  <data name="Bills_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="Bills_Edit" xml:space="preserve"><value>Modifica</value></data>
+  <data name="Bills_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="Bills_Status_Received" xml:space="preserve"><value>Ricevuta</value></data>
+  <data name="Bills_Status_PartiallyPaid" xml:space="preserve"><value>Parzialmente Pagata</value></data>
+  <data name="Bills_Status_Paid" xml:space="preserve"><value>Pagata</value></data>
+  <data name="Bills_Status_Overdue" xml:space="preserve"><value>Scaduta</value></data>
+  <data name="Bills_Status_Cancelled" xml:space="preserve"><value>Annullata</value></data>
+  <data name="Bills_NoBills" xml:space="preserve"><value>Nessuna fattura trovata. Crea la tua prima fattura per iniziare.</value></data>
+  <data name="Bills_Error_Load" xml:space="preserve"><value>Impossibile caricare le fatture: {0}</value></data>
+  <data name="ChartOfAccounts_PageTitle" xml:space="preserve"><value>Piano dei Conti - Finanza</value></data>
+  <data name="ChartOfAccounts_AddAccount" xml:space="preserve"><value>Aggiungi Conto</value></data>
+  <data name="ChartOfAccounts_Title" xml:space="preserve"><value>Piano dei Conti</value></data>
+  <data name="ChartOfAccounts_Subtitle" xml:space="preserve"><value>Gestisci la gerarchia e la struttura dei conti</value></data>
+  <data name="ChartOfAccounts_FilterType" xml:space="preserve"><value>Filtra per Tipo</value></data>
+  <data name="ChartOfAccounts_Search" xml:space="preserve"><value>Cerca</value></data>
+  <data name="ChartOfAccounts_SearchPlaceholder" xml:space="preserve"><value>Numero o nome conto...</value></data>
+  <data name="ChartOfAccounts_Column_Number" xml:space="preserve"><value>Numero</value></data>
+  <data name="ChartOfAccounts_Column_Name" xml:space="preserve"><value>Nome</value></data>
+  <data name="ChartOfAccounts_Column_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="ChartOfAccounts_Column_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="ChartOfAccounts_Column_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="ChartOfAccounts_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="ChartOfAccounts_Dialog_CreateTitle" xml:space="preserve"><value>Crea Conto</value></data>
+  <data name="ChartOfAccounts_Dialog_EditTitle" xml:space="preserve"><value>Modifica Conto</value></data>
+  <data name="ChartOfAccounts_Field_AccountNumber" xml:space="preserve"><value>Numero Conto *</value></data>
+  <data name="ChartOfAccounts_Field_AccountType" xml:space="preserve"><value>Tipo di Conto *</value></data>
+  <data name="ChartOfAccounts_Field_AccountName" xml:space="preserve"><value>Nome Conto *</value></data>
+  <data name="ChartOfAccounts_Field_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="ChartOfAccounts_Field_Active" xml:space="preserve"><value>Attivo</value></data>
+  <data name="ChartOfAccounts_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="ChartOfAccounts_Create" xml:space="preserve"><value>Crea</value></data>
+  <data name="ChartOfAccounts_Update" xml:space="preserve"><value>Aggiorna</value></data>
+  <data name="ChartOfAccounts_Error_Load" xml:space="preserve"><value>Impossibile caricare i conti: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Created" xml:space="preserve"><value>Conto creato</value></data>
+  <data name="ChartOfAccounts_Success_Updated" xml:space="preserve"><value>Conto aggiornato</value></data>
+  <data name="ChartOfAccounts_Error_Save" xml:space="preserve"><value>Impossibile salvare il conto: {0}</value></data>
+  <data name="ChartOfAccounts_Success_Deleted" xml:space="preserve"><value>Conto eliminato</value></data>
+  <data name="ChartOfAccounts_Error_Delete" xml:space="preserve"><value>Impossibile eliminare il conto: {0}</value></data>
+  <data name="ChartOfAccounts_HistoryComingSoon" xml:space="preserve"><value>Cronologia conto in arrivo</value></data>
+  <data name="ChartOfAccounts_Type_Asset" xml:space="preserve"><value>Attività</value></data>
+  <data name="ChartOfAccounts_Type_Liability" xml:space="preserve"><value>Passività</value></data>
+  <data name="ChartOfAccounts_Type_Equity" xml:space="preserve"><value>Patrimonio Netto</value></data>
+  <data name="ChartOfAccounts_Type_Revenue" xml:space="preserve"><value>Ricavi</value></data>
+  <data name="ChartOfAccounts_Type_Expense" xml:space="preserve"><value>Spese</value></data>
+  <data name="Collections_PageTitle" xml:space="preserve"><value>Recupero Crediti</value></data>
+  <data name="Collections_LogActivity" xml:space="preserve"><value>Registra Attività</value></data>
+  <data name="Collections_Title" xml:space="preserve"><value>Recupero Crediti</value></data>
+  <data name="Collections_Subtitle" xml:space="preserve"><value>Monitora i crediti scaduti</value></data>
+  <data name="Collections_Tab_AgingReport" xml:space="preserve"><value>Report Scadenziario</value></data>
+  <data name="Collections_Tab_Activities" xml:space="preserve"><value>Attività</value></data>
+  <data name="Collections_AgingSummary" xml:space="preserve"><value>Riepilogo Scadenziario Crediti al {0}</value></data>
+  <data name="Collections_Current" xml:space="preserve"><value>Corrente</value></data>
+  <data name="Collections_Days30" xml:space="preserve"><value>1-30 Giorni</value></data>
+  <data name="Collections_Days60" xml:space="preserve"><value>31-60 Giorni</value></data>
+  <data name="Collections_Days90" xml:space="preserve"><value>61-90 Giorni</value></data>
+  <data name="Collections_Days120Plus" xml:space="preserve"><value>90+ Giorni</value></data>
+  <data name="Collections_Total" xml:space="preserve"><value>Totale</value></data>
+  <data name="Collections_Column_Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Collections_Column_Current" xml:space="preserve"><value>Corrente</value></data>
+  <data name="Collections_Column_30" xml:space="preserve"><value>1-30</value></data>
+  <data name="Collections_Column_60" xml:space="preserve"><value>31-60</value></data>
+  <data name="Collections_Column_90" xml:space="preserve"><value>61-90</value></data>
+  <data name="Collections_Column_120Plus" xml:space="preserve"><value>90+</value></data>
+  <data name="Collections_Column_Total" xml:space="preserve"><value>Totale</value></data>
+  <data name="Collections_Column_Invoices" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Collections_Column_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="Collections_Column_Invoice" xml:space="preserve"><value>Fattura</value></data>
+  <data name="Collections_Column_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="Collections_Column_Contact" xml:space="preserve"><value>Contatto</value></data>
+  <data name="Collections_Column_Outcome" xml:space="preserve"><value>Esito</value></data>
+  <data name="Collections_Column_Promised" xml:space="preserve"><value>Promesso</value></data>
+  <data name="Collections_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Collections_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="Collections_EditActivity" xml:space="preserve"><value>Modifica Attività</value></data>
+  <data name="Collections_DeleteActivity" xml:space="preserve"><value>Elimina Attività</value></data>
+  <data name="Collections_NoActivities" xml:space="preserve"><value>Nessuna attività di recupero crediti registrata.</value></data>
+  <data name="Collections_Dialog_LogTitle" xml:space="preserve"><value>Registra Attività di Recupero Crediti</value></data>
+  <data name="Collections_Dialog_EditTitle" xml:space="preserve"><value>Modifica Attività di Recupero Crediti</value></data>
+  <data name="Collections_Field_InvoiceId" xml:space="preserve"><value>ID Fattura</value></data>
+  <data name="Collections_Field_ActivityType" xml:space="preserve"><value>Tipo di Attività</value></data>
+  <data name="Collections_Field_ContactPerson" xml:space="preserve"><value>Persona di Contatto</value></data>
+  <data name="Collections_Field_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="Collections_Field_Outcome" xml:space="preserve"><value>Esito</value></data>
+  <data name="Collections_Field_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Collections_Field_PromisedPaymentDate" xml:space="preserve"><value>Data Pagamento Promessa</value></data>
+  <data name="Collections_Field_PromisedAmount" xml:space="preserve"><value>Importo Promesso</value></data>
+  <data name="Collections_ActivityType_PhoneCall" xml:space="preserve"><value>Chiamata Telefonica</value></data>
+  <data name="Collections_ActivityType_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Collections_ActivityType_Letter" xml:space="preserve"><value>Lettera</value></data>
+  <data name="Collections_ActivityType_Meeting" xml:space="preserve"><value>Riunione</value></data>
+  <data name="Collections_ActivityType_Other" xml:space="preserve"><value>Altro</value></data>
+  <data name="Collections_Outcome_PaymentPromised" xml:space="preserve"><value>Pagamento Promesso</value></data>
+  <data name="Collections_Outcome_DisputeRaised" xml:space="preserve"><value>Contestazione Sollevata</value></data>
+  <data name="Collections_Outcome_NoResponse" xml:space="preserve"><value>Nessuna Risposta</value></data>
+  <data name="Collections_Outcome_PaymentPlanAgreed" xml:space="preserve"><value>Piano di Pagamento Concordato</value></data>
+  <data name="Collections_Outcome_Paid" xml:space="preserve"><value>Pagato</value></data>
+  <data name="Collections_Outcome_Other" xml:space="preserve"><value>Altro</value></data>
+  <data name="Collections_Status_Open" xml:space="preserve"><value>Aperto</value></data>
+  <data name="Collections_Status_Closed" xml:space="preserve"><value>Chiuso</value></data>
+  <data name="Collections_Status_FollowUpRequired" xml:space="preserve"><value>Richiede Follow-up</value></data>
+  <data name="Collections_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Collections_Logging" xml:space="preserve"><value>Registrazione in corso...</value></data>
+  <data name="Collections_Updating" xml:space="preserve"><value>Aggiornamento in corso...</value></data>
+  <data name="Collections_UpdateActivity" xml:space="preserve"><value>Aggiorna Attività</value></data>
+  <data name="Collections_Error_InvoiceIdRequired" xml:space="preserve"><value>L'ID fattura è obbligatorio.</value></data>
+  <data name="Collections_Error_LoadReport" xml:space="preserve"><value>Impossibile caricare il report scadenziario: {0}</value></data>
+  <data name="Collections_Error_LoadActivities" xml:space="preserve"><value>Impossibile caricare le attività: {0}</value></data>
+  <data name="Collections_Success_Logged" xml:space="preserve"><value>Attività registrata con successo</value></data>
+  <data name="Collections_Error_LogActivity" xml:space="preserve"><value>Impossibile registrare l'attività: {0}</value></data>
+  <data name="Collections_Error_Generic" xml:space="preserve"><value>Errore: {0}</value></data>
+  <data name="Collections_Success_Deleted" xml:space="preserve"><value>Attività eliminata</value></data>
+  <data name="Collections_Error_DeleteActivity" xml:space="preserve"><value>Impossibile eliminare l'attività</value></data>
+  <data name="Collections_Success_Updated" xml:space="preserve"><value>Attività aggiornata con successo</value></data>
+  <data name="Collections_Error_UpdateActivity" xml:space="preserve"><value>Impossibile aggiornare l'attività: {0}</value></data>
+  <data name="Deductions_PageTitle" xml:space="preserve"><value>Trattenute</value></data>
+  <data name="Deductions_ConfigureRates" xml:space="preserve"><value>Configura Aliquote</value></data>
+  <data name="Deductions_Title" xml:space="preserve"><value>Trattenute Busta Paga</value></data>
+  <data name="Deductions_Subtitle" xml:space="preserve"><value>Visualizza e gestisci le aliquote di trattenuta fiscale e previdenziale</value></data>
+  <data name="Deductions_CurrentRates" xml:space="preserve"><value>Aliquote di Trattenuta Attuali</value></data>
+  <data name="Deductions_TaxWithholding" xml:space="preserve"><value>Ritenuta Fiscale</value></data>
+  <data name="Deductions_TaxWithholding_Description" xml:space="preserve"><value>Imposte federali, statali e locali</value></data>
+  <data name="Deductions_OtherDeductions" xml:space="preserve"><value>Altre Trattenute</value></data>
+  <data name="Deductions_OtherDeductions_Description" xml:space="preserve"><value>Benefit, previdenza, assicurazione</value></data>
+  <data name="Deductions_ExampleCalculation" xml:space="preserve"><value>Esempio di Calcolo</value></data>
+  <data name="Deductions_ExampleFor" xml:space="preserve"><value>Per {0} ore a {1}/ora:</value></data>
+  <data name="Deductions_GrossPay" xml:space="preserve"><value>Retribuzione Lorda:</value></data>
+  <data name="Deductions_MinusTaxes" xml:space="preserve"><value>- Imposte:</value></data>
+  <data name="Deductions_MinusDeductions" xml:space="preserve"><value>- Trattenute:</value></data>
+  <data name="Deductions_NetPay" xml:space="preserve"><value>Retribuzione Netta:</value></data>
+  <data name="Deductions_Categories" xml:space="preserve"><value>Categorie di Trattenuta</value></data>
+  <data name="Deductions_FederalIncomeTax" xml:space="preserve"><value>Imposta Federale sul Reddito</value></data>
+  <data name="Deductions_IncludedInTaxRate" xml:space="preserve"><value>Incluso nell'aliquota di ritenuta fiscale</value></data>
+  <data name="Deductions_StateLocalTax" xml:space="preserve"><value>Imposta Statale e Locale</value></data>
+  <data name="Deductions_HealthInsurance" xml:space="preserve"><value>Assicurazione Sanitaria</value></data>
+  <data name="Deductions_IncludedInOtherDeductions" xml:space="preserve"><value>Incluso nelle altre trattenute</value></data>
+  <data name="Deductions_RetirementContributions" xml:space="preserve"><value>Contributi Previdenziali</value></data>
+  <data name="Deductions_RetirementDescription" xml:space="preserve"><value>401(k), IRA, ecc. - Incluso nelle altre trattenute</value></data>
+  <data name="Deductions_SimplifiedNotice" xml:space="preserve"><value>Questa pagina utilizza attualmente trattenute semplificate a tasso fisso. Futuri miglioramenti supporteranno voci di trattenuta individuali, scaglioni fiscali e selezioni di benefit per dipendente.</value></data>
+  <data name="Deductions_ImpactSummary" xml:space="preserve"><value>Riepilogo Impatto Trattenute</value></data>
+  <data name="Deductions_NoPayRuns" xml:space="preserve"><value>Nessun ciclo di pagamento ancora disponibile. Esegui la busta paga per vedere l'impatto delle trattenute.</value></data>
+  <data name="Deductions_Column_PayRunDate" xml:space="preserve"><value>Data Ciclo di Pagamento</value></data>
+  <data name="Deductions_Column_Employees" xml:space="preserve"><value>Dipendenti</value></data>
+  <data name="Deductions_Column_GrossPay" xml:space="preserve"><value>Retribuzione Lorda</value></data>
+  <data name="Deductions_Column_TotalTaxes" xml:space="preserve"><value>Imposte Totali</value></data>
+  <data name="Deductions_Column_TotalDeductions" xml:space="preserve"><value>Trattenute Totali</value></data>
+  <data name="Deductions_Column_NetPay" xml:space="preserve"><value>Retribuzione Netta</value></data>
+  <data name="Deductions_Column_TakeHomePercent" xml:space="preserve"><value>% Netto</value></data>
+  <data name="Deductions_Error_Load" xml:space="preserve"><value>Impossibile caricare i dati delle trattenute: {0}</value></data>
+  <data name="GeneralLedger_PageTitle" xml:space="preserve"><value>Libro Mastro - Finanza</value></data>
+  <data name="GeneralLedger_Title" xml:space="preserve"><value>Libro Mastro</value></data>
+  <data name="GeneralLedger_Subtitle" xml:space="preserve"><value>Gestisci il piano dei conti, le registrazioni contabili e i report finanziari</value></data>
+  <data name="GeneralLedger_ChartOfAccounts" xml:space="preserve"><value>Piano dei Conti</value></data>
+  <data name="GeneralLedger_ChartOfAccounts_Description" xml:space="preserve"><value>Gestisci la gerarchia e la struttura dei conti</value></data>
+  <data name="GeneralLedger_ManageAccounts" xml:space="preserve"><value>Gestisci Conti</value></data>
+  <data name="GeneralLedger_JournalEntries" xml:space="preserve"><value>Registrazioni Contabili</value></data>
+  <data name="GeneralLedger_JournalEntries_Description" xml:space="preserve"><value>Registra voci manuali e rettifiche</value></data>
+  <data name="GeneralLedger_ViewEntries" xml:space="preserve"><value>Visualizza Registrazioni</value></data>
+  <data name="GeneralLedger_TrialBalance" xml:space="preserve"><value>Bilancio di Verifica</value></data>
+  <data name="GeneralLedger_TrialBalance_Description" xml:space="preserve"><value>Verifica l'integrità del saldo del libro mastro</value></data>
+  <data name="GeneralLedger_ViewReport" xml:space="preserve"><value>Visualizza Report</value></data>
+  <data name="GeneralLedger_AccountHistory" xml:space="preserve"><value>Cronologia Conto</value></data>
+  <data name="GeneralLedger_AccountHistory_Description" xml:space="preserve"><value>Visualizza la cronologia dettagliata delle transazioni per qualsiasi conto</value></data>
+  <data name="GeneralLedger_ViewHistory" xml:space="preserve"><value>Visualizza Cronologia</value></data>
+  <data name="GeneralLedger_FinancialStatements" xml:space="preserve"><value>Bilanci</value></data>
+  <data name="GeneralLedger_FinancialStatements_Description" xml:space="preserve"><value>Conto economico, stato patrimoniale e rendiconto finanziario</value></data>
+  <data name="GeneralLedger_ViewStatements" xml:space="preserve"><value>Visualizza Bilanci</value></data>
+  <data name="GeneralLedger_Budgets" xml:space="preserve"><value>Budget</value></data>
+  <data name="GeneralLedger_Budgets_Description" xml:space="preserve"><value>Pianificazione del budget e analisi degli scostamenti</value></data>
+  <data name="GeneralLedger_ManageBudgets" xml:space="preserve"><value>Gestisci Budget</value></data>
+  <data name="GeneralLedger_Live" xml:space="preserve"><value>✓ Attivo</value></data>
+  <data name="GeneralLedger_ComingSoon" xml:space="preserve"><value>Prossimamente</value></data>
+  <data name="GeneralLedger_About" xml:space="preserve"><value>Informazioni sul Libro Mastro</value></data>
+  <data name="GeneralLedger_About_Description" xml:space="preserve"><value>Il Libro Mastro è il nucleo del tuo sistema contabile, fornendo un registro completo di tutte le transazioni finanziarie.</value></data>
+  <data name="GeneralLedger_About_ChartOfAccounts" xml:space="preserve"><value>Piano dei Conti - Definisci e organizza la struttura dei tuoi conti nei cinque tipi (Attività, Passività, Patrimonio Netto, Ricavi, Spese)</value></data>
+  <data name="GeneralLedger_About_JournalEntries" xml:space="preserve"><value>Registrazioni Contabili - Registra voci manuali, rettifiche e correzioni con validazione completa di dare/avere</value></data>
+  <data name="GeneralLedger_About_TrialBalance" xml:space="preserve"><value>Bilancio di Verifica - Verifica che i tuoi libri siano in pareggio con totali di dare e avere in tempo reale</value></data>
+  <data name="GeneralLedger_About_AccountHistory" xml:space="preserve"><value>Cronologia Conto - Approfondisci qualsiasi conto per vedere la cronologia dettagliata delle transazioni (Prossimamente)</value></data>
+  <data name="GeneralLedger_About_FinancialStatements" xml:space="preserve"><value>Bilanci - Genera conto economico, stato patrimoniale e rendiconto finanziario (Prossimamente)</value></data>
+  <data name="GeneralLedger_About_Budgets" xml:space="preserve"><value>Budget - Crea budget e monitora le prestazioni effettive rispetto a quelle preventivate (Prossimamente)</value></data>
+  <data name="GeneralLedger_KeyFeatures" xml:space="preserve"><value>Caratteristiche Principali:</value></data>
+  <data name="GeneralLedger_Feature_DoubleEntry" xml:space="preserve"><value>Contabilità in Partita Doppia - Ogni transazione mantiene l'equazione contabile fondamentale</value></data>
+  <data name="GeneralLedger_Feature_AutoPosting" xml:space="preserve"><value>Registrazione Automatica - Fatture, bollette e pagamenti creano automaticamente registrazioni contabili</value></data>
+  <data name="GeneralLedger_Feature_RealTimeBalances" xml:space="preserve"><value>Saldi in Tempo Reale - I saldi dei conti si aggiornano istantaneamente man mano che le registrazioni vengono effettuate</value></data>
+  <data name="GeneralLedger_Feature_AuditTrail" xml:space="preserve"><value>Traccia di Controllo - Cronologia completa di tutte le registrazioni con tracciamento dell'origine e capacità di annullamento</value></data>
+  <data name="InvoiceCreate_PageTitle" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="InvoiceCreate_Title" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="InvoiceCreate_CustomerInformation" xml:space="preserve"><value>Informazioni Cliente</value></data>
+  <data name="InvoiceCreate_CustomerName" xml:space="preserve"><value>Nome Cliente</value></data>
+  <data name="InvoiceCreate_CustomerEmail" xml:space="preserve"><value>Email Cliente</value></data>
+  <data name="InvoiceCreate_InvoiceDetails" xml:space="preserve"><value>Dettagli Fattura</value></data>
+  <data name="InvoiceCreate_Currency" xml:space="preserve"><value>Valuta</value></data>
+  <data name="InvoiceCreate_Currency_USD" xml:space="preserve"><value>USD - Dollaro USA</value></data>
+  <data name="InvoiceCreate_Currency_EUR" xml:space="preserve"><value>EUR - Euro</value></data>
+  <data name="InvoiceCreate_Currency_GBP" xml:space="preserve"><value>GBP - Sterlina Britannica</value></data>
+  <data name="InvoiceCreate_Currency_CAD" xml:space="preserve"><value>CAD - Dollaro Canadese</value></data>
+  <data name="InvoiceCreate_DueDate" xml:space="preserve"><value>Data di Scadenza</value></data>
+  <data name="InvoiceCreate_AssignedTo" xml:space="preserve"><value>Assegnato A (ID Dipendente)</value></data>
+  <data name="InvoiceCreate_LineItems" xml:space="preserve"><value>Voci</value></data>
+  <data name="InvoiceCreate_AddItem" xml:space="preserve"><value>Aggiungi Voce</value></data>
+  <data name="InvoiceCreate_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="InvoiceCreate_Qty" xml:space="preserve"><value>Qtà</value></data>
+  <data name="InvoiceCreate_UnitPrice" xml:space="preserve"><value>Prezzo Unitario</value></data>
+  <data name="InvoiceCreate_DiscPercent" xml:space="preserve"><value>Sconto %</value></data>
+  <data name="InvoiceCreate_TaxPercent" xml:space="preserve"><value>Imposta %</value></data>
+  <data name="InvoiceCreate_AddLineItemPrompt" xml:space="preserve"><value>Aggiungi almeno una voce per creare la fattura.</value></data>
+  <data name="InvoiceCreate_Subtotal" xml:space="preserve"><value>Subtotale:</value></data>
+  <data name="InvoiceCreate_Discount" xml:space="preserve"><value>Sconto:</value></data>
+  <data name="InvoiceCreate_Tax" xml:space="preserve"><value>Imposta:</value></data>
+  <data name="InvoiceCreate_Total" xml:space="preserve"><value>Totale:</value></data>
+  <data name="InvoiceCreate_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="InvoiceCreate_PaymentTerms" xml:space="preserve"><value>Termini di Pagamento</value></data>
+  <data name="InvoiceCreate_PaymentTerms_Placeholder" xml:space="preserve"><value>es. Netto 30, Pagamento alla ricezione...</value></data>
+  <data name="InvoiceCreate_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="InvoiceCreate_Creating" xml:space="preserve"><value>Creazione in corso...</value></data>
+  <data name="InvoiceCreate_CreateInvoice" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="InvoiceCreate_Error_CustomerNameRequired" xml:space="preserve"><value>Il nome del cliente è obbligatorio.</value></data>
+  <data name="InvoiceCreate_Error_LineItemRequired" xml:space="preserve"><value>Aggiungi almeno una voce con una descrizione.</value></data>
+  <data name="InvoiceCreate_Success_Created" xml:space="preserve"><value>Fattura creata con successo</value></data>
+  <data name="InvoiceCreate_Error_Create" xml:space="preserve"><value>Impossibile creare la fattura: {0}</value></data>
+  <data name="InvoiceCreate_Error_Generic" xml:space="preserve"><value>Errore durante la creazione della fattura: {0}</value></data>
+  <data name="InvoiceEdit_PageTitle" xml:space="preserve"><value>Modifica Fattura</value></data>
+  <data name="InvoiceEdit_NotFound" xml:space="preserve"><value>Fattura non trovata.</value></data>
+  <data name="InvoiceEdit_Title" xml:space="preserve"><value>Modifica Fattura {0}</value></data>
+  <data name="InvoiceEdit_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="InvoiceEdit_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="InvoiceEdit_Status_Sent" xml:space="preserve"><value>Inviata</value></data>
+  <data name="InvoiceEdit_Status_PartiallyPaid" xml:space="preserve"><value>Parzialmente Pagata</value></data>
+  <data name="InvoiceEdit_Status_Paid" xml:space="preserve"><value>Pagata</value></data>
+  <data name="InvoiceEdit_Status_Overdue" xml:space="preserve"><value>Scaduta</value></data>
+  <data name="InvoiceEdit_Status_Cancelled" xml:space="preserve"><value>Annullata</value></data>
+  <data name="InvoiceEdit_Delete" xml:space="preserve"><value>Elimina</value></data>
+  <data name="InvoiceEdit_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="InvoiceEdit_Saving" xml:space="preserve"><value>Salvataggio in corso...</value></data>
+  <data name="InvoiceEdit_SaveChanges" xml:space="preserve"><value>Salva Modifiche</value></data>
+  <data name="InvoiceEdit_Error_Load" xml:space="preserve"><value>Impossibile caricare la fattura: {0}</value></data>
+  <data name="InvoiceEdit_Error_CustomerNameRequired" xml:space="preserve"><value>Il nome del cliente è obbligatorio.</value></data>
+  <data name="InvoiceEdit_Error_LineItemRequired" xml:space="preserve"><value>Aggiungi almeno una voce con una descrizione.</value></data>
+  <data name="InvoiceEdit_Success_Updated" xml:space="preserve"><value>Fattura aggiornata con successo</value></data>
+  <data name="InvoiceEdit_Error_Update" xml:space="preserve"><value>Impossibile aggiornare la fattura: {0}</value></data>
+  <data name="InvoiceEdit_Error_Generic" xml:space="preserve"><value>Errore durante l'aggiornamento della fattura: {0}</value></data>
+  <data name="InvoiceEdit_Success_Deleted" xml:space="preserve"><value>Fattura eliminata con successo</value></data>
+  <data name="InvoiceEdit_Error_Delete" xml:space="preserve"><value>Impossibile eliminare la fattura: {0}</value></data>
+  <data name="InvoiceEdit_Error_DeleteGeneric" xml:space="preserve"><value>Errore durante l'eliminazione della fattura: {0}</value></data>
+  <data name="Invoices_PageTitle" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Invoices_CreateInvoice" xml:space="preserve"><value>Crea Fattura</value></data>
+  <data name="Invoices_Title" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Invoices_Subtitle" xml:space="preserve"><value>Crea e gestisci le fatture dei clienti</value></data>
+  <data name="Invoices_Grid_Title" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Invoices_Grid_SearchPlaceholder" xml:space="preserve"><value>Cerca fatture...</value></data>
+  <data name="Invoices_Column_InvoiceNumber" xml:space="preserve"><value>N. Fattura</value></data>
+  <data name="Invoices_Column_Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="Invoices_Column_Total" xml:space="preserve"><value>Totale</value></data>
+  <data name="Invoices_Column_Balance" xml:space="preserve"><value>Saldo</value></data>
+  <data name="Invoices_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Invoices_Column_Due" xml:space="preserve"><value>Scadenza</value></data>
+  <data name="Invoices_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="Invoices_Edit" xml:space="preserve"><value>Modifica</value></data>
+  <data name="Invoices_Send" xml:space="preserve"><value>Invia</value></data>
+  <data name="Invoices_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="Invoices_Status_Sent" xml:space="preserve"><value>Inviata</value></data>
+  <data name="Invoices_Status_PartiallyPaid" xml:space="preserve"><value>Parzialmente Pagata</value></data>
+  <data name="Invoices_Status_Paid" xml:space="preserve"><value>Pagata</value></data>
+  <data name="Invoices_Status_Overdue" xml:space="preserve"><value>Scaduta</value></data>
+  <data name="Invoices_Error_Load" xml:space="preserve"><value>Impossibile caricare le fatture: {0}</value></data>
+  <data name="Invoices_Success_Sent" xml:space="preserve"><value>Fattura inviata</value></data>
+  <data name="Invoices_Error_Send" xml:space="preserve"><value>Impossibile inviare la fattura</value></data>
+  <data name="JournalEntries_PageTitle" xml:space="preserve"><value>Registrazioni Contabili - Finanza</value></data>
+  <data name="JournalEntries_NewEntry" xml:space="preserve"><value>Nuova Registrazione</value></data>
+  <data name="JournalEntries_Title" xml:space="preserve"><value>Registrazioni Contabili</value></data>
+  <data name="JournalEntries_Subtitle" xml:space="preserve"><value>Registra e gestisci le transazioni del libro mastro</value></data>
+  <data name="JournalEntries_TotalEntries" xml:space="preserve"><value>Totale Registrazioni</value></data>
+  <data name="JournalEntries_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="JournalEntries_Posted" xml:space="preserve"><value>Registrata</value></data>
+  <data name="JournalEntries_Column_EntryNumber" xml:space="preserve"><value>N. Registrazione</value></data>
+  <data name="JournalEntries_Column_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="JournalEntries_Column_Description" xml:space="preserve"><value>Descrizione</value></data>
+  <data name="JournalEntries_Column_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="JournalEntries_Column_Source" xml:space="preserve"><value>Origine</value></data>
+  <data name="JournalEntries_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="JournalEntries_Column_Debits" xml:space="preserve"><value>Dare</value></data>
+  <data name="JournalEntries_Column_Credits" xml:space="preserve"><value>Avere</value></data>
+  <data name="JournalEntries_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="JournalEntries_PostEntry" xml:space="preserve"><value>Registra Voce</value></data>
+  <data name="JournalEntries_DeleteDraft" xml:space="preserve"><value>Elimina Bozza</value></data>
+  <data name="JournalEntries_VoidEntry" xml:space="preserve"><value>Annulla Registrazione</value></data>
+  <data name="JournalEntries_ViewDetails" xml:space="preserve"><value>Visualizza Dettagli</value></data>
+  <data name="JournalEntries_Dialog_CreateTitle" xml:space="preserve"><value>Crea Registrazione Contabile</value></data>
+  <data name="JournalEntries_Field_EntryDate" xml:space="preserve"><value>Data Registrazione *</value></data>
+  <data name="JournalEntries_Field_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="JournalEntries_Field_Description" xml:space="preserve"><value>Descrizione *</value></data>
+  <data name="JournalEntries_Lines" xml:space="preserve"><value>Righe</value></data>
+  <data name="JournalEntries_Field_Account" xml:space="preserve"><value>Conto *</value></data>
+  <data name="JournalEntries_Field_Debit" xml:space="preserve"><value>Dare</value></data>
+  <data name="JournalEntries_Field_Credit" xml:space="preserve"><value>Avere</value></data>
+  <data name="JournalEntries_Field_LineDescription" xml:space="preserve"><value>Descrizione Riga</value></data>
+  <data name="JournalEntries_AddLine" xml:space="preserve"><value>Aggiungi Riga</value></data>
+  <data name="JournalEntries_TotalDebits" xml:space="preserve"><value>Totale Dare: {0}</value></data>
+  <data name="JournalEntries_TotalCredits" xml:space="preserve"><value>Totale Avere: {0}</value></data>
+  <data name="JournalEntries_BalanceWarning" xml:space="preserve"><value>Dare e Avere devono essere uguali!</value></data>
+  <data name="JournalEntries_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="JournalEntries_CreateEntry" xml:space="preserve"><value>Crea Registrazione</value></data>
+  <data name="JournalEntries_ViewDialog_Date" xml:space="preserve"><value>Data:</value></data>
+  <data name="JournalEntries_ViewDialog_Description" xml:space="preserve"><value>Descrizione:</value></data>
+  <data name="JournalEntries_ViewDialog_Reference" xml:space="preserve"><value>Riferimento:</value></data>
+  <data name="JournalEntries_ViewDialog_Status" xml:space="preserve"><value>Stato:</value></data>
+  <data name="JournalEntries_Column_Account" xml:space="preserve"><value>Conto</value></data>
+  <data name="JournalEntries_ViewDialog_TotalDebits" xml:space="preserve"><value>Totale Dare:</value></data>
+  <data name="JournalEntries_ViewDialog_TotalCredits" xml:space="preserve"><value>Totale Avere:</value></data>
+  <data name="JournalEntries_Close" xml:space="preserve"><value>Chiudi</value></data>
+  <data name="Payables_PageTitle" xml:space="preserve"><value>Debiti verso Fornitori</value></data>
+  <data name="Payables_Title" xml:space="preserve"><value>Debiti verso Fornitori</value></data>
+  <data name="Payables_Subtitle" xml:space="preserve"><value>Monitora le fatture dei fornitori e i pagamenti in uscita</value></data>
+  <data name="Payables_Bills_Title" xml:space="preserve"><value>Fatture Fornitori</value></data>
+  <data name="Payables_Bills_Description" xml:space="preserve"><value>Registra e gestisci le fatture dei fornitori</value></data>
+  <data name="Payables_Bills_ViewButton" xml:space="preserve"><value>Visualizza Fatture</value></data>
+  <data name="Payables_VendorPayments_Title" xml:space="preserve"><value>Pagamenti Fornitori</value></data>
+  <data name="Payables_VendorPayments_Description" xml:space="preserve"><value>Pianifica ed emetti pagamenti ai fornitori</value></data>
+  <data name="Payables_VendorPayments_ViewButton" xml:space="preserve"><value>Visualizza Pagamenti Fornitori</value></data>
+  <data name="Payments_PageTitle" xml:space="preserve"><value>Pagamenti</value></data>
+  <data name="Payments_Title" xml:space="preserve"><value>Pagamenti</value></data>
+  <data name="Payments_Subtitle" xml:space="preserve"><value>Registra e riconcilia i pagamenti in entrata</value></data>
+  <data name="Payments_RecordPayment" xml:space="preserve"><value>Registra Pagamento</value></data>
+  <data name="Payments_Column_InvoiceNumber" xml:space="preserve"><value>N. Fattura</value></data>
+  <data name="Payments_Column_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="Payments_Column_Method" xml:space="preserve"><value>Metodo</value></data>
+  <data name="Payments_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Payments_Column_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="Payments_Column_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="Payments_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="Payments_Empty" xml:space="preserve"><value>Nessun pagamento registrato. Registra il tuo primo pagamento per iniziare.</value></data>
+  <data name="Payments_Dialog_Title" xml:space="preserve"><value>Registra Pagamento</value></data>
+  <data name="Payments_Field_InvoiceId" xml:space="preserve"><value>ID Fattura (opzionale)</value></data>
+  <data name="Payments_Field_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="Payments_Field_Method" xml:space="preserve"><value>Metodo di Pagamento</value></data>
+  <data name="Payments_Field_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="Payments_Field_PaymentDate" xml:space="preserve"><value>Data Pagamento</value></data>
+  <data name="Payments_Field_TransactionReference" xml:space="preserve"><value>Riferimento Transazione</value></data>
+  <data name="Payments_Field_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="Payments_Method_CreditCard" xml:space="preserve"><value>Carta di Credito</value></data>
+  <data name="Payments_Method_BankTransfer" xml:space="preserve"><value>Bonifico Bancario</value></data>
+  <data name="Payments_Method_Cash" xml:space="preserve"><value>Contanti</value></data>
+  <data name="Payments_Method_Check" xml:space="preserve"><value>Assegno</value></data>
+  <data name="Payments_Method_PayPal" xml:space="preserve"><value>PayPal</value></data>
+  <data name="Payments_Method_Other" xml:space="preserve"><value>Altro</value></data>
+  <data name="Payments_Status_Pending" xml:space="preserve"><value>In Sospeso</value></data>
+  <data name="Payments_Status_Completed" xml:space="preserve"><value>Completato</value></data>
+  <data name="Payments_Status_Failed" xml:space="preserve"><value>Fallito</value></data>
+  <data name="Payments_Status_Refunded" xml:space="preserve"><value>Rimborsato</value></data>
+  <data name="Payments_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="Payments_Recording" xml:space="preserve"><value>Registrazione in corso...</value></data>
+  <data name="Payments_Error_AmountRequired" xml:space="preserve"><value>L'importo deve essere maggiore di zero.</value></data>
+  <data name="Payments_Error_LoadPayments" xml:space="preserve"><value>Impossibile caricare i pagamenti: {0}</value></data>
+  <data name="Payments_Success_Recorded" xml:space="preserve"><value>Pagamento registrato con successo</value></data>
+  <data name="Payments_Error_Record" xml:space="preserve"><value>Impossibile registrare il pagamento: {0}</value></data>
+  <data name="Payments_Error_RecordException" xml:space="preserve"><value>Errore durante la registrazione del pagamento: {0}</value></data>
+  <data name="Payments_Success_Deleted" xml:space="preserve"><value>Pagamento eliminato</value></data>
+  <data name="Payments_Error_Delete" xml:space="preserve"><value>Impossibile eliminare il pagamento</value></data>
+  <data name="Payments_Error_Generic" xml:space="preserve"><value>Errore: {0}</value></data>
+  <data name="Payroll_PageTitle" xml:space="preserve"><value>Buste Paga</value></data>
+  <data name="Payroll_Title" xml:space="preserve"><value>Buste Paga</value></data>
+  <data name="Payroll_Subtitle" xml:space="preserve"><value>Esegui i cicli di pagamento e gestisci le trattenute</value></data>
+  <data name="Payroll_PayRuns_Title" xml:space="preserve"><value>Cicli di Pagamento</value></data>
+  <data name="Payroll_PayRuns_Description" xml:space="preserve"><value>Elabora e rivedi i cicli di busta paga</value></data>
+  <data name="Payroll_PayRuns_ViewButton" xml:space="preserve"><value>Visualizza Cicli di Pagamento</value></data>
+  <data name="Payroll_Deductions_Title" xml:space="preserve"><value>Trattenute</value></data>
+  <data name="Payroll_Deductions_Description" xml:space="preserve"><value>Gestisci imposte, benefit e ritenute</value></data>
+  <data name="Payroll_Deductions_ViewButton" xml:space="preserve"><value>Visualizza Trattenute</value></data>
+  <data name="Payroll_Configuration_Title" xml:space="preserve"><value>Configurazione</value></data>
+  <data name="Payroll_Configuration_Description" xml:space="preserve"><value>Gestisci salari dipendenti, aliquote fiscali e trattenute</value></data>
+  <data name="Payroll_Configuration_ComingSoon" xml:space="preserve"><value>Prossimamente</value></data>
+  <data name="Payroll_Configuration_Button" xml:space="preserve"><value>Configura Buste Paga</value></data>
+  <data name="PayrollConfig_PageTitle" xml:space="preserve"><value>Configurazione Buste Paga</value></data>
+  <data name="PayrollConfig_Title" xml:space="preserve"><value>Configurazione Buste Paga</value></data>
+  <data name="PayrollConfig_Subtitle" xml:space="preserve"><value>Gestisci salari dipendenti, aliquote fiscali e aliquote di trattenuta</value></data>
+  <data name="PayrollConfig_GlobalRates_Title" xml:space="preserve"><value>Aliquote Globali</value></data>
+  <data name="PayrollConfig_Field_DefaultRate" xml:space="preserve"><value>Tariffa Oraria Predefinita</value></data>
+  <data name="PayrollConfig_Field_TaxRate" xml:space="preserve"><value>Aliquota Fiscale (%)</value></data>
+  <data name="PayrollConfig_Field_DeductionRate" xml:space="preserve"><value>Altre Trattenute (%)</value></data>
+  <data name="PayrollConfig_Saving" xml:space="preserve"><value>Salvataggio in corso...</value></data>
+  <data name="PayrollConfig_SaveGlobalRates" xml:space="preserve"><value>Salva Aliquote Globali</value></data>
+  <data name="PayrollConfig_EmployeeWages_Title" xml:space="preserve"><value>Salari Dipendenti</value></data>
+  <data name="PayrollConfig_AddEmployee" xml:space="preserve"><value>Aggiungi Dipendente</value></data>
+  <data name="PayrollConfig_NoWages" xml:space="preserve"><value>Nessun salario specifico per dipendente configurato. I dipendenti utilizzeranno la tariffa predefinita.</value></data>
+  <data name="PayrollConfig_HourlyRateSuffix" xml:space="preserve"><value>{0}/ora</value></data>
+  <data name="PayrollConfig_Dialog_AddTitle" xml:space="preserve"><value>Aggiungi Salario Dipendente</value></data>
+  <data name="PayrollConfig_Dialog_EditTitle" xml:space="preserve"><value>Modifica Salario Dipendente</value></data>
+  <data name="PayrollConfig_LookupEmployee" xml:space="preserve"><value>Cerca Dipendente</value></data>
+  <data name="PayrollConfig_EnterEmployeeId" xml:space="preserve"><value>Inserisci ID Dipendente</value></data>
+  <data name="PayrollConfig_Field_SelectEmployee" xml:space="preserve"><value>Seleziona Dipendente</value></data>
+  <data name="PayrollConfig_Field_EmployeeId" xml:space="preserve"><value>ID Dipendente</value></data>
+  <data name="PayrollConfig_Field_HourlyRate" xml:space="preserve"><value>Tariffa Oraria</value></data>
+  <data name="PayrollConfig_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="PayrollConfig_Save" xml:space="preserve"><value>Salva</value></data>
+  <data name="PayrollConfig_Error_LoadConfiguration" xml:space="preserve"><value>Impossibile caricare la configurazione: {0}</value></data>
+  <data name="PayrollConfig_Success_RatesUpdated" xml:space="preserve"><value>Aliquote globali aggiornate con successo</value></data>
+  <data name="PayrollConfig_Error_UpdateRates" xml:space="preserve"><value>Impossibile aggiornare le aliquote: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveRates" xml:space="preserve"><value>Errore durante il salvataggio delle aliquote: {0}</value></data>
+  <data name="PayrollConfig_Warning_SelectEmployee" xml:space="preserve"><value>Seleziona un dipendente</value></data>
+  <data name="PayrollConfig_Warning_EmployeeIdRequired" xml:space="preserve"><value>L'ID dipendente è obbligatorio</value></data>
+  <data name="PayrollConfig_Success_WageUpdated" xml:space="preserve"><value>Salario di {0} aggiornato con successo</value></data>
+  <data name="PayrollConfig_Error_UpdateWage" xml:space="preserve"><value>Impossibile aggiornare il salario: {0}</value></data>
+  <data name="PayrollConfig_Error_SaveWage" xml:space="preserve"><value>Errore durante il salvataggio del salario: {0}</value></data>
+  <data name="PayRuns_PageTitle" xml:space="preserve"><value>Cicli di Pagamento</value></data>
+  <data name="PayRuns_Title" xml:space="preserve"><value>Cicli di Pagamento</value></data>
+  <data name="PayRuns_Subtitle" xml:space="preserve"><value>Elabora e rivedi i cicli di busta paga</value></data>
+  <data name="PayRuns_Running" xml:space="preserve"><value>Esecuzione in corso...</value></data>
+  <data name="PayRuns_RunPayroll" xml:space="preserve"><value>Esegui Busta Paga</value></data>
+  <data name="PayRuns_PendingTimesheets" xml:space="preserve"><value>Fogli Ore in Sospeso</value></data>
+  <data name="PayRuns_NoTimesheets" xml:space="preserve"><value>Nessun foglio ore in attesa. Quando i dipendenti timbrano l'uscita per la giornata, i loro fogli ore appariranno qui.</value></data>
+  <data name="PayRuns_Column_Employee" xml:space="preserve"><value>Dipendente</value></data>
+  <data name="PayRuns_Column_WorkDate" xml:space="preserve"><value>Data di Lavoro</value></data>
+  <data name="PayRuns_Column_Hours" xml:space="preserve"><value>Ore</value></data>
+  <data name="PayRuns_RecentPayRuns" xml:space="preserve"><value>Cicli di Pagamento Recenti</value></data>
+  <data name="PayRuns_NoPayRuns" xml:space="preserve"><value>Nessun ciclo di pagamento ancora.</value></data>
+  <data name="PayRuns_Column_RunDate" xml:space="preserve"><value>Data Esecuzione</value></data>
+  <data name="PayRuns_Column_Employees" xml:space="preserve"><value>Dipendenti</value></data>
+  <data name="PayRuns_Column_GrossPay" xml:space="preserve"><value>Retribuzione Lorda</value></data>
+  <data name="PayRuns_Column_Taxes" xml:space="preserve"><value>Imposte</value></data>
+  <data name="PayRuns_Column_Deductions" xml:space="preserve"><value>Trattenute</value></data>
+  <data name="PayRuns_Column_NetPay" xml:space="preserve"><value>Retribuzione Netta</value></data>
+  <data name="PayRuns_Error_LoadData" xml:space="preserve"><value>Impossibile caricare i dati della busta paga: {0}</value></data>
+  <data name="PayRuns_Success_Completed" xml:space="preserve"><value>Ciclo di busta paga completato.</value></data>
+  <data name="PayRuns_Error_RunFailed" xml:space="preserve"><value>Esecuzione busta paga fallita: {0}</value></data>
+  <data name="PayRuns_Error_RunException" xml:space="preserve"><value>Esecuzione busta paga fallita: {0}</value></data>
+  <data name="Receivables_PageTitle" xml:space="preserve"><value>Crediti verso Clienti</value></data>
+  <data name="Receivables_Title" xml:space="preserve"><value>Crediti verso Clienti</value></data>
+  <data name="Receivables_Subtitle" xml:space="preserve"><value>Gestisci le fatture dei clienti e gli incassi</value></data>
+  <data name="Receivables_Invoices_Title" xml:space="preserve"><value>Fatture</value></data>
+  <data name="Receivables_Invoices_Description" xml:space="preserve"><value>Crea e monitora le fatture dei clienti</value></data>
+  <data name="Receivables_Invoices_ViewButton" xml:space="preserve"><value>Visualizza Fatture</value></data>
+  <data name="Receivables_Collections_Title" xml:space="preserve"><value>Recupero Crediti</value></data>
+  <data name="Receivables_Collections_Description" xml:space="preserve"><value>Monitora i crediti scaduti</value></data>
+  <data name="Receivables_Collections_ViewButton" xml:space="preserve"><value>Visualizza Recupero Crediti</value></data>
+  <data name="Reports_PageTitle" xml:space="preserve"><value>Report Finanziari</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>Analisi Finanziaria</value></data>
+  <data name="Reports_Subtitle" xml:space="preserve"><value>Tendenze dei ricavi e report finanziari</value></data>
+  <data name="Reports_Revenue_Title" xml:space="preserve"><value>Ricavi (Ultimi 6 Mesi)</value></data>
+  <data name="Reports_Column_Month" xml:space="preserve"><value>Mese</value></data>
+  <data name="Reports_Column_Revenue" xml:space="preserve"><value>Ricavi</value></data>
+  <data name="Reports_InvoicesByStatus_Title" xml:space="preserve"><value>Fatture per Stato</value></data>
+  <data name="Reports_Error_LoadReports" xml:space="preserve"><value>Impossibile caricare i report finanziari: {0}</value></data>
+  <data name="TrialBalance_PageTitle" xml:space="preserve"><value>Bilancio di Verifica - Finanza</value></data>
+  <data name="TrialBalance_AsOfDate" xml:space="preserve"><value>Data di Riferimento</value></data>
+  <data name="TrialBalance_Title" xml:space="preserve"><value>Bilancio di Verifica</value></data>
+  <data name="TrialBalance_Subtitle" xml:space="preserve"><value>Verifica l'integrità del saldo del libro mastro</value></data>
+  <data name="TrialBalance_TotalDebits" xml:space="preserve"><value>Totale Dare</value></data>
+  <data name="TrialBalance_TotalCredits" xml:space="preserve"><value>Totale Avere</value></data>
+  <data name="TrialBalance_InBalance" xml:space="preserve"><value>Il bilancio di verifica è in pareggio! Dare uguale Avere.</value></data>
+  <data name="TrialBalance_OutOfBalance_Label" xml:space="preserve"><value>Non in Pareggio!</value></data>
+  <data name="TrialBalance_OutOfBalance_Difference" xml:space="preserve"><value>Differenza: {0}</value></data>
+  <data name="TrialBalance_Column_AccountNumber" xml:space="preserve"><value>Numero Conto</value></data>
+  <data name="TrialBalance_Column_AccountName" xml:space="preserve"><value>Nome Conto</value></data>
+  <data name="TrialBalance_Column_Type" xml:space="preserve"><value>Tipo</value></data>
+  <data name="TrialBalance_Column_Debit" xml:space="preserve"><value>Dare</value></data>
+  <data name="TrialBalance_Column_Credit" xml:space="preserve"><value>Avere</value></data>
+  <data name="TrialBalance_Footer_TotalDebits" xml:space="preserve"><value>Totale Dare: {0}</value></data>
+  <data name="TrialBalance_Footer_TotalCredits" xml:space="preserve"><value>Totale Avere: {0}</value></data>
+  <data name="TrialBalance_AccountCount" xml:space="preserve"><value>{0} conto/i</value></data>
+  <data name="TrialBalance_Breakdown_Debit" xml:space="preserve"><value>Dare: {0}</value></data>
+  <data name="TrialBalance_Breakdown_Credit" xml:space="preserve"><value>Avere: {0}</value></data>
+  <data name="TrialBalance_Error_LoadTrialBalance" xml:space="preserve"><value>Impossibile caricare il bilancio di verifica: {0}</value></data>
+  <data name="TrialBalance_Type_Asset" xml:space="preserve"><value>Attività</value></data>
+  <data name="TrialBalance_Type_Liability" xml:space="preserve"><value>Passività</value></data>
+  <data name="TrialBalance_Type_Equity" xml:space="preserve"><value>Patrimonio Netto</value></data>
+  <data name="TrialBalance_Type_Revenue" xml:space="preserve"><value>Ricavi</value></data>
+  <data name="TrialBalance_Type_Expense" xml:space="preserve"><value>Spese</value></data>
+  <data name="VendorPayments_PageTitle" xml:space="preserve"><value>Pagamenti Fornitori</value></data>
+  <data name="VendorPayments_RecordPayment" xml:space="preserve"><value>Registra Pagamento Fornitore</value></data>
+  <data name="VendorPayments_Title" xml:space="preserve"><value>Pagamenti Fornitori</value></data>
+  <data name="VendorPayments_Subtitle" xml:space="preserve"><value>Pianifica ed emetti pagamenti ai fornitori</value></data>
+  <data name="VendorPayments_Column_Vendor" xml:space="preserve"><value>Fornitore</value></data>
+  <data name="VendorPayments_Column_BillNumber" xml:space="preserve"><value>N. Fattura</value></data>
+  <data name="VendorPayments_Column_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="VendorPayments_Column_Method" xml:space="preserve"><value>Metodo</value></data>
+  <data name="VendorPayments_Column_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="VendorPayments_Column_Date" xml:space="preserve"><value>Data</value></data>
+  <data name="VendorPayments_Column_Reference" xml:space="preserve"><value>Riferimento</value></data>
+  <data name="VendorPayments_Column_Actions" xml:space="preserve"><value>Azioni</value></data>
+  <data name="VendorPayments_Empty" xml:space="preserve"><value>Nessun pagamento fornitore registrato. Registra il tuo primo pagamento per iniziare.</value></data>
+  <data name="VendorPayments_Dialog_Title" xml:space="preserve"><value>Registra Pagamento Fornitore</value></data>
+  <data name="VendorPayments_Field_BillId" xml:space="preserve"><value>ID Fattura (opzionale)</value></data>
+  <data name="VendorPayments_Field_Amount" xml:space="preserve"><value>Importo</value></data>
+  <data name="VendorPayments_Field_Method" xml:space="preserve"><value>Metodo di Pagamento</value></data>
+  <data name="VendorPayments_Field_Status" xml:space="preserve"><value>Stato</value></data>
+  <data name="VendorPayments_Field_PaymentDate" xml:space="preserve"><value>Data Pagamento</value></data>
+  <data name="VendorPayments_Field_TransactionReference" xml:space="preserve"><value>Riferimento Transazione</value></data>
+  <data name="VendorPayments_Field_Notes" xml:space="preserve"><value>Note</value></data>
+  <data name="VendorPayments_Method_CreditCard" xml:space="preserve"><value>Carta di Credito</value></data>
+  <data name="VendorPayments_Method_BankTransfer" xml:space="preserve"><value>Bonifico Bancario</value></data>
+  <data name="VendorPayments_Method_Cash" xml:space="preserve"><value>Contanti</value></data>
+  <data name="VendorPayments_Method_Check" xml:space="preserve"><value>Assegno</value></data>
+  <data name="VendorPayments_Method_Other" xml:space="preserve"><value>Altro</value></data>
+  <data name="VendorPayments_Status_Pending" xml:space="preserve"><value>In Sospeso</value></data>
+  <data name="VendorPayments_Status_Completed" xml:space="preserve"><value>Completato</value></data>
+  <data name="VendorPayments_Status_Failed" xml:space="preserve"><value>Fallito</value></data>
+  <data name="VendorPayments_Cancel" xml:space="preserve"><value>Annulla</value></data>
+  <data name="VendorPayments_Recording" xml:space="preserve"><value>Registrazione in corso...</value></data>
+  <data name="VendorPayments_Error_AmountRequired" xml:space="preserve"><value>L'importo deve essere maggiore di zero.</value></data>
+  <data name="VendorPayments_Error_LoadPayments" xml:space="preserve"><value>Impossibile caricare i pagamenti fornitori: {0}</value></data>
+  <data name="VendorPayments_Success_Recorded" xml:space="preserve"><value>Pagamento fornitore registrato con successo</value></data>
+  <data name="VendorPayments_Error_Record" xml:space="preserve"><value>Impossibile registrare il pagamento: {0}</value></data>
+  <data name="VendorPayments_Error_RecordException" xml:space="preserve"><value>Errore durante la registrazione del pagamento: {0}</value></data>
+  <data name="VendorPayments_Success_Deleted" xml:space="preserve"><value>Pagamento fornitore eliminato</value></data>
+  <data name="VendorPayments_Error_Delete" xml:space="preserve"><value>Impossibile eliminare il pagamento</value></data>
+  <data name="VendorPayments_Error_Generic" xml:space="preserve"><value>Errore: {0}</value></data>
+  <data name="Reports_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="Reports_Status_Sent" xml:space="preserve"><value>Inviata</value></data>
+  <data name="Reports_Status_PartiallyPaid" xml:space="preserve"><value>Parzialmente Pagata</value></data>
+  <data name="Reports_Status_Paid" xml:space="preserve"><value>Pagata</value></data>
+  <data name="Reports_Status_Overdue" xml:space="preserve"><value>Scaduta</value></data>
+  <data name="Reports_Status_Cancelled" xml:space="preserve"><value>Annullata</value></data>
+  <data name="Reports_InvoiceCount" xml:space="preserve"><value>{0} ({1})</value></data>
+  <data name="JournalEntries_Status_Draft" xml:space="preserve"><value>Bozza</value></data>
+  <data name="JournalEntries_Status_Posted" xml:space="preserve"><value>Registrata</value></data>
+  <data name="JournalEntries_Status_Void" xml:space="preserve"><value>Annullata</value></data>
+  <data name="JournalEntries_Error_LoadEntries" xml:space="preserve"><value>Impossibile caricare le registrazioni: {0}</value></data>
+  <data name="JournalEntries_Error_LoadAccounts" xml:space="preserve"><value>Impossibile caricare i conti: {0}</value></data>
+  <data name="JournalEntries_Success_Created" xml:space="preserve"><value>Registrazione contabile creata</value></data>
+  <data name="JournalEntries_Error_Create" xml:space="preserve"><value>Impossibile creare la registrazione: {0}</value></data>
+  <data name="JournalEntries_Success_Posted" xml:space="preserve"><value>Registrazione effettuata con successo</value></data>
+  <data name="JournalEntries_Error_Post" xml:space="preserve"><value>Impossibile registrare la voce: {0}</value></data>
+  <data name="JournalEntries_Success_Voided" xml:space="preserve"><value>Registrazione annullata</value></data>
+  <data name="JournalEntries_Error_Void" xml:space="preserve"><value>Impossibile annullare la registrazione: {0}</value></data>
+</root>

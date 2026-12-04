@@ -136,9 +136,10 @@ public class FileParserService : IFileParserService
                 MissingFieldFound = null, // Don't throw on missing fields
                 BadDataFound = context =>
                 {
+                    var row = context.Context.Parser?.Row;
                     _logger.LogWarning("Bad data at row {Row}, field {Field}: {RawRecord}", 
-                        context.Context.Parser.Row, context.Field, context.RawRecord);
-                    result.Errors.Add($"Bad data at row {context.Context.Parser.Row}: {context.RawRecord}");
+                        row, context.Field, context.RawRecord);
+                    result.Errors.Add($"Bad data at row {row}: {context.RawRecord}");
                 }
             };
 

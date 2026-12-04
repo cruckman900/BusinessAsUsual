@@ -1,0 +1,108 @@
+@using BusinessAsUsual.Admin.Dtos
+@model DependencyDashboardViewModel
+@{
+    ViewData["Title"] = "Dependency & Vulnerability Scan";
+    var scan = Model.Vulnerabilities;
+    var inventory = Model.Inventory;
+}
+
+<h2>Dependency &amp; Vulnerability Scan</h2>
+<p class="text-muted-theme">
+    Open Dependabot alerts and full dependency inventory across
+    <code>BusinessAsUsual</code>, <code>BusinessAsUsual-Android</code>, and <code>BusinessAsUsual-iOS</code>.
+</p>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div id="dependency-last-scanned">
+        @if (scan.ScannedAtUtc != default)
+        {
+            <span>Last scanned: <span id="dependency-scanned-at">@scan.ScannedAtUtc.ToString("u")</span> UTC</span>
+        }
+        else
+        {
+            <span>No scan has completed yet.</span>
+        }
+    </div>
+    <button id="dependency-rescan-btn" class="btn btn-sm btn-outline-primary">
+        <i class="fas fa-sync-alt"></i> Rescan Now
+    </button>
+</div>
+
+<div class="row mb-4" id="dependency-summary-cards">
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm" style="background: var(--gradient-card)">
+            <h6 class="text-muted-theme mb-1">Total Open Alerts</h6>
+            <div class="h3 mb-0" id="dependency-total-alerts">@scan.TotalOpenAlerts</div>
+        </div>
+    </div>
+    @foreach (var repo in scan.Repositories)
+    {
+        <div class="col-md-3">
+            <div class="card p-3 shadow-sm" style="background: var(--gradient-card)">
+                <h6 class="text-muted-theme mb-1">@repo.RepoName</h6>
+                @if (repo.ScanError != null)
+                {
+                    <div class="status-dot status-dot-critical" title="@repo.ScanError"></div>
+                    <span class="text-danger small">Scan failed</span>
+                }
+                else
+                {
+                    <div class="h3 mb-0">@repo.Vulnerabilities.Count</div>
+                    <span class="small text-muted-theme">
+                        crit: @repo.SeverityCounts.GetValueOrDefault("critical") ·
+                        high: @repo.SeverityCounts.GetValueOrDefault("high") ·
+                        med: @repo.SeverityCounts.GetValueOrDefault("medium") ·
+                        low: @repo.SeverityCounts.GetValueOrDefault("low")
+                    </span>
+                }
+                <a href="@repo.AlertsUrl" target="_blank" rel="noopener" class="small mt-2">View on GitHub &rarr;</a>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="dependency-table-container">
+    @await Html.PartialAsync("~/Areas/Admin/Views/Shared/Dependency/_VulnerabilityTable.cshtml", scan)
+</div>
+
+<hr class="my-4" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="mb-0">Full Dependency Inventory</h3>
+    @if (inventory.ScannedAtUtc != default)
+    {
+        <span class="small text-muted-theme">Last refreshed: @inventory.ScannedAtUtc.ToString("u") UTC &middot; @inventory.TotalPackages total packages</span>
+    }
+</div>
+
+<div class="row mb-3" id="dependency-inventory-cards">
+    @foreach (var repo in inventory.Repositories)
+    {
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm" style="background: var(--gradient-card)">
+                <h6 class="text-muted-theme mb-1">@repo.RepoName</h6>
+                @if (repo.ScanError != null)
+                {
+                    <div class="status-dot status-dot-critical" title="@repo.ScanError"></div>
+                    <span class="text-danger small">Inventory fetch failed</span>
+                }
+                else
+                {
+                    <div class="h4 mb-1">@repo.Packages.Count <span class="small text-muted-theme">packages</span></div>
+                    <span class="small text-muted-theme">
+                        @string.Join(" · ", repo.EcosystemCounts.Select(kv => $"{kv.Key}: {kv.Value}"))
+                    </span>
+                }
+                <a href="@repo.DependencyGraphUrl" target="_blank" rel="noopener" class="small mt-2">View dependency graph &rarr;</a>
+            </div>
+        </div>
+    }
+</div>
+
+<div id="dependency-inventory-table-container">
+    @await Html.PartialAsync("~/Areas/Admin/Views/Shared/Dependency/_InventoryTable.cshtml", inventory)
+</div>
+
+@section Scripts {
+    <script src="~/js/dependency-dashboard.js"></script>
+}

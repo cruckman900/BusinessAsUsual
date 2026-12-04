@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common -->
+  <data name="Common_Dashboard" xml:space="preserve"><value>ਡੈਸ਼ਬੋਰਡ</value></data>
+  <data name="Common_HR" xml:space="preserve"><value>ਐਚਆਰ</value></data>
+  <data name="Common_Employees" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="Common_NotAssigned" xml:space="preserve"><value>ਨਿਰਧਾਰਤ ਨਹੀਂ</value></data>
+  <data name="Common_NotProvided" xml:space="preserve"><value>ਪ੍ਰਦਾਨ ਨਹੀਂ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Common_Export" xml:space="preserve"><value>ਐਕਸਪੋਰਟ ਕਰੋ</value></data>
+  <data name="Common_ExportToCsv" xml:space="preserve"><value>CSV ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰੋ</value></data>
+  <data name="Common_ExportToPdf" xml:space="preserve"><value>PDF ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰੋ</value></data>
+  <data name="Common_ExportToExcel" xml:space="preserve"><value>Excel ਵਿੱਚ ਐਕਸਪੋਰਟ ਕਰੋ</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>ਪ੍ਰਿੰਟ ਕਰੋ</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="Common_EmploymentType_FullTime" xml:space="preserve"><value>ਪੂਰਾ ਸਮਾਂ</value></data>
+  <data name="Common_EmploymentType_PartTime" xml:space="preserve"><value>ਅੰਸ਼ਕ ਸਮਾਂ</value></data>
+  <data name="Common_EmploymentType_Contract" xml:space="preserve"><value>ਠੇਕਾ</value></data>
+  <data name="Common_EmploymentType_Temporary" xml:space="preserve"><value>ਆਰਜ਼ੀ</value></data>
+  <data name="Common_EmploymentType_Intern" xml:space="preserve"><value>ਇੰਟਰਨ</value></data>
+  <data name="Common_EmploymentType_Unspecified" xml:space="preserve"><value>ਨਿਰਧਾਰਤ ਨਹੀਂ</value></data>
+  <data name="Common_Status_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Common_Status_OnLeave" xml:space="preserve"><value>ਛੁੱਟੀ ਤੇ</value></data>
+  <data name="Common_Status_Terminated" xml:space="preserve"><value>ਬਰਖ਼ਾਸਤ</value></data>
+
+  <!-- EmployeeList -->
+  <data name="EmployeeList_PageTitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ - ਐਚਆਰ</value></data>
+  <data name="EmployeeList_Title" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="EmployeeList_Subtitle" xml:space="preserve"><value>ਆਪਣੀ ਸੰਸਥਾ ਦੇ ਕਰਮਚਾਰੀਆਂ ਦਾ ਪ੍ਰਬੰਧਨ ਕਰੋ</value></data>
+  <data name="EmployeeList_AddEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="EmployeeList_NoEmployees" xml:space="preserve"><value>ਕੋਈ ਕਰਮਚਾਰੀ ਨਹੀਂ ਮਿਲਿਆ। ਆਪਣਾ ਪਹਿਲਾ ਕਰਮਚਾਰੀ ਰਿਕਾਰਡ ਬਣਾਉਣ ਲਈ "ਕਰਮਚਾਰੀ ਸ਼ਾਮਲ ਕਰੋ" 'ਤੇ ਕਲਿੱਕ ਕਰੋ।</value></data>
+  <data name="EmployeeList_SearchPlaceholder" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਖੋਜੋ...</value></data>
+  <data name="EmployeeList_Column_EmployeeId" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਆਈਡੀ</value></data>
+  <data name="EmployeeList_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="EmployeeList_Column_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="EmployeeList_Column_Department" xml:space="preserve"><value>ਵਿਭਾਗ</value></data>
+  <data name="EmployeeList_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="EmployeeList_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="EmployeeList_ViewDetails" xml:space="preserve"><value>ਵੇਰਵੇ ਵੇਖੋ</value></data>
+  <data name="EmployeeList_EditEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="EmployeeList_ExportedToCsv" xml:space="preserve"><value>{0} ਕਰਮਚਾਰੀ CSV ਵਿੱਚ ਐਕਸਪੋਰਟ ਕੀਤੇ ਗਏ</value></data>
+  <data name="EmployeeList_PdfComingSoon" xml:space="preserve"><value>PDF ਐਕਸਪੋਰਟ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="EmployeeList_ExcelComingSoon" xml:space="preserve"><value>Excel ਐਕਸਪੋਰਟ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+  <data name="EmployeeList_PrintComingSoon" xml:space="preserve"><value>ਪ੍ਰਿੰਟ ਦ੍ਰਿਸ਼ ਜਲਦੀ ਆ ਰਿਹਾ ਹੈ</value></data>
+
+  <!-- EmployeeForm -->
+  <data name="EmployeeForm_PageTitle_Edit" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਪਾਦਿਤ ਕਰੋ - ਐਚਆਰ</value></data>
+  <data name="EmployeeForm_PageTitle_Create" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਬਣਾਓ - ਐਚਆਰ</value></data>
+  <data name="EmployeeForm_Header_Edit" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="EmployeeForm_Header_Create" xml:space="preserve"><value>ਨਵਾਂ ਕਰਮਚਾਰੀ ਬਣਾਓ</value></data>
+  <data name="EmployeeForm_Subtitle_Edit" xml:space="preserve"><value>ਹੇਠਾਂ ਕਰਮਚਾਰੀ ਜਾਣਕਾਰੀ ਅੱਪਡੇਟ ਕਰੋ</value></data>
+  <data name="EmployeeForm_Subtitle_Create" xml:space="preserve"><value>ਨਵਾਂ ਰਿਕਾਰਡ ਬਣਾਉਣ ਲਈ ਕਰਮਚਾਰੀ ਦੇ ਵੇਰਵੇ ਦਰਜ ਕਰੋ</value></data>
+  <data name="EmployeeForm_Section_PersonalInformation" xml:space="preserve"><value>ਨਿੱਜੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeForm_Field_FirstName" xml:space="preserve"><value>ਪਹਿਲਾ ਨਾਮ</value></data>
+  <data name="EmployeeForm_Field_LastName" xml:space="preserve"><value>ਆਖਰੀ ਨਾਮ</value></data>
+  <data name="EmployeeForm_Field_WorkEmail" xml:space="preserve"><value>ਕੰਮ ਈਮੇਲ</value></data>
+  <data name="EmployeeForm_Field_PersonalEmail" xml:space="preserve"><value>ਨਿੱਜੀ ਈਮੇਲ</value></data>
+  <data name="EmployeeForm_Field_PhoneNumber" xml:space="preserve"><value>ਫ਼ੋਨ ਨੰਬਰ</value></data>
+  <data name="EmployeeForm_Field_DateOfBirth" xml:space="preserve"><value>ਜਨਮ ਮਿਤੀ</value></data>
+  <data name="EmployeeForm_Section_AddressInformation" xml:space="preserve"><value>ਪਤਾ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeForm_Field_AddressLine1" xml:space="preserve"><value>ਪਤਾ ਲਾਈਨ 1</value></data>
+  <data name="EmployeeForm_Field_AddressLine2" xml:space="preserve"><value>ਪਤਾ ਲਾਈਨ 2</value></data>
+  <data name="EmployeeForm_Field_City" xml:space="preserve"><value>ਸ਼ਹਿਰ</value></data>
+  <data name="EmployeeForm_Field_State" xml:space="preserve"><value>ਰਾਜ/ਪ੍ਰਾਂਤ</value></data>
+  <data name="EmployeeForm_Field_PostalCode" xml:space="preserve"><value>ਪੋਸਟਲ ਕੋਡ</value></data>
+  <data name="EmployeeForm_Field_Country" xml:space="preserve"><value>ਦੇਸ਼</value></data>
+  <data name="EmployeeForm_Section_EmergencyContact" xml:space="preserve"><value>ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ</value></data>
+  <data name="EmployeeForm_Field_ContactName" xml:space="preserve"><value>ਸੰਪਰਕ ਨਾਮ</value></data>
+  <data name="EmployeeForm_Field_ContactPhone" xml:space="preserve"><value>ਸੰਪਰਕ ਫ਼ੋਨ</value></data>
+  <data name="EmployeeForm_Field_Relationship" xml:space="preserve"><value>ਰਿਸ਼ਤਾ</value></data>
+  <data name="EmployeeForm_Section_EmploymentDetails" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਵੇਰਵੇ</value></data>
+  <data name="EmployeeForm_Field_JobTitle" xml:space="preserve"><value>ਅਹੁਦਾ</value></data>
+  <data name="EmployeeForm_Field_EmploymentType" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਕਿਸਮ</value></data>
+  <data name="EmployeeForm_Field_PrimaryDepartment" xml:space="preserve"><value>ਮੁੱਖ ਵਿਭਾਗ</value></data>
+  <data name="EmployeeForm_SelectDepartment" xml:space="preserve"><value>-- ਵਿਭਾਗ ਚੁਣੋ --</value></data>
+  <data name="EmployeeForm_Field_WorkLocation" xml:space="preserve"><value>ਕੰਮ ਦਾ ਸਥਾਨ</value></data>
+  <data name="EmployeeForm_Field_HireDate" xml:space="preserve"><value>ਭਰਤੀ ਮਿਤੀ</value></data>
+  <data name="EmployeeForm_Field_EmploymentStatus" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਸਥਿਤੀ</value></data>
+  <data name="EmployeeForm_Field_SalaryGrade" xml:space="preserve"><value>ਤਨਖਾਹ ਗ੍ਰੇਡ</value></data>
+  <data name="EmployeeForm_Field_ReportsTo" xml:space="preserve"><value>ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ (ਮੈਨੇਜਰ)</value></data>
+  <data name="EmployeeForm_NoManager" xml:space="preserve"><value>-- ਕੋਈ ਮੈਨੇਜਰ ਨਹੀਂ --</value></data>
+  <data name="EmployeeForm_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="EmployeeForm_Save" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਭਾਲੋ</value></data>
+  <data name="EmployeeForm_Saving" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="EmployeeForm_Validation_FirstNameRequired" xml:space="preserve"><value>ਪਹਿਲਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmployeeForm_Validation_FirstNameLength" xml:space="preserve"><value>ਪਹਿਲਾ ਨਾਮ 50 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="EmployeeForm_Validation_LastNameRequired" xml:space="preserve"><value>ਆਖਰੀ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmployeeForm_Validation_LastNameLength" xml:space="preserve"><value>ਆਖਰੀ ਨਾਮ 50 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="EmployeeForm_Validation_EmailRequired" xml:space="preserve"><value>ਈਮੇਲ ਲੋੜੀਂਦੀ ਹੈ</value></data>
+  <data name="EmployeeForm_Validation_EmailInvalid" xml:space="preserve"><value>ਅਵੈਧ ਈਮੇਲ ਪਤਾ</value></data>
+  <data name="EmployeeForm_Validation_PersonalEmailInvalid" xml:space="preserve"><value>ਅਵੈਧ ਨਿੱਜੀ ਈਮੇਲ ਪਤਾ</value></data>
+  <data name="EmployeeForm_Validation_PhoneInvalid" xml:space="preserve"><value>ਅਵੈਧ ਫ਼ੋਨ ਨੰਬਰ</value></data>
+  <data name="EmployeeForm_Validation_JobTitleRequired" xml:space="preserve"><value>ਅਹੁਦਾ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="EmployeeForm_Validation_StatusRequired" xml:space="preserve"><value>ਸਥਿਤੀ ਲੋੜੀਂਦੀ ਹੈ</value></data>
+  <data name="EmployeeForm_Error_LoadingDepartments" xml:space="preserve"><value>ਵਿਭਾਗ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployees" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="EmployeeForm_Error_EmployeeNotFound" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="EmployeeForm_Error_SavingEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਭਾਲਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="EmployeeForm_Success_Updated" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="EmployeeForm_Success_Created" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="EmployeeForm_Breadcrumb_Edit" xml:space="preserve"><value>ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="EmployeeForm_Breadcrumb_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="EmployeeForm_KeyboardShortcuts" xml:space="preserve"><value>ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</value></data>
+
+  <!-- Departments -->
+  <data name="Departments_PageTitle" xml:space="preserve"><value>ਵਿਭਾਗ - ਐਚਆਰ</value></data>
+  <data name="Departments_Title" xml:space="preserve"><value>ਵਿਭਾਗ</value></data>
+  <data name="Departments_Subtitle" xml:space="preserve"><value>ਆਪਣੀ ਕੰਪਨੀ ਦੇ ਢਾਂਚੇ ਨੂੰ ਸੰਗਠਿਤ ਕਰੋ</value></data>
+  <data name="Departments_AddDepartment" xml:space="preserve"><value>ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="Departments_AddDepartmentTooltip" xml:space="preserve"><value>ਨਵਾਂ ਵਿਭਾਗ ਬਣਾਓ</value></data>
+  <data name="Departments_CheckConsole" xml:space="preserve"><value>ਹੋਰ ਵੇਰਵਿਆਂ ਲਈ ਬ੍ਰਾਊਜ਼ਰ ਕੰਸੋਲ ਵੇਖੋ।</value></data>
+  <data name="Departments_NoDepartments" xml:space="preserve"><value>ਕੋਈ ਵਿਭਾਗ ਨਹੀਂ ਮਿਲਿਆ। ਆਪਣਾ ਪਹਿਲਾ ਵਿਭਾਗ ਬਣਾਉਣ ਲਈ "ਵਿਭਾਗ ਸ਼ਾਮਲ ਕਰੋ" 'ਤੇ ਕਲਿੱਕ ਕਰੋ।</value></data>
+  <data name="Departments_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="Departments_Inactive" xml:space="preserve"><value>ਨਾ-ਸਰਗਰਮ</value></data>
+  <data name="Departments_Employee_Singular" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="Departments_Employee_Plural" xml:space="preserve"><value>ਕਰਮਚਾਰੀ</value></data>
+  <data name="Departments_SubDepartment_Singular" xml:space="preserve"><value>ਉਪ-ਵਿਭਾਗ</value></data>
+  <data name="Departments_SubDepartment_Plural" xml:space="preserve"><value>ਉਪ-ਵਿਭਾਗ</value></data>
+  <data name="Departments_PartOf" xml:space="preserve"><value>{0} ਦਾ ਹਿੱਸਾ</value></data>
+  <data name="Departments_Management" xml:space="preserve"><value>ਪ੍ਰਬੰਧਨ:</value></data>
+  <data name="Departments_MoreManagers" xml:space="preserve"><value>+{0} ਹੋਰ ਮੈਨੇਜਰ{1}</value></data>
+  <data name="Departments_NoManagers" xml:space="preserve"><value>ਕੋਈ ਮੈਨੇਜਰ ਨਿਰਧਾਰਤ ਨਹੀਂ</value></data>
+  <data name="Departments_ViewTooltip" xml:space="preserve"><value>ਵਿਭਾਗ ਵੇਰਵੇ ਵੇਖੋ</value></data>
+  <data name="Departments_View" xml:space="preserve"><value>ਵੇਖੋ</value></data>
+  <data name="Departments_EditTooltip" xml:space="preserve"><value>ਵਿਭਾਗ ਜਾਣਕਾਰੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Departments_Edit" xml:space="preserve"><value>ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="Departments_ShowingCount" xml:space="preserve"><value>{0} ਵਿਭਾਗ ਵਿਖਾਏ ਜਾ ਰਹੇ ਹਨ</value></data>
+  <data name="Departments_Breadcrumb" xml:space="preserve"><value>ਵਿਭਾਗ</value></data>
+  <data name="Departments_Error_Loading" xml:space="preserve"><value>ਵਿਭਾਗ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="Departments_KeyboardShortcuts" xml:space="preserve"><value>ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</value></data>
+  <data name="Departments_ExportedToCsv" xml:space="preserve"><value>{0} ਵਿਭਾਗ CSV ਵਿੱਚ ਐਕਸਪੋਰਟ ਕੀਤੇ ਗਏ</value></data>
+
+  <!-- DepartmentDetail -->
+  <data name="DepartmentDetail_PageTitle" xml:space="preserve"><value>ਵਿਭਾਗ ਵੇਰਵੇ - ਐਚਆਰ</value></data>
+  <data name="DepartmentDetail_NotFound" xml:space="preserve"><value>ਵਿਭਾਗ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="DepartmentDetail_EditDepartment" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="DepartmentDetail_SubDepartmentOf" xml:space="preserve"><value>{0} ਦਾ ਉਪ-ਵਿਭਾਗ</value></data>
+  <data name="DepartmentDetail_Overview" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਖੇਪ ਜਾਣਕਾਰੀ</value></data>
+  <data name="DepartmentDetail_DepartmentName" xml:space="preserve"><value>ਵਿਭਾਗ ਦਾ ਨਾਮ</value></data>
+  <data name="DepartmentDetail_DepartmentCode" xml:space="preserve"><value>ਵਿਭਾਗ ਕੋਡ</value></data>
+  <data name="DepartmentDetail_Location" xml:space="preserve"><value>ਸਥਾਨ</value></data>
+  <data name="DepartmentDetail_CostCenter" xml:space="preserve"><value>ਲਾਗਤ ਕੇਂਦਰ</value></data>
+  <data name="DepartmentDetail_EmployeeCount" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਗਿਣਤੀ</value></data>
+  <data name="DepartmentDetail_SubDepartments" xml:space="preserve"><value>ਉਪ-ਵਿਭਾਗ</value></data>
+  <data name="DepartmentDetail_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="DepartmentDetail_Active" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="DepartmentDetail_Inactive" xml:space="preserve"><value>ਨਾ-ਸਰਗਰਮ</value></data>
+  <data name="DepartmentDetail_ManagementTeam" xml:space="preserve"><value>ਪ੍ਰਬੰਧਨ ਟੀਮ</value></data>
+  <data name="DepartmentDetail_SinceDate" xml:space="preserve"><value>{0} ਤੋਂ</value></data>
+  <data name="DepartmentDetail_NoManagers" xml:space="preserve"><value>ਕੋਈ ਮੈਨੇਜਰ ਨਿਰਧਾਰਤ ਨਹੀਂ</value></data>
+  <data name="DepartmentDetail_AssignManager" xml:space="preserve"><value>ਮੈਨੇਜਰ ਨਿਯੁਕਤ ਕਰੋ</value></data>
+  <data name="DepartmentDetail_QuickStatistics" xml:space="preserve"><value>ਤੁਰੰਤ ਅੰਕੜੇ</value></data>
+  <data name="DepartmentDetail_TotalEmployees" xml:space="preserve"><value>ਕੁੱਲ ਕਰਮਚਾਰੀ</value></data>
+  <data name="DepartmentDetail_Active_Stat" xml:space="preserve"><value>ਸਰਗਰਮ</value></data>
+  <data name="DepartmentDetail_OnLeave" xml:space="preserve"><value>ਛੁੱਟੀ ਤੇ</value></data>
+  <data name="DepartmentDetail_AvgTenure" xml:space="preserve"><value>ਔਸਤ ਕਾਰਜਕਾਲ</value></data>
+  <data name="DepartmentDetail_Managers" xml:space="preserve"><value>ਮੈਨੇਜਰ</value></data>
+  <data name="DepartmentDetail_DepartmentEmployees" xml:space="preserve"><value>ਵਿਭਾਗ ਦੇ ਕਰਮਚਾਰੀ</value></data>
+  <data name="DepartmentDetail_AddEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸ਼ਾਮਲ ਕਰੋ</value></data>
+  <data name="DepartmentDetail_Column_Name" xml:space="preserve"><value>ਨਾਮ</value></data>
+  <data name="DepartmentDetail_Column_JobTitle" xml:space="preserve"><value>ਅਹੁਦਾ</value></data>
+  <data name="DepartmentDetail_Column_Email" xml:space="preserve"><value>ਈਮੇਲ</value></data>
+  <data name="DepartmentDetail_Column_HireDate" xml:space="preserve"><value>ਭਰਤੀ ਮਿਤੀ</value></data>
+  <data name="DepartmentDetail_Column_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="DepartmentDetail_Column_Actions" xml:space="preserve"><value>ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="DepartmentDetail_NoEmployeesFound" xml:space="preserve"><value>ਇਸ ਵਿਭਾਗ ਵਿੱਚ ਕੋਈ ਕਰਮਚਾਰੀ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="DepartmentDetail_BackToDepartments" xml:space="preserve"><value>ਵਿਭਾਗਾਂ 'ਤੇ ਵਾਪਸ ਜਾਓ</value></data>
+  <data name="DepartmentDetail_Breadcrumb_Detail" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="DepartmentDetail_Tenure_NA" xml:space="preserve"><value>ਲਾਗੂ ਨਹੀਂ</value></data>
+  <data name="DepartmentDetail_Tenure_YearsMonths" xml:space="preserve"><value>{0}ਸ {1}ਮ</value></data>
+  <data name="DepartmentDetail_Tenure_Months" xml:space="preserve"><value>{0} ਮਹੀਨੇ</value></data>
+  <data name="DepartmentDetail_Tenure_Days" xml:space="preserve"><value>{0} ਦਿਨ</value></data>
+  <data name="DepartmentDetail_KeyboardShortcuts" xml:space="preserve"><value>ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ</value></data>
+
+  <!-- DepartmentForm -->
+  <data name="DepartmentForm_PageTitle_Edit" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="DepartmentForm_PageTitle_Create" xml:space="preserve"><value>ਵਿਭਾਗ ਬਣਾਓ</value></data>
+  <data name="DepartmentForm_Header_Edit" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Header_Create" xml:space="preserve"><value>ਨਵਾਂ ਵਿਭਾਗ ਬਣਾਓ</value></data>
+  <data name="DepartmentForm_Subtitle_Edit" xml:space="preserve"><value>ਹੇਠਾਂ ਵਿਭਾਗ ਜਾਣਕਾਰੀ ਅੱਪਡੇਟ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Subtitle_Create" xml:space="preserve"><value>ਨਵਾਂ ਰਿਕਾਰਡ ਬਣਾਉਣ ਲਈ ਵਿਭਾਗ ਦੇ ਵੇਰਵੇ ਦਰਜ ਕਰੋ</value></data>
+  <data name="DepartmentForm_DepartmentInformation" xml:space="preserve"><value>ਵਿਭਾਗ ਜਾਣਕਾਰੀ</value></data>
+  <data name="DepartmentForm_Name" xml:space="preserve"><value>ਵਿਭਾਗ ਦਾ ਨਾਮ</value></data>
+  <data name="DepartmentForm_Name_Helper" xml:space="preserve"><value>ਇੱਕ ਵਿਲੱਖਣ ਵਿਭਾਗ ਨਾਮ ਦਰਜ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Code" xml:space="preserve"><value>ਵਿਭਾਗ ਕੋਡ</value></data>
+  <data name="DepartmentForm_Code_Helper" xml:space="preserve"><value>ਛੋਟਾ ਕੋਡ (ਜਿਵੇਂ ENG, SALES)</value></data>
+  <data name="DepartmentForm_Description" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="DepartmentForm_Description_Helper" xml:space="preserve"><value>ਵਿਭਾਗ ਦਾ ਸੰਖੇਪ ਵੇਰਵਾ ਪ੍ਰਦਾਨ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Location" xml:space="preserve"><value>ਸਥਾਨ</value></data>
+  <data name="DepartmentForm_Location_Helper" xml:space="preserve"><value>ਭੌਤਿਕ ਸਥਾਨ ਜਾਂ ਦਫ਼ਤਰ</value></data>
+  <data name="DepartmentForm_CostCenter" xml:space="preserve"><value>ਲਾਗਤ ਕੇਂਦਰ</value></data>
+  <data name="DepartmentForm_CostCenter_Helper" xml:space="preserve"><value>ਵਿੱਤੀ ਲਾਗਤ ਕੇਂਦਰ ਕੋਡ</value></data>
+  <data name="DepartmentForm_IsActive" xml:space="preserve"><value>ਵਿਭਾਗ ਸਰਗਰਮ ਹੈ</value></data>
+  <data name="DepartmentForm_Hierarchy" xml:space="preserve"><value>ਲੜੀ</value></data>
+  <data name="DepartmentForm_ParentDepartment" xml:space="preserve"><value>ਮੂਲ ਵਿਭਾਗ</value></data>
+  <data name="DepartmentForm_ParentDepartment_Helper" xml:space="preserve"><value>ਉਪ-ਵਿਭਾਗ ਬਣਾਉਣ ਲਈ ਇੱਕ ਮੂਲ ਵਿਭਾਗ ਚੁਣੋ</value></data>
+  <data name="DepartmentForm_NoParent" xml:space="preserve"><value>-- ਕੋਈ ਮੂਲ ਵਿਭਾਗ ਨਹੀਂ (ਸਿਖਰ-ਪੱਧਰੀ ਵਿਭਾਗ) --</value></data>
+  <data name="DepartmentForm_Management" xml:space="preserve"><value>ਪ੍ਰਬੰਧਨ</value></data>
+  <data name="DepartmentForm_Managers" xml:space="preserve"><value>ਵਿਭਾਗ ਮੈਨੇਜਰ</value></data>
+  <data name="DepartmentForm_Managers_Helper" xml:space="preserve"><value>ਇਸ ਵਿਭਾਗ ਲਈ ਇੱਕ ਜਾਂ ਵਧੇਰੇ ਮੈਨੇਜਰ ਚੁਣੋ</value></data>
+  <data name="DepartmentForm_PrimaryManagerNote" xml:space="preserve"><value>ਪਹਿਲਾਂ ਚੁਣਿਆ ਮੈਨੇਜਰ ਮੁੱਖ ਮੈਨੇਜਰ ਵਜੋਂ ਨਿਯੁਕਤ ਕੀਤਾ ਜਾਵੇਗਾ</value></data>
+  <data name="DepartmentForm_Cancel" xml:space="preserve"><value>ਰੱਦ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Save" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਭਾਲੋ</value></data>
+  <data name="DepartmentForm_Saving" xml:space="preserve"><value>ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ...</value></data>
+  <data name="DepartmentForm_Error_LoadingEmployees" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartments" xml:space="preserve"><value>ਵਿਭਾਗ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="DepartmentForm_Error_DepartmentNotFound" xml:space="preserve"><value>ਵਿਭਾਗ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartment" xml:space="preserve"><value>ਵਿਭਾਗ ਲੋਡ ਕਰਨ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="DepartmentForm_Success_Updated" xml:space="preserve"><value>ਵਿਭਾਗ ਸਫਲਤਾਪੂਰਵਕ ਅੱਪਡੇਟ ਕੀਤਾ ਗਿਆ</value></data>
+  <data name="DepartmentForm_Success_Created" xml:space="preserve"><value>ਵਿਭਾਗ ਸਫਲਤਾਪੂਰਵਕ ਬਣਾਇਆ ਗਿਆ</value></data>
+  <data name="DepartmentForm_Error_Saving" xml:space="preserve"><value>ਵਿਭਾਗ ਸੰਭਾਲਣ ਵਿੱਚ ਗਲਤੀ: {0}</value></data>
+  <data name="DepartmentForm_Breadcrumb_Edit" xml:space="preserve"><value>ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="DepartmentForm_Breadcrumb_Create" xml:space="preserve"><value>ਬਣਾਓ</value></data>
+  <data name="DepartmentForm_Validation_NameRequired" xml:space="preserve"><value>ਵਿਭਾਗ ਦਾ ਨਾਮ ਲੋੜੀਂਦਾ ਹੈ</value></data>
+  <data name="DepartmentForm_Validation_NameLength" xml:space="preserve"><value>ਵਿਭਾਗ ਦਾ ਨਾਮ 100 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="DepartmentForm_Validation_DescriptionLength" xml:space="preserve"><value>ਵੇਰਵਾ 500 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="DepartmentForm_Validation_CodeLength" xml:space="preserve"><value>ਕੋਡ 20 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="DepartmentForm_Validation_LocationLength" xml:space="preserve"><value>ਸਥਾਨ 100 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+  <data name="DepartmentForm_Validation_CostCenterLength" xml:space="preserve"><value>ਲਾਗਤ ਕੇਂਦਰ 50 ਅੱਖਰਾਂ ਤੋਂ ਵੱਧ ਨਹੀਂ ਹੋ ਸਕਦਾ</value></data>
+
+  <!-- EmployeeDirectory -->
+  <data name="EmployeeDirectory_PageTitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਡਾਇਰੈਕਟਰੀ - ਐਚਆਰ</value></data>
+  <data name="EmployeeDirectory_Title" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਡਾਇਰੈਕਟਰੀ</value></data>
+  <data name="EmployeeDirectory_Subtitle" xml:space="preserve"><value>ਤੁਹਾਡੀ ਸੰਸਥਾ ਲਈ ਤੁਰੰਤ-ਸੰਦਰਭ ਸੰਪਰਕ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeDirectory_SortByFirstName" xml:space="preserve"><value>ਪਹਿਲੇ ਨਾਮ ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ</value></data>
+  <data name="EmployeeDirectory_SortByLastName" xml:space="preserve"><value>ਆਖਰੀ ਨਾਮ ਅਨੁਸਾਰ ਕ੍ਰਮਬੱਧ ਕਰੋ</value></data>
+  <data name="EmployeeDirectory_NoEmployees" xml:space="preserve"><value>ਕੋਈ ਕਰਮਚਾਰੀ ਨਹੀਂ ਮਿਲਿਆ।</value></data>
+  <data name="EmployeeDirectory_FullProfile" xml:space="preserve"><value>ਪੂਰੀ ਪ੍ਰੋਫਾਈਲ</value></data>
+  <data name="EmployeeDirectory_Breadcrumb" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਡਾਇਰੈਕਟਰੀ</value></data>
+
+  <!-- EmployeeDetail -->
+  <data name="EmployeeDetail_PageTitle" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਵੇਰਵੇ - ਐਚਆਰ</value></data>
+  <data name="EmployeeDetail_NotFound" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਨਹੀਂ ਮਿਲਿਆ</value></data>
+  <data name="EmployeeDetail_EditEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਸੰਪਾਦਿਤ ਕਰੋ</value></data>
+  <data name="EmployeeDetail_Card_PersonalInformation" xml:space="preserve"><value>ਨਿੱਜੀ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeDetail_Card_EmploymentInformation" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeDetail_Card_AddressInformation" xml:space="preserve"><value>ਪਤਾ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeDetail_Card_EmergencyContact" xml:space="preserve"><value>ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ</value></data>
+  <data name="EmployeeDetail_Card_DepartmentMemberships" xml:space="preserve"><value>ਵਿਭਾਗ ਮੈਂਬਰਸ਼ਿਪ</value></data>
+  <data name="EmployeeDetail_Card_ManagedDepartments" xml:space="preserve"><value>ਪ੍ਰਬੰਧਿਤ ਵਿਭਾਗ</value></data>
+  <data name="EmployeeDetail_Card_TrainingHistory" xml:space="preserve"><value>ਸਿਖਲਾਈ ਇਤਿਹਾਸ</value></data>
+  <data name="EmployeeDetail_Card_AdditionalInformation" xml:space="preserve"><value>ਵਾਧੂ ਜਾਣਕਾਰੀ</value></data>
+  <data name="EmployeeDetail_Card_QuickActions" xml:space="preserve"><value>ਤੁਰੰਤ ਕਾਰਵਾਈਆਂ</value></data>
+  <data name="EmployeeDetail_Field_FullName" xml:space="preserve"><value>ਪੂਰਾ ਨਾਮ</value></data>
+  <data name="EmployeeDetail_Field_WorkEmail" xml:space="preserve"><value>ਕੰਮ ਈਮੇਲ</value></data>
+  <data name="EmployeeDetail_Field_PersonalEmail" xml:space="preserve"><value>ਨਿੱਜੀ ਈਮੇਲ</value></data>
+  <data name="EmployeeDetail_Field_PhoneNumber" xml:space="preserve"><value>ਫ਼ੋਨ ਨੰਬਰ</value></data>
+  <data name="EmployeeDetail_Field_DateOfBirth" xml:space="preserve"><value>ਜਨਮ ਮਿਤੀ</value></data>
+  <data name="EmployeeDetail_Field_EmployeeId" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਆਈਡੀ</value></data>
+  <data name="EmployeeDetail_Field_JobTitle" xml:space="preserve"><value>ਅਹੁਦਾ</value></data>
+  <data name="EmployeeDetail_Field_EmploymentType" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਕਿਸਮ</value></data>
+  <data name="EmployeeDetail_Field_PrimaryDepartment" xml:space="preserve"><value>ਮੁੱਖ ਵਿਭਾਗ</value></data>
+  <data name="EmployeeDetail_Field_WorkLocation" xml:space="preserve"><value>ਕੰਮ ਦਾ ਸਥਾਨ</value></data>
+  <data name="EmployeeDetail_Field_ReportsTo" xml:space="preserve"><value>ਰਿਪੋਰਟ ਕਰਦਾ ਹੈ</value></data>
+  <data name="EmployeeDetail_Field_HireDate" xml:space="preserve"><value>ਭਰਤੀ ਮਿਤੀ</value></data>
+  <data name="EmployeeDetail_Field_Tenure" xml:space="preserve"><value>ਕਾਰਜਕਾਲ</value></data>
+  <data name="EmployeeDetail_Field_Status" xml:space="preserve"><value>ਸਥਿਤੀ</value></data>
+  <data name="EmployeeDetail_Field_SalaryGrade" xml:space="preserve"><value>ਤਨਖਾਹ ਗ੍ਰੇਡ</value></data>
+  <data name="EmployeeDetail_Field_Address" xml:space="preserve"><value>ਪਤਾ</value></data>
+  <data name="EmployeeDetail_Field_City" xml:space="preserve"><value>ਸ਼ਹਿਰ</value></data>
+  <data name="EmployeeDetail_Field_State" xml:space="preserve"><value>ਰਾਜ/ਪ੍ਰਾਂਤ</value></data>
+  <data name="EmployeeDetail_Field_PostalCode" xml:space="preserve"><value>ਪੋਸਟਲ ਕੋਡ</value></data>
+  <data name="EmployeeDetail_Field_Country" xml:space="preserve"><value>ਦੇਸ਼</value></data>
+  <data name="EmployeeDetail_Field_ContactName" xml:space="preserve"><value>ਸੰਪਰਕ ਨਾਮ</value></data>
+  <data name="EmployeeDetail_Field_ContactPhone" xml:space="preserve"><value>ਸੰਪਰਕ ਫ਼ੋਨ</value></data>
+  <data name="EmployeeDetail_Field_Relationship" xml:space="preserve"><value>ਰਿਸ਼ਤਾ</value></data>
+  <data name="EmployeeDetail_Primary" xml:space="preserve"><value>ਮੁੱਖ</value></data>
+  <data name="EmployeeDetail_Allocation" xml:space="preserve"><value>ਵੰਡ: {0}%</value></data>
+  <data name="EmployeeDetail_Since" xml:space="preserve"><value>ਤੋਂ: {0}</value></data>
+  <data name="EmployeeDetail_Table_Course" xml:space="preserve"><value>ਕੋਰਸ</value></data>
+  <data name="EmployeeDetail_Table_Completed" xml:space="preserve"><value>ਪੂਰਾ ਹੋਇਆ</value></data>
+  <data name="EmployeeDetail_Table_Score" xml:space="preserve"><value>ਸਕੋਰ</value></data>
+  <data name="EmployeeDetail_Table_TimeSpent" xml:space="preserve"><value>ਬਿਤਾਇਆ ਸਮਾਂ</value></data>
+  <data name="EmployeeDetail_Table_Certificate" xml:space="preserve"><value>ਸਰਟੀਫਿਕੇਟ</value></data>
+  <data name="EmployeeDetail_NotApplicable" xml:space="preserve"><value>ਲਾਗੂ ਨਹੀਂ</value></data>
+  <data name="EmployeeDetail_DaysEmployed" xml:space="preserve"><value>ਰੁਜ਼ਗਾਰ ਦਿਨ</value></data>
+  <data name="EmployeeDetail_DaysCount" xml:space="preserve"><value>{0} ਦਿਨ</value></data>
+  <data name="EmployeeDetail_Age" xml:space="preserve"><value>ਉਮਰ</value></data>
+  <data name="EmployeeDetail_YearsCount" xml:space="preserve"><value>{0} ਸਾਲ</value></data>
+  <data name="EmployeeDetail_RecordStatus" xml:space="preserve"><value>ਰਿਕਾਰਡ ਸਥਿਤੀ</value></data>
+  <data name="EmployeeDetail_ActiveRecord" xml:space="preserve"><value>ਸਰਗਰਮ ਰਿਕਾਰਡ</value></data>
+  <data name="EmployeeDetail_SendEmail" xml:space="preserve"><value>ਈਮੇਲ ਭੇਜੋ</value></data>
+  <data name="EmployeeDetail_CallEmployee" xml:space="preserve"><value>ਕਰਮਚਾਰੀ ਨੂੰ ਕਾਲ ਕਰੋ</value></data>
+  <data name="EmployeeDetail_ViewDocuments" xml:space="preserve"><value>ਦਸਤਾਵੇਜ਼ ਵੇਖੋ</value></data>
+  <data name="EmployeeDetail_ViewSchedule" xml:space="preserve"><value>ਸਮਾਂ-ਸਾਰਣੀ ਵੇਖੋ</value></data>
+  <data name="EmployeeDetail_PerformanceReviews" xml:space="preserve"><value>ਪ੍ਰਦਰਸ਼ਨ ਸਮੀਖਿਆਵਾਂ</value></data>
+  <data name="EmployeeDetail_BackToEmployees" xml:space="preserve"><value>ਕਰਮਚਾਰੀਆਂ 'ਤੇ ਵਾਪਸ ਜਾਓ</value></data>
+  <data name="EmployeeDetail_Breadcrumb_Detail" xml:space="preserve"><value>ਵੇਰਵਾ</value></data>
+  <data name="EmployeeDetail_Tenure_Years" xml:space="preserve"><value>{0} ਸਾਲ{1} {2} ਮਹੀਨੇ{3}</value></data>
+  <data name="EmployeeDetail_Tenure_Months" xml:space="preserve"><value>{0} ਮਹੀਨੇ{1}</value></data>
+  <data name="EmployeeDetail_Tenure_Days" xml:space="preserve"><value>{0} ਦਿਨ{1}</value></data>
+  <data name="EmployeeDetail_TimeSpent_Minutes" xml:space="preserve"><value>{0} ਮਿੰਟ</value></data>
+  <data name="EmployeeDetail_TimeSpent_Hours" xml:space="preserve"><value>{0} ਘੰਟੇ</value></data>
+  <data name="EmployeeDetail_TimeSpent_HoursMinutes" xml:space="preserve"><value>{0} ਘੰਟੇ {1} ਮਿੰਟ</value></data>
+
+</root>

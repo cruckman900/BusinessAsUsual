@@ -35,4 +35,21 @@ WORKDIR /app
 ENV ASPNETCORE_URLS=http://+:80
 
 COPY --from=build /app/publish .
+# .env.ci supplies secrets (e.g. GITHUB_DEPENDENCY_SCAN_TOKEN, JWT_SIGNING_KEY fallback) that
+# ConfigLoader.LoadEnvironmentVariables() reads at startup when ASPNETCORE_ENVIRONMENT=CI.
+# Copied explicitly since COPY --from=build only brings over the publish output, not repo root files.
+COPY .env.ci /app/.env.ci
+
+# ResxLocalizationService.RepositoryRoot resolves to Path.Combine(ContentRootPath, "..", "..")
+# which, with ContentRootPath=/app (this WORKDIR), evaluates to "/" inside the container. The
+# Localization Editor's KnownCatalogs are read directly off disk at startup (not embedded
+# resources), so the source .resx trees it expects to find under /frontend, /services, and
+# /shared must be copied to match that resolved root, or every catalog silently shows as
+# "not found" (see ResxLocalizationService.GetCatalogs()'s skip-with-warning behavior).
+COPY frontend/BusinessAsUsual.Web/Resources /frontend/BusinessAsUsual.Web/Resources
+COPY services/CRM/CRM.Web/Resources /services/CRM/CRM.Web/Resources
+COPY services/Finance/Finance.Web/Resources /services/Finance/Finance.Web/Resources
+COPY services/HR/HR.Web/Resources /services/HR/HR.Web/Resources
+COPY shared/BusinessAsUsual.Shared.UI/Resources /shared/BusinessAsUsual.Shared.UI/Resources
+COPY shared/BusinessAsUsual.Shared.UI/Localization /shared/BusinessAsUsual.Shared.UI/Localization
 ENTRYPOINT ["dotnet", "BusinessAsUsual.Admin.dll"]

@@ -1,6 +1,6 @@
 @page "/hr/employees/create"
 @page "/hr/employees/new"
-@page "/hr/employees/{id}/edit"
+@page "/hr/employees/{id:guid}/edit"
 @rendermode InteractiveServer
 @using Platform.Web.Components.Shared
 @using Platform.Web.Services
@@ -12,8 +12,9 @@
 @inject IDialogService DialogService
 @inject ToastService Toast
 @inject SmartDefaultsService SmartDefaults
+@inject Microsoft.Extensions.Localization.IStringLocalizer<HR.Web.Resources.SharedResources> Localizer
 
-<PageTitle>@(IsEditMode ? "Edit Employee" : "Create Employee") - HR</PageTitle>
+<PageTitle>@(IsEditMode ? Localizer["EmployeeForm_PageTitle_Edit"] : Localizer["EmployeeForm_PageTitle_Create"])</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
@@ -29,10 +30,10 @@
         <div class="mb-4">
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@(IsEditMode ? Icons.Material.Filled.Edit : Icons.Material.Filled.PersonAdd)" Class="mr-2" />
-                @(IsEditMode ? "Edit Employee" : "Create New Employee")
+                @(IsEditMode ? Localizer["EmployeeForm_Header_Edit"] : Localizer["EmployeeForm_Header_Create"])
             </MudText>
             <MudText Typo="Typo.body1" Color="Color.Secondary">
-                @(IsEditMode ? "Update employee information below" : "Enter employee details to create a new record")
+                @(IsEditMode ? Localizer["EmployeeForm_Subtitle_Edit"] : Localizer["EmployeeForm_Subtitle_Create"])
             </MudText>
         </div>
 
@@ -42,28 +43,28 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Person" Class="mr-2" />
-                    Personal Information
+                    @Localizer["EmployeeForm_Section_PersonalInformation"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.FirstName" 
-                                      Label="First Name" 
+                                      Label="@Localizer["EmployeeForm_Field_FirstName"]" 
                                       Variant="Variant.Outlined" 
                                       Required="true"
                                       For="@(() => model.FirstName)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.LastName" 
-                                      Label="Last Name" 
+                                      Label="@Localizer["EmployeeForm_Field_LastName"]" 
                                       Variant="Variant.Outlined" 
                                       Required="true"
                                       For="@(() => model.LastName)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.Email" 
-                                      Label="Work Email" 
+                                      Label="@Localizer["EmployeeForm_Field_WorkEmail"]" 
                                       Variant="Variant.Outlined" 
                                       InputType="InputType.Email"
                                       Required="true"
@@ -71,21 +72,21 @@
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.PersonalEmail" 
-                                      Label="Personal Email" 
+                                      Label="@Localizer["EmployeeForm_Field_PersonalEmail"]" 
                                       Variant="Variant.Outlined" 
                                       InputType="InputType.Email"
                                       For="@(() => model.PersonalEmail)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.PhoneNumber" 
-                                      Label="Phone Number" 
+                                      Label="@Localizer["EmployeeForm_Field_PhoneNumber"]" 
                                       Variant="Variant.Outlined" 
                                       InputType="InputType.Telephone"
                                       For="@(() => model.PhoneNumber)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudDatePicker @bind-Date="dateOfBirth" 
-                                       Label="Date of Birth" 
+                                       Label="@Localizer["EmployeeForm_Field_DateOfBirth"]" 
                                        Variant="Variant.Outlined" 
                                        MaxDate="DateTime.Today.AddYears(-18)" />
                     </MudItem>
@@ -95,44 +96,44 @@
             <MudPaper Class="pa-4 mt-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Home" Class="mr-2" />
-                    Address Information
+                    @Localizer["EmployeeForm_Section_AddressInformation"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12">
                         <MudTextField @bind-Value="model.AddressLine1" 
-                                      Label="Address Line 1" 
+                                      Label="@Localizer["EmployeeForm_Field_AddressLine1"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.AddressLine1)" />
                     </MudItem>
                     <MudItem xs="12">
                         <MudTextField @bind-Value="model.AddressLine2" 
-                                      Label="Address Line 2" 
+                                      Label="@Localizer["EmployeeForm_Field_AddressLine2"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.AddressLine2)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.City" 
-                                      Label="City" 
+                                      Label="@Localizer["EmployeeForm_Field_City"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.City)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.State" 
-                                      Label="State/Province" 
+                                      Label="@Localizer["EmployeeForm_Field_State"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.State)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.PostalCode" 
-                                      Label="Postal Code" 
+                                      Label="@Localizer["EmployeeForm_Field_PostalCode"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.PostalCode)" />
                     </MudItem>
                     <MudItem xs="12">
                         <MudTextField @bind-Value="model.Country" 
-                                      Label="Country" 
+                                      Label="@Localizer["EmployeeForm_Field_Country"]"
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.Country)" />
                     </MudItem>
@@ -142,27 +143,27 @@
             <MudPaper Class="pa-4 mt-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.ContactPhone" Class="mr-2" />
-                    Emergency Contact
+                    @Localizer["EmployeeForm_Section_EmergencyContact"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.EmergencyContactName" 
-                                      Label="Contact Name" 
+                                      Label="@Localizer["EmployeeForm_Field_ContactName"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.EmergencyContactName)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.EmergencyContactPhone" 
-                                      Label="Contact Phone" 
+                                      Label="@Localizer["EmployeeForm_Field_ContactPhone"]" 
                                       Variant="Variant.Outlined" 
                                       InputType="InputType.Telephone"
                                       For="@(() => model.EmergencyContactPhone)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.EmergencyContactRelationship" 
-                                      Label="Relationship" 
+                                      Label="@Localizer["EmployeeForm_Field_Relationship"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.EmergencyContactRelationship)" />
                     </MudItem>
@@ -172,36 +173,37 @@
             <MudPaper Class="pa-4 mt-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Work" Class="mr-2" />
-                    Employment Details
+                    @Localizer["EmployeeForm_Section_EmploymentDetails"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.JobTitle" 
-                                      Label="Job Title" 
+                                      Label="@Localizer["EmployeeForm_Field_JobTitle"]" 
                                       Variant="Variant.Outlined" 
                                       Required="true"
                                       For="@(() => model.JobTitle)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudSelect @bind-Value="model.EmploymentType" 
-                                   Label="Employment Type" 
+                                   Label="@Localizer["EmployeeForm_Field_EmploymentType"]" 
                                    Variant="Variant.Outlined"
                                    AnchorOrigin="Origin.BottomCenter">
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.FullTime)">Full-Time</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.PartTime)">Part-Time</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Contract)">Contract</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Temporary)">Temporary</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Intern)">Intern</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Unspecified)">@Localizer["Common_EmploymentType_Unspecified"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.FullTime)">@Localizer["Common_EmploymentType_FullTime"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.PartTime)">@Localizer["Common_EmploymentType_PartTime"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Contract)">@Localizer["Common_EmploymentType_Contract"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Temporary)">@Localizer["Common_EmploymentType_Temporary"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentType.Intern)">@Localizer["Common_EmploymentType_Intern"]</MudSelectItem>
                         </MudSelect>
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudSelect @bind-Value="model.Department" 
-                                   Label="Primary Department" 
+                                   Label="@Localizer["EmployeeForm_Field_PrimaryDepartment"]" 
                                    Variant="Variant.Outlined"
                                    AnchorOrigin="Origin.BottomCenter">
-                            <MudSelectItem Value="@("")">-- Select Department --</MudSelectItem>
+                            <MudSelectItem Value="@("")">@Localizer["EmployeeForm_SelectDepartment"]</MudSelectItem>
                             @foreach (var dept in departments)
                             {
                                 <MudSelectItem Value="@dept.Name">@dept.Name</MudSelectItem>
@@ -210,39 +212,39 @@
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.WorkLocation" 
-                                      Label="Work Location" 
+                                      Label="@Localizer["EmployeeForm_Field_WorkLocation"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.WorkLocation)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudDatePicker @bind-Date="hireDate" 
-                                       Label="Hire Date" 
+                                       Label="@Localizer["EmployeeForm_Field_HireDate"]" 
                                        Variant="Variant.Outlined" 
                                        Required="true"
                                        MaxDate="DateTime.Today" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudSelect @bind-Value="model.Status" 
-                                   Label="Employment Status" 
+                                   Label="@Localizer["EmployeeForm_Field_EmploymentStatus"]" 
                                    Variant="Variant.Outlined"
                                    AnchorOrigin="Origin.BottomCenter">
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.Active)">Active</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.OnLeave)">On Leave</MudSelectItem>
-                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.Terminated)">Terminated</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.Active)">@Localizer["Common_Status_Active"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.OnLeave)">@Localizer["Common_Status_OnLeave"]</MudSelectItem>
+                            <MudSelectItem Value="@nameof(HR.Domain.Entities.EmploymentStatus.Terminated)">@Localizer["Common_Status_Terminated"]</MudSelectItem>
                         </MudSelect>
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.SalaryGrade" 
-                                      Label="Salary Grade" 
+                                      Label="@Localizer["EmployeeForm_Field_SalaryGrade"]" 
                                       Variant="Variant.Outlined" 
                                       For="@(() => model.SalaryGrade)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudSelect @bind-Value="model.ManagerId" 
-                                   Label="Reports To (Manager)" 
+                                   Label="@Localizer["EmployeeForm_Field_ReportsTo"]" 
                                    Variant="Variant.Outlined"
                                    AnchorOrigin="Origin.BottomCenter">
-                            <MudSelectItem Value="@("")">-- No Manager --</MudSelectItem>
+                            <MudSelectItem Value="@("")">@Localizer["EmployeeForm_NoManager"]</MudSelectItem>
                             @foreach (var emp in allEmployees.Where(e => !Id.HasValue || e.Id != Id.Value))
                             {
                                 <MudSelectItem Value="@emp.Id.ToString()">@($"{emp.FirstName} {emp.LastName} - {emp.JobTitle}")</MudSelectItem>
@@ -257,14 +259,14 @@
                 <MudButton Variant="Variant.Text" 
                            StartIcon="@Icons.Material.Filled.ArrowBack" 
                            OnClick="Cancel">
-                    Cancel
+                    @Localizer["EmployeeForm_Cancel"]
                 </MudButton>
                 <MudButton Variant="Variant.Filled" 
                            Color="Color.Primary" 
                            ButtonType="ButtonType.Submit"
                            StartIcon="@Icons.Material.Filled.Save"
                            Disabled="isSaving">
-                    @(isSaving ? "Saving..." : "Save Employee")
+                    @(isSaving ? Localizer["EmployeeForm_Saving"] : Localizer["EmployeeForm_Save"])
                 </MudButton>
             </div>
         </EditForm>
@@ -312,7 +314,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading departments: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["EmployeeForm_Error_LoadingDepartments"], ex.Message), Severity.Error);
         }
     }
 
@@ -325,7 +327,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading employees: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["EmployeeForm_Error_LoadingEmployees"], ex.Message), Severity.Error);
         }
     }
 
@@ -367,13 +369,13 @@
             }
             else
             {
-                Snackbar.Add("Employee not found", Severity.Error);
+                Snackbar.Add(Localizer["EmployeeForm_Error_EmployeeNotFound"], Severity.Error);
                 Navigation.NavigateTo("/hr/employees");
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading employee: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["EmployeeForm_Error_LoadingEmployee"], ex.Message), Severity.Error);
             Navigation.NavigateTo("/hr/employees");
         }
     }
@@ -413,7 +415,7 @@
                 };
 
                 await EmployeeService.UpdateEmployeeAsync(Id!.Value, updateRequest);
-                Snackbar.Add("Employee updated successfully", Severity.Success);
+                Snackbar.Add(Localizer["EmployeeForm_Success_Updated"], Severity.Success);
             }
             else
             {
@@ -445,14 +447,14 @@
                 };
 
                 await EmployeeService.CreateEmployeeAsync(createRequest);
-                Snackbar.Add("Employee created successfully", Severity.Success);
+                Snackbar.Add(Localizer["EmployeeForm_Success_Created"], Severity.Success);
             }
 
             Navigation.NavigateTo("/hr/employees");
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error saving employee: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["EmployeeForm_Error_SavingEmployee"], ex.Message), Severity.Error);
         }
         finally
         {
@@ -467,25 +469,25 @@
 
     public class EmployeeFormModel
     {
-        [Required(ErrorMessage = "First name is required")]
-        [StringLength(50, ErrorMessage = "First name cannot exceed 50 characters")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_FirstNameRequired))]
+        [StringLength(50, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_FirstNameLength))]
         public string FirstName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Last name is required")]
-        [StringLength(50, ErrorMessage = "Last name cannot exceed 50 characters")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_LastNameRequired))]
+        [StringLength(50, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_LastNameLength))]
         public string LastName { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Email is required")]
-        [EmailAddress(ErrorMessage = "Invalid email address")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_EmailRequired))]
+        [EmailAddress(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_EmailInvalid))]
         public string Email { get; set; } = string.Empty;
 
-        [EmailAddress(ErrorMessage = "Invalid personal email address")]
+        [EmailAddress(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_PersonalEmailInvalid))]
         public string? PersonalEmail { get; set; }
 
-        [Phone(ErrorMessage = "Invalid phone number")]
+        [Phone(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_PhoneInvalid))]
         public string? PhoneNumber { get; set; }
 
-        [Required(ErrorMessage = "Job title is required")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_JobTitleRequired))]
         public string JobTitle { get; set; } = string.Empty;
 
         public string? Department { get; set; }
@@ -494,7 +496,7 @@
         public string? ManagerId { get; set; }
         public string? SalaryGrade { get; set; }
 
-        [Required(ErrorMessage = "Status is required")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.EmployeeForm_Validation_StatusRequired))]
         public string Status { get; set; } = nameof(HR.Domain.Entities.EmploymentStatus.Active);
 
         // Address
@@ -517,16 +519,16 @@
     {
         _breadcrumbItems = new()
         {
-            new() { Text = "Dashboard", Href = "/dashboard" },
+            new() { Text = Localizer["Common_Dashboard"], Href = "/dashboard" },
             new() 
             { 
-                Text = "HR", 
+                Text = Localizer["Common_HR"], 
                 Href = "/hr",
                 Icon = Icons.Material.Filled.People,
                 SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
             },
-            new() { Text = "Employees", Href = "/hr/employees" },
-            new() { Text = IsEditMode ? "Edit" : "Create", Href = IsEditMode ? $"/hr/employees/{Id}/edit" : "/hr/employees/create" }
+            new() { Text = Localizer["Common_Employees"], Href = "/hr/employees" },
+            new() { Text = IsEditMode ? Localizer["EmployeeForm_Breadcrumb_Edit"] : Localizer["EmployeeForm_Breadcrumb_Create"], Href = IsEditMode ? $"/hr/employees/{Id}/edit" : "/hr/employees/create" }
         };
     }
 
@@ -538,7 +540,7 @@
             case "g-u": Navigation.NavigateTo("/hr/employees"); break;
             case "alt-s": await HandleSubmit(); break;
             case "escape": Navigation.NavigateTo("/hr/employees"); break;
-            case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts"); break;
+            case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>(Localizer["EmployeeForm_KeyboardShortcuts"]); break;
         }
     }
 }

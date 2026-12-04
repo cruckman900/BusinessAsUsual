@@ -2,6 +2,8 @@
 @using CRM.Application.DTOs
 @using CRM.Application.Services
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ILeadScoringService LeadScoringService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -10,13 +12,16 @@
 <PageTitle>@Localizer["LeadScoring_Title"] - CRM</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["LeadScoring_Breadcrumb_LeadScoring"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Outlined"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Settings"
+                       OnClick="@(() => _configDialogVisible = true)">
+                @Localizer["LeadScoring_ConfigButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
@@ -26,12 +31,6 @@
             </MudText>
             <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["LeadScoring_Subtitle"]</MudText>
         </div>
-        <MudButton Variant="Variant.Outlined"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Settings"
-                   OnClick="@(() => _configDialogVisible = true)">
-            @Localizer["LeadScoring_ConfigButton"]
-        </MudButton>
     </div>
 
     <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true" Class="pa-4">
@@ -206,6 +205,8 @@
 </MudDialog>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["LeadScoring_Title"].Value);
+
     private bool _loadingHot = true;
     private bool _loadingScores = true;
     private List<LeadDto> _hotLeads = new();

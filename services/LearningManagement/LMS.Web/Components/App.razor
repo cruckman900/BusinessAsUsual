@@ -11,9 +11,15 @@
     <HeadOutlet />
 </head>
 <body>
-    <Routes />
+    @* The rendermode attribute below applies InteractiveServer globally to every routed page, so
+       onclick/bind handlers work everywhere without each page needing its own rendermode
+       directive. Previously only Builder.razor declared it explicitly; every other page
+       (CourseDetail, Courses, Admin pages) rendered statically, so buttons/forms appeared
+       but silently did nothing when clicked. *@
+    <Routes @rendermode="InteractiveServer" />
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
     <script src="_content/Radzen.Blazor/Radzen.Blazor.js"></script>
+    <script src="js/export.js"></script>
 </body>
 </html>

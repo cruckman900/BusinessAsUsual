@@ -3,6 +3,8 @@
 @using MudBlazor
 @using Inventory.Web.Components.Shared
 @using Inventory.Application.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using StockItemDto = Inventory.Application.DTOs.StockItemDto
 @using WarehouseDto = Inventory.Application.DTOs.WarehouseDto
 @inject IInventoryService InventoryService
@@ -11,15 +13,7 @@
 <PageTitle>Stock Items</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory/stock">Stock Management</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Stock Items</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <div class="d-flex justify-space-between align-center mb-4">
         <div>
@@ -181,6 +175,8 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(InventoryModuleRegistry.Definition, "Stock Management", "/inventory/stock", "Stock Items");
     private bool _loading = true;
     private List<StockItemDto> _stockItems = new();
     private List<WarehouseDto> _warehouses = new();

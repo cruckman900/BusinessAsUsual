@@ -2,39 +2,35 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using System.Net.Http.Json
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Bills</PageTitle>
+<PageTitle>@Localizer["Bills_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/payables">Accounts Payable</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Bills</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       Href="/finance/payables/bills/create">
+                @Localizer["Bills_CreateBill"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Description" Class="mr-2" />
-                Bills
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Record and manage vendor bills</MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   Href="/finance/payables/bills/create">
-            Create Bill
-        </MudButton>
-    </div>
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.Description" Class="mr-2" />
+        @Localizer["Bills_Title"]
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">@Localizer["Bills_Subtitle"]</MudText>
 
     @if (_loading)
     {
@@ -42,29 +38,29 @@
     }
     else if (_bills.Any())
     {
-        <CustomDataGrid TItem="BillDto" Items="_bills" Title="Bills" 
-                        ShowSearch="true" SearchPlaceholder="Search bills..." 
+        <CustomDataGrid TItem="BillDto" Items="_bills" Title="@Localizer["Bills_Grid_Title"]" 
+                        ShowSearch="true" SearchPlaceholder="@Localizer["Bills_Grid_SearchPlaceholder"]" 
                         Filterable="true" Hideable="true" SortMode="SortMode.Multiple"
                         RowsPerPage="25">
             <ChildContent>
-                <PropertyColumn T="BillDto" TProperty="string" Property="@(x => x.BillNumber)" Title="Bill Number" />
-                <PropertyColumn T="BillDto" TProperty="string" Property="@(x => x.VendorName)" Title="Vendor" />
-                <PropertyColumn T="BillDto" TProperty="decimal" Property="@(x => x.Total)" Title="Total" Format="C2" />
-                <TemplateColumn T="BillDto" Title="Balance Due">
+                <PropertyColumn T="BillDto" TProperty="string" Property="@(x => x.BillNumber)" Title="@Localizer["Bills_Column_BillNumber"]" />
+                <PropertyColumn T="BillDto" TProperty="string" Property="@(x => x.VendorName)" Title="@Localizer["Bills_Column_Vendor"]" />
+                <PropertyColumn T="BillDto" TProperty="decimal" Property="@(x => x.Total)" Title="@Localizer["Bills_Column_Total"]" Format="C2" />
+                <TemplateColumn T="BillDto" Title="@Localizer["Bills_Column_BalanceDue"]">
                     <CellTemplate>
                         <MudText Color="@(context.Item.BalanceDue > 0 ? Color.Warning : Color.Success)">
                             @context.Item.BalanceDue.ToString("C2")
                         </MudText>
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="BillDto" Title="Status">
+                <TemplateColumn T="BillDto" Title="@Localizer["Bills_Column_Status"]">
                     <CellTemplate>
                         <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">
-                            @context.Item.Status
+                            @Localizer[StatusKey(context.Item.Status)]
                         </MudChip>
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="BillDto" Title="Due Date">
+                <TemplateColumn T="BillDto" Title="@Localizer["Bills_Column_DueDate"]">
                     <CellTemplate>
                         @if (context.Item.DueDate.HasValue)
                         {
@@ -74,12 +70,12 @@
                         }
                     </CellTemplate>
                 </TemplateColumn>
-                <TemplateColumn T="BillDto" Title="Actions" Sortable="false" Filterable="false">
+                <TemplateColumn T="BillDto" Title="@Localizer["Bills_Column_Actions"]" Sortable="false" Filterable="false">
                     <CellTemplate>
                         <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                        Color="Color.Primary"
                                        Href="@($"/finance/payables/bills/edit/{context.Item.Id}")"
-                                       title="Edit" />
+                                       title="@Localizer["Bills_Edit"]" />
                     </CellTemplate>
                 </TemplateColumn>
             </ChildContent>
@@ -88,12 +84,15 @@
     else
     {
         <MudAlert Severity="Severity.Info" Variant="Variant.Filled">
-            No bills found. Create your first bill to get started.
+            @Localizer["Bills_NoBills"]
         </MudAlert>
     }
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Accounts Payable", "/finance/payables", "Bills");
+
     private bool _loading = true;
     private List<BillDto> _bills = new();
 
@@ -110,7 +109,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load bills: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["Bills_Error_Load", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -127,6 +126,17 @@
         "Overdue" => Color.Error,
         "Cancelled" => Color.Dark,
         _ => Color.Default
+    };
+
+    private static string StatusKey(string status) => status switch
+    {
+        "Draft" => "Bills_Status_Draft",
+        "Received" => "Bills_Status_Received",
+        "PartiallyPaid" => "Bills_Status_PartiallyPaid",
+        "Paid" => "Bills_Status_Paid",
+        "Overdue" => "Bills_Status_Overdue",
+        "Cancelled" => "Bills_Status_Cancelled",
+        _ => "Bills_Status_Draft"
     };
 }
 

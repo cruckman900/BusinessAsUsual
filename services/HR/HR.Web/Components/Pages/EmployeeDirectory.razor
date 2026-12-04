@@ -1,0 +1,208 @@
+@page "/hr/directory"
+@rendermode InteractiveServer
+@using HR.Application.Services
+@using HR.Application.DTOs
+@using Platform.Web.Components.Shared
+@using Platform.Web.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@inject IEmployeeService EmployeeService
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+@inject IDialogService DialogService
+@inject IStringLocalizer<SharedResources> Localizer
+
+<PageTitle>@Localizer["EmployeeDirectory_PageTitle"]</PageTitle>
+<KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButtonGroup Variant="Variant.Outlined" Color="Color.Primary">
+                <MudButton OnClick="@(() => SetSortMode(DirectorySortMode.FirstName))"
+                           Variant="@(sortMode == DirectorySortMode.FirstName ? Variant.Filled : Variant.Outlined)">
+                    @Localizer["EmployeeDirectory_SortByFirstName"]
+                </MudButton>
+                <MudButton OnClick="@(() => SetSortMode(DirectorySortMode.LastName))"
+                           Variant="@(sortMode == DirectorySortMode.LastName ? Variant.Filled : Variant.Outlined)">
+                    @Localizer["EmployeeDirectory_SortByLastName"]
+                </MudButton>
+            </MudButtonGroup>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="d-flex justify-space-between align-center mb-4">
+        <div>
+            <MudText Typo="Typo.h4" GutterBottom="true">
+                <MudIcon Icon="@Icons.Material.Filled.ContactPhone" Class="mr-2" />
+                @Localizer["EmployeeDirectory_Title"]
+            </MudText>
+            <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["EmployeeDirectory_Subtitle"]</MudText>
+        </div>
+    </div>
+
+    @if (isLoading)
+    {
+        <div class="d-flex justify-center align-center" style="min-height: 400px;">
+            <MudProgressCircular Color="Color.Primary" Indeterminate="true" Size="Size.Large" />
+        </div>
+    }
+    else if (employees == null || !employees.Any())
+    {
+        <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Icon="@Icons.Material.Filled.Info">
+            @Localizer["EmployeeDirectory_NoEmployees"]
+        </MudAlert>
+    }
+    else
+    {
+        @foreach (var group in GroupedEmployees)
+        {
+            <div class="d-flex align-center mb-2 mt-4">
+                <MudAvatar Color="Color.Secondary" Size="Size.Small" Class="mr-2">@group.Letter</MudAvatar>
+                <MudText Typo="Typo.h6">@group.Letter</MudText>
+                <MudDivider Class="ml-3 flex-grow-1" />
+            </div>
+            <MudGrid Class="mb-2">
+                @foreach (var employee in group.Employees)
+                {
+                    <MudItem xs="12" sm="6" md="4" lg="3">
+                        <MudCard Elevation="2" Class="d-flex flex-column" Style="height: 100%;">
+                            <MudCardContent Class="flex-grow-1">
+                                <div class="d-flex align-center mb-3">
+                                    <MudAvatar Color="Color.Primary" Size="Size.Large" Class="mr-3">
+                                        @GetInitials(employee.FirstName, employee.LastName)
+                                    </MudAvatar>
+                                    <div>
+                                        <MudText Typo="Typo.subtitle1"><strong>@employee.FirstName @employee.LastName</strong></MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@employee.JobTitle</MudText>
+                                    </div>
+                                </div>
+                                <MudDivider Class="mb-3" />
+                                <MudStack Spacing="1">
+                                    <div class="d-flex align-center">
+                                        <MudIcon Icon="@Icons.Material.Filled.Email" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
+                                        <MudText Typo="Typo.body2">@employee.Email</MudText>
+                                    </div>
+                                    @if (!string.IsNullOrEmpty(employee.PhoneNumber))
+                                    {
+                                        <div class="d-flex align-center">
+                                            <MudIcon Icon="@Icons.Material.Filled.Phone" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
+                                            <MudText Typo="Typo.body2">@employee.PhoneNumber</MudText>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(employee.Department))
+                                    {
+                                        <div class="d-flex align-center">
+                                            <MudIcon Icon="@Icons.Material.Filled.Business" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
+                                            <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Filled">@employee.Department</MudChip>
+                                        </div>
+                                    }
+                                    @if (!string.IsNullOrEmpty(employee.WorkLocation))
+                                    {
+                                        <div class="d-flex align-center">
+                                            <MudIcon Icon="@Icons.Material.Filled.LocationOn" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
+                                            <MudText Typo="Typo.body2">@employee.WorkLocation</MudText>
+                                        </div>
+                                    }
+                                </MudStack>
+                            </MudCardContent>
+                            <MudCardActions>
+                                <MudButton Variant="Variant.Text"
+                                           Color="Color.Primary"
+                                           Size="Size.Small"
+                                           StartIcon="@Icons.Material.Filled.Badge"
+                                           OnClick="@(() => Navigation.NavigateTo($"/hr/employees/{employee.Id}"))">
+                                    @Localizer["EmployeeDirectory_FullProfile"]
+                                </MudButton>
+                            </MudCardActions>
+                        </MudCard>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+    }
+</MudContainer>
+
+@code {
+    private enum DirectorySortMode { FirstName, LastName }
+
+    private IEnumerable<EmployeeDto>? employees;
+    private bool isLoading = true;
+    private DirectorySortMode sortMode = DirectorySortMode.LastName;
+
+    private record DirectoryGroup(string Letter, List<EmployeeDto> Employees);
+
+    private string GetSortKey(EmployeeDto e) =>
+        sortMode == DirectorySortMode.FirstName ? e.FirstName : e.LastName;
+
+    private IEnumerable<DirectoryGroup> GroupedEmployees
+    {
+        get
+        {
+            if (employees == null)
+            {
+                return Enumerable.Empty<DirectoryGroup>();
+            }
+
+            return employees
+                .OrderBy(GetSortKey, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(e => sortMode == DirectorySortMode.FirstName ? e.LastName : e.FirstName, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(e =>
+                {
+                    var key = GetSortKey(e);
+                    return string.IsNullOrEmpty(key) ? "#" : key[0].ToString().ToUpper();
+                })
+                .Select(g => new DirectoryGroup(g.Key, g.ToList()));
+        }
+    }
+
+    private void SetSortMode(DirectorySortMode mode)
+    {
+        sortMode = mode;
+    }
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
+    {
+        new() { Text = "Dashboard", Href = "/dashboard" },
+        new()
+        {
+            Text = "HR",
+            Href = "/hr",
+            Icon = Icons.Material.Filled.People,
+            SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
+        },
+        new() { Text = "Employee Directory", Href = "/hr/directory", Icon = Icons.Material.Filled.ContactPhone }
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            employees = await EmployeeService.GetAllEmployeesAsync();
+        }
+        catch (Exception ex)
+        {
+            await JS.InvokeVoidAsync("console.error", $"Failed to load employee directory: {ex.Message}");
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private string GetInitials(string? firstName, string? lastName)
+    {
+        var first = !string.IsNullOrEmpty(firstName) ? firstName[0].ToString().ToUpper() : "";
+        var last = !string.IsNullOrEmpty(lastName) ? lastName[0].ToString().ToUpper() : "";
+        return $"{first}{last}";
+    }
+
+    private async Task HandleKeyboardShortcut(string shortcut)
+    {
+        switch (shortcut)
+        {
+            case "g-d": Navigation.NavigateTo("/dashboard"); break;
+            case "g-u": Navigation.NavigateTo("/hr/employees"); break;
+            case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts"); break;
+        }
+    }
+}

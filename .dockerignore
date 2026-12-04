@@ -1,9 +1,12 @@
 **/.classpath
 **/.dockerignore
 
-# Ignore .env everywhere except root
+# Ignore .env everywhere except root (.env, .env.ci, .env.local, etc.)
 **/.env
+**/.env.*
 !.env
+!.env.ci
+!.env.local
 
 **/.git
 **/.gitignore

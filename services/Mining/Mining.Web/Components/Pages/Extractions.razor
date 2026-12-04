@@ -1,0 +1,215 @@
+@page "/mining/extractions"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IMaterialExtractionService ExtractionService
+@inject IExtractionSiteService SiteService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Material Extraction</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Log Extraction
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Landslide" Class="mr-2" />
+            Material Extraction
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Track extracted material batches. Marking a batch "Ready for Transport" automatically
+            notifies the Logistics module to create a shipment request.
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="MaterialExtractionDto"
+                                Items="@_extractions"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by material type or site..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.SiteName" Title="Site" T="MaterialExtractionDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.MaterialType" Title="Material" T="MaterialExtractionDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.QuantityTons" Title="Quantity (tons)" T="MaterialExtractionDto" TProperty="double" />
+                        <PropertyColumn Property="x => x.GradeQuality" Title="Grade/Quality" T="MaterialExtractionDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Status" Title="Status" T="MaterialExtractionDto" TProperty="string">
+                            <CellTemplate>
+                                <MudChip T="string" Size="Size.Small" Color="@StatusColor(context.Item.Status)">@context.Item.Status</MudChip>
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.ExtractedAtUtc" Title="Extracted" T="MaterialExtractionDto" TProperty="DateTime">
+                            <CellTemplate>
+                                @context.Item.ExtractedAtUtc.ToString("g")
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="MaterialExtractionDto">
+                            <CellTemplate>
+                                @if (context.Item.Status == "Extracted" || context.Item.Status == "Processing")
+                                {
+                                    <MudButton Size="Size.Small" Variant="Variant.Outlined" Color="Color.Info"
+                                               OnClick="@(() => AdvanceStatus(context.Item, "ReadyForTransport"))">
+                                        Mark Ready
+                                    </MudButton>
+                                }
+                                else if (context.Item.Status == "ReadyForTransport")
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Icon="@Icons.Material.Filled.CheckCircle">Logistics Notified</MudChip>
+                                }
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteExtraction(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_extractions.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No material extraction batches found.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Material Extraction");
+
+    private bool _loading = true;
+    private List<MaterialExtractionDto> _extractions = new();
+    private List<ExtractionSiteDto> _sites = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites: {ex.Message}", Severity.Error);
+        }
+        await LoadExtractions();
+    }
+
+    private async Task LoadExtractions()
+    {
+        _loading = true;
+        try
+        {
+            _extractions = (await ExtractionService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading extractions: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private static Color StatusColor(string status) => status switch
+    {
+        "Extracted" => Color.Default,
+        "Processing" => Color.Info,
+        "ReadyForTransport" => Color.Warning,
+        "ShipmentRequested" => Color.Secondary,
+        "Shipped" => Color.Success,
+        _ => Color.Default
+    };
+
+    private async Task AdvanceStatus(MaterialExtractionDto extraction, string newStatus)
+    {
+        try
+        {
+            await ExtractionService.UpdateStatusAsync(extraction.Id, new UpdateMaterialExtractionStatusRequest { Status = newStatus });
+            Snackbar.Add(
+                newStatus == "ReadyForTransport"
+                    ? "Batch marked ready for transport — Logistics has been notified to create a shipment request."
+                    : "Status updated",
+                Severity.Success);
+            await LoadExtractions();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var model = new ExtractionFormModel { ExtractionSiteId = _sites.FirstOrDefault()?.Id ?? Guid.Empty };
+        var parameters = new DialogParameters<ExtractionDialog> { { x => x.Model, model }, { x => x.Sites, _sites } };
+        var dialog = await DialogService.ShowAsync<ExtractionDialog>("Log Material Extraction", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: ExtractionFormModel created })
+        {
+            try
+            {
+                await ExtractionService.CreateAsync(new CreateMaterialExtractionRequest
+                {
+                    ExtractionSiteId = created.ExtractionSiteId,
+                    MaterialType = created.MaterialType,
+                    QuantityTons = created.QuantityTons,
+                    GradeQuality = created.GradeQuality
+                });
+                Snackbar.Add("Extraction logged", Severity.Success);
+                await LoadExtractions();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteExtraction(MaterialExtractionDto extraction)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Extraction",
+            $"Delete this {extraction.MaterialType} batch?",
+            yesText: "Delete", cancelText: "Cancel");
+
+        if (confirmed == true)
+        {
+            try
+            {
+                await ExtractionService.DeleteAsync(extraction.Id);
+                Snackbar.Add("Extraction deleted", Severity.Success);
+                await LoadExtractions();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    public class ExtractionFormModel
+    {
+        public Guid ExtractionSiteId { get; set; }
+        public string MaterialType { get; set; } = string.Empty;
+        public double QuantityTons { get; set; }
+        public string? GradeQuality { get; set; }
+    }
+}

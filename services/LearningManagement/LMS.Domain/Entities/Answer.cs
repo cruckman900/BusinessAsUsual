@@ -17,6 +17,9 @@ public class Answer : BaseEntity
     public List<Guid> SelectedOptionIds { get; set; } = new(); // For multiple select
     public string? TextAnswer { get; set; } // For short answer
 
-    public bool IsCorrect { get; set; }
+    // Null = not yet graded (e.g. a ShortAnswer that didn't match any accepted answer text and
+    // needs an instructor/admin to grade it manually). True/false once graded (automatically or
+    // manually). See GradeAnswerCommandHandler for the manual-grading path.
+    public bool? IsCorrect { get; set; }
     public int PointsEarned { get; set; }
 }

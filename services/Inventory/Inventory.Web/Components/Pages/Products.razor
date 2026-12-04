@@ -3,6 +3,8 @@
 @using MudBlazor
 @using Inventory.Web.Components.Shared
 @using Inventory.Application.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using ProductDto = Inventory.Application.DTOs.ProductDto
 @using CreateProductDto = Inventory.Application.DTOs.CreateProductDto
 @using UpdateProductDto = Inventory.Application.DTOs.UpdateProductDto
@@ -13,30 +15,25 @@
 <PageTitle>Products</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Products</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="OpenCreateDialog">
+                Add Product
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Inventory" Class="mr-2" />
-                Products
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Manage your product catalog, SKUs, and pricing
-            </MudText>
-        </div>
-        <MudButton Variant="Variant.Filled"
-                   Color="Color.Primary"
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="OpenCreateDialog">
-            Add Product
-        </MudButton>
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Inventory" Class="mr-2" />
+            Products
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Manage your product catalog, SKUs, and pricing
+        </MudText>
     </div>
 
     @if (_loading)
@@ -188,6 +185,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(InventoryModuleRegistry.Definition, "Products");
+
     private bool _loading = true;
     private List<ProductDto> _products = new();
     private string? _errorMessage;

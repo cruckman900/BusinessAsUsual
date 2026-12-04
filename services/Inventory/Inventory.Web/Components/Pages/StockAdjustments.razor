@@ -3,6 +3,8 @@
 @using MudBlazor
 @using Inventory.Web.Components.Shared
 @using Inventory.Application.Services
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using InventoryTransactionDto = Inventory.Application.DTOs.InventoryTransactionDto
 @using WarehouseDto = Inventory.Application.DTOs.WarehouseDto
 @using ProductDto = Inventory.Application.DTOs.ProductDto
@@ -13,29 +15,22 @@
 <PageTitle>Stock Adjustments</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory/stock">Stock Management</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Stock Adjustments</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenAdjustmentDialog">
+                New Adjustment
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Edit" Class="mr-2" />
-                Stock Adjustments
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Record inventory count adjustments and corrections
-            </MudText>
-        </div>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenAdjustmentDialog">
-            New Adjustment
-        </MudButton>
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Edit" Class="mr-2" />
+            Stock Adjustments
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Record inventory count adjustments and corrections
+        </MudText>
     </div>
 
     @if (_loading)
@@ -163,10 +158,12 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(InventoryModuleRegistry.Definition, "Stock Management", "/inventory/stock", "Stock Adjustments");
     private bool _loading = true;
     private List<InventoryTransactionDto> _adjustments = new();
     private List<WarehouseDto> _warehouses = new();
-    private List<ProductOption> _products = new();
+    private List<ProductDto> _products = new();
     private Guid? _warehouseFilter = null;
     private string? _typeFilter = null;
     private string? _errorMessage;
@@ -211,7 +208,7 @@
             var warehouseResult = await InventoryService.GetAllWarehousesAsync();
             _warehouses = warehouseResult.ToList();
             var products = await InventoryService.GetAllProductsAsync();
-            _products = products.Select(p => new ProductOption { Id = p.Id, Name = p.Name, SKU = p.SKU }).ToList();
+            _products = products.ToList();
         }
         catch (Exception ex)
         {
@@ -226,22 +223,14 @@
 
     private async Task OpenAdjustmentDialog()
     {
-        var warehouseOptions = _warehouses.Select(w => new StockAdjustmentDialog.WarehouseOption { Id = w.Id, Name = w.Name }).ToList();
         var parameters = new DialogParameters 
         { 
             { "Products", _products }, 
-            { "Warehouses", warehouseOptions } 
+            { "Warehouses", _warehouses } 
         };
         var options = new DialogOptions { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true };
         var dialog = await DialogService.ShowAsync<StockAdjustmentDialog>("Create Stock Adjustment", parameters, options);
         var result = await dialog.Result;
         if (result != null && !result.Canceled) await LoadData();
-    }
-
-    public class ProductOption
-    {
-        public Guid Id { get; set; }
-        public string Name { get; set; } = string.Empty;
-        public string SKU { get; set; } = string.Empty;
     }
 }

@@ -11,6 +11,9 @@ COPY services/Platform/Platform.Infrastructure/Platform.Infrastructure.csproj se
 COPY services/Platform/Platform.Contracts/Platform.Contracts.csproj services/Platform/Platform.Contracts/
 COPY services/Platform/Platform.Domain/Platform.Domain.csproj services/Platform/Platform.Domain/
 COPY BusinessAsUsual.Core/BusinessAsUsual.Core.csproj BusinessAsUsual.Core/
+COPY backend/BusinessAsUsual.Domain/BusinessAsUsual.Domain.csproj backend/BusinessAsUsual.Domain/
+COPY backend/BusinessAsUsual.Application/BusinessAsUsual.Application.csproj backend/BusinessAsUsual.Application/
+COPY backend/BusinessAsUsual.Infrastructure/BusinessAsUsual.Infrastructure.csproj backend/BusinessAsUsual.Infrastructure/
 
 # Restore
 # Retry the isolated restore to survive transient NuGet connectivity on small
@@ -28,6 +31,9 @@ COPY services/Platform/Platform.Infrastructure services/Platform/Platform.Infras
 COPY services/Platform/Platform.Contracts services/Platform/Platform.Contracts
 COPY services/Platform/Platform.Domain services/Platform/Platform.Domain
 COPY BusinessAsUsual.Core BusinessAsUsual.Core
+COPY backend/BusinessAsUsual.Domain backend/BusinessAsUsual.Domain
+COPY backend/BusinessAsUsual.Application backend/BusinessAsUsual.Application
+COPY backend/BusinessAsUsual.Infrastructure backend/BusinessAsUsual.Infrastructure
 
 # Publish
 RUN dotnet publish services/Platform/Platform.API/Platform.API.csproj -c Release -o /app/publish

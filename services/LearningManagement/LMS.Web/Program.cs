@@ -4,10 +4,13 @@ using LMS.Infrastructure.Data;
 using LMS.Application;
 using LMS.Web.Services;
 using BusinessAsUsual.Core.Events;
+using BusinessAsUsual.Shared.Auth;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Components.Web;
 using Microsoft.EntityFrameworkCore;
 using MudBlazor.Services;
+using Platform.Infrastructure.Data;
 using Radzen;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -25,6 +28,16 @@ builder.Services.AddInProcessEventBus();
 // Add LMS services
 builder.Services.AddLMSApplication();
 builder.Services.AddLMSInfrastructure(builder.Configuration);
+
+// Shared cookie authentication: consumes the cookie issued by the shell's /account/login
+// endpoint so a user who signs in once at the shell stays authenticated here. Must be
+// registered after AddPlatformDbContext since the shared Data Protection key ring is
+// persisted through PlatformDbContext.
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddPlatformDbContext(builder.Configuration);
+builder.Services.AddSharedCookieAuthentication(builder.Configuration);
+builder.Services.AddScoped<AuthenticationStateProvider, SharedCookieAuthenticationStateProvider>();
+builder.Services.AddCascadingAuthenticationState();
 
 // Register circuit handler to initialize tenant context
 builder.Services.AddScoped<TenantContextCircuitHandler>();
@@ -67,6 +80,10 @@ if (!app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
 app.UseAntiforgery();
 
 app.MapRazorComponents<LMS.Web.Components.App>()

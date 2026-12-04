@@ -2,38 +2,35 @@
 @rendermode InteractiveServer
 @using Finance.Application.DTOs
 @using System.Net.Http.Json
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Payroll Configuration</PageTitle>
+<PageTitle>@Localizer["PayrollConfig_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.Large" Class="mt-2">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance/payroll">Payroll</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Configuration</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.Settings" Class="mr-2" />
-        Payroll Configuration
+        @Localizer["PayrollConfig_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Manage employee wages, tax rates, and deduction rates
+        @Localizer["PayrollConfig_Subtitle"]
     </MudText>
 
     <MudGrid Spacing="3">
         <!-- Global Rates -->
         <MudItem xs="12" md="6">
             <MudPaper Class="pa-4" Elevation="1">
-                <MudText Typo="Typo.h6" GutterBottom="true">Global Rates</MudText>
+                <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["PayrollConfig_GlobalRates_Title"]</MudText>
 
                 <MudNumericField @bind-Value="_defaultRate" 
-                                 Label="Default Hourly Rate" 
+                                 Label="@Localizer["PayrollConfig_Field_DefaultRate"]" 
                                  Variant="Variant.Outlined"
                                  Format="C2"
                                  Adornment="Adornment.Start"
@@ -41,7 +38,7 @@
                                  Class="mb-3" />
 
                 <MudNumericField @bind-Value="_taxRatePercent" 
-                                 Label="Tax Rate (%)" 
+                                 Label="@Localizer["PayrollConfig_Field_TaxRate"]" 
                                  Variant="Variant.Outlined"
                                  Format="N1"
                                  Adornment="Adornment.End"
@@ -49,7 +46,7 @@
                                  Class="mb-3" />
 
                 <MudNumericField @bind-Value="_deductionRatePercent" 
-                                 Label="Other Deductions (%)" 
+                                 Label="@Localizer["PayrollConfig_Field_DeductionRate"]" 
                                  Variant="Variant.Outlined"
                                  Format="N1"
                                  Adornment="Adornment.End"
@@ -62,7 +59,7 @@
                            Disabled="_savingRates"
                            OnClick="SaveGlobalRatesAsync"
                            FullWidth="true">
-                    @(_savingRates ? "Saving..." : "Save Global Rates")
+                    @(_savingRates ? Localizer["PayrollConfig_Saving"] : Localizer["PayrollConfig_SaveGlobalRates"])
                 </MudButton>
             </MudPaper>
         </MudItem>
@@ -71,20 +68,20 @@
         <MudItem xs="12" md="6">
             <MudPaper Class="pa-4" Elevation="1">
                 <div class="d-flex justify-space-between align-center mb-3">
-                    <MudText Typo="Typo.h6">Employee Wages</MudText>
+                    <MudText Typo="Typo.h6">@Localizer["PayrollConfig_EmployeeWages_Title"]</MudText>
                     <MudButton Variant="Variant.Text" 
                                Color="Color.Primary" 
                                StartIcon="@Icons.Material.Filled.Add"
                                Size="Size.Small"
                                OnClick="OpenAddEmployeeDialog">
-                        Add Employee
+                        @Localizer["PayrollConfig_AddEmployee"]
                     </MudButton>
                 </div>
 
                 @if (_wages.Count == 0)
                 {
                     <MudText Typo="Typo.body2" Color="Color.Secondary">
-                        No employee-specific wages configured. Employees will use the default rate.
+                        @Localizer["PayrollConfig_NoWages"]
                     </MudText>
                 }
                 else
@@ -97,7 +94,7 @@
                                     <div>
                                         <MudText Typo="Typo.body1">@wage.EmployeeId</MudText>
                                         <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                            @wage.HourlyRate.ToString("C2")/hr
+                                            @Localizer["PayrollConfig_HourlyRateSuffix", wage.HourlyRate.ToString("C2")]
                                         </MudText>
                                     </div>
                                     <MudIconButton Icon="@Icons.Material.Filled.Edit" 
@@ -118,13 +115,13 @@
 <MudDialog @bind-Visible="_showEmployeeDialog" Options="_dialogOptions">
     <DialogContent>
         <MudText Typo="Typo.h6" GutterBottom="true">
-            @(_editingWage == null ? "Add Employee Wage" : "Edit Employee Wage")
+            @(_editingWage == null ? Localizer["PayrollConfig_Dialog_AddTitle"] : Localizer["PayrollConfig_Dialog_EditTitle"])
         </MudText>
 
         @if (_editingWage == null)
         {
             <MudSwitch @bind-Value="_useEmployeeLookup" Color="Color.Primary" Class="mb-3">
-                @(_useEmployeeLookup ? "Lookup Employee" : "Enter Employee ID")
+                @(_useEmployeeLookup ? Localizer["PayrollConfig_LookupEmployee"] : Localizer["PayrollConfig_EnterEmployeeId"])
             </MudSwitch>
 
             @if (_useEmployeeLookup)
@@ -133,7 +130,7 @@
                                  @bind-Value="_selectedEmployee"
                                  SearchFunc="SearchEmployeesAsync"
                                  ToStringFunc="@(e => e == null ? "" : $"{e.FirstName} {e.LastName} ({e.Id})")"
-                                 Label="Select Employee"
+                                 Label="@Localizer["PayrollConfig_Field_SelectEmployee"]"
                                  Variant="Variant.Outlined"
                                  AdornmentIcon="@Icons.Material.Filled.Search"
                                  AdornmentColor="Color.Primary"
@@ -145,7 +142,7 @@
             else
             {
                 <MudTextField @bind-Value="_employeeId" 
-                              Label="Employee ID" 
+                              Label="@Localizer["PayrollConfig_Field_EmployeeId"]" 
                               Variant="Variant.Outlined"
                               Class="mb-3" />
             }
@@ -153,31 +150,34 @@
         else
         {
             <MudTextField Value="@_editingWage.EmployeeId" 
-                          Label="Employee ID" 
+                          Label="@Localizer["PayrollConfig_Field_EmployeeId"]" 
                           Variant="Variant.Outlined"
                           Disabled="true"
                           Class="mb-3" />
         }
 
         <MudNumericField @bind-Value="_employeeRate" 
-                         Label="Hourly Rate" 
+                         Label="@Localizer["PayrollConfig_Field_HourlyRate"]" 
                          Variant="Variant.Outlined"
                          Format="C2"
                          Adornment="Adornment.Start"
                          AdornmentIcon="@Icons.Material.Filled.AttachMoney" />
     </DialogContent>
     <DialogActions>
-        <MudButton OnClick="CloseEmployeeDialog">Cancel</MudButton>
+        <MudButton OnClick="CloseEmployeeDialog">@Localizer["PayrollConfig_Cancel"]</MudButton>
         <MudButton Color="Color.Primary" 
                    Variant="Variant.Filled"
                    Disabled="_savingWage"
                    OnClick="SaveEmployeeWageAsync">
-            @(_savingWage ? "Saving..." : "Save")
+            @(_savingWage ? Localizer["PayrollConfig_Saving"] : Localizer["PayrollConfig_Save"])
         </MudButton>
     </DialogActions>
 </MudDialog>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.BuildForDetail(FinanceModuleRegistry.Definition, "Payroll", "/finance/payroll", "Configuration");
+
     private List<EmployeeWageDto> _wages = new();
     private decimal _defaultRate = 25m;
     private decimal _taxRatePercent = 20m;
@@ -222,7 +222,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Failed to load configuration: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["PayrollConfig_Error_LoadConfiguration", ex.Message].Value, Severity.Error);
         }
     }
 
@@ -271,16 +271,16 @@
             var response = await http.PutAsJsonAsync("api/finance/payroll/config/rates", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add("Global rates updated successfully", Severity.Success);
+                Snackbar.Add(Localizer["PayrollConfig_Success_RatesUpdated"], Severity.Success);
             }
             else
             {
-                Snackbar.Add($"Failed to update rates: {response.StatusCode}", Severity.Error);
+                Snackbar.Add(Localizer["PayrollConfig_Error_UpdateRates", response.StatusCode.ToString()].Value, Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error saving rates: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["PayrollConfig_Error_SaveRates", ex.Message].Value, Severity.Error);
         }
         finally
         {
@@ -326,7 +326,7 @@
         {
             if (_selectedEmployee == null)
             {
-                Snackbar.Add("Please select an employee", Severity.Warning);
+                Snackbar.Add(Localizer["PayrollConfig_Warning_SelectEmployee"], Severity.Warning);
                 return;
             }
             employeeIdToSave = _selectedEmployee.Id;
@@ -335,7 +335,7 @@
         {
             if (string.IsNullOrWhiteSpace(_employeeId))
             {
-                Snackbar.Add("Employee ID is required", Severity.Warning);
+                Snackbar.Add(Localizer["PayrollConfig_Warning_EmployeeIdRequired"], Severity.Warning);
                 return;
             }
             employeeIdToSave = _employeeId;
@@ -350,18 +350,18 @@
             var response = await http.PutAsJsonAsync($"api/finance/payroll/config/wages/{employeeIdToSave}", request);
             if (response.IsSuccessStatusCode)
             {
-                Snackbar.Add($"Wage for {employeeIdToSave} updated successfully", Severity.Success);
+                Snackbar.Add(Localizer["PayrollConfig_Success_WageUpdated", employeeIdToSave].Value, Severity.Success);
                 await LoadAsync();
                 CloseEmployeeDialog();
             }
             else
             {
-                Snackbar.Add($"Failed to update wage: {response.StatusCode}", Severity.Error);
+                Snackbar.Add(Localizer["PayrollConfig_Error_UpdateWage", response.StatusCode.ToString()].Value, Severity.Error);
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error saving wage: {ex.Message}", Severity.Error);
+            Snackbar.Add(Localizer["PayrollConfig_Error_SaveWage", ex.Message].Value, Severity.Error);
         }
         finally
         {

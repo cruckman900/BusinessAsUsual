@@ -1,5 +1,5 @@
-@page "/hr/employees/{id}"
-@page "/hr/employees/details/{id}"
+@page "/hr/employees/{id:guid}"
+@page "/hr/employees/details/{id:guid}"
 @rendermode InteractiveServer
 @using Platform.Web.Components.Shared
 @using Platform.Web.Services
@@ -8,8 +8,9 @@
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject ToastService Toast
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Employee Details - HR</PageTitle>
+<PageTitle>@Localizer["EmployeeDetail_PageTitle"]</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
@@ -19,7 +20,7 @@
     }
     else if (employee == null)
     {
-        <MudAlert Severity="Severity.Error">Employee not found</MudAlert>
+        <MudAlert Severity="Severity.Error">@Localizer["EmployeeDetail_NotFound"]</MudAlert>
     }
     else
     {
@@ -29,7 +30,7 @@
                            Color="Color.Primary" 
                            StartIcon="@Icons.Material.Filled.Edit" 
                            OnClick="@(() => Navigation.NavigateTo($"/hr/employees/{Id}/edit"))">
-                    Edit Employee
+                    @Localizer["EmployeeDetail_EditEmployee"]
                 </MudButton>
             </Actions>
         </PageBreadcrumb>
@@ -43,11 +44,6 @@
                 </MudText>
                 <MudText Typo="Typo.subtitle1" Color="Color.Secondary">@employee.JobTitle</MudText>
             </div>
-            <div>
-                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Edit" Href="@($"/modules/hr/employees/{Id}/edit")">
-                    Edit Employee
-                </MudButton>
-            </div>
         </div>
 
         <MudGrid Spacing="3">
@@ -57,39 +53,39 @@
                     <MudCardContent Class="flex-grow-1">
                         <MudText Typo="Typo.h6" GutterBottom="true">
                             <MudIcon Icon="@Icons.Material.Filled.ContactMail" Class="mr-2" />
-                            Personal Information
+                            @Localizer["EmployeeDetail_Card_PersonalInformation"]
                         </MudText>
                         <MudDivider Class="mb-3" />
 
                         <MudStack Spacing="2">
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Full Name</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_FullName"]</MudText>
                                 <MudText Typo="Typo.body1">@employee.FirstName @employee.LastName</MudText>
                             </div>
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Work Email</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_WorkEmail"]</MudText>
                                 <MudText Typo="Typo.body1">@employee.Email</MudText>
                             </div>
                             @if (!string.IsNullOrEmpty(employee.PersonalEmail))
                             {
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Personal Email</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_PersonalEmail"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.PersonalEmail</MudText>
                                 </div>
                             }
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Phone Number</MudText>
-                                <MudText Typo="Typo.body1">@(employee.PhoneNumber ?? "Not provided")</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_PhoneNumber"]</MudText>
+                                <MudText Typo="Typo.body1">@(employee.PhoneNumber ?? Localizer["Common_NotProvided"])</MudText>
                             </div>
                             @if (employee.DateOfBirth.HasValue)
                             {
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Date of Birth</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_DateOfBirth"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.DateOfBirth.Value.ToString("MMMM dd, yyyy")</MudText>
                                 </div>
                             }
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Employee ID</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_EmployeeId"]</MudText>
                                 <MudText Typo="Typo.body2" Style="font-family: monospace;">@GetShortId(employee.Id)</MudText>
                             </div>
                         </MudStack>
@@ -103,67 +99,67 @@
                     <MudCardContent Class="flex-grow-1">
                         <MudText Typo="Typo.h6" GutterBottom="true">
                             <MudIcon Icon="@Icons.Material.Filled.Work" Class="mr-2" />
-                            Employment Information
+                            @Localizer["EmployeeDetail_Card_EmploymentInformation"]
                         </MudText>
                         <MudDivider Class="mb-3" />
 
                         <MudStack Spacing="2">
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Job Title</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_JobTitle"]</MudText>
                                 <MudText Typo="Typo.body1">@employee.JobTitle</MudText>
                             </div>
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Employment Type</MudText>
-                                <MudText Typo="Typo.body1">@(employee.EmploymentType ?? "Full-Time")</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_EmploymentType"]</MudText>
+                                <MudText Typo="Typo.body1">@GetLocalizedEmploymentType(employee.EmploymentType)</MudText>
                             </div>
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Primary Department</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_PrimaryDepartment"]</MudText>
                                 @if (!string.IsNullOrEmpty(employee.Department))
                                 {
                                     <MudChip T="string" Size="Size.Small" Color="Color.Info" Variant="Variant.Filled">@employee.Department</MudChip>
                                 }
                                 else
                                 {
-                                    <MudText Typo="Typo.body2" Color="Color.Secondary">Not assigned</MudText>
+                                    <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["Common_NotAssigned"]</MudText>
                                 }
                             </div>
                             @if (!string.IsNullOrEmpty(employee.WorkLocation))
                             {
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Work Location</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_WorkLocation"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.WorkLocation</MudText>
                                 </div>
                             }
                             @if (!string.IsNullOrEmpty(employee.ManagerName))
                             {
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Reports To</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_ReportsTo"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.ManagerName</MudText>
                                 </div>
                             }
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Hire Date</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_HireDate"]</MudText>
                                 <MudText Typo="Typo.body1">@employee.HireDate.ToString("MMMM dd, yyyy")</MudText>
                             </div>
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Tenure</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_Tenure"]</MudText>
                                 <MudText Typo="Typo.body1">@GetTenure(employee.HireDate)</MudText>
                             </div>
                             <div>
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Status</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_Status"]</MudText>
                                 @if (employee.Status == nameof(HR.Domain.Entities.EmploymentStatus.Active))
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">@Localizer["Common_Status_Active"]</MudChip>
                                 }
                                 else
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">@employee.Status</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Warning" Variant="Variant.Filled">@GetLocalizedStatus(employee.Status)</MudChip>
                                 }
                             </div>
                             @if (!string.IsNullOrEmpty(employee.SalaryGrade))
                             {
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Salary Grade</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_SalaryGrade"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.SalaryGrade</MudText>
                                 </div>
                             }
@@ -180,7 +176,7 @@
                         <MudCardContent Class="flex-grow-1">
                             <MudText Typo="Typo.h6" GutterBottom="true">
                                 <MudIcon Icon="@Icons.Material.Filled.Home" Class="mr-2" />
-                                Address Information
+                                @Localizer["EmployeeDetail_Card_AddressInformation"]
                             </MudText>
                             <MudDivider Class="mb-3" />
 
@@ -188,7 +184,7 @@
                                 @if (!string.IsNullOrEmpty(employee.AddressLine1))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Address</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_Address"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.AddressLine1</MudText>
                                         @if (!string.IsNullOrEmpty(employee.AddressLine2))
                                         {
@@ -199,28 +195,28 @@
                                 @if (!string.IsNullOrEmpty(employee.City))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">City</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_City"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.City</MudText>
                                     </div>
                                 }
                                 @if (!string.IsNullOrEmpty(employee.State))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">State/Province</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_State"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.State</MudText>
                                     </div>
                                 }
                                 @if (!string.IsNullOrEmpty(employee.PostalCode))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Postal Code</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_PostalCode"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.PostalCode</MudText>
                                     </div>
                                 }
                                 @if (!string.IsNullOrEmpty(employee.Country))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Country</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_Country"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.Country</MudText>
                                     </div>
                                 }
@@ -233,31 +229,31 @@
             <!-- Emergency Contact Card -->
             @if (!string.IsNullOrEmpty(employee.EmergencyContactName))
             {
-                <MudItem xs="12" md="6">
+                <MudItem xs="12">
                     <MudCard Elevation="2" Class="d-flex flex-column" Style="height: 100%;">
                         <MudCardContent Class="flex-grow-1">
                             <MudText Typo="Typo.h6" GutterBottom="true">
                                 <MudIcon Icon="@Icons.Material.Filled.ContactPhone" Class="mr-2" />
-                                Emergency Contact
+                                @Localizer["EmployeeDetail_Card_EmergencyContact"]
                             </MudText>
                             <MudDivider Class="mb-3" />
 
                             <MudStack Spacing="2">
                                 <div>
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Contact Name</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_ContactName"]</MudText>
                                     <MudText Typo="Typo.body1">@employee.EmergencyContactName</MudText>
                                 </div>
                                 @if (!string.IsNullOrEmpty(employee.EmergencyContactPhone))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Contact Phone</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_ContactPhone"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.EmergencyContactPhone</MudText>
                                     </div>
                                 }
                                 @if (!string.IsNullOrEmpty(employee.EmergencyContactRelationship))
                                 {
                                     <div>
-                                        <MudText Typo="Typo.caption" Color="Color.Secondary">Relationship</MudText>
+                                        <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_Relationship"]</MudText>
                                         <MudText Typo="Typo.body1">@employee.EmergencyContactRelationship</MudText>
                                     </div>
                                 }
@@ -275,7 +271,7 @@
                         <MudCardContent>
                             <MudText Typo="Typo.h6" GutterBottom="true">
                                 <MudIcon Icon="@Icons.Material.Filled.BusinessCenter" Class="mr-2" />
-                                Department Memberships
+                                @Localizer["EmployeeDetail_Card_DepartmentMemberships"]
                             </MudText>
                             <MudDivider Class="mb-3" />
 
@@ -289,14 +285,14 @@
                                                     <MudText Typo="Typo.body1"><strong>@dept.DepartmentName</strong></MudText>
                                                     @if (dept.IsPrimary)
                                                     {
-                                                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Filled">Primary</MudChip>
+                                                        <MudChip T="string" Size="Size.Small" Color="Color.Primary" Variant="Variant.Filled">@Localizer["EmployeeDetail_Primary"]</MudChip>
                                                     }
                                                 </div>
                                                 @if (dept.AllocationPercentage.HasValue)
                                                 {
-                                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Allocation: @dept.AllocationPercentage%</MudText>
+                                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Allocation", dept.AllocationPercentage]</MudText>
                                                 }
-                                                <MudText Typo="Typo.caption" Color="Color.Secondary">Since: @dept.JoinedDate.ToString("MMM yyyy")</MudText>
+                                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Since", dept.JoinedDate.ToString("MMM yyyy")]</MudText>
                                             </MudStack>
                                         </MudPaper>
                                     </MudItem>
@@ -315,7 +311,7 @@
                         <MudCardContent>
                             <MudText Typo="Typo.h6" GutterBottom="true">
                                 <MudIcon Icon="@Icons.Material.Filled.SupervisedUserCircle" Class="mr-2" />
-                                Managed Departments
+                                @Localizer["EmployeeDetail_Card_ManagedDepartments"]
                             </MudText>
                             <MudDivider Class="mb-3" />
 
@@ -338,17 +334,17 @@
                         <MudCardContent>
                             <MudText Typo="Typo.h6" GutterBottom="true">
                                 <MudIcon Icon="@Icons.Material.Filled.School" Class="mr-2" />
-                                Training History
+                                @Localizer["EmployeeDetail_Card_TrainingHistory"]
                             </MudText>
                             <MudDivider Class="mb-3" />
 
                             <MudTable Items="@employee.TrainingCompletions" Dense="true" Hover="true" Striped="true" Elevation="0">
                                 <HeaderContent>
-                                    <MudTh>Course</MudTh>
-                                    <MudTh>Completed</MudTh>
-                                    <MudTh>Score</MudTh>
-                                    <MudTh>Time Spent</MudTh>
-                                    <MudTh>Certificate</MudTh>
+                                    <MudTh>@Localizer["EmployeeDetail_Table_Course"]</MudTh>
+                                    <MudTh>@Localizer["EmployeeDetail_Table_Completed"]</MudTh>
+                                    <MudTh>@Localizer["EmployeeDetail_Table_Score"]</MudTh>
+                                    <MudTh>@Localizer["EmployeeDetail_Table_TimeSpent"]</MudTh>
+                                    <MudTh>@Localizer["EmployeeDetail_Table_Certificate"]</MudTh>
                                 </HeaderContent>
                                 <RowTemplate>
                                     <MudTd DataLabel="Course">
@@ -374,7 +370,7 @@
                                         }
                                         else
                                         {
-                                            <MudText Typo="Typo.body2" Color="Color.Secondary">N/A</MudText>
+                                            <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["EmployeeDetail_NotApplicable"]</MudText>
                                         }
                                     </MudTd>
                                 </RowTemplate>
@@ -390,29 +386,29 @@
                     <MudCardContent>
                         <MudText Typo="Typo.h6" GutterBottom="true">
                             <MudIcon Icon="@Icons.Material.Filled.Info" Class="mr-2" />
-                            Additional Information
+                            @Localizer["EmployeeDetail_Card_AdditionalInformation"]
                         </MudText>
                         <MudDivider Class="mb-3" />
 
                         <MudGrid Spacing="2">
                             <MudItem xs="12" sm="6" md="3">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Days Employed</MudText>
-                                <MudText Typo="Typo.body2">@((DateTime.Now - employee.HireDate).Days) days</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_DaysEmployed"]</MudText>
+                                <MudText Typo="Typo.body2">@Localizer["EmployeeDetail_DaysCount", (DateTime.Now - employee.HireDate).Days]</MudText>
                             </MudItem>
                             <MudItem xs="12" sm="6" md="3">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Employment Type</MudText>
-                                <MudText Typo="Typo.body2">@(employee.EmploymentType ?? "Full-Time")</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Field_EmploymentType"]</MudText>
+                                <MudText Typo="Typo.body2">@GetLocalizedEmploymentType(employee.EmploymentType)</MudText>
                             </MudItem>
                             @if (employee.DateOfBirth.HasValue)
                             {
                                 <MudItem xs="12" sm="6" md="3">
-                                    <MudText Typo="Typo.caption" Color="Color.Secondary">Age</MudText>
-                                    <MudText Typo="Typo.body2">@((DateTime.Now.Year - employee.DateOfBirth.Value.Year)) years</MudText>
+                                    <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_Age"]</MudText>
+                                    <MudText Typo="Typo.body2">@Localizer["EmployeeDetail_YearsCount", (DateTime.Now.Year - employee.DateOfBirth.Value.Year)]</MudText>
                                 </MudItem>
                             }
                             <MudItem xs="12" sm="6" md="3">
-                                <MudText Typo="Typo.caption" Color="Color.Secondary">Record Status</MudText>
-                                <MudText Typo="Typo.body2">Active Record</MudText>
+                                <MudText Typo="Typo.caption" Color="Color.Secondary">@Localizer["EmployeeDetail_RecordStatus"]</MudText>
+                                <MudText Typo="Typo.body2">@Localizer["EmployeeDetail_ActiveRecord"]</MudText>
                             </MudItem>
                         </MudGrid>
                     </MudCardContent>
@@ -425,25 +421,25 @@
                     <MudCardContent>
                         <MudText Typo="Typo.h6" GutterBottom="true">
                             <MudIcon Icon="@Icons.Material.Filled.Dashboard" Class="mr-2" />
-                            Quick Actions
+                            @Localizer["EmployeeDetail_Card_QuickActions"]
                         </MudText>
                         <MudDivider Class="mb-3" />
 
                         <MudStack Row="true" Spacing="2" Wrap="Wrap.Wrap">
                             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Email" Color="Color.Primary">
-                                Send Email
+                                @Localizer["EmployeeDetail_SendEmail"]
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Phone" Color="Color.Info">
-                                Call Employee
+                                @Localizer["EmployeeDetail_CallEmployee"]
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Description" Color="Color.Secondary">
-                                View Documents
+                                @Localizer["EmployeeDetail_ViewDocuments"]
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.CalendarMonth" Color="Color.Tertiary">
-                                View Schedule
+                                @Localizer["EmployeeDetail_ViewSchedule"]
                             </MudButton>
                             <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Assessment" Color="Color.Success">
-                                Performance Reviews
+                                @Localizer["EmployeeDetail_PerformanceReviews"]
                             </MudButton>
                         </MudStack>
                     </MudCardContent>
@@ -453,8 +449,8 @@
 
         <!-- Back Button -->
         <div class="mt-4">
-            <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Href="/modules/hr/employees">
-                Back to Employees
+            <MudButton Variant="Variant.Text" StartIcon="@Icons.Material.Filled.ArrowBack" Href="/hr/employees">
+                @Localizer["EmployeeDetail_BackToEmployees"]
             </MudButton>
         </div>
     }
@@ -496,17 +492,37 @@
         var months = (int)((tenure.TotalDays % 365) / 30);
 
         if (years > 0)
-            return $"{years} year{(years != 1 ? "s" : "")} {months} month{(months != 1 ? "s" : "")}";
+            return Localizer["EmployeeDetail_Tenure_Years", years, years != 1 ? "s" : "", months, months != 1 ? "s" : ""];
         else if (months > 0)
-            return $"{months} month{(months != 1 ? "s" : "")}";
+            return Localizer["EmployeeDetail_Tenure_Months", months, months != 1 ? "s" : ""];
         else
-            return $"{(int)tenure.TotalDays} day{(tenure.TotalDays != 1 ? "s" : "")}";
+            return Localizer["EmployeeDetail_Tenure_Days", (int)tenure.TotalDays, tenure.TotalDays != 1 ? "s" : ""];
     }
 
     private string GetShortId(Guid id)
     {
         return id.ToString().Substring(0, 8);
     }
+
+    private string GetLocalizedStatus(string? status) => status switch
+    {
+        nameof(HR.Domain.Entities.EmploymentStatus.Active) => Localizer["Common_Status_Active"],
+        nameof(HR.Domain.Entities.EmploymentStatus.OnLeave) => Localizer["Common_Status_OnLeave"],
+        nameof(HR.Domain.Entities.EmploymentStatus.Terminated) => Localizer["Common_Status_Terminated"],
+        _ => status ?? string.Empty
+    };
+
+    private string GetLocalizedEmploymentType(string? employmentType) => employmentType switch
+    {
+        nameof(HR.Domain.Entities.EmploymentType.FullTime) => Localizer["Common_EmploymentType_FullTime"],
+        nameof(HR.Domain.Entities.EmploymentType.PartTime) => Localizer["Common_EmploymentType_PartTime"],
+        nameof(HR.Domain.Entities.EmploymentType.Contract) => Localizer["Common_EmploymentType_Contract"],
+        nameof(HR.Domain.Entities.EmploymentType.Temporary) => Localizer["Common_EmploymentType_Temporary"],
+        nameof(HR.Domain.Entities.EmploymentType.Intern) => Localizer["Common_EmploymentType_Intern"],
+        nameof(HR.Domain.Entities.EmploymentType.Unspecified) => Localizer["Common_EmploymentType_Unspecified"],
+        null or "" => Localizer["Common_EmploymentType_Unspecified"],
+        _ => employmentType
+    };
 
     private Color GetScoreColor(decimal score)
     {
@@ -519,15 +535,15 @@
     private string FormatTimeSpent(int minutes)
     {
         if (minutes < 60)
-            return $"{minutes} min";
+            return Localizer["EmployeeDetail_TimeSpent_Minutes", minutes];
 
         var hours = minutes / 60;
         var remainingMinutes = minutes % 60;
 
         if (remainingMinutes == 0)
-            return $"{hours} hr";
+            return Localizer["EmployeeDetail_TimeSpent_Hours", hours];
 
-        return $"{hours} hr {remainingMinutes} min";
+        return Localizer["EmployeeDetail_TimeSpent_HoursMinutes", hours, remainingMinutes];
     }
 
     private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new();
@@ -555,7 +571,7 @@
         {
             case "g-d": Navigation.NavigateTo("/dashboard"); break;
             case "g-u": Navigation.NavigateTo("/hr/employees"); break;
-            case "alt-e": Navigation.NavigateTo($"/hr/employees/edit/{Id}"); break;
+            case "alt-e": Navigation.NavigateTo($"/hr/employees/{Id}/edit"); break;
             case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts"); break;
         }
     }

@@ -23,6 +23,57 @@ else if (BlockType == ContentBlockType.Divider)
 {
     <MudDivider Class="my-4" />
 }
+else if (BlockType == ContentBlockType.Image)
+{
+    @if (!string.IsNullOrWhiteSpace(_url))
+    {
+        <div class="my-3">
+            <MudImage Src="@_url" Alt="@_altText" Style="max-width: 100%; max-height: 500px;" />
+            @if (!string.IsNullOrWhiteSpace(_caption))
+            {
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-1">@_caption</MudText>
+            }
+        </div>
+    }
+}
+else if (BlockType == ContentBlockType.Video)
+{
+    @if (!string.IsNullOrWhiteSpace(_url))
+    {
+        <div class="my-3">
+            <video controls style="max-width: 100%; max-height: 500px;">
+                <source src="@_url" />
+                Your browser does not support the video tag.
+            </video>
+            @if (!string.IsNullOrWhiteSpace(_caption))
+            {
+                <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-1">@_caption</MudText>
+            }
+        </div>
+    }
+}
+else if (BlockType == ContentBlockType.File)
+{
+    @if (!string.IsNullOrWhiteSpace(_url))
+    {
+        <MudPaper Class="pa-3 my-3" Outlined="true">
+            <MudStack Row="true" AlignItems="AlignItems.Center">
+                <MudIcon Icon="@Icons.Material.Filled.AttachFile" />
+                <div>
+                    <MudText>@(_fileName ?? "Download file")</MudText>
+                    @if (!string.IsNullOrWhiteSpace(_caption))
+                    {
+                        <MudText Typo="Typo.caption" Color="Color.Secondary">@_caption</MudText>
+                    }
+                </div>
+                <MudSpacer />
+                <MudButton Variant="Variant.Text" Color="Color.Primary" Href="@_url" Target="_blank">
+                    Download
+                </MudButton>
+            </MudStack>
+        </MudPaper>
+    }
+}
 else
 {
     <MudAlert Severity="Severity.Warning" Dense="true" Class="my-2">
@@ -35,6 +86,10 @@ else
     [Parameter] public string JsonContent { get; set; } = "{}";
 
     private string _htmlContent = string.Empty;
+    private string? _url;
+    private string? _altText;
+    private string? _caption;
+    private string? _fileName;
 
     protected override void OnParametersSet()
     {
@@ -47,11 +102,34 @@ else
         try
         {
             var doc = JsonDocument.Parse(JsonContent);
-            if (doc.RootElement.TryGetProperty("content", out var contentProp))
+            var root = doc.RootElement;
+
+            if (BlockType == ContentBlockType.Image || BlockType == ContentBlockType.Video || BlockType == ContentBlockType.File)
+            {
+                if (root.TryGetProperty("url", out var urlProp))
+                {
+                    _url = urlProp.GetString();
+                }
+                if (root.TryGetProperty("alt", out var altProp))
+                {
+                    _altText = altProp.GetString();
+                }
+                if (root.TryGetProperty("caption", out var capProp))
+                {
+                    _caption = capProp.GetString();
+                }
+                if (root.TryGetProperty("filename", out var nameProp))
+                {
+                    _fileName = nameProp.GetString();
+                }
+                return;
+            }
+
+            if (root.TryGetProperty("content", out var contentProp))
             {
                 _htmlContent = contentProp.GetString() ?? string.Empty;
             }
-            else if (doc.RootElement.TryGetProperty("text", out var textProp))
+            else if (root.TryGetProperty("text", out var textProp))
             {
                 // Handle legacy heading format
                 _htmlContent = textProp.GetString() ?? string.Empty;

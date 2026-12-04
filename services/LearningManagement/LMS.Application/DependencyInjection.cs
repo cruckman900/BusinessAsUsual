@@ -13,6 +13,7 @@ using LMS.Application.Features.LearningPaths.Queries;
 using LMS.Application.Features.Gamification.Queries;
 using LMS.Domain.Entities;
 using LMS.Domain.DTOs;
+using LMS.Contracts.DTOs;
 
 namespace LMS.Application;
 
@@ -41,6 +42,7 @@ public static class DependencyInjection
         services.AddScoped<CompleteCourseCommandHandler>();
         services.AddScoped<AssignCourseCommandHandler>();
         services.AddScoped<SubmitQuizAttemptCommandHandler>();
+        services.AddScoped<GradeAnswerCommandHandler>();
         services.AddScoped<IssueCertificateCommandHandler>();
         services.AddScoped<GenerateCertificatePdfCommandHandler>();
 
@@ -60,6 +62,10 @@ public static class DependencyInjection
         // Register Learning Path handlers
         services.AddScoped<CreateLearningPathCommandHandler>();
         services.AddScoped<GetLearningPathsQueryHandler>();
+        services.AddScoped<GetLearningPathByIdQueryHandler>();
+        services.AddScoped<PublishLearningPathCommandHandler>();
+        services.AddScoped<UnpublishLearningPathCommandHandler>();
+        services.AddScoped<DeleteLearningPathCommandHandler>();
 
         // Register Gamification handlers
         services.AddScoped<GetGamificationStatsQueryHandler>();
@@ -69,10 +75,21 @@ public static class DependencyInjection
             sp => sp.GetRequiredService<AssignCourseCommandHandler>());
         services.AddScoped<ICommandHandler<SubmitQuizAttemptCommand, Result<QuizAttemptResult>>>(
             sp => sp.GetRequiredService<SubmitQuizAttemptCommandHandler>());
+        services.AddScoped<ICommandHandler<GradeAnswerCommand, Result<QuizAttemptResult>>>(
+            sp => sp.GetRequiredService<GradeAnswerCommandHandler>());
         services.AddScoped<ICommandHandler<IssueCertificateCommand, Result<Certificate>>>(
             sp => sp.GetRequiredService<IssueCertificateCommandHandler>());
         services.AddScoped<ICommandHandler<SendNotificationCommand, Result<Notification>>>(
             sp => sp.GetRequiredService<SendNotificationCommandHandler>());
+        services.AddScoped<ICommandHandler<UploadMediaCommand, Result<Guid>>>(
+            sp => sp.GetRequiredService<UploadMediaCommandHandler>());
+        services.AddScoped<ICommandHandler<PublishCourseCommand, Result>>(
+            sp => sp.GetRequiredService<PublishCourseCommandHandler>());
+        services.AddScoped<UnpublishCourseCommandHandler>();
+        services.AddScoped<ICommandHandler<UnpublishCourseCommand, Result>>(
+            sp => sp.GetRequiredService<UnpublishCourseCommandHandler>());
+        services.AddScoped<IQueryHandler<ListCoursesQuery, Result<List<CourseDto>>>>(
+            sp => sp.GetRequiredService<ListCoursesQueryHandler>());
 
         // Register Learning query handlers
         services.AddScoped<GetMyCoursesQueryHandler>();
@@ -101,6 +118,14 @@ public static class DependencyInjection
             sp => sp.GetRequiredService<CreateLearningPathCommandHandler>());
         services.AddScoped<IQueryHandler<GetLearningPathsQuery, Result<List<LearningPathDto>>>>(
             sp => sp.GetRequiredService<GetLearningPathsQueryHandler>());
+        services.AddScoped<IQueryHandler<GetLearningPathByIdQuery, Result<LearningPathDto>>>(
+            sp => sp.GetRequiredService<GetLearningPathByIdQueryHandler>());
+        services.AddScoped<ICommandHandler<PublishLearningPathCommand, Result>>(
+            sp => sp.GetRequiredService<PublishLearningPathCommandHandler>());
+        services.AddScoped<ICommandHandler<UnpublishLearningPathCommand, Result>>(
+            sp => sp.GetRequiredService<UnpublishLearningPathCommandHandler>());
+        services.AddScoped<ICommandHandler<DeleteLearningPathCommand, Result>>(
+            sp => sp.GetRequiredService<DeleteLearningPathCommandHandler>());
 
         // Register Gamification handlers as interfaces
         services.AddScoped<IQueryHandler<GetGamificationStatsQuery, Result<GamificationStatsDto>>>(

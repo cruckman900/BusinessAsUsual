@@ -1,13 +1,19 @@
 @namespace Services.Web.Shared
 @inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <nav>
-            <a href="/">Home</a>
-            <a href="/services">Services</a>
-        </nav>
-    </div>
-    <div class="main">
-        @Body
-    </div>
-</div>
+@using MudBlazor
+
+@*
+    Services.Web always runs embedded inside the BusinessAsUsual.Web shell (iframe), which
+    already provides the top bar, sidebar, and page chrome. This layout is intentionally minimal:
+    it only supplies the MudBlazor providers (theme, dialogs, snackbars, popovers) that individual
+    pages need, without duplicating any navigation chrome.
+*@
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudMainContent>
+    @Body
+</MudMainContent>

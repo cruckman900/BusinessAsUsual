@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Platform.Application.Services;
 using Platform.Domain.Entities;
@@ -8,8 +9,16 @@ namespace Platform.Infrastructure.Data;
 /// Platform Database Context (provider-agnostic base). Concrete provider-specific subclasses
 /// (<see cref="PlatformSqliteDbContext"/> for demo persistence, <see cref="PlatformSqlServerDbContext"/>
 /// for production) each carry their own EF Core migrations.
+/// <para>
+/// Also implements <see cref="IDataProtectionKeyContext"/> so the shared ASP.NET Core Data
+/// Protection key ring (used by <c>BusinessAsUsual.Shared.Auth</c>'s cookie authentication
+/// scheme) is persisted here. Storing keys in the Platform database - rather than per-app local
+/// disk - lets every host (the shell and each service's standalone *.Web app, e.g. LMS.Web)
+/// unprotect the same authentication cookie, which is what makes a single shell login carry
+/// over when a user is redirected into a standalone service app under the same parent domain.
+/// </para>
 /// </summary>
-public abstract class PlatformDbContext : DbContext
+public abstract class PlatformDbContext : DbContext, IDataProtectionKeyContext
 {
     protected PlatformDbContext(DbContextOptions options)
         : base(options)
@@ -17,6 +26,7 @@ public abstract class PlatformDbContext : DbContext
     }
 
     public DbSet<User> Users => Set<User>();
+    public DbSet<Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey> DataProtectionKeys => Set<Microsoft.AspNetCore.DataProtection.EntityFrameworkCore.DataProtectionKey>();
     public DbSet<Role> Roles => Set<Role>();
     public DbSet<Permission> Permissions => Set<Permission>();
     public DbSet<UserRole> UserRoles => Set<UserRole>();

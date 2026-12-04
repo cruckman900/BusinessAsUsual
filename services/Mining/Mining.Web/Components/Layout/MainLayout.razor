@@ -1,0 +1,16 @@
+@inherits LayoutComponentBase
+
+@*
+    Mining.Web always runs embedded inside the BusinessAsUsual.Web shell (iframe), which
+    already provides the top bar, sidebar, and page chrome. This layout is intentionally
+    minimal, matching Inventory.Web/Finance.Web's MainLayout.
+*@
+
+<MudThemeProvider />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<MudMainContent>
+    @Body
+</MudMainContent>

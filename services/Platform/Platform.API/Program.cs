@@ -1,17 +1,20 @@
 using Platform.Application;
 using Platform.Infrastructure;
+using BusinessAsUsual.Infrastructure;
+using BusinessAsUsual.Infrastructure.Extensions;
 using BusinessAsUsual.Infrastructure.Middleware;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.IdentityModel.Tokens;
-using System.Text;
+
+// Load environment variables (.env.local/.env.ci or AWS Secrets Manager in Production) so
+// secrets such as JWT_SIGNING_KEY are populated before configuration/services are built.
+await ConfigLoader.LoadEnvironmentVariables();
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddOpenApi();
+builder.Services.AddSwaggerGen();
 
 // Add CORS
 builder.Services.AddCors(options =>
@@ -28,24 +31,9 @@ builder.Services.AddCors(options =>
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 
-// Add JWT bearer authentication - validates tokens issued by Platform.Application's AuthService
-var jwtSection = builder.Configuration.GetSection("Jwt");
-var jwtKey = jwtSection["Key"] ?? throw new InvalidOperationException("Jwt:Key is not configured.");
-builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
-    .AddJwtBearer(options =>
-    {
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidIssuer = jwtSection["Issuer"],
-            ValidateAudience = true,
-            ValidAudience = jwtSection["Audience"],
-            ValidateIssuerSigningKey = true,
-            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
-            ValidateLifetime = true,
-            ClockSkew = TimeSpan.FromMinutes(1)
-        };
-    });
+// JWT bearer authentication - validates tokens issued by Platform.Application's AuthService.
+// Shared Jwt:Issuer/Audience/Key(JWT_SIGNING_KEY) configuration must match across every service API.
+builder.Services.AddSharedJwtAuthentication(builder.Configuration);
 
 // Permission-based authorization policies: each policy requires the named "permission" claim.
 builder.Services.AddAuthorization(options =>
@@ -59,13 +47,16 @@ var app = builder.Build();
 // Configure the HTTP request pipeline
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
 app.UseCors("AllowShell");
-app.UseMiddleware<TenantResolutionMiddleware>();
+
+// Authentication must run before tenant resolution so context.User claims (CompanyId,
+// TenantDb) are populated for TenantResolutionMiddleware to read.
 app.UseAuthentication();
+app.UseMiddleware<TenantResolutionMiddleware>();
 app.UseAuthorization();
 app.MapControllers();
 

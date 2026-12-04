@@ -1,6 +1,6 @@
 @page "/hr/departments/create"
 @page "/hr/departments/new"
-@page "/hr/departments/{id}/edit"
+@page "/hr/departments/{id:guid}/edit"
 @rendermode InteractiveServer
 @using Platform.Web.Components.Shared
 @using Platform.Web.Services
@@ -12,8 +12,9 @@
 @inject IDialogService DialogService
 @inject ToastService Toast
 @inject SmartDefaultsService SmartDefaults
+@inject Microsoft.Extensions.Localization.IStringLocalizer<HR.Web.Resources.SharedResources> Localizer
 
-<PageTitle>@(IsEditMode ? "Edit Department" : "Create Department") - HR</PageTitle>
+<PageTitle>@(IsEditMode ? Localizer["DepartmentForm_PageTitle_Edit"] : Localizer["DepartmentForm_PageTitle_Create"]) - HR</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
@@ -29,10 +30,10 @@
         <div class="mb-4">
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@(IsEditMode ? Icons.Material.Filled.Edit : Icons.Material.Filled.Add)" Class="mr-2" />
-                @(IsEditMode ? "Edit Department" : "Create New Department")
+                @(IsEditMode ? Localizer["DepartmentForm_Header_Edit"] : Localizer["DepartmentForm_Header_Create"])
             </MudText>
             <MudText Typo="Typo.body1" Color="Color.Secondary">
-                @(IsEditMode ? "Update department information below" : "Enter department details to create a new record")
+                @(IsEditMode ? Localizer["DepartmentForm_Subtitle_Edit"] : Localizer["DepartmentForm_Subtitle_Create"])
             </MudText>
         </div>
 
@@ -42,52 +43,52 @@
             <MudPaper Class="pa-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
-                    Department Information
+                    @Localizer["DepartmentForm_DepartmentInformation"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12" sm="8">
                         <MudTextField @bind-Value="model.Name" 
-                                      Label="Department Name" 
+                                      Label="@Localizer["DepartmentForm_Name"]" 
                                       Variant="Variant.Outlined" 
                                       Required="true"
-                                      HelperText="Enter a unique department name"
+                                      HelperText="@Localizer["DepartmentForm_Name_Helper"]"
                                       For="@(() => model.Name)" />
                     </MudItem>
                     <MudItem xs="12" sm="4">
                         <MudTextField @bind-Value="model.Code" 
-                                      Label="Department Code" 
+                                      Label="@Localizer["DepartmentForm_Code"]" 
                                       Variant="Variant.Outlined"
-                                      HelperText="Short code (e.g., ENG, SALES)"
+                                      HelperText="@Localizer["DepartmentForm_Code_Helper"]"
                                       For="@(() => model.Code)" />
                     </MudItem>
                     <MudItem xs="12">
                         <MudTextField @bind-Value="model.Description" 
-                                      Label="Description" 
+                                      Label="@Localizer["DepartmentForm_Description"]" 
                                       Variant="Variant.Outlined" 
                                       Lines="3"
-                                      HelperText="Provide a brief description of the department"
+                                      HelperText="@Localizer["DepartmentForm_Description_Helper"]"
                                       For="@(() => model.Description)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.Location" 
-                                      Label="Location" 
+                                      Label="@Localizer["DepartmentForm_Location"]" 
                                       Variant="Variant.Outlined"
-                                      HelperText="Physical location or office"
+                                      HelperText="@Localizer["DepartmentForm_Location_Helper"]"
                                       For="@(() => model.Location)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudTextField @bind-Value="model.CostCenter" 
-                                      Label="Cost Center" 
+                                      Label="@Localizer["DepartmentForm_CostCenter"]" 
                                       Variant="Variant.Outlined"
-                                      HelperText="Financial cost center code"
+                                      HelperText="@Localizer["DepartmentForm_CostCenter_Helper"]"
                                       For="@(() => model.CostCenter)" />
                     </MudItem>
                     <MudItem xs="12" sm="6">
                         <MudSwitch @bind-Value="model.IsActive" 
                                    Color="Color.Success" 
-                                   Label="Department is Active"
+                                   Label="@Localizer["DepartmentForm_IsActive"]"
                                    Class="mt-2" />
                     </MudItem>
                 </MudGrid>
@@ -96,18 +97,18 @@
             <MudPaper Class="pa-4 mt-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.AccountTree" Class="mr-2" />
-                    Hierarchy
+                    @Localizer["DepartmentForm_Hierarchy"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
                 <MudGrid Spacing="3">
                     <MudItem xs="12">
                         <MudSelect @bind-Value="model.ParentDepartmentId" 
-                                   Label="Parent Department" 
+                                   Label="@Localizer["DepartmentForm_ParentDepartment"]" 
                                    Variant="Variant.Outlined"
-                                   HelperText="Select a parent department to create a sub-department/pod"
+                                   HelperText="@Localizer["DepartmentForm_ParentDepartment_Helper"]"
                                    AnchorOrigin="Origin.BottomCenter">
-                            <MudSelectItem Value="@((string?)null)">-- No Parent (Top-Level Department) --</MudSelectItem>
+                            <MudSelectItem Value="@((string?)null)">@Localizer["DepartmentForm_NoParent"]</MudSelectItem>
                             @foreach (var dept in allDepartments.Where(d => !Id.HasValue || d.Id != Id.Value))
                             {
                                 <MudSelectItem Value="@dept.Id.ToString()">@dept.Name @(!string.IsNullOrEmpty(dept.Code) ? $"({dept.Code})" : "")</MudSelectItem>
@@ -120,7 +121,7 @@
             <MudPaper Class="pa-4 mt-4" Elevation="2">
                 <MudText Typo="Typo.h6" GutterBottom="true">
                     <MudIcon Icon="@Icons.Material.Filled.SupervisedUserCircle" Class="mr-2" />
-                    Management
+                    @Localizer["DepartmentForm_Management"]
                 </MudText>
                 <MudDivider Class="mb-4" />
 
@@ -129,9 +130,9 @@
                         <MudSelect T="string"
                                    MultiSelection="true"
                                    @bind-SelectedValues="selectedManagerIds"
-                                   Label="Department Managers" 
+                                   Label="@Localizer["DepartmentForm_Managers"]" 
                                    Variant="Variant.Outlined"
-                                   HelperText="Select one or more managers for this department"
+                                   HelperText="@Localizer["DepartmentForm_Managers_Helper"]"
                                    AnchorOrigin="Origin.BottomCenter">
                             @foreach (var emp in employees)
                             {
@@ -142,7 +143,7 @@
                     <MudItem xs="12">
                         <MudText Typo="Typo.caption" Color="Color.Secondary">
                             <MudIcon Icon="@Icons.Material.Filled.Info" Size="Size.Small" Class="mr-1" />
-                            The first selected manager will be designated as the primary manager
+                            @Localizer["DepartmentForm_PrimaryManagerNote"]
                         </MudText>
                     </MudItem>
                 </MudGrid>
@@ -153,14 +154,14 @@
                 <MudButton Variant="Variant.Text" 
                            StartIcon="@Icons.Material.Filled.ArrowBack" 
                            OnClick="Cancel">
-                    Cancel
+                    @Localizer["DepartmentForm_Cancel"]
                 </MudButton>
                 <MudButton Variant="Variant.Filled" 
                            Color="Color.Primary" 
                            ButtonType="ButtonType.Submit"
                            StartIcon="@Icons.Material.Filled.Save"
                            Disabled="isSaving">
-                    @(isSaving ? "Saving..." : "Save Department")
+                    @(isSaving ? Localizer["DepartmentForm_Saving"] : Localizer["DepartmentForm_Save"])
                 </MudButton>
             </div>
         </EditForm>
@@ -205,7 +206,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading employees: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["DepartmentForm_Error_LoadingEmployees"], ex.Message), Severity.Error);
         }
     }
 
@@ -218,7 +219,7 @@
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading departments: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["DepartmentForm_Error_LoadingDepartments"], ex.Message), Severity.Error);
         }
     }
 
@@ -246,13 +247,13 @@
             }
             else
             {
-                Snackbar.Add("Department not found", Severity.Error);
+                Snackbar.Add(Localizer["DepartmentForm_Error_DepartmentNotFound"], Severity.Error);
                 Navigation.NavigateTo("/hr/departments");
             }
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error loading department: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["DepartmentForm_Error_LoadingDepartment"], ex.Message), Severity.Error);
             Navigation.NavigateTo("/hr/departments");
         }
     }
@@ -278,7 +279,7 @@
                 };
 
                 await DepartmentService.UpdateDepartmentAsync(Id!.Value, updateRequest);
-                Snackbar.Add("Department updated successfully", Severity.Success);
+                Snackbar.Add(Localizer["DepartmentForm_Success_Updated"], Severity.Success);
             }
             else
             {
@@ -296,14 +297,14 @@
                 };
 
                 await DepartmentService.CreateDepartmentAsync(createRequest);
-                Snackbar.Add("Department created successfully", Severity.Success);
+                Snackbar.Add(Localizer["DepartmentForm_Success_Created"], Severity.Success);
             }
 
             Navigation.NavigateTo("/hr/departments");
         }
         catch (Exception ex)
         {
-            Snackbar.Add($"Error saving department: {ex.Message}", Severity.Error);
+            Snackbar.Add(string.Format(Localizer["DepartmentForm_Error_Saving"], ex.Message), Severity.Error);
         }
         finally
         {
@@ -318,20 +319,20 @@
 
     public class DepartmentFormModel
     {
-        [Required(ErrorMessage = "Department name is required")]
-        [StringLength(100, ErrorMessage = "Department name cannot exceed 100 characters")]
+        [Required(ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_NameRequired))]
+        [StringLength(100, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_NameLength))]
         public string Name { get; set; } = string.Empty;
 
-        [StringLength(500, ErrorMessage = "Description cannot exceed 500 characters")]
+        [StringLength(500, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_DescriptionLength))]
         public string Description { get; set; } = string.Empty;
 
-        [StringLength(20, ErrorMessage = "Code cannot exceed 20 characters")]
+        [StringLength(20, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_CodeLength))]
         public string? Code { get; set; }
 
-        [StringLength(100, ErrorMessage = "Location cannot exceed 100 characters")]
+        [StringLength(100, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_LocationLength))]
         public string? Location { get; set; }
 
-        [StringLength(50, ErrorMessage = "Cost Center cannot exceed 50 characters")]
+        [StringLength(50, ErrorMessageResourceType = typeof(HR.Web.Resources.ValidationMessages), ErrorMessageResourceName = nameof(HR.Web.Resources.ValidationMessages.DepartmentForm_Validation_CostCenterLength))]
         public string? CostCenter { get; set; }
 
         public string? ParentDepartmentId { get; set; }
@@ -356,7 +357,7 @@
                 SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
             },
             new() { Text = "Departments", Href = "/hr/departments" },
-            new() { Text = IsEditMode ? "Edit" : "Create", Href = IsEditMode ? $"/hr/departments/{Id}/edit" : "/hr/departments/create" }
+            new() { Text = IsEditMode ? Localizer["DepartmentForm_Breadcrumb_Edit"] : Localizer["DepartmentForm_Breadcrumb_Create"], Href = IsEditMode ? $"/hr/departments/{Id}/edit" : "/hr/departments/create" }
         };
     }
 
@@ -368,7 +369,7 @@
             case "g-u": Navigation.NavigateTo("/hr/departments"); break;
             case "alt-s": await HandleSubmit(); break;
             case "escape": Navigation.NavigateTo("/hr/departments"); break;
-            case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts"); break;
+            case "question": await DialogService.ShowAsync<KeyboardShortcutsDialog>(Localizer["DepartmentDetail_KeyboardShortcuts"]); break;
         }
     }
 }

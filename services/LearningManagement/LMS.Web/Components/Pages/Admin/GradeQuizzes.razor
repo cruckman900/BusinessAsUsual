@@ -1,0 +1,162 @@
+@page "/admin/grade-quizzes"
+@page "/lms/admin/grade-quizzes"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.Learning.Commands
+@using LMS.Domain.Entities
+@using LMS.Domain.Repositories
+@using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Shared.Auth
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQuizAttemptRepository QuizAttemptRepository
+@inject ICommandHandler<GradeAnswerCommand, Result<QuizAttemptResult>> GradeAnswerHandler
+@inject AuthenticationStateProvider AuthStateProvider
+@inject ISnackbar Snackbar
+
+<PageTitle>Grade Quizzes - LMS Admin</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" Class="mb-4">
+        <MudIcon Icon="@Icons.Material.Filled.FactCheck" Class="mr-2" />
+        Grade Quizzes
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
+        Short-answer responses that didn't automatically match an accepted answer wait here for
+        manual review. Approve or reject each one; the attempt's score and pass/fail status are
+        recalculated automatically once every answer has been graded.
+    </MudText>
+
+    @if (_isLoading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mb-4" />
+    }
+    else if (!_pendingAttempts.Any())
+    {
+        <MudAlert Severity="Severity.Success">
+            <MudIcon Icon="@Icons.Material.Filled.CheckCircle" Class="mr-2" />
+            Nothing to grade right now. All short-answer responses have been reviewed.
+        </MudAlert>
+    }
+    else
+    {
+        @foreach (var attempt in _pendingAttempts)
+        {
+            <MudPaper Elevation="2" Class="pa-4 mb-4">
+                <MudStack Row="true" Justify="Justify.SpaceBetween" AlignItems="AlignItems.Center" Class="mb-2">
+                    <div>
+                        <MudText Typo="Typo.h6">@attempt.Quiz.Title</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary">
+                            Employee: @attempt.EmployeeId &nbsp;•&nbsp; Attempt #@attempt.AttemptNumber
+                            &nbsp;•&nbsp; Submitted: @attempt.CompletedAt?.ToString("MMM dd, yyyy h:mm tt")
+                        </MudText>
+                    </div>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Warning">Pending Review</MudChip>
+                </MudStack>
+
+                <MudDivider Class="mb-3" />
+
+                @foreach (var answer in attempt.Answers.Where(a => a.Question.Type == QuestionType.ShortAnswer && a.IsCorrect == null))
+                {
+                    <MudPaper Elevation="0" Class="pa-3 mb-2" Style="border: 1px solid var(--mud-palette-lines-default);">
+                        <MudText Typo="Typo.subtitle2" Class="mb-1">@answer.Question.QuestionText</MudText>
+                        <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                            <strong>Learner's answer:</strong> @answer.TextAnswer
+                        </MudText>
+
+                        @if (answer.Question.Options.Any(o => o.IsCorrect))
+                        {
+                            <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mb-2">
+                                Accepted answers: @string.Join(", ", answer.Question.Options.Where(o => o.IsCorrect).Select(o => o.OptionText))
+                            </MudText>
+                        }
+
+                        <MudStack Row="true" Spacing="2">
+                            <MudButton Variant="Variant.Filled" Color="Color.Success" Size="Size.Small"
+                                       StartIcon="@Icons.Material.Filled.Check"
+                                       Disabled="@_gradingInProgress.Contains(answer.Id)"
+                                       OnClick="@(() => GradeAsync(attempt.Id, answer.Id, true))">
+                                Mark Correct
+                            </MudButton>
+                            <MudButton Variant="Variant.Outlined" Color="Color.Error" Size="Size.Small"
+                                       StartIcon="@Icons.Material.Filled.Close"
+                                       Disabled="@_gradingInProgress.Contains(answer.Id)"
+                                       OnClick="@(() => GradeAsync(attempt.Id, answer.Id, false))">
+                                Mark Incorrect
+                            </MudButton>
+                        </MudStack>
+                    </MudPaper>
+                }
+            </MudPaper>
+        }
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Grade Quizzes");
+
+    private bool _isLoading = true;
+    private List<QuizAttempt> _pendingAttempts = new();
+    private readonly HashSet<Guid> _gradingInProgress = new();
+    private string _graderId = "admin";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var employeeId = authState.User.GetEmployeeId();
+        if (employeeId.HasValue)
+        {
+            _graderId = employeeId.Value.ToString();
+        }
+
+        await LoadPendingAttemptsAsync();
+    }
+
+    private async Task LoadPendingAttemptsAsync()
+    {
+        _isLoading = true;
+        try
+        {
+            _pendingAttempts = (await QuizAttemptRepository.GetPendingManualGradingAsync()).ToList();
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private async Task GradeAsync(Guid attemptId, Guid answerId, bool isCorrect)
+    {
+        _gradingInProgress.Add(answerId);
+        try
+        {
+            var command = new GradeAnswerCommand
+            {
+                AttemptId = attemptId,
+                AnswerId = answerId,
+                IsCorrect = isCorrect,
+                GradedBy = _graderId
+            };
+
+            var result = await GradeAnswerHandler.HandleAsync(command);
+            if (!result.Success)
+            {
+                Snackbar.Add(result.ErrorMessage ?? "Failed to grade answer.", Severity.Error);
+                return;
+            }
+
+            Snackbar.Add("Answer graded.", Severity.Success);
+
+            // Reload so attempts that are now fully graded drop off this list, and any other
+            // answers still pending within the same attempt remain visible with fresh data.
+            await LoadPendingAttemptsAsync();
+        }
+        finally
+        {
+            _gradingInProgress.Remove(answerId);
+        }
+    }
+}

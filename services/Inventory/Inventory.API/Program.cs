@@ -39,11 +39,13 @@ builder.Services.AddScoped<StockService>();
 builder.Services.AddScoped<PurchaseOrderService>();
 builder.Services.AddScoped<SupplierService>();
 
-// Register event bus for cross-module integration events
-builder.Services.AddInProcessEventBus();
-
-// Register event handlers
-builder.Services.AddScoped<IIntegrationEventHandler<OrderShippedIntegrationEvent>, Inventory.API.EventHandlers.OrderShippedEventHandler>();
+// Event bus (in-process by default, or a real broker when EventBus:Provider=Broker).
+// Inventory consumes OrderShipped (Sales) and MaintenancePartsConsumed events.
+builder.Services.AddEventBus(builder.Configuration, bus =>
+{
+    bus.AddHandler<OrderShippedIntegrationEvent, Inventory.API.EventHandlers.OrderShippedEventHandler>();
+    bus.AddHandler<MaintenancePartsConsumedIntegrationEvent, Inventory.API.EventHandlers.MaintenancePartsConsumedEventHandler>();
+});
 
 // Register HTTP client for module registration
 builder.Services.AddHttpClient<IModuleRegistrationService, ModuleRegistrationService>();
@@ -65,7 +67,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddControllers();
 
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 // Health checks
 builder.Services.AddHealthChecks();
@@ -83,12 +86,11 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
 
 app.UseCors("AllowAll");
-
-app.UseHttpsRedirection();
 
 // Tenant resolution middleware - must come before controllers so repositories can filter by CompanyId
 app.UseMiddleware<TenantResolutionMiddleware>();

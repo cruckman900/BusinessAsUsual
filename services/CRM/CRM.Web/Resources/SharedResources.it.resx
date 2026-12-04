@@ -1,0 +1,1696 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SendEmailDialog_StartFromTemplate" xml:space="preserve">
+    <value>Inizia da un modello</value>
+  </data>
+  <data name="SendEmailDialog_To" xml:space="preserve">
+    <value>A</value>
+  </data>
+  <data name="SendEmailDialog_Subject" xml:space="preserve">
+    <value>Oggetto</value>
+  </data>
+  <data name="SendEmailDialog_Message" xml:space="preserve">
+    <value>Messaggio</value>
+  </data>
+  <data name="SendEmailDialog_MergeFieldsCaption" xml:space="preserve">
+    <value>I campi unione vengono risolti automaticamente dal record collegato durante l'anteprima o l'invio.</value>
+  </data>
+  <data name="SendEmailDialog_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="SendEmailDialog_ResolveFields" xml:space="preserve">
+    <value>Risolvi Campi</value>
+  </data>
+  <data name="SendEmailDialog_Send" xml:space="preserve">
+    <value>Invia</value>
+  </data>
+  <data name="SendEmailDialog_SubjectRequired" xml:space="preserve">
+    <value>L'oggetto è obbligatorio</value>
+  </data>
+  <data name="SendEmailDialog_SentSuccess" xml:space="preserve">
+    <value>Email inviata e registrata nella cronologia</value>
+  </data>
+  <data name="SendEmailDialog_DefaultSenderName" xml:space="preserve">
+    <value>Il Tuo Team Vendite</value>
+  </data>
+  <data name="Settings_Breadcrumb_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Impostazioni CRM</value>
+  </data>
+  <data name="Settings_General_Title" xml:space="preserve">
+    <value>Impostazioni Generali</value>
+  </data>
+  <data name="Settings_General_CompanyName" xml:space="preserve">
+    <value>Nome Azienda</value>
+  </data>
+  <data name="Settings_General_DefaultCurrency" xml:space="preserve">
+    <value>Valuta Predefinita</value>
+  </data>
+  <data name="Settings_General_DateFormat" xml:space="preserve">
+    <value>Formato Data</value>
+  </data>
+  <data name="Settings_General_ComingSoon" xml:space="preserve">
+    <value>Opzioni di configurazione in arrivo</value>
+  </data>
+  <data name="Settings_Lead_Title" xml:space="preserve">
+    <value>Impostazioni Lead</value>
+  </data>
+  <data name="Settings_Lead_Description" xml:space="preserve">
+    <value>Configura stati, fonti e regole di assegnazione dei lead</value>
+  </data>
+  <data name="Settings_Lead_ManageStatuses" xml:space="preserve">
+    <value>Gestisci Stati Lead</value>
+  </data>
+  <data name="Settings_Lead_ManageSources" xml:space="preserve">
+    <value>Gestisci Fonti Lead</value>
+  </data>
+  <data name="Settings_Lead_AutoAssignmentRules" xml:space="preserve">
+    <value>Regole di Assegnazione Automatica</value>
+  </data>
+  <data name="Settings_Opportunity_Title" xml:space="preserve">
+    <value>Impostazioni Opportunità</value>
+  </data>
+  <data name="Settings_Opportunity_Description" xml:space="preserve">
+    <value>Configura fasi di vendita, probabilità e previsioni</value>
+  </data>
+  <data name="Settings_Opportunity_ManageSalesStages" xml:space="preserve">
+    <value>Gestisci Fasi di Vendita</value>
+  </data>
+  <data name="Settings_Opportunity_StageProbabilities" xml:space="preserve">
+    <value>Probabilità per Fase</value>
+  </data>
+  <data name="Settings_Opportunity_ForecastSettings" xml:space="preserve">
+    <value>Impostazioni Previsione</value>
+  </data>
+  <data name="Settings_Customer_Title" xml:space="preserve">
+    <value>Impostazioni Cliente</value>
+  </data>
+  <data name="Settings_Customer_Description" xml:space="preserve">
+    <value>Configura segmenti, categorie e campi cliente</value>
+  </data>
+  <data name="Settings_Customer_ManageSegments" xml:space="preserve">
+    <value>Gestisci Segmenti</value>
+  </data>
+  <data name="Settings_Customer_CustomFields" xml:space="preserve">
+    <value>Campi Personalizzati</value>
+  </data>
+  <data name="Settings_Customer_AccountManagers" xml:space="preserve">
+    <value>Account Manager</value>
+  </data>
+  <data name="Settings_Notifications_Title" xml:space="preserve">
+    <value>Notifiche e Avvisi</value>
+  </data>
+  <data name="Settings_Notifications_Description" xml:space="preserve">
+    <value>Configura notifiche email e promemoria</value>
+  </data>
+  <data name="Settings_Notifications_EmailTemplates" xml:space="preserve">
+    <value>Modelli Email</value>
+  </data>
+  <data name="Settings_Notifications_NotificationRules" xml:space="preserve">
+    <value>Regole di Notifica</value>
+  </data>
+  <data name="Settings_Notifications_ReminderSettings" xml:space="preserve">
+    <value>Impostazioni Promemoria</value>
+  </data>
+  <data name="Settings_Integrations_Title" xml:space="preserve">
+    <value>Integrazioni</value>
+  </data>
+  <data name="Settings_Integrations_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Settings_Integrations_Calendar" xml:space="preserve">
+    <value>Calendario</value>
+  </data>
+  <data name="Settings_Integrations_Phone" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="Settings_Integrations_Api" xml:space="preserve">
+    <value>API</value>
+  </data>
+  <data name="Settings_Integrations_ComingSoon" xml:space="preserve">
+    <value>Prossimamente</value>
+  </data>
+  <data name="LeadStatus_New" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="LeadStatus_Contacted" xml:space="preserve">
+    <value>Contattato</value>
+  </data>
+  <data name="LeadStatus_Qualified" xml:space="preserve">
+    <value>Qualificato</value>
+  </data>
+  <data name="LeadStatus_Unqualified" xml:space="preserve">
+    <value>Non Qualificato</value>
+  </data>
+  <data name="LeadStatus_Converted" xml:space="preserve">
+    <value>Convertito</value>
+  </data>
+  <data name="LeadSource_Website" xml:space="preserve">
+    <value>Sito Web</value>
+  </data>
+  <data name="LeadSource_Referral" xml:space="preserve">
+    <value>Segnalazione</value>
+  </data>
+  <data name="LeadSource_SocialMedia" xml:space="preserve">
+    <value>Social Media</value>
+  </data>
+  <data name="LeadSource_EmailCampaign" xml:space="preserve">
+    <value>Campagna Email</value>
+  </data>
+  <data name="LeadSource_Event" xml:space="preserve">
+    <value>Evento</value>
+  </data>
+  <data name="LeadSource_Partner" xml:space="preserve">
+    <value>Partner</value>
+  </data>
+  <data name="LeadSource_DirectCall" xml:space="preserve">
+    <value>Chiamata Diretta</value>
+  </data>
+  <data name="LeadSource_Other" xml:space="preserve">
+    <value>Altro</value>
+  </data>
+  <data name="Leads_Breadcrumb_Leads" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Leads_Title" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Leads_AddButton" xml:space="preserve">
+    <value>Aggiungi Lead</value>
+  </data>
+  <data name="Leads_GridTitle" xml:space="preserve">
+    <value>Elenco Lead</value>
+  </data>
+  <data name="Leads_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca lead...</value>
+  </data>
+  <data name="Leads_Filter_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Leads_Filter_AllStatuses" xml:space="preserve">
+    <value>Tutti gli Stati</value>
+  </data>
+  <data name="Leads_Filter_Source" xml:space="preserve">
+    <value>Fonte</value>
+  </data>
+  <data name="Leads_Filter_AllSources" xml:space="preserve">
+    <value>Tutte le Fonti</value>
+  </data>
+  <data name="Leads_Source_ColdCall" xml:space="preserve">
+    <value>Chiamata a Freddo</value>
+  </data>
+  <data name="Leads_Source_TradeShow" xml:space="preserve">
+    <value>Fiera Commerciale</value>
+  </data>
+  <data name="Leads_Column_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Leads_Column_Company" xml:space="preserve">
+    <value>Azienda</value>
+  </data>
+  <data name="Leads_Column_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Leads_Column_Phone" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="Leads_Column_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Leads_Column_Source" xml:space="preserve">
+    <value>Fonte</value>
+  </data>
+  <data name="Leads_Column_Value" xml:space="preserve">
+    <value>Valore</value>
+  </data>
+  <data name="Leads_Column_Created" xml:space="preserve">
+    <value>Creato</value>
+  </data>
+  <data name="Leads_Column_Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="Leads_ConvertTooltip" xml:space="preserve">
+    <value>Converti in Cliente</value>
+  </data>
+  <data name="Leads_Message_DeleteSuccess" xml:space="preserve">
+    <value>Lead eliminato con successo</value>
+  </data>
+  <data name="Leads_Message_ConvertSuccess" xml:space="preserve">
+    <value>Lead convertito in cliente con successo</value>
+  </data>
+  <data name="Leads_Message_ConvertFailed" xml:space="preserve">
+    <value>Conversione del lead non riuscita</value>
+  </data>
+  <data name="LeadScoring_Breadcrumb_LeadScoring" xml:space="preserve">
+    <value>Punteggio Lead</value>
+  </data>
+  <data name="LeadScoring_Title" xml:space="preserve">
+    <value>Punteggio Lead</value>
+  </data>
+  <data name="LeadScoring_Subtitle" xml:space="preserve">
+    <value>Dai priorità ai lead in base al coinvolgimento e all'idoneità</value>
+  </data>
+  <data name="LeadScoring_ConfigButton" xml:space="preserve">
+    <value>Configurazione Punteggio</value>
+  </data>
+  <data name="LeadScoring_Tab_HotLeads" xml:space="preserve">
+    <value>Lead Caldi</value>
+  </data>
+  <data name="LeadScoring_Tab_AllScores" xml:space="preserve">
+    <value>Tutti i Punteggi Lead</value>
+  </data>
+  <data name="LeadScoring_Tab_ScoringRules" xml:space="preserve">
+    <value>Regole di Punteggio</value>
+  </data>
+  <data name="LeadScoring_Column_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="LeadScoring_Column_Company" xml:space="preserve">
+    <value>Azienda</value>
+  </data>
+  <data name="LeadScoring_Column_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="LeadScoring_Column_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="LeadScoring_Column_EstimatedValue" xml:space="preserve">
+    <value>Valore Stimato</value>
+  </data>
+  <data name="LeadScoring_Column_Source" xml:space="preserve">
+    <value>Fonte</value>
+  </data>
+  <data name="LeadScoring_Column_Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="LeadScoring_NoHotLeads" xml:space="preserve">
+    <value>Nessun lead caldo al momento.</value>
+  </data>
+  <data name="LeadScoring_Column_LeadId" xml:space="preserve">
+    <value>ID Lead</value>
+  </data>
+  <data name="LeadScoring_Column_Score" xml:space="preserve">
+    <value>Punteggio</value>
+  </data>
+  <data name="LeadScoring_Points" xml:space="preserve">
+    <value>punti</value>
+  </data>
+  <data name="LeadScoring_Column_Level" xml:space="preserve">
+    <value>Livello</value>
+  </data>
+  <data name="LeadScoring_Column_TopReasons" xml:space="preserve">
+    <value>Principali Motivi</value>
+  </data>
+  <data name="LeadScoring_Column_Calculated" xml:space="preserve">
+    <value>Calcolato</value>
+  </data>
+  <data name="LeadScoring_Thresholds" xml:space="preserve">
+    <value>Soglie</value>
+  </data>
+  <data name="LeadScoring_HotThresholdLabel" xml:space="preserve">
+    <value>Soglia Lead Caldo:</value>
+  </data>
+  <data name="LeadScoring_PointsSuffix" xml:space="preserve">
+    <value>+ punti</value>
+  </data>
+  <data name="LeadScoring_WarmThresholdLabel" xml:space="preserve">
+    <value>Soglia Lead Tiepido:</value>
+  </data>
+  <data name="LeadScoring_ScoreDecayLabel" xml:space="preserve">
+    <value>Decadimento Punteggio:</value>
+  </data>
+  <data name="LeadScoring_ScoreDecayValue" xml:space="preserve">
+    <value>{0}% al mese dopo {1} giorni</value>
+  </data>
+  <data name="LeadScoring_ActiveRules" xml:space="preserve">
+    <value>Regole di Punteggio Attive</value>
+  </data>
+  <data name="LeadScoring_Column_RuleName" xml:space="preserve">
+    <value>Nome Regola</value>
+  </data>
+  <data name="LeadScoring_Column_Category" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="LeadScoring_Column_Points" xml:space="preserve">
+    <value>Punti</value>
+  </data>
+  <data name="LeadScoring_Column_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="LeadScoring_Dialog_Title" xml:space="preserve">
+    <value>Configurazione Punteggio</value>
+  </data>
+  <data name="LeadScoring_Dialog_HotThreshold" xml:space="preserve">
+    <value>Soglia Lead Caldo</value>
+  </data>
+  <data name="LeadScoring_Dialog_WarmThreshold" xml:space="preserve">
+    <value>Soglia Lead Tiepido</value>
+  </data>
+  <data name="LeadScoring_Dialog_DecayDays" xml:space="preserve">
+    <value>Il Decadimento Inizia Dopo (Giorni)</value>
+  </data>
+  <data name="LeadScoring_Dialog_DecayPercent" xml:space="preserve">
+    <value>Percentuale di Decadimento Mensile</value>
+  </data>
+  <data name="LeadScoring_Button_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="LeadScoring_Button_SaveConfig" xml:space="preserve">
+    <value>Salva Configurazione</value>
+  </data>
+  <data name="LeadScoring_Message_HotLeadsFailed" xml:space="preserve">
+    <value>Caricamento lead caldi non riuscito: {0}</value>
+  </data>
+  <data name="LeadScoring_Message_ScoresFailed" xml:space="preserve">
+    <value>Caricamento punteggi lead non riuscito: {0}</value>
+  </data>
+  <data name="LeadScoring_Message_ConfigLoadFailed" xml:space="preserve">
+    <value>Caricamento configurazione non riuscito: {0}</value>
+  </data>
+  <data name="LeadScoring_Message_ConfigSaved" xml:space="preserve">
+    <value>Configurazione salvata</value>
+  </data>
+  <data name="LeadScoring_Message_ConfigSaveFailed" xml:space="preserve">
+    <value>Salvataggio configurazione non riuscito: {0}</value>
+  </data>
+  <data name="LeadsHub_Breadcrumb_LeadManagement" xml:space="preserve">
+    <value>Gestione Lead</value>
+  </data>
+  <data name="LeadsHub_Title" xml:space="preserve">
+    <value>Gestione Lead</value>
+  </data>
+  <data name="LeadsHub_Subtitle" xml:space="preserve">
+    <value>Acquisisci, qualifica e coltiva potenziali clienti attraverso il tuo funnel di vendita</value>
+  </data>
+  <data name="LeadsHub_AllLeads_Title" xml:space="preserve">
+    <value>Tutti i Lead</value>
+  </data>
+  <data name="LeadsHub_AllLeads_Description" xml:space="preserve">
+    <value>Visualizza e gestisci tutti i lead nella tua pipeline, con filtri avanzati e ricerca</value>
+  </data>
+  <data name="LeadsHub_AllLeads_ViewButton" xml:space="preserve">
+    <value>Visualizza Lead →</value>
+  </data>
+  <data name="LeadsHub_AddLead_Title" xml:space="preserve">
+    <value>Aggiungi Nuovo Lead</value>
+  </data>
+  <data name="LeadsHub_AddLead_Description" xml:space="preserve">
+    <value>Acquisisci un nuovo lead da campagne di marketing, segnalazioni o contatto diretto</value>
+  </data>
+  <data name="LeadsHub_AddLead_Button" xml:space="preserve">
+    <value>Aggiungi Lead →</value>
+  </data>
+  <data name="LeadsHub_LeadScoring_Title" xml:space="preserve">
+    <value>Punteggio Lead</value>
+  </data>
+  <data name="LeadsHub_LeadScoring_Description" xml:space="preserve">
+    <value>Dai priorità ai lead in base a coinvolgimento, demografia e segnali comportamentali</value>
+  </data>
+  <data name="LeadsHub_LeadScoring_Button" xml:space="preserve">
+    <value>Visualizza Punteggi →</value>
+  </data>
+  <data name="LeadsHub_LeadSources_Title" xml:space="preserve">
+    <value>Fonti Lead</value>
+  </data>
+  <data name="LeadsHub_LeadSources_Description" xml:space="preserve">
+    <value>Monitora quali canali di marketing e campagne generano più lead</value>
+  </data>
+  <data name="LeadsHub_ComingSoon" xml:space="preserve">
+    <value>Prossimamente</value>
+  </data>
+  <data name="LeadsHub_LeadAssignment_Title" xml:space="preserve">
+    <value>Assegnazione Lead</value>
+  </data>
+  <data name="LeadsHub_LeadAssignment_Description" xml:space="preserve">
+    <value>Assegna automaticamente o manualmente i lead ai rappresentanti di vendita in base a regole</value>
+  </data>
+  <data name="LeadsHub_LeadNurturing_Title" xml:space="preserve">
+    <value>Coltivazione Lead</value>
+  </data>
+  <data name="LeadsHub_LeadNurturing_Description" xml:space="preserve">
+    <value>Configura sequenze email automatizzate e flussi di follow-up per lead freddi</value>
+  </data>
+  <data name="LeadsHub_QuickActions_Title" xml:space="preserve">
+    <value>Azioni Rapide</value>
+  </data>
+  <data name="LeadsHub_CommonTasks_Title" xml:space="preserve">
+    <value>Attività Comuni</value>
+  </data>
+  <data name="LeadsHub_Task_AddNewLead" xml:space="preserve">
+    <value>Aggiungi Nuovo Lead</value>
+  </data>
+  <data name="LeadsHub_Task_ViewAllLeads" xml:space="preserve">
+    <value>Visualizza Tutti i Lead</value>
+  </data>
+  <data name="LeadsHub_Task_ReviewScores" xml:space="preserve">
+    <value>Rivedi Punteggi Lead</value>
+  </data>
+  <data name="LeadsHub_Task_ImportCsv" xml:space="preserve">
+    <value>Importa Lead da CSV</value>
+  </data>
+  <data name="LeadsHub_Insights_Title" xml:space="preserve">
+    <value>Informazioni sui Lead</value>
+  </data>
+  <data name="LeadsHub_Insights_HotLeadsLabel" xml:space="preserve">
+    <value>Lead Caldi:</value>
+  </data>
+  <data name="LeadsHub_Insights_HotLeadsText" xml:space="preserve">
+    <value>{0} lead con punteggi superiori a 80</value>
+  </data>
+  <data name="LeadsHub_Insights_NewTodayLabel" xml:space="preserve">
+    <value>Nuovi Oggi:</value>
+  </data>
+  <data name="LeadsHub_Insights_NewTodayText" xml:space="preserve">
+    <value>{0} nuovi lead acquisiti</value>
+  </data>
+  <data name="LeadsHub_Insights_FollowUpLabel" xml:space="preserve">
+    <value>Follow-up Richiesto:</value>
+  </data>
+  <data name="LeadsHub_Insights_FollowUpText" xml:space="preserve">
+    <value>{0} lead necessitano di contatto</value>
+  </data>
+  <data name="Opportunities_Breadcrumb_Opportunities" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Opportunities_Title" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Opportunities_AddButton" xml:space="preserve">
+    <value>Aggiungi Opportunità</value>
+  </data>
+  <data name="Opportunities_Summary_TotalValue" xml:space="preserve">
+    <value>Valore Totale</value>
+  </data>
+  <data name="Opportunities_Summary_WeightedValue" xml:space="preserve">
+    <value>Valore Ponderato</value>
+  </data>
+  <data name="Opportunities_Summary_Won" xml:space="preserve">
+    <value>Vinte</value>
+  </data>
+  <data name="Opportunities_Summary_Active" xml:space="preserve">
+    <value>Attive</value>
+  </data>
+  <data name="Opportunities_GridTitle" xml:space="preserve">
+    <value>Elenco Opportunità</value>
+  </data>
+  <data name="Opportunities_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca opportunità...</value>
+  </data>
+  <data name="Opportunities_Filter_Stage" xml:space="preserve">
+    <value>Fase</value>
+  </data>
+  <data name="Opportunities_Filter_AllStages" xml:space="preserve">
+    <value>Tutte le Fasi</value>
+  </data>
+  <data name="Opportunities_Stage_Prospecting" xml:space="preserve">
+    <value>Prospezione</value>
+  </data>
+  <data name="Opportunities_Stage_Qualification" xml:space="preserve">
+    <value>Qualificazione</value>
+  </data>
+  <data name="Opportunities_Stage_Proposal" xml:space="preserve">
+    <value>Proposta</value>
+  </data>
+  <data name="Opportunities_Stage_Negotiation" xml:space="preserve">
+    <value>Negoziazione</value>
+  </data>
+  <data name="Opportunities_Stage_ClosedWon" xml:space="preserve">
+    <value>Chiusa Vinta</value>
+  </data>
+  <data name="Opportunities_Stage_ClosedLost" xml:space="preserve">
+    <value>Chiusa Persa</value>
+  </data>
+  <data name="Opportunities_Column_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Opportunities_Column_Customer" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="Opportunities_Column_Stage" xml:space="preserve">
+    <value>Fase</value>
+  </data>
+  <data name="Opportunities_Column_Amount" xml:space="preserve">
+    <value>Importo</value>
+  </data>
+  <data name="Opportunities_Column_Probability" xml:space="preserve">
+    <value>Probabilità</value>
+  </data>
+  <data name="Opportunities_Column_Weighted" xml:space="preserve">
+    <value>Ponderato</value>
+  </data>
+  <data name="Opportunities_Column_CloseDate" xml:space="preserve">
+    <value>Data di Chiusura</value>
+  </data>
+  <data name="Opportunities_NotAvailable" xml:space="preserve">
+    <value>N/D</value>
+  </data>
+  <data name="Opportunities_Column_DaysInStage" xml:space="preserve">
+    <value>Giorni nella Fase</value>
+  </data>
+  <data name="Opportunities_Column_Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="Opportunities_Message_DeleteSuccess" xml:space="preserve">
+    <value>Opportunità eliminata con successo</value>
+  </data>
+  <data name="OpportunitiesHub_Breadcrumb_OpportunityManagement" xml:space="preserve">
+    <value>Gestione Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Title" xml:space="preserve">
+    <value>Gestione Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Subtitle" xml:space="preserve">
+    <value>Monitora opportunità di vendita qualificate e gestisci trattative attraverso la tua pipeline di vendita</value>
+  </data>
+  <data name="OpportunitiesHub_AllOpportunities_Title" xml:space="preserve">
+    <value>Tutte le Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_AllOpportunities_Description" xml:space="preserve">
+    <value>Visualizza e gestisci tutte le opportunità di vendita con monitoraggio e analisi dettagliati</value>
+  </data>
+  <data name="OpportunitiesHub_AllOpportunities_Button" xml:space="preserve">
+    <value>Visualizza Opportunità →</value>
+  </data>
+  <data name="OpportunitiesHub_Create_Title" xml:space="preserve">
+    <value>Crea Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Create_Description" xml:space="preserve">
+    <value>Aggiungi una nuova opportunità di vendita da un lead qualificato o una richiesta cliente</value>
+  </data>
+  <data name="OpportunitiesHub_Create_Button" xml:space="preserve">
+    <value>Crea Opportunità →</value>
+  </data>
+  <data name="OpportunitiesHub_Pipeline_Title" xml:space="preserve">
+    <value>Bacheca Pipeline</value>
+  </data>
+  <data name="OpportunitiesHub_Pipeline_Description" xml:space="preserve">
+    <value>Bacheca Kanban visiva per trascinare e rilasciare opportunità attraverso le fasi di vendita</value>
+  </data>
+  <data name="OpportunitiesHub_Pipeline_Button" xml:space="preserve">
+    <value>Apri Pipeline →</value>
+  </data>
+  <data name="OpportunitiesHub_Stages_Title" xml:space="preserve">
+    <value>Fasi delle Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Stages_Description" xml:space="preserve">
+    <value>Configura e gestisci fasi, probabilità e transizioni della pipeline di vendita</value>
+  </data>
+  <data name="OpportunitiesHub_ComingSoon" xml:space="preserve">
+    <value>Prossimamente</value>
+  </data>
+  <data name="OpportunitiesHub_WinLoss_Title" xml:space="preserve">
+    <value>Analisi Vinte/Perse</value>
+  </data>
+  <data name="OpportunitiesHub_WinLoss_Description" xml:space="preserve">
+    <value>Analizza le trattative chiuse per comprendere tassi di successo, motivi di perdita e tendenze</value>
+  </data>
+  <data name="OpportunitiesHub_Forecasting_Title" xml:space="preserve">
+    <value>Previsione Vendite</value>
+  </data>
+  <data name="OpportunitiesHub_Forecasting_Description" xml:space="preserve">
+    <value>Prevedi i ricavi futuri in base a fasi della pipeline, probabilità e date di chiusura</value>
+  </data>
+  <data name="OpportunitiesHub_QuickActions_Title" xml:space="preserve">
+    <value>Azioni Rapide</value>
+  </data>
+  <data name="OpportunitiesHub_CommonTasks_Title" xml:space="preserve">
+    <value>Attività Comuni</value>
+  </data>
+  <data name="OpportunitiesHub_Task_CreateNew" xml:space="preserve">
+    <value>Crea Nuova Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Task_OpenPipeline" xml:space="preserve">
+    <value>Apri Bacheca Pipeline</value>
+  </data>
+  <data name="OpportunitiesHub_Task_ViewAll" xml:space="preserve">
+    <value>Visualizza Tutte le Opportunità</value>
+  </data>
+  <data name="OpportunitiesHub_Task_ViewReports" xml:space="preserve">
+    <value>Visualizza Report Vendite</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_Title" xml:space="preserve">
+    <value>Informazioni sulla Pipeline</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonLabel" xml:space="preserve">
+    <value>In Chiusura:</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonText" xml:space="preserve">
+    <value>{0} opportunità nella fase finale</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterLabel" xml:space="preserve">
+    <value>Questo Trimestre:</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterText" xml:space="preserve">
+    <value>{0} ricavi previsti</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_AttentionLabel" xml:space="preserve">
+    <value>Attenzione Richiesta:</value>
+  </data>
+  <data name="OpportunitiesHub_Insights_AttentionText" xml:space="preserve">
+    <value>{0} trattative bloccate</value>
+  </data>
+  <data name="OpportunityStage_Prospecting" xml:space="preserve">
+    <value>Prospezione</value>
+  </data>
+  <data name="OpportunityStage_Qualification" xml:space="preserve">
+    <value>Qualificazione</value>
+  </data>
+  <data name="OpportunityStage_NeedsAnalysis" xml:space="preserve">
+    <value>Analisi delle Esigenze</value>
+  </data>
+  <data name="OpportunityStage_Proposal" xml:space="preserve">
+    <value>Proposta</value>
+  </data>
+  <data name="OpportunityStage_Negotiation" xml:space="preserve">
+    <value>Negoziazione</value>
+  </data>
+  <data name="OpportunityStage_ClosedWon" xml:space="preserve">
+    <value>Chiusa Vinta</value>
+  </data>
+  <data name="OpportunityStage_ClosedLost" xml:space="preserve">
+    <value>Chiusa Persa</value>
+  </data>
+  <data name="OpportunityForm_Breadcrumb_Opportunities" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="OpportunityForm_Breadcrumb_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="OpportunityForm_Breadcrumb_New" xml:space="preserve">
+    <value>Nuova</value>
+  </data>
+  <data name="OpportunityForm_Title_Edit" xml:space="preserve">
+    <value>Modifica Opportunità</value>
+  </data>
+  <data name="OpportunityForm_Title_New" xml:space="preserve">
+    <value>Nuova Opportunità</value>
+  </data>
+  <data name="OpportunityForm_NotFound" xml:space="preserve">
+    <value>Opportunità non trovata.</value>
+  </data>
+  <data name="OpportunityForm_BasicInformation" xml:space="preserve">
+    <value>Informazioni di Base</value>
+  </data>
+  <data name="OpportunityForm_Field_Name" xml:space="preserve">
+    <value>Nome Opportunità</value>
+  </data>
+  <data name="OpportunityForm_Field_Customer" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="OpportunityForm_SelectCustomer" xml:space="preserve">
+    <value>Seleziona Cliente...</value>
+  </data>
+  <data name="OpportunityForm_FinancialDetails" xml:space="preserve">
+    <value>Dettagli Finanziari</value>
+  </data>
+  <data name="OpportunityForm_Field_Amount" xml:space="preserve">
+    <value>Importo</value>
+  </data>
+  <data name="OpportunityForm_Field_Probability" xml:space="preserve">
+    <value>Probabilità (%)</value>
+  </data>
+  <data name="OpportunityForm_StageTimeline" xml:space="preserve">
+    <value>Fase e Cronologia</value>
+  </data>
+  <data name="OpportunityForm_Field_Stage" xml:space="preserve">
+    <value>Fase</value>
+  </data>
+  <data name="OpportunityForm_Field_ExpectedCloseDate" xml:space="preserve">
+    <value>Data di Chiusura Prevista</value>
+  </data>
+  <data name="OpportunityForm_Field_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="OpportunityForm_Button_Update" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="OpportunityForm_Button_Create" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="OpportunityForm_Button_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="OpportunityForm_Message_UpdateSuccess" xml:space="preserve">
+    <value>Opportunità aggiornata con successo</value>
+  </data>
+  <data name="OpportunityForm_Message_UpdateFailed" xml:space="preserve">
+    <value>Aggiornamento dell'opportunità non riuscito</value>
+  </data>
+  <data name="OpportunityForm_Message_CreateSuccess" xml:space="preserve">
+    <value>Opportunità creata con successo</value>
+  </data>
+  <data name="OpportunityForm_Message_CreateFailed" xml:space="preserve">
+    <value>Creazione dell'opportunità non riuscita</value>
+  </data>
+  <data name="OpportunityForm_Message_Error" xml:space="preserve">
+    <value>Errore: {0}</value>
+  </data>
+  <data name="Pipeline_Breadcrumb_Pipeline" xml:space="preserve">
+    <value>Pipeline</value>
+  </data>
+  <data name="Pipeline_Title" xml:space="preserve">
+    <value>Pipeline di Vendita</value>
+  </data>
+  <data name="Pipeline_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca opportunità...</value>
+  </data>
+  <data name="Pipeline_Filter_Owner" xml:space="preserve">
+    <value>Proprietario</value>
+  </data>
+  <data name="Pipeline_Filter_AllOwners" xml:space="preserve">
+    <value>Tutti i Proprietari</value>
+  </data>
+  <data name="Pipeline_Filter_CloseDate" xml:space="preserve">
+    <value>Data di Chiusura</value>
+  </data>
+  <data name="Pipeline_Filter_AnyTime" xml:space="preserve">
+    <value>Qualsiasi Momento</value>
+  </data>
+  <data name="Pipeline_Filter_Overdue" xml:space="preserve">
+    <value>Scadute</value>
+  </data>
+  <data name="Pipeline_Filter_Next30" xml:space="preserve">
+    <value>Prossimi 30 giorni</value>
+  </data>
+  <data name="Pipeline_Filter_Next90" xml:space="preserve">
+    <value>Prossimi 90 giorni</value>
+  </data>
+  <data name="Pipeline_AddButton" xml:space="preserve">
+    <value>Aggiungi Opportunità</value>
+  </data>
+  <data name="Pipeline_DragHint" xml:space="preserve">
+    <value>Trascina una scheda opportunità tra le colonne per spostarla attraverso le fasi di vendita.</value>
+  </data>
+  <data name="Pipeline_Menu_View" xml:space="preserve">
+    <value>Visualizza</value>
+  </data>
+  <data name="Pipeline_Menu_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="Pipeline_Menu_SendEmail" xml:space="preserve">
+    <value>Invia Email</value>
+  </data>
+  <data name="Pipeline_Menu_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Pipeline_Unassigned" xml:space="preserve">
+    <value>Non Assegnata</value>
+  </data>
+  <data name="Pipeline_DaysSuffix" xml:space="preserve">
+    <value>{0} gg</value>
+  </data>
+  <data name="Pipeline_Message_MovedSuccess" xml:space="preserve">
+    <value>'{0}' spostata in {1}</value>
+  </data>
+  <data name="Pipeline_Message_MoveFailed" xml:space="preserve">
+    <value>Spostamento dell'opportunità non riuscito. Riprova.</value>
+  </data>
+  <data name="Pipeline_Message_DeleteSuccess" xml:space="preserve">
+    <value>'{0}' eliminata</value>
+  </data>
+  <data name="Pipeline_Message_DeleteFailed" xml:space="preserve">
+    <value>Eliminazione dell'opportunità non riuscita.</value>
+  </data>
+  <data name="Pipeline_EmailDialogTitle" xml:space="preserve">
+    <value>Email — {0}</value>
+  </data>
+  <data name="Reports_Breadcrumb_Reports" xml:space="preserve">
+    <value>Report</value>
+  </data>
+  <data name="Reports_Title" xml:space="preserve">
+    <value>Report e Analisi CRM</value>
+  </data>
+  <data name="Reports_DateRange_Label" xml:space="preserve">
+    <value>Intervallo di Date</value>
+  </data>
+  <data name="Reports_DateRange_Last30" xml:space="preserve">
+    <value>Ultimi 30 Giorni</value>
+  </data>
+  <data name="Reports_DateRange_Last60" xml:space="preserve">
+    <value>Ultimi 60 Giorni</value>
+  </data>
+  <data name="Reports_DateRange_Last90" xml:space="preserve">
+    <value>Ultimi 90 Giorni</value>
+  </data>
+  <data name="Reports_DateRange_Last6Months" xml:space="preserve">
+    <value>Ultimi 6 Mesi</value>
+  </data>
+  <data name="Reports_DateRange_LastYear" xml:space="preserve">
+    <value>Ultimo Anno</value>
+  </data>
+  <data name="Reports_DateRange_AllTime" xml:space="preserve">
+    <value>Sempre</value>
+  </data>
+  <data name="Reports_RefreshTooltip" xml:space="preserve">
+    <value>Aggiorna Report</value>
+  </data>
+  <data name="Reports_Loading" xml:space="preserve">
+    <value>Caricamento report...</value>
+  </data>
+  <data name="Reports_Kpi_PipelineValue" xml:space="preserve">
+    <value>Valore Pipeline</value>
+  </data>
+  <data name="Reports_Kpi_Weighted" xml:space="preserve">
+    <value>Ponderato: {0}</value>
+  </data>
+  <data name="Reports_Kpi_WinRate" xml:space="preserve">
+    <value>Tasso di Successo</value>
+  </data>
+  <data name="Reports_Kpi_AvgDeal" xml:space="preserve">
+    <value>Affare Medio: {0}</value>
+  </data>
+  <data name="Reports_Kpi_ActivePipeline" xml:space="preserve">
+    <value>Pipeline Attiva</value>
+  </data>
+  <data name="Reports_Kpi_Opportunities" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Reports_Kpi_LeadConversion" xml:space="preserve">
+    <value>Conversione Lead</value>
+  </data>
+  <data name="Reports_Kpi_TotalLeads" xml:space="preserve">
+    <value>{0} Lead Totali</value>
+  </data>
+  <data name="Reports_DetailedAnalytics" xml:space="preserve">
+    <value>Analisi Dettagliata</value>
+  </data>
+  <data name="Reports_PipelineChart_Title" xml:space="preserve">
+    <value>Pipeline di Vendita per Fase</value>
+  </data>
+  <data name="Reports_PipelineChart_ApexTitle" xml:space="preserve">
+    <value>Opportunità per Fase</value>
+  </data>
+  <data name="Reports_Series_Opportunities" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Reports_PipelineChart_Summary" xml:space="preserve">
+    <value>Totale: {0} | Ponderato: {1}</value>
+  </data>
+  <data name="Reports_NoPipelineData" xml:space="preserve">
+    <value>Nessun dato pipeline disponibile</value>
+  </data>
+  <data name="Reports_LeadSourceChart_Title" xml:space="preserve">
+    <value>Fonti Lead</value>
+  </data>
+  <data name="Reports_LeadSourceChart_ApexTitle" xml:space="preserve">
+    <value>Lead per Fonte</value>
+  </data>
+  <data name="Reports_Series_Leads" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Reports_LeadSourceChart_Summary" xml:space="preserve">
+    <value>Lead Totali: {0}</value>
+  </data>
+  <data name="Reports_NoLeadSourceData" xml:space="preserve">
+    <value>Nessun dato sulle fonti lead disponibile</value>
+  </data>
+  <data name="Reports_WinLossChart_Title" xml:space="preserve">
+    <value>Analisi Vinte/Perse</value>
+  </data>
+  <data name="Reports_WinLossChart_ApexTitle" xml:space="preserve">
+    <value>Opportunità Chiuse</value>
+  </data>
+  <data name="Reports_Series_Revenue" xml:space="preserve">
+    <value>Ricavi</value>
+  </data>
+  <data name="Reports_WinLossChart_Category_ClosedWon" xml:space="preserve">
+    <value>Chiusa Vinta</value>
+  </data>
+  <data name="Reports_WinLossChart_Category_ClosedLost" xml:space="preserve">
+    <value>Chiusa Persa</value>
+  </data>
+  <data name="Reports_WinLossChart_WinRateLabel" xml:space="preserve">
+    <value>Tasso di Successo:</value>
+  </data>
+  <data name="Reports_WinLossChart_AvgDealLabel" xml:space="preserve">
+    <value>Affare Medio:</value>
+  </data>
+  <data name="Reports_NoClosedOpportunities" xml:space="preserve">
+    <value>Nessuna opportunità chiusa ancora</value>
+  </data>
+  <data name="Reports_ForecastChart_Title" xml:space="preserve">
+    <value>Previsione Ricavi (6 Mesi)</value>
+  </data>
+  <data name="Reports_ForecastChart_ApexTitle" xml:space="preserve">
+    <value>Proiezione Ricavi</value>
+  </data>
+  <data name="Reports_Series_Forecast" xml:space="preserve">
+    <value>Previsione</value>
+  </data>
+  <data name="Reports_Series_Actual" xml:space="preserve">
+    <value>Effettivo</value>
+  </data>
+  <data name="Reports_ForecastChart_Summary" xml:space="preserve">
+    <value>Previsione Totale: {0} | Effettivo: {1}</value>
+  </data>
+  <data name="Reports_NoForecastData" xml:space="preserve">
+    <value>Nessun dato di previsione disponibile</value>
+  </data>
+  <data name="Reports_TopCustomersChart_Title" xml:space="preserve">
+    <value>Top 10 Clienti per Ricavi</value>
+  </data>
+  <data name="Reports_TopCustomersChart_ApexTitle" xml:space="preserve">
+    <value>Valore Vita Cliente</value>
+  </data>
+  <data name="Reports_Series_LifetimeValue" xml:space="preserve">
+    <value>Valore Vita</value>
+  </data>
+  <data name="Reports_NoCustomerData" xml:space="preserve">
+    <value>Nessun dato cliente disponibile</value>
+  </data>
+  <data name="Reports_ConversionFunnel_Title" xml:space="preserve">
+    <value>Funnel di Conversione</value>
+  </data>
+  <data name="Reports_Funnel_LeadToOpportunity" xml:space="preserve">
+    <value>Lead → Opportunità</value>
+  </data>
+  <data name="Reports_Funnel_LeadsCount" xml:space="preserve">
+    <value>{0} Lead</value>
+  </data>
+  <data name="Reports_Funnel_OpportunityToCustomer" xml:space="preserve">
+    <value>Opportunità → Cliente</value>
+  </data>
+  <data name="Reports_Funnel_OpportunitiesCount" xml:space="preserve">
+    <value>{0} Opportunità</value>
+  </data>
+  <data name="Reports_Funnel_OverallConversion" xml:space="preserve">
+    <value>Conversione Complessiva</value>
+  </data>
+  <data name="Reports_Funnel_AvgDaysToConvert" xml:space="preserve">
+    <value>Media {0} giorni</value>
+  </data>
+  <data name="Reports_Message_LoadSuccess" xml:space="preserve">
+    <value>Report caricati con successo</value>
+  </data>
+  <data name="Reports_Message_LoadFailed" xml:space="preserve">
+    <value>Errore nel caricamento dei report: {0}</value>
+  </data>
+  <data name="Dashboard_Breadcrumb_Dashboard" xml:space="preserve">
+    <value>Dashboard</value>
+  </data>
+  <data name="Dashboard_Breadcrumb_Crm" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Dashboard_Title" xml:space="preserve">
+    <value>Gestione delle Relazioni con i Clienti</value>
+  </data>
+  <data name="Dashboard_Subtitle" xml:space="preserve">
+    <value>Gestisci lead, monitora opportunità e coltiva relazioni con i clienti</value>
+  </data>
+  <data name="Dashboard_Leads_Title" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="Dashboard_Leads_Description" xml:space="preserve">
+    <value>Acquisisci e qualifica potenziali clienti, gestisci punteggio e coltivazione dei lead</value>
+  </data>
+  <data name="Dashboard_Leads_ActiveChip" xml:space="preserve">
+    <value>{0} Attivi</value>
+  </data>
+  <data name="Dashboard_Leads_ManageButton" xml:space="preserve">
+    <value>Gestisci Lead →</value>
+  </data>
+  <data name="Dashboard_Opportunities_Title" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Dashboard_Opportunities_Description" xml:space="preserve">
+    <value>Monitora affari qualificati attraverso la pipeline di vendita e prevedi i ricavi</value>
+  </data>
+  <data name="Dashboard_Opportunities_ActiveChip" xml:space="preserve">
+    <value>{0} Attive</value>
+  </data>
+  <data name="Dashboard_Opportunities_ManageButton" xml:space="preserve">
+    <value>Gestisci Opportunità →</value>
+  </data>
+  <data name="Dashboard_Customers_Title" xml:space="preserve">
+    <value>Clienti</value>
+  </data>
+  <data name="Dashboard_Customers_Description" xml:space="preserve">
+    <value>Mantieni profili cliente, contatti e cronologia account</value>
+  </data>
+  <data name="Dashboard_Customers_TotalChip" xml:space="preserve">
+    <value>{0} Totali</value>
+  </data>
+  <data name="Dashboard_Customers_ViewButton" xml:space="preserve">
+    <value>Visualizza Clienti</value>
+  </data>
+  <data name="Dashboard_Activities_Title" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Dashboard_Activities_Description" xml:space="preserve">
+    <value>Registra chiamate, riunioni, email e altre interazioni con i clienti</value>
+  </data>
+  <data name="Dashboard_LiveChip" xml:space="preserve">
+    <value>✓ Live</value>
+  </data>
+  <data name="Dashboard_Activities_ViewButton" xml:space="preserve">
+    <value>Visualizza Attività</value>
+  </data>
+  <data name="Dashboard_EmailTemplates_Title" xml:space="preserve">
+    <value>Modelli Email</value>
+  </data>
+  <data name="Dashboard_EmailTemplates_Description" xml:space="preserve">
+    <value>Messaggi riutilizzabili con campi unione per un contatto rapido e personalizzato</value>
+  </data>
+  <data name="Dashboard_EmailTemplates_ManageButton" xml:space="preserve">
+    <value>Gestisci Modelli</value>
+  </data>
+  <data name="Dashboard_Reports_Title" xml:space="preserve">
+    <value>Report e Analisi</value>
+  </data>
+  <data name="Dashboard_Reports_Description" xml:space="preserve">
+    <value>Previsione vendite, analisi pipeline e metriche di performance</value>
+  </data>
+  <data name="Dashboard_Reports_ViewButton" xml:space="preserve">
+    <value>Visualizza Report</value>
+  </data>
+  <data name="Dashboard_Settings_Title" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="Dashboard_Settings_Description" xml:space="preserve">
+    <value>Configura fasi, stati, campi e preferenze CRM</value>
+  </data>
+  <data name="Dashboard_Settings_ComingSoonChip" xml:space="preserve">
+    <value>Prossimamente</value>
+  </data>
+  <data name="Dashboard_Settings_ConfigureButton" xml:space="preserve">
+    <value>Configura</value>
+  </data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve">
+    <value>Statistiche Rapide</value>
+  </data>
+  <data name="Dashboard_QuickStats_TotalLeads" xml:space="preserve">
+    <value>Lead Totali</value>
+  </data>
+  <data name="Dashboard_QuickStats_ActiveOpportunities" xml:space="preserve">
+    <value>Opportunità Attive</value>
+  </data>
+  <data name="Dashboard_QuickStats_TotalCustomers" xml:space="preserve">
+    <value>Clienti Totali</value>
+  </data>
+  <data name="Dashboard_QuickStats_PipelineValue" xml:space="preserve">
+    <value>Valore Pipeline</value>
+  </data>
+  <data name="Dashboard_About_Title" xml:space="preserve">
+    <value>Informazioni sul Modulo CRM</value>
+  </data>
+  <data name="Dashboard_About_Intro" xml:space="preserve">
+    <value>Il modulo di Gestione delle Relazioni con i Clienti offre funzionalità complete di gestione vendite e clienti, tra cui:</value>
+  </data>
+  <data name="Dashboard_About_LeadManagement_Title" xml:space="preserve">
+    <value>Gestione Lead</value>
+  </data>
+  <data name="Dashboard_About_LeadManagement_Description" xml:space="preserve">
+    <value>Acquisisci lead da più fonti e monitora i progressi di qualificazione</value>
+  </data>
+  <data name="Dashboard_About_SalesPipeline_Title" xml:space="preserve">
+    <value>Pipeline di Vendita</value>
+  </data>
+  <data name="Dashboard_About_SalesPipeline_Description" xml:space="preserve">
+    <value>Gestisci opportunità attraverso ogni fase con monitoraggio della probabilità</value>
+  </data>
+  <data name="Dashboard_About_CustomerManagement_Title" xml:space="preserve">
+    <value>Gestione Clienti</value>
+  </data>
+  <data name="Dashboard_About_CustomerManagement_Description" xml:space="preserve">
+    <value>Mantieni profili cliente dettagliati e cronologia delle interazioni</value>
+  </data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve">
+    <value>Report e Analisi</value>
+  </data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve">
+    <value>Grafici interattivi con pipeline di vendita, previsioni e KPI ✓</value>
+  </data>
+  <data name="Dashboard_About_ActivityTracking_Title" xml:space="preserve">
+    <value>Monitoraggio Attività</value>
+  </data>
+  <data name="Dashboard_About_ActivityTracking_Description" xml:space="preserve">
+    <value>Vista cronologica con chiamate, riunioni, email e attività ✓</value>
+  </data>
+  <data name="Dashboard_About_EmailTemplates_Title" xml:space="preserve">
+    <value>Modelli Email</value>
+  </data>
+  <data name="Dashboard_About_EmailTemplates_Description" xml:space="preserve">
+    <value>Campagne di marketing e follow-up automatizzati (Prossimamente)</value>
+  </data>
+  <data name="Dashboard_About_Footer" xml:space="preserve">
+    <value>Questo modulo viene caricato dinamicamente tramite il Servizio di Registro Moduli e fornisce contratti API sia per web che mobile.</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve">
+    <value>Informazioni sul Modulo</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve">
+    <value>ID Modulo</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve">
+    <value>Versione</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_TotalPages" xml:space="preserve">
+    <value>Pagine Totali</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_TotalPagesValue" xml:space="preserve">
+    <value>10 pagine</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve">
+    <value>Porta API</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve">
+    <value>Porta Interfaccia Web</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve">
+    <value>Supporto Mobile</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_MobileSupportYes" xml:space="preserve">
+    <value>Sì</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Dashboard_ModuleInfo_StatusInDevelopment" xml:space="preserve">
+    <value>In Sviluppo</value>
+  </data>
+  <data name="Activities_Breadcrumb_Activities" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Activities_Title" xml:space="preserve">
+    <value>Attività e Cronologia</value>
+  </data>
+  <data name="Activities_AddButton" xml:space="preserve">
+    <value>Aggiungi Attività</value>
+  </data>
+  <data name="Activities_Filter_StatusLabel" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Activities_Filter_StatusAll" xml:space="preserve">
+    <value>Tutte le Attività</value>
+  </data>
+  <data name="Activities_Filter_StatusUpcoming" xml:space="preserve">
+    <value>In Arrivo</value>
+  </data>
+  <data name="Activities_Filter_StatusOverdue" xml:space="preserve">
+    <value>Scadute</value>
+  </data>
+  <data name="Activities_Filter_StatusCompleted" xml:space="preserve">
+    <value>Completate</value>
+  </data>
+  <data name="Activities_Filter_StatusPending" xml:space="preserve">
+    <value>In Sospeso</value>
+  </data>
+  <data name="Activities_Filter_TypeLabel" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Activities_Filter_TypeAll" xml:space="preserve">
+    <value>Tutti i Tipi</value>
+  </data>
+  <data name="Activities_Filter_TypeCalls" xml:space="preserve">
+    <value>Chiamate</value>
+  </data>
+  <data name="Activities_Filter_TypeMeetings" xml:space="preserve">
+    <value>Riunioni</value>
+  </data>
+  <data name="Activities_Filter_TypeEmails" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Activities_Filter_TypeTasks" xml:space="preserve">
+    <value>Attività</value>
+  </data>
+  <data name="Activities_Filter_PriorityLabel" xml:space="preserve">
+    <value>Priorità</value>
+  </data>
+  <data name="Activities_Filter_PriorityAll" xml:space="preserve">
+    <value>Tutte le Priorità</value>
+  </data>
+  <data name="Activities_Filter_PriorityHigh" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="Activities_Filter_PriorityMedium" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Activities_Filter_PriorityLow" xml:space="preserve">
+    <value>Bassa</value>
+  </data>
+  <data name="Activities_Filter_ApplyButton" xml:space="preserve">
+    <value>Applica Filtri</value>
+  </data>
+  <data name="Activities_Stats_Overdue" xml:space="preserve">
+    <value>Scadute</value>
+  </data>
+  <data name="Activities_Stats_ThisWeek" xml:space="preserve">
+    <value>Questa Settimana</value>
+  </data>
+  <data name="Activities_Stats_Pending" xml:space="preserve">
+    <value>In Sospeso</value>
+  </data>
+  <data name="Activities_Stats_Completed" xml:space="preserve">
+    <value>Completate</value>
+  </data>
+  <data name="Activities_Timeline_Title" xml:space="preserve">
+    <value>Cronologia Attività</value>
+  </data>
+  <data name="Activities_Timeline_NoResults" xml:space="preserve">
+    <value>Nessuna attività trovata corrispondente ai filtri selezionati.</value>
+  </data>
+  <data name="Activities_Chip_Completed" xml:space="preserve">
+    <value>Completata</value>
+  </data>
+  <data name="Activities_Chip_Overdue" xml:space="preserve">
+    <value>Scaduta</value>
+  </data>
+  <data name="Activities_Chip_Pending" xml:space="preserve">
+    <value>In Sospeso</value>
+  </data>
+  <data name="Activities_Chip_PriorityFormat" xml:space="preserve">
+    <value>Priorità {0}</value>
+  </data>
+  <data name="Activities_Chip_DurationMinutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Activities_Chip_DueFormat" xml:space="preserve">
+    <value>Scade {0}</value>
+  </data>
+  <data name="Activities_Outcome_Label" xml:space="preserve">
+    <value>Esito:</value>
+  </data>
+  <data name="Activities_NextSteps_Label" xml:space="preserve">
+    <value>Prossimi Passi:</value>
+  </data>
+  <data name="Activities_Action_Complete" xml:space="preserve">
+    <value>Completa</value>
+  </data>
+  <data name="Activities_Action_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="Activities_Action_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Activities_Message_LoadError" xml:space="preserve">
+    <value>Errore nel caricamento delle attività: {0}</value>
+  </data>
+  <data name="Activities_Message_CompletedSuccess" xml:space="preserve">
+    <value>Attività contrassegnata come completata</value>
+  </data>
+  <data name="Activities_Message_CompleteError" xml:space="preserve">
+    <value>Errore nel completamento dell'attività: {0}</value>
+  </data>
+  <data name="Activities_Message_EditComingSoon" xml:space="preserve">
+    <value>La finestra di modifica attività sarà presto disponibile</value>
+  </data>
+  <data name="Activities_Message_DeleteSuccess" xml:space="preserve">
+    <value>Attività eliminata con successo</value>
+  </data>
+  <data name="Activities_Message_DeleteError" xml:space="preserve">
+    <value>Errore nell'eliminazione dell'attività: {0}</value>
+  </data>
+  <data name="Activities_Message_AddComingSoon" xml:space="preserve">
+    <value>La finestra di aggiunta attività sarà presto disponibile</value>
+  </data>
+  <data name="CustomerDetail_Breadcrumb_Customers" xml:space="preserve">
+    <value>Clienti</value>
+  </data>
+  <data name="CustomerDetail_Breadcrumb_Details" xml:space="preserve">
+    <value>Dettagli</value>
+  </data>
+  <data name="CustomerDetail_Breadcrumb_New" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="CustomerDetail_Title_Edit" xml:space="preserve">
+    <value>Dettagli Cliente</value>
+  </data>
+  <data name="CustomerDetail_Title_New" xml:space="preserve">
+    <value>Nuovo Cliente</value>
+  </data>
+  <data name="CustomerDetail_NotFound" xml:space="preserve">
+    <value>Cliente non trovato.</value>
+  </data>
+  <data name="CustomerDetail_BasicInformation" xml:space="preserve">
+    <value>Informazioni di Base</value>
+  </data>
+  <data name="CustomerDetail_Field_Name" xml:space="preserve">
+    <value>Nome Cliente</value>
+  </data>
+  <data name="CustomerDetail_Field_CompanyName" xml:space="preserve">
+    <value>Nome Azienda</value>
+  </data>
+  <data name="CustomerDetail_Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="CustomerDetail_Field_Phone" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="CustomerDetail_Field_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="CustomerDetail_Status_Active" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="CustomerDetail_Status_Inactive" xml:space="preserve">
+    <value>Inattivo</value>
+  </data>
+  <data name="CustomerDetail_Status_Prospect" xml:space="preserve">
+    <value>Potenziale</value>
+  </data>
+  <data name="CustomerDetail_Field_Segment" xml:space="preserve">
+    <value>Segmento</value>
+  </data>
+  <data name="CustomerDetail_Field_SegmentPlaceholder" xml:space="preserve">
+    <value>es. Enterprise, PMI</value>
+  </data>
+  <data name="CustomerDetail_DescriptionHeading" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="CustomerDetail_Field_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="CustomerDetail_Button_Update" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="CustomerDetail_Button_Create" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="CustomerDetail_Button_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="CustomerDetail_Message_UpdateSuccess" xml:space="preserve">
+    <value>Cliente aggiornato con successo</value>
+  </data>
+  <data name="CustomerDetail_Message_UpdateFailed" xml:space="preserve">
+    <value>Aggiornamento del cliente non riuscito</value>
+  </data>
+  <data name="CustomerDetail_Message_CreateSuccess" xml:space="preserve">
+    <value>Cliente creato con successo</value>
+  </data>
+  <data name="CustomerDetail_Message_CreateFailed" xml:space="preserve">
+    <value>Creazione del cliente non riuscita</value>
+  </data>
+  <data name="CustomerDetail_Message_Error" xml:space="preserve">
+    <value>Errore: {0}</value>
+  </data>
+  <data name="Customers_Breadcrumb_Customers" xml:space="preserve">
+    <value>Clienti</value>
+  </data>
+  <data name="Customers_Title" xml:space="preserve">
+    <value>Clienti</value>
+  </data>
+  <data name="Customers_AddButton" xml:space="preserve">
+    <value>Aggiungi Cliente</value>
+  </data>
+  <data name="Customers_Summary_TotalCustomers" xml:space="preserve">
+    <value>Clienti Totali</value>
+  </data>
+  <data name="Customers_Summary_Active" xml:space="preserve">
+    <value>Attivi</value>
+  </data>
+  <data name="Customers_Summary_TotalLifetimeValue" xml:space="preserve">
+    <value>Valore Vita Totale</value>
+  </data>
+  <data name="Customers_Summary_AvgLifetimeValue" xml:space="preserve">
+    <value>Valore Vita Medio</value>
+  </data>
+  <data name="Customers_Grid_Title" xml:space="preserve">
+    <value>Elenco Clienti</value>
+  </data>
+  <data name="Customers_Grid_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca clienti...</value>
+  </data>
+  <data name="Customers_Filter_StatusLabel" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Customers_Filter_StatusAll" xml:space="preserve">
+    <value>Tutti gli Stati</value>
+  </data>
+  <data name="Customers_Filter_StatusActive" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="Customers_Filter_StatusInactive" xml:space="preserve">
+    <value>Inattivo</value>
+  </data>
+  <data name="Customers_Filter_StatusProspect" xml:space="preserve">
+    <value>Potenziale</value>
+  </data>
+  <data name="Customers_Column_Company" xml:space="preserve">
+    <value>Azienda</value>
+  </data>
+  <data name="Customers_Column_ContactPerson" xml:space="preserve">
+    <value>Persona di Contatto</value>
+  </data>
+  <data name="Customers_Column_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Customers_Column_Phone" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="Customers_Column_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Customers_Column_Segment" xml:space="preserve">
+    <value>Segmento</value>
+  </data>
+  <data name="Customers_Column_LifetimeValue" xml:space="preserve">
+    <value>Valore Vita</value>
+  </data>
+  <data name="Customers_Column_Opportunities" xml:space="preserve">
+    <value>Opportunità</value>
+  </data>
+  <data name="Customers_Column_Actions" xml:space="preserve">
+    <value>Azioni</value>
+  </data>
+  <data name="Customers_Message_DeleteSuccess" xml:space="preserve">
+    <value>Cliente eliminato con successo</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_Name" xml:space="preserve">
+    <value>Nome Modello</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_NameRequired" xml:space="preserve">
+    <value>Il nome è obbligatorio</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_Category" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_CategoryRequired" xml:space="preserve">
+    <value>La categoria è obbligatoria</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_Subject" xml:space="preserve">
+    <value>Oggetto</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_SubjectRequired" xml:space="preserve">
+    <value>L'oggetto è obbligatorio</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_Body" xml:space="preserve">
+    <value>Corpo</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_BodyRequired" xml:space="preserve">
+    <value>Il corpo è obbligatorio</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_MergeFieldLabel" xml:space="preserve">
+    <value>Inserisci campo unione:</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Field_Active" xml:space="preserve">
+    <value>Attivo</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Button_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Button_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="EmailTemplateEditorDialog_Message_Saved" xml:space="preserve">
+    <value>Modello salvato</value>
+  </data>
+  <data name="EmailTemplates_Breadcrumb_EmailTemplates" xml:space="preserve">
+    <value>Modelli Email</value>
+  </data>
+  <data name="EmailTemplates_Title" xml:space="preserve">
+    <value>Modelli Email</value>
+  </data>
+  <data name="EmailTemplates_Subtitle" xml:space="preserve">
+    <value>Messaggi riutilizzabili con campi unione per un contatto rapido e personalizzato.</value>
+  </data>
+  <data name="EmailTemplates_NewButton" xml:space="preserve">
+    <value>Nuovo Modello</value>
+  </data>
+  <data name="EmailTemplates_SearchPlaceholder" xml:space="preserve">
+    <value>Cerca modelli...</value>
+  </data>
+  <data name="EmailTemplates_CategoryLabel" xml:space="preserve">
+    <value>Categoria</value>
+  </data>
+  <data name="EmailTemplates_CategoryAll" xml:space="preserve">
+    <value>Tutte le Categorie</value>
+  </data>
+  <data name="EmailTemplates_NoResults" xml:space="preserve">
+    <value>Nessun modello corrisponde ai filtri.</value>
+  </data>
+  <data name="EmailTemplates_InactiveChip" xml:space="preserve">
+    <value>Inattivo</value>
+  </data>
+  <data name="EmailTemplates_EditButton" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="EmailTemplates_DialogTitle_New" xml:space="preserve">
+    <value>Nuovo Modello</value>
+  </data>
+  <data name="EmailTemplates_DialogTitle_Edit" xml:space="preserve">
+    <value>Modifica Modello</value>
+  </data>
+  <data name="EmailTemplates_Message_Saved" xml:space="preserve">
+    <value>Modello salvato</value>
+  </data>
+  <data name="EmailTemplates_Message_Deleted" xml:space="preserve">
+    <value>'{0}' eliminato</value>
+  </data>
+  <data name="LeadForm_Breadcrumb_Leads" xml:space="preserve">
+    <value>Lead</value>
+  </data>
+  <data name="LeadForm_Breadcrumb_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="LeadForm_Breadcrumb_New" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="LeadForm_Title_Edit" xml:space="preserve">
+    <value>Modifica Lead</value>
+  </data>
+  <data name="LeadForm_Title_New" xml:space="preserve">
+    <value>Nuovo Lead</value>
+  </data>
+  <data name="LeadForm_NotFound" xml:space="preserve">
+    <value>Lead non trovato.</value>
+  </data>
+  <data name="LeadForm_PersonalInformation" xml:space="preserve">
+    <value>Informazioni Personali</value>
+  </data>
+  <data name="LeadForm_Field_FirstName" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="LeadForm_Field_LastName" xml:space="preserve">
+    <value>Cognome</value>
+  </data>
+  <data name="LeadForm_Field_Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="LeadForm_Field_Phone" xml:space="preserve">
+    <value>Telefono</value>
+  </data>
+  <data name="LeadForm_CompanyInformation" xml:space="preserve">
+    <value>Informazioni Azienda</value>
+  </data>
+  <data name="LeadForm_Field_Company" xml:space="preserve">
+    <value>Azienda</value>
+  </data>
+  <data name="LeadForm_Field_JobTitle" xml:space="preserve">
+    <value>Qualifica</value>
+  </data>
+  <data name="LeadForm_LeadDetails" xml:space="preserve">
+    <value>Dettagli Lead</value>
+  </data>
+  <data name="LeadForm_Field_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="LeadForm_Field_Source" xml:space="preserve">
+    <value>Fonte</value>
+  </data>
+  <data name="LeadForm_Field_EstimatedValue" xml:space="preserve">
+    <value>Valore Stimato</value>
+  </data>
+  <data name="LeadForm_Address" xml:space="preserve">
+    <value>Indirizzo</value>
+  </data>
+  <data name="LeadForm_Field_StreetAddress" xml:space="preserve">
+    <value>Indirizzo</value>
+  </data>
+  <data name="LeadForm_Field_City" xml:space="preserve">
+    <value>Città</value>
+  </data>
+  <data name="LeadForm_Field_State" xml:space="preserve">
+    <value>Provincia</value>
+  </data>
+  <data name="LeadForm_Field_PostalCode" xml:space="preserve">
+    <value>Codice Postale</value>
+  </data>
+  <data name="LeadForm_Field_Description" xml:space="preserve">
+    <value>Descrizione</value>
+  </data>
+  <data name="LeadForm_Button_Update" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="LeadForm_Button_Create" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="LeadForm_Button_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="LeadForm_Message_UpdateSuccess" xml:space="preserve">
+    <value>Lead aggiornato con successo</value>
+  </data>
+  <data name="LeadForm_Message_UpdateFailed" xml:space="preserve">
+    <value>Aggiornamento del lead non riuscito</value>
+  </data>
+  <data name="LeadForm_Message_CreateSuccess" xml:space="preserve">
+    <value>Lead creato con successo</value>
+  </data>
+  <data name="LeadForm_Message_CreateFailed" xml:space="preserve">
+    <value>Creazione del lead non riuscita</value>
+  </data>
+  <data name="LeadForm_Message_Error" xml:space="preserve">
+    <value>Errore: {0}</value>
+  </data>
+</root>

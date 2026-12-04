@@ -1,4 +1,6 @@
 using System.Security.Claims;
+using BusinessAsUsual.Application.Services;
+using BusinessAsUsual.Shared.Auth;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Http;
 
@@ -24,7 +26,10 @@ public class CookieAuthenticationStateProvider : AuthenticationStateProvider
 {
     private readonly AuthenticationState _authenticationState;
 
-    public CookieAuthenticationStateProvider(IHttpContextAccessor httpContextAccessor, AuthenticationService authService)
+    public CookieAuthenticationStateProvider(
+        IHttpContextAccessor httpContextAccessor,
+        AuthenticationService authService,
+        IAccessTokenAccessor? accessTokenAccessor = null)
     {
         var httpContextUser = httpContextAccessor.HttpContext?.User;
         var isAuthenticated = httpContextUser?.Identity?.IsAuthenticated == true;
@@ -34,6 +39,23 @@ public class CookieAuthenticationStateProvider : AuthenticationStateProvider
         if (isAuthenticated)
         {
             PopulateAuthenticationService(authService, httpContextUser!);
+
+            // Eagerly seed the AsyncLocal-backed access token accessor here, in the constructor
+            // of a service Blazor guarantees to resolve within the actual prerender/circuit
+            // request scope (it always resolves the registered AuthenticationStateProvider early
+            // to compute cascading auth state before rendering any component). This mirrors
+            // TenantContext's defaultTenant pattern but anchors it to a service that is reliably
+            // constructed in the correct scope - unlike BearerTokenPropagationHandler/
+            // IAccessTokenAccessor itself, which IHttpClientFactory constructs from its own
+            // internal, unrelated DI scope. Without this, a page-load API call fired from
+            // OnInitializedAsync during the static prerender pass - before any SignalR circuit
+            // opens and therefore before SharedAccessTokenCircuitHandler.OnCircuitOpenedAsync
+            // ever runs - would see IAccessTokenAccessor.Current as null and be rejected with
+            // 401 by the downstream API's JWT fallback authorization policy.
+            if (accessTokenAccessor is not null)
+            {
+                accessTokenAccessor.Current = httpContextUser!.GetAccessToken();
+            }
         }
     }
 
@@ -60,6 +82,10 @@ public class CookieAuthenticationStateProvider : AuthenticationStateProvider
             : AuthenticationService.DefaultCompanyId;
         var companyName = user.FindFirst("company_name")?.Value ?? AuthenticationService.DefaultCompanyName;
         var tenantDbName = user.FindFirst("tenant_db")?.Value ?? AuthenticationService.DefaultTenantDbName;
+        var employeeIdClaim = user.FindFirst(SharedAuthDefaults.EmployeeIdClaimType)?.Value;
+        var employeeId = Guid.TryParse(employeeIdClaim, out var parsedEmployeeId)
+            ? parsedEmployeeId
+            : (Guid?)null;
 
         authService.Login(
             username: username,
@@ -68,6 +94,7 @@ public class CookieAuthenticationStateProvider : AuthenticationStateProvider
             role: role,
             companyId: companyId,
             companyName: companyName,
-            tenantDbName: tenantDbName);
+            tenantDbName: tenantDbName,
+            employeeId: employeeId);
     }
 }

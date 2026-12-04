@@ -9,7 +9,11 @@ COPY services/CRM/CRM.API/CRM.API.csproj services/CRM/CRM.API/
 COPY services/CRM/CRM.Application/CRM.Application.csproj services/CRM/CRM.Application/
 COPY services/CRM/CRM.Contracts/CRM.Contracts.csproj services/CRM/CRM.Contracts/
 COPY services/CRM/CRM.Domain/CRM.Domain.csproj services/CRM/CRM.Domain/
+COPY services/CRM/CRM.Infrastructure/CRM.Infrastructure.csproj services/CRM/CRM.Infrastructure/
 COPY BusinessAsUsual.Core/BusinessAsUsual.Core.csproj BusinessAsUsual.Core/
+COPY backend/BusinessAsUsual.Domain/BusinessAsUsual.Domain.csproj backend/BusinessAsUsual.Domain/
+COPY backend/BusinessAsUsual.Application/BusinessAsUsual.Application.csproj backend/BusinessAsUsual.Application/
+COPY backend/BusinessAsUsual.Infrastructure/BusinessAsUsual.Infrastructure.csproj backend/BusinessAsUsual.Infrastructure/
 
 # Restore
 # Retry the isolated restore to survive transient NuGet connectivity on small
@@ -25,7 +29,11 @@ COPY services/CRM/CRM.API services/CRM/CRM.API
 COPY services/CRM/CRM.Application services/CRM/CRM.Application
 COPY services/CRM/CRM.Contracts services/CRM/CRM.Contracts
 COPY services/CRM/CRM.Domain services/CRM/CRM.Domain
+COPY services/CRM/CRM.Infrastructure services/CRM/CRM.Infrastructure
 COPY BusinessAsUsual.Core BusinessAsUsual.Core
+COPY backend/BusinessAsUsual.Domain backend/BusinessAsUsual.Domain
+COPY backend/BusinessAsUsual.Application backend/BusinessAsUsual.Application
+COPY backend/BusinessAsUsual.Infrastructure backend/BusinessAsUsual.Infrastructure
 
 # Publish
 RUN dotnet publish services/CRM/CRM.API/CRM.API.csproj -c Release -o /app/publish

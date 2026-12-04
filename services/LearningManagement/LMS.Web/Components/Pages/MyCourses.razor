@@ -1,0 +1,161 @@
+@page "/my-courses"
+@page "/lms/my-courses"
+@rendermode InteractiveServer
+@using LMS.Domain.Entities
+@using LMS.Domain.Repositories
+@using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Shared.Auth
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IAssignmentRepository AssignmentRepository
+@inject ILearnerProgressRepository LearnerProgressRepository
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>My Courses - Learning</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.School" Class="mr-2" />
+        My Courses
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
+        Track your learning progress and complete assigned courses
+    </MudText>
+
+    @if (_isLoading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mb-4" />
+    }
+    else
+    {
+        @if (_assignments.Any())
+        {
+            <MudGrid>
+                @foreach (var assignment in _assignments)
+                {
+                    var progress = _progressMap.GetValueOrDefault(assignment.CourseId);
+                    var progressPercent = (decimal)(progress?.ProgressPercentage ?? 0);
+
+                    <MudItem xs="12" md="6" lg="4">
+                        <MudCard Class="mb-3" Elevation="3">
+                            <MudCardContent>
+                                <MudText Typo="Typo.h6" Class="mb-2">
+                                    @assignment.Course?.Title
+                                </MudText>
+
+                                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-3">
+                                    Assigned: @assignment.AssignedDate.ToString("MMM dd, yyyy")
+                                </MudText>
+
+                                @if (assignment.DueDate.HasValue)
+                                {
+                                    var daysUntilDue = (assignment.DueDate.Value - DateTime.UtcNow).Days;
+                                    var dueDateColor = daysUntilDue < 7 ? Color.Error : (daysUntilDue < 14 ? Color.Warning : Color.Success);
+
+                                    <MudText Typo="Typo.body2" Color="@dueDateColor" Class="mb-3">
+                                        <MudIcon Icon="@Icons.Material.Filled.EventNote" Size="Size.Small" Class="mr-1" />
+                                        Due: @assignment.DueDate.Value.ToString("MMM dd, yyyy") (@daysUntilDue days)
+                                    </MudText>
+                                }
+
+                                <MudProgressLinear
+                                    Color="@GetProgressColor(progressPercent)"
+                                    Value="@((double)progressPercent)"
+                                    Class="my-2"
+                                    Size="Size.Large">
+                                    <MudText Typo="Typo.body2">@progressPercent.ToString("F0")%</MudText>
+                                </MudProgressLinear>
+
+                                <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(assignment.Status)" Class="mt-2">
+                                    @assignment.Status
+                                </MudChip>
+                            </MudCardContent>
+                            <MudCardActions>
+                                <MudButton
+                                    Variant="Variant.Text"
+                                    Color="Color.Primary"
+                                    StartIcon="@Icons.Material.Filled.PlayArrow"
+                                    Href="@($"/lms/courses/{assignment.CourseId}")">
+                                    @(progressPercent > 0 ? "Continue" : "Start Course")
+                                </MudButton>
+                            </MudCardActions>
+                        </MudCard>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+        else
+        {
+            <MudPaper Class="pa-6 text-center" Elevation="2">
+                <MudIcon Icon="@Icons.Material.Filled.School" Size="Size.Large" Color="Color.Secondary" Class="mb-3" />
+                <MudText Typo="Typo.h6" Color="Color.Secondary">No Course Assignments</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-2">
+                    You don't have any assigned courses at the moment. Check back later or browse the course catalog.
+                </MudText>
+                <MudButton
+                    Variant="Variant.Filled"
+                    Color="Color.Primary"
+                    StartIcon="@Icons.Material.Filled.LibraryBooks"
+                    Href="/lms/courses"
+                    Class="mt-4">
+                    Browse Course Catalog
+                </MudButton>
+            </MudPaper>
+        }
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "My Courses");
+
+    private bool _isLoading = true;
+    private List<Assignment> _assignments = new();
+    private Dictionary<Guid, LearnerProgress> _progressMap = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var employeeId = authState.User.GetEmployeeId();
+            var employeeIdString = employeeId?.ToString() ?? string.Empty;
+
+            if (!string.IsNullOrEmpty(employeeIdString))
+            {
+                _assignments = (await AssignmentRepository.GetByEmployeeIdAsync(employeeIdString)).ToList();
+
+                foreach (var assignment in _assignments)
+                {
+                    var progress = await LearnerProgressRepository.GetByEmployeeAndCourseAsync(employeeIdString, assignment.CourseId);
+                    if (progress != null)
+                    {
+                        _progressMap[assignment.CourseId] = progress;
+                    }
+                }
+            }
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private Color GetProgressColor(decimal percent)
+    {
+        if (percent >= 100) return Color.Success;
+        if (percent >= 50) return Color.Info;
+        if (percent >= 25) return Color.Warning;
+        return Color.Default;
+    }
+
+    private Color GetStatusColor(AssignmentStatus status) => status switch
+    {
+        AssignmentStatus.Completed => Color.Success,
+        AssignmentStatus.InProgress => Color.Info,
+        AssignmentStatus.Overdue => Color.Error,
+        _ => Color.Default
+    };
+}

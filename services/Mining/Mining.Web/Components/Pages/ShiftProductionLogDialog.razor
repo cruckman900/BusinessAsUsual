@@ -1,0 +1,86 @@
+@using MudBlazor
+@using Mining.Application.DTOs
+
+<MudDialog>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="@_isValid">
+            <MudGrid>
+                <MudItem xs="12">
+                    <MudSelect @bind-Value="Model.ExtractionSiteId" Label="Extraction Site" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" T="Guid">
+                        @foreach (var site in Sites)
+                        {
+                            <MudSelectItem Value="@site.Id">@site.Name</MudSelectItem>
+                        }
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudDatePicker @bind-Date="Model.ShiftDateValue" Label="Shift Date" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudSelect @bind-Value="Model.ShiftType" Label="Shift" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" T="string">
+                        <MudSelectItem Value="@("Day")">Day</MudSelectItem>
+                        <MudSelectItem Value="@("Night")">Night</MudSelectItem>
+                        <MudSelectItem Value="@("Swing")">Swing</MudSelectItem>
+                    </MudSelect>
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudTextField @bind-Value="Model.CrewName" Label="Crew Name" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudTextField @bind-Value="Model.MaterialType" Label="Material Type" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudNumericField @bind-Value="Model.QuantityTons" Label="Raw Tons" Required="true" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudNumericField @bind-Value="Model.ProcessedTons" Label="Processed Tons" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="4">
+                    <MudNumericField @bind-Value="Model.SaleableTons" Label="Saleable Tons" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12" md="6">
+                    <MudTextField @bind-Value="Model.GradeQuality" Label="Grade/Quality" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="Model.Notes" Label="Notes" Lines="2" Variant="Variant.Outlined" Margin="Margin.Dense" />
+                </MudItem>
+            </MudGrid>
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit" Disabled="@(!_isValid)">Log Shift</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
+    [Parameter] public ShiftProductionLogFormModel Model { get; set; } = new();
+    [Parameter] public List<ExtractionSiteDto> Sites { get; set; } = new();
+
+    private MudForm _form = null!;
+    private bool _isValid;
+
+    private async Task Submit()
+    {
+        await _form.ValidateAsync();
+        if (!_isValid) return;
+        MudDialog.Close(DialogResult.Ok(Model));
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    public class ShiftProductionLogFormModel
+    {
+        public Guid ExtractionSiteId { get; set; }
+        public DateTime? ShiftDateValue { get; set; } = DateTime.UtcNow.Date;
+        public string ShiftType { get; set; } = "Day";
+        public string CrewName { get; set; } = string.Empty;
+        public string MaterialType { get; set; } = string.Empty;
+        public double QuantityTons { get; set; }
+        public double? ProcessedTons { get; set; }
+        public double? SaleableTons { get; set; }
+        public string? GradeQuality { get; set; }
+        public string? Notes { get; set; }
+    }
+}

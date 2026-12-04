@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- DepartmentForm validation messages -->
+  <data name="DepartmentForm_Validation_NameRequired" xml:space="preserve"><value>Department name is required</value></data>
+  <data name="DepartmentForm_Validation_NameLength" xml:space="preserve"><value>Department name cannot exceed 100 characters</value></data>
+  <data name="DepartmentForm_Validation_DescriptionLength" xml:space="preserve"><value>Description cannot exceed 500 characters</value></data>
+  <data name="DepartmentForm_Validation_CodeLength" xml:space="preserve"><value>Code cannot exceed 20 characters</value></data>
+  <data name="DepartmentForm_Validation_LocationLength" xml:space="preserve"><value>Location cannot exceed 100 characters</value></data>
+  <data name="DepartmentForm_Validation_CostCenterLength" xml:space="preserve"><value>Cost Center cannot exceed 50 characters</value></data>
+
+  <!-- EmployeeForm validation messages -->
+  <data name="EmployeeForm_Validation_FirstNameRequired" xml:space="preserve"><value>First name is required</value></data>
+  <data name="EmployeeForm_Validation_FirstNameLength" xml:space="preserve"><value>First name cannot exceed 50 characters</value></data>
+  <data name="EmployeeForm_Validation_LastNameRequired" xml:space="preserve"><value>Last name is required</value></data>
+  <data name="EmployeeForm_Validation_LastNameLength" xml:space="preserve"><value>Last name cannot exceed 50 characters</value></data>
+  <data name="EmployeeForm_Validation_EmailRequired" xml:space="preserve"><value>Work email is required</value></data>
+  <data name="EmployeeForm_Validation_EmailInvalid" xml:space="preserve"><value>Please enter a valid email address</value></data>
+  <data name="EmployeeForm_Validation_PersonalEmailInvalid" xml:space="preserve"><value>Please enter a valid personal email address</value></data>
+  <data name="EmployeeForm_Validation_PhoneInvalid" xml:space="preserve"><value>Please enter a valid phone number</value></data>
+  <data name="EmployeeForm_Validation_JobTitleRequired" xml:space="preserve"><value>Job title is required</value></data>
+  <data name="EmployeeForm_Validation_StatusRequired" xml:space="preserve"><value>Employment status is required</value></data>
+</root>

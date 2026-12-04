@@ -1,23 +1,22 @@
 @page "/finance/payables"
 @rendermode InteractiveServer
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Accounts Payable</PageTitle>
+<PageTitle>@Localizer["Payables_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Accounts Payable</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.ReceiptLong" Class="mr-2" />
-        Accounts Payable
+        @Localizer["Payables_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Track vendor bills and outgoing payments
+        @Localizer["Payables_Subtitle"]
     </MudText>
 
     <MudGrid Spacing="3">
@@ -25,14 +24,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Description" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Bills</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Payables_Bills_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Record and manage vendor bills
+                        @Localizer["Payables_Bills_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/payables/bills">
-                        View Bills
+                        @Localizer["Payables_Bills_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -42,14 +41,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Payment" Size="Size.Large" Color="Color.Success" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Vendor Payments</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Payables_VendorPayments_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Schedule and issue payments to vendors
+                        @Localizer["Payables_VendorPayments_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/payables/vendor-payments">
-                        View Vendor Payments
+                        @Localizer["Payables_VendorPayments_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -67,3 +66,8 @@
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
     }
 </style>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "Accounts Payable");
+}

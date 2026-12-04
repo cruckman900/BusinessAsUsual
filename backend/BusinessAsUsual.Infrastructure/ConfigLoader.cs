@@ -78,12 +78,6 @@ namespace BusinessAsUsual.Infrastructure
                     envFilePath = Path.Combine(GetProjectRoot(), envFileName);
                 }
 
-                if (environment == "CI" && Directory.Exists("/app"))
-                {
-                    Console.WriteLine("ℹ️ CI mode inside Docker: ignoring .env.ci");
-                    return;
-                }
-
                 if (File.Exists(envFilePath))
                 {
                     Console.WriteLine($"✅ ConfigLoader: Loading {envFileName} from {envFilePath}");

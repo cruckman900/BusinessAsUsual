@@ -13,6 +13,11 @@ public sealed class TimeClockPunchedIntegrationEvent : IntegrationEvent
 {
     public override string EventType => "hr.timeclock.punched";
 
+    /// <summary>Tenant/company identifier, required so consumers on other HR.API
+    /// replicas can scope the projected Timesheet/TimeEntry rows to the right
+    /// tenant instead of defaulting to an empty/ambiguous company.</summary>
+    public Guid CompanyId { get; init; }
+
     public string EmployeeId { get; init; } = string.Empty;
     public string EmployeeName { get; init; } = string.Empty;
 

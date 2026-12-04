@@ -65,7 +65,8 @@ public class AuthenticationService
         string role = "User",
         Guid? companyId = null,
         string? companyName = null,
-        string? tenantDbName = null)
+        string? tenantDbName = null,
+        Guid? employeeId = null)
     {
         _currentUser = new UserSession
         {
@@ -76,7 +77,8 @@ public class AuthenticationService
             LoginTime = DateTime.UtcNow,
             CompanyId = companyId ?? DefaultCompanyId,
             CompanyName = companyName ?? DefaultCompanyName,
-            TenantDbName = tenantDbName ?? DefaultTenantDbName
+            TenantDbName = tenantDbName ?? DefaultTenantDbName,
+            EmployeeId = employeeId
         };
         OnAuthStateChanged?.Invoke();
     }
@@ -170,6 +172,14 @@ public class UserSession
     /// Gets or sets the user's role.
     /// </summary>
     public string Role { get; set; } = "User";
+
+    /// <summary>
+    /// Gets or sets the linked HR Employee identifier for this user, if any.
+    /// Populated from the shared auth cookie's <c>employee_id</c> claim
+    /// (see <see cref="BusinessAsUsual.Shared.Auth.SharedAuthDefaults.EmployeeIdClaimType"/>).
+    /// Null when the user has no linked HR Employee record.
+    /// </summary>
+    public Guid? EmployeeId { get; set; }
 
     /// <summary>
     /// Gets or sets the user's phone number.

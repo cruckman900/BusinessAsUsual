@@ -1,0 +1,606 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="SendEmailDialog_StartFromTemplate" xml:space="preserve"><value>从模板开始</value></data>
+  <data name="SendEmailDialog_To" xml:space="preserve"><value>收件人</value></data>
+  <data name="SendEmailDialog_Subject" xml:space="preserve"><value>主题</value></data>
+  <data name="SendEmailDialog_Message" xml:space="preserve"><value>消息</value></data>
+  <data name="SendEmailDialog_MergeFieldsCaption" xml:space="preserve"><value>合并字段将在预览或发送时自动从关联记录中解析。</value></data>
+  <data name="SendEmailDialog_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="SendEmailDialog_ResolveFields" xml:space="preserve"><value>解析字段</value></data>
+  <data name="SendEmailDialog_Send" xml:space="preserve"><value>发送</value></data>
+  <data name="SendEmailDialog_SubjectRequired" xml:space="preserve"><value>主题为必填项</value></data>
+  <data name="SendEmailDialog_SentSuccess" xml:space="preserve"><value>电子邮件已发送并记录到时间线</value></data>
+  <data name="SendEmailDialog_DefaultSenderName" xml:space="preserve"><value>您的销售团队</value></data>
+  <data name="Settings_Breadcrumb_Settings" xml:space="preserve"><value>设置</value></data>
+  <data name="Settings_Title" xml:space="preserve"><value>CRM 设置</value></data>
+  <data name="Settings_General_Title" xml:space="preserve"><value>常规设置</value></data>
+  <data name="Settings_General_CompanyName" xml:space="preserve"><value>公司名称</value></data>
+  <data name="Settings_General_DefaultCurrency" xml:space="preserve"><value>默认货币</value></data>
+  <data name="Settings_General_DateFormat" xml:space="preserve"><value>日期格式</value></data>
+  <data name="Settings_General_ComingSoon" xml:space="preserve"><value>配置选项即将推出</value></data>
+  <data name="Settings_Lead_Title" xml:space="preserve"><value>线索设置</value></data>
+  <data name="Settings_Lead_Description" xml:space="preserve"><value>配置线索状态、来源和分配规则</value></data>
+  <data name="Settings_Lead_ManageStatuses" xml:space="preserve"><value>管理线索状态</value></data>
+  <data name="Settings_Lead_ManageSources" xml:space="preserve"><value>管理线索来源</value></data>
+  <data name="Settings_Lead_AutoAssignmentRules" xml:space="preserve"><value>自动分配规则</value></data>
+  <data name="Settings_Opportunity_Title" xml:space="preserve"><value>商机设置</value></data>
+  <data name="Settings_Opportunity_Description" xml:space="preserve"><value>配置销售阶段、概率和预测</value></data>
+  <data name="Settings_Opportunity_ManageSalesStages" xml:space="preserve"><value>管理销售阶段</value></data>
+  <data name="Settings_Opportunity_StageProbabilities" xml:space="preserve"><value>阶段概率</value></data>
+  <data name="Settings_Opportunity_ForecastSettings" xml:space="preserve"><value>预测设置</value></data>
+  <data name="Settings_Customer_Title" xml:space="preserve"><value>客户设置</value></data>
+  <data name="Settings_Customer_Description" xml:space="preserve"><value>配置客户细分、类别和字段</value></data>
+  <data name="Settings_Customer_ManageSegments" xml:space="preserve"><value>管理细分</value></data>
+  <data name="Settings_Customer_CustomFields" xml:space="preserve"><value>自定义字段</value></data>
+  <data name="Settings_Customer_AccountManagers" xml:space="preserve"><value>客户经理</value></data>
+  <data name="Settings_Notifications_Title" xml:space="preserve"><value>通知与提醒</value></data>
+  <data name="Settings_Notifications_Description" xml:space="preserve"><value>配置电子邮件通知和提醒</value></data>
+  <data name="Settings_Notifications_EmailTemplates" xml:space="preserve"><value>电子邮件模板</value></data>
+  <data name="Settings_Notifications_NotificationRules" xml:space="preserve"><value>通知规则</value></data>
+  <data name="Settings_Notifications_ReminderSettings" xml:space="preserve"><value>提醒设置</value></data>
+  <data name="Settings_Integrations_Title" xml:space="preserve"><value>集成</value></data>
+  <data name="Settings_Integrations_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="Settings_Integrations_Calendar" xml:space="preserve"><value>日历</value></data>
+  <data name="Settings_Integrations_Phone" xml:space="preserve"><value>电话</value></data>
+  <data name="Settings_Integrations_Api" xml:space="preserve"><value>API</value></data>
+  <data name="Settings_Integrations_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="LeadStatus_New" xml:space="preserve"><value>新建</value></data>
+  <data name="LeadStatus_Contacted" xml:space="preserve"><value>已联系</value></data>
+  <data name="LeadStatus_Qualified" xml:space="preserve"><value>已验证</value></data>
+  <data name="LeadStatus_Unqualified" xml:space="preserve"><value>未验证</value></data>
+  <data name="LeadStatus_Converted" xml:space="preserve"><value>已转化</value></data>
+  <data name="LeadSource_Website" xml:space="preserve"><value>网站</value></data>
+  <data name="LeadSource_Referral" xml:space="preserve"><value>推荐</value></data>
+  <data name="LeadSource_SocialMedia" xml:space="preserve"><value>社交媒体</value></data>
+  <data name="LeadSource_EmailCampaign" xml:space="preserve"><value>邮件营销</value></data>
+  <data name="LeadSource_Event" xml:space="preserve"><value>活动</value></data>
+  <data name="LeadSource_Partner" xml:space="preserve"><value>合作伙伴</value></data>
+  <data name="LeadSource_DirectCall" xml:space="preserve"><value>直接致电</value></data>
+  <data name="LeadSource_Other" xml:space="preserve"><value>其他</value></data>
+  <data name="Leads_Breadcrumb_Leads" xml:space="preserve"><value>线索</value></data>
+  <data name="Leads_Title" xml:space="preserve"><value>线索</value></data>
+  <data name="Leads_AddButton" xml:space="preserve"><value>添加线索</value></data>
+  <data name="Leads_GridTitle" xml:space="preserve"><value>线索列表</value></data>
+  <data name="Leads_SearchPlaceholder" xml:space="preserve"><value>搜索线索...</value></data>
+  <data name="Leads_Filter_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Leads_Filter_AllStatuses" xml:space="preserve"><value>所有状态</value></data>
+  <data name="Leads_Filter_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="Leads_Filter_AllSources" xml:space="preserve"><value>所有来源</value></data>
+  <data name="Leads_Source_ColdCall" xml:space="preserve"><value>陌生电话</value></data>
+  <data name="Leads_Source_TradeShow" xml:space="preserve"><value>展会</value></data>
+  <data name="Leads_Column_Name" xml:space="preserve"><value>姓名</value></data>
+  <data name="Leads_Column_Company" xml:space="preserve"><value>公司</value></data>
+  <data name="Leads_Column_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="Leads_Column_Phone" xml:space="preserve"><value>电话</value></data>
+  <data name="Leads_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Leads_Column_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="Leads_Column_Value" xml:space="preserve"><value>价值</value></data>
+  <data name="Leads_Column_Created" xml:space="preserve"><value>创建时间</value></data>
+  <data name="Leads_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Leads_ConvertTooltip" xml:space="preserve"><value>转化为客户</value></data>
+  <data name="Leads_Message_DeleteSuccess" xml:space="preserve"><value>线索删除成功</value></data>
+  <data name="Leads_Message_ConvertSuccess" xml:space="preserve"><value>线索已成功转化为客户</value></data>
+  <data name="Leads_Message_ConvertFailed" xml:space="preserve"><value>线索转化失败</value></data>
+  <data name="LeadScoring_Breadcrumb_LeadScoring" xml:space="preserve"><value>线索评分</value></data>
+  <data name="LeadScoring_Title" xml:space="preserve"><value>线索评分</value></data>
+  <data name="LeadScoring_Subtitle" xml:space="preserve"><value>根据参与度和匹配度对线索进行优先级排序</value></data>
+  <data name="LeadScoring_ConfigButton" xml:space="preserve"><value>评分配置</value></data>
+  <data name="LeadScoring_Tab_HotLeads" xml:space="preserve"><value>热门线索</value></data>
+  <data name="LeadScoring_Tab_AllScores" xml:space="preserve"><value>所有线索评分</value></data>
+  <data name="LeadScoring_Tab_ScoringRules" xml:space="preserve"><value>评分规则</value></data>
+  <data name="LeadScoring_Column_Name" xml:space="preserve"><value>姓名</value></data>
+  <data name="LeadScoring_Column_Company" xml:space="preserve"><value>公司</value></data>
+  <data name="LeadScoring_Column_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="LeadScoring_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="LeadScoring_Column_EstimatedValue" xml:space="preserve"><value>预估价值</value></data>
+  <data name="LeadScoring_Column_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="LeadScoring_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="LeadScoring_NoHotLeads" xml:space="preserve"><value>目前没有热门线索。</value></data>
+  <data name="LeadScoring_Column_LeadId" xml:space="preserve"><value>线索编号</value></data>
+  <data name="LeadScoring_Column_Score" xml:space="preserve"><value>评分</value></data>
+  <data name="LeadScoring_Points" xml:space="preserve"><value>分</value></data>
+  <data name="LeadScoring_Column_Level" xml:space="preserve"><value>等级</value></data>
+  <data name="LeadScoring_Column_TopReasons" xml:space="preserve"><value>主要原因</value></data>
+  <data name="LeadScoring_Column_Calculated" xml:space="preserve"><value>计算时间</value></data>
+  <data name="LeadScoring_Thresholds" xml:space="preserve"><value>阈值</value></data>
+  <data name="LeadScoring_HotThresholdLabel" xml:space="preserve"><value>热门线索阈值：</value></data>
+  <data name="LeadScoring_PointsSuffix" xml:space="preserve"><value>+ 分</value></data>
+  <data name="LeadScoring_WarmThresholdLabel" xml:space="preserve"><value>温热线索阈值：</value></data>
+  <data name="LeadScoring_ScoreDecayLabel" xml:space="preserve"><value>评分衰减：</value></data>
+  <data name="LeadScoring_ScoreDecayValue" xml:space="preserve"><value>{1} 天后每月衰减 {0}%</value></data>
+  <data name="LeadScoring_ActiveRules" xml:space="preserve"><value>生效的评分规则</value></data>
+  <data name="LeadScoring_Column_RuleName" xml:space="preserve"><value>规则名称</value></data>
+  <data name="LeadScoring_Column_Category" xml:space="preserve"><value>类别</value></data>
+  <data name="LeadScoring_Column_Points" xml:space="preserve"><value>分数</value></data>
+  <data name="LeadScoring_Column_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="LeadScoring_Dialog_Title" xml:space="preserve"><value>评分配置</value></data>
+  <data name="LeadScoring_Dialog_HotThreshold" xml:space="preserve"><value>热门线索阈值</value></data>
+  <data name="LeadScoring_Dialog_WarmThreshold" xml:space="preserve"><value>温热线索阈值</value></data>
+  <data name="LeadScoring_Dialog_DecayDays" xml:space="preserve"><value>评分衰减开始天数</value></data>
+  <data name="LeadScoring_Dialog_DecayPercent" xml:space="preserve"><value>每月衰减百分比</value></data>
+  <data name="LeadScoring_Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="LeadScoring_Button_SaveConfig" xml:space="preserve"><value>保存配置</value></data>
+  <data name="LeadScoring_Message_HotLeadsFailed" xml:space="preserve"><value>加载热门线索失败：{0}</value></data>
+  <data name="LeadScoring_Message_ScoresFailed" xml:space="preserve"><value>加载线索评分失败：{0}</value></data>
+  <data name="LeadScoring_Message_ConfigLoadFailed" xml:space="preserve"><value>加载配置失败：{0}</value></data>
+  <data name="LeadScoring_Message_ConfigSaved" xml:space="preserve"><value>配置已保存</value></data>
+  <data name="LeadScoring_Message_ConfigSaveFailed" xml:space="preserve"><value>保存配置失败：{0}</value></data>
+  <data name="LeadsHub_Breadcrumb_LeadManagement" xml:space="preserve"><value>线索管理</value></data>
+  <data name="LeadsHub_Title" xml:space="preserve"><value>线索管理</value></data>
+  <data name="LeadsHub_Subtitle" xml:space="preserve"><value>通过销售漏斗获取、验证并培育潜在客户</value></data>
+  <data name="LeadsHub_AllLeads_Title" xml:space="preserve"><value>所有线索</value></data>
+  <data name="LeadsHub_AllLeads_Description" xml:space="preserve"><value>通过高级筛选和搜索查看和管理您管道中的所有线索</value></data>
+  <data name="LeadsHub_AllLeads_ViewButton" xml:space="preserve"><value>查看线索 →</value></data>
+  <data name="LeadsHub_AddLead_Title" xml:space="preserve"><value>添加新线索</value></data>
+  <data name="LeadsHub_AddLead_Description" xml:space="preserve"><value>从营销活动、推荐或直接拓展中获取新线索</value></data>
+  <data name="LeadsHub_AddLead_Button" xml:space="preserve"><value>添加线索 →</value></data>
+  <data name="LeadsHub_LeadScoring_Title" xml:space="preserve"><value>线索评分</value></data>
+  <data name="LeadsHub_LeadScoring_Description" xml:space="preserve"><value>根据参与度、人口统计和行为信号对线索进行优先级排序</value></data>
+  <data name="LeadsHub_LeadScoring_Button" xml:space="preserve"><value>查看评分 →</value></data>
+  <data name="LeadsHub_LeadSources_Title" xml:space="preserve"><value>线索来源</value></data>
+  <data name="LeadsHub_LeadSources_Description" xml:space="preserve"><value>跟踪哪些营销渠道和活动产生最多线索</value></data>
+  <data name="LeadsHub_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="LeadsHub_LeadAssignment_Title" xml:space="preserve"><value>线索分配</value></data>
+  <data name="LeadsHub_LeadAssignment_Description" xml:space="preserve"><value>根据规则自动或手动将线索分配给销售代表</value></data>
+  <data name="LeadsHub_LeadNurturing_Title" xml:space="preserve"><value>线索培育</value></data>
+  <data name="LeadsHub_LeadNurturing_Description" xml:space="preserve"><value>为冷线索设置自动电子邮件序列和跟进工作流</value></data>
+  <data name="LeadsHub_QuickActions_Title" xml:space="preserve"><value>快捷操作</value></data>
+  <data name="LeadsHub_CommonTasks_Title" xml:space="preserve"><value>常用任务</value></data>
+  <data name="LeadsHub_Task_AddNewLead" xml:space="preserve"><value>添加新线索</value></data>
+  <data name="LeadsHub_Task_ViewAllLeads" xml:space="preserve"><value>查看所有线索</value></data>
+  <data name="LeadsHub_Task_ReviewScores" xml:space="preserve"><value>查看线索评分</value></data>
+  <data name="LeadsHub_Task_ImportCsv" xml:space="preserve"><value>从 CSV 导入线索</value></data>
+  <data name="LeadsHub_Insights_Title" xml:space="preserve"><value>线索洞察</value></data>
+  <data name="LeadsHub_Insights_HotLeadsLabel" xml:space="preserve"><value>热门线索：</value></data>
+  <data name="LeadsHub_Insights_HotLeadsText" xml:space="preserve"><value>{0} 个线索评分高于 80</value></data>
+  <data name="LeadsHub_Insights_NewTodayLabel" xml:space="preserve"><value>今日新增：</value></data>
+  <data name="LeadsHub_Insights_NewTodayText" xml:space="preserve"><value>已获取 {0} 个新线索</value></data>
+  <data name="LeadsHub_Insights_FollowUpLabel" xml:space="preserve"><value>需要跟进：</value></data>
+  <data name="LeadsHub_Insights_FollowUpText" xml:space="preserve"><value>{0} 个线索需要联系</value></data>
+  <data name="Opportunities_Breadcrumb_Opportunities" xml:space="preserve"><value>商机</value></data>
+  <data name="Opportunities_Title" xml:space="preserve"><value>商机</value></data>
+  <data name="Opportunities_AddButton" xml:space="preserve"><value>添加商机</value></data>
+  <data name="Opportunities_Summary_TotalValue" xml:space="preserve"><value>总价值</value></data>
+  <data name="Opportunities_Summary_WeightedValue" xml:space="preserve"><value>加权价值</value></data>
+  <data name="Opportunities_Summary_Won" xml:space="preserve"><value>已赢单</value></data>
+  <data name="Opportunities_Summary_Active" xml:space="preserve"><value>进行中</value></data>
+  <data name="Opportunities_GridTitle" xml:space="preserve"><value>商机列表</value></data>
+  <data name="Opportunities_SearchPlaceholder" xml:space="preserve"><value>搜索商机...</value></data>
+  <data name="Opportunities_Filter_Stage" xml:space="preserve"><value>阶段</value></data>
+  <data name="Opportunities_Filter_AllStages" xml:space="preserve"><value>所有阶段</value></data>
+  <data name="Opportunities_Stage_Prospecting" xml:space="preserve"><value>探索</value></data>
+  <data name="Opportunities_Stage_Qualification" xml:space="preserve"><value>资格评估</value></data>
+  <data name="Opportunities_Stage_Proposal" xml:space="preserve"><value>提案</value></data>
+  <data name="Opportunities_Stage_Negotiation" xml:space="preserve"><value>谈判</value></data>
+  <data name="Opportunities_Stage_ClosedWon" xml:space="preserve"><value>已完成赢单</value></data>
+  <data name="Opportunities_Stage_ClosedLost" xml:space="preserve"><value>已完成丢单</value></data>
+  <data name="Opportunities_Column_Name" xml:space="preserve"><value>名称</value></data>
+  <data name="Opportunities_Column_Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="Opportunities_Column_Stage" xml:space="preserve"><value>阶段</value></data>
+  <data name="Opportunities_Column_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="Opportunities_Column_Probability" xml:space="preserve"><value>概率</value></data>
+  <data name="Opportunities_Column_Weighted" xml:space="preserve"><value>加权</value></data>
+  <data name="Opportunities_Column_CloseDate" xml:space="preserve"><value>完成日期</value></data>
+  <data name="Opportunities_NotAvailable" xml:space="preserve"><value>不适用</value></data>
+  <data name="Opportunities_Column_DaysInStage" xml:space="preserve"><value>阶段停留天数</value></data>
+  <data name="Opportunities_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Opportunities_Message_DeleteSuccess" xml:space="preserve"><value>商机删除成功</value></data>
+  <data name="OpportunitiesHub_Breadcrumb_OpportunityManagement" xml:space="preserve"><value>商机管理</value></data>
+  <data name="OpportunitiesHub_Title" xml:space="preserve"><value>商机管理</value></data>
+  <data name="OpportunitiesHub_Subtitle" xml:space="preserve"><value>跟踪合格的销售商机并通过销售管道管理交易</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Title" xml:space="preserve"><value>所有商机</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Description" xml:space="preserve"><value>通过详细跟踪和分析查看和管理所有销售商机</value></data>
+  <data name="OpportunitiesHub_AllOpportunities_Button" xml:space="preserve"><value>查看商机 →</value></data>
+  <data name="OpportunitiesHub_Create_Title" xml:space="preserve"><value>创建商机</value></data>
+  <data name="OpportunitiesHub_Create_Description" xml:space="preserve"><value>从合格线索或客户请求中添加新的销售商机</value></data>
+  <data name="OpportunitiesHub_Create_Button" xml:space="preserve"><value>创建商机 →</value></data>
+  <data name="OpportunitiesHub_Pipeline_Title" xml:space="preserve"><value>管道看板</value></data>
+  <data name="OpportunitiesHub_Pipeline_Description" xml:space="preserve"><value>可视化看板，用于拖放商机以移动销售阶段</value></data>
+  <data name="OpportunitiesHub_Pipeline_Button" xml:space="preserve"><value>打开管道 →</value></data>
+  <data name="OpportunitiesHub_Stages_Title" xml:space="preserve"><value>商机阶段</value></data>
+  <data name="OpportunitiesHub_Stages_Description" xml:space="preserve"><value>配置和管理销售管道阶段、概率和转换</value></data>
+  <data name="OpportunitiesHub_ComingSoon" xml:space="preserve"><value>即将推出</value></data>
+  <data name="OpportunitiesHub_WinLoss_Title" xml:space="preserve"><value>赢/丢分析</value></data>
+  <data name="OpportunitiesHub_WinLoss_Description" xml:space="preserve"><value>分析已完成交易，了解胜率、丢单原因和趋势</value></data>
+  <data name="OpportunitiesHub_Forecasting_Title" xml:space="preserve"><value>销售预测</value></data>
+  <data name="OpportunitiesHub_Forecasting_Description" xml:space="preserve"><value>根据管道阶段、概率和完成日期预测未来收入</value></data>
+  <data name="OpportunitiesHub_QuickActions_Title" xml:space="preserve"><value>快捷操作</value></data>
+  <data name="OpportunitiesHub_CommonTasks_Title" xml:space="preserve"><value>常用任务</value></data>
+  <data name="OpportunitiesHub_Task_CreateNew" xml:space="preserve"><value>创建新商机</value></data>
+  <data name="OpportunitiesHub_Task_OpenPipeline" xml:space="preserve"><value>打开管道看板</value></data>
+  <data name="OpportunitiesHub_Task_ViewAll" xml:space="preserve"><value>查看所有商机</value></data>
+  <data name="OpportunitiesHub_Task_ViewReports" xml:space="preserve"><value>查看销售报告</value></data>
+  <data name="OpportunitiesHub_Insights_Title" xml:space="preserve"><value>管道洞察</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonLabel" xml:space="preserve"><value>即将完成：</value></data>
+  <data name="OpportunitiesHub_Insights_ClosingSoonText" xml:space="preserve"><value>{0} 个商机处于最终阶段</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterLabel" xml:space="preserve"><value>本季度：</value></data>
+  <data name="OpportunitiesHub_Insights_ThisQuarterText" xml:space="preserve"><value>预计收入 {0}</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionLabel" xml:space="preserve"><value>需要关注：</value></data>
+  <data name="OpportunitiesHub_Insights_AttentionText" xml:space="preserve"><value>{0} 笔交易停滞</value></data>
+  <data name="OpportunityStage_Prospecting" xml:space="preserve"><value>探索</value></data>
+  <data name="OpportunityStage_Qualification" xml:space="preserve"><value>资格评估</value></data>
+  <data name="OpportunityStage_NeedsAnalysis" xml:space="preserve"><value>需求分析</value></data>
+  <data name="OpportunityStage_Proposal" xml:space="preserve"><value>提案</value></data>
+  <data name="OpportunityStage_Negotiation" xml:space="preserve"><value>谈判</value></data>
+  <data name="OpportunityStage_ClosedWon" xml:space="preserve"><value>已完成赢单</value></data>
+  <data name="OpportunityStage_ClosedLost" xml:space="preserve"><value>已完成丢单</value></data>
+  <data name="OpportunityForm_Breadcrumb_Opportunities" xml:space="preserve"><value>商机</value></data>
+  <data name="OpportunityForm_Breadcrumb_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="OpportunityForm_Breadcrumb_New" xml:space="preserve"><value>新建</value></data>
+  <data name="OpportunityForm_Title_Edit" xml:space="preserve"><value>编辑商机</value></data>
+  <data name="OpportunityForm_Title_New" xml:space="preserve"><value>新建商机</value></data>
+  <data name="OpportunityForm_NotFound" xml:space="preserve"><value>未找到商机。</value></data>
+  <data name="OpportunityForm_BasicInformation" xml:space="preserve"><value>基本信息</value></data>
+  <data name="OpportunityForm_Field_Name" xml:space="preserve"><value>商机名称</value></data>
+  <data name="OpportunityForm_Field_Customer" xml:space="preserve"><value>客户</value></data>
+  <data name="OpportunityForm_SelectCustomer" xml:space="preserve"><value>选择客户...</value></data>
+  <data name="OpportunityForm_FinancialDetails" xml:space="preserve"><value>财务详情</value></data>
+  <data name="OpportunityForm_Field_Amount" xml:space="preserve"><value>金额</value></data>
+  <data name="OpportunityForm_Field_Probability" xml:space="preserve"><value>概率 (%)</value></data>
+  <data name="OpportunityForm_StageTimeline" xml:space="preserve"><value>阶段与时间线</value></data>
+  <data name="OpportunityForm_Field_Stage" xml:space="preserve"><value>阶段</value></data>
+  <data name="OpportunityForm_Field_ExpectedCloseDate" xml:space="preserve"><value>预计完成日期</value></data>
+  <data name="OpportunityForm_Field_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="OpportunityForm_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="OpportunityForm_Button_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="OpportunityForm_Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="OpportunityForm_Message_UpdateSuccess" xml:space="preserve"><value>商机更新成功</value></data>
+  <data name="OpportunityForm_Message_UpdateFailed" xml:space="preserve"><value>商机更新失败</value></data>
+  <data name="OpportunityForm_Message_CreateSuccess" xml:space="preserve"><value>商机创建成功</value></data>
+  <data name="OpportunityForm_Message_CreateFailed" xml:space="preserve"><value>商机创建失败</value></data>
+  <data name="OpportunityForm_Message_Error" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Pipeline_Breadcrumb_Pipeline" xml:space="preserve"><value>管道</value></data>
+  <data name="Pipeline_Title" xml:space="preserve"><value>销售管道</value></data>
+  <data name="Pipeline_SearchPlaceholder" xml:space="preserve"><value>搜索商机...</value></data>
+  <data name="Pipeline_Filter_Owner" xml:space="preserve"><value>负责人</value></data>
+  <data name="Pipeline_Filter_AllOwners" xml:space="preserve"><value>所有负责人</value></data>
+  <data name="Pipeline_Filter_CloseDate" xml:space="preserve"><value>完成日期</value></data>
+  <data name="Pipeline_Filter_AnyTime" xml:space="preserve"><value>任何时间</value></data>
+  <data name="Pipeline_Filter_Overdue" xml:space="preserve"><value>已逾期</value></data>
+  <data name="Pipeline_Filter_Next30" xml:space="preserve"><value>未来 30 天</value></data>
+  <data name="Pipeline_Filter_Next90" xml:space="preserve"><value>未来 90 天</value></data>
+  <data name="Pipeline_AddButton" xml:space="preserve"><value>添加商机</value></data>
+  <data name="Pipeline_DragHint" xml:space="preserve"><value>在各列之间拖动商机卡片，以使其在销售阶段中移动。</value></data>
+  <data name="Pipeline_Menu_View" xml:space="preserve"><value>查看</value></data>
+  <data name="Pipeline_Menu_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Pipeline_Menu_SendEmail" xml:space="preserve"><value>发送电子邮件</value></data>
+  <data name="Pipeline_Menu_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Pipeline_Unassigned" xml:space="preserve"><value>未分配</value></data>
+  <data name="Pipeline_DaysSuffix" xml:space="preserve"><value>{0} 天</value></data>
+  <data name="Pipeline_Message_MovedSuccess" xml:space="preserve"><value>“{0}”已移至 {1}</value></data>
+  <data name="Pipeline_Message_MoveFailed" xml:space="preserve"><value>移动商机失败，请重试。</value></data>
+  <data name="Pipeline_Message_DeleteSuccess" xml:space="preserve"><value>“{0}”已删除</value></data>
+  <data name="Pipeline_Message_DeleteFailed" xml:space="preserve"><value>删除商机失败。</value></data>
+  <data name="Pipeline_EmailDialogTitle" xml:space="preserve"><value>邮件 — {0}</value></data>
+  <data name="Reports_Breadcrumb_Reports" xml:space="preserve"><value>报告</value></data>
+  <data name="Reports_Title" xml:space="preserve"><value>CRM 报告与分析</value></data>
+  <data name="Reports_DateRange_Label" xml:space="preserve"><value>日期范围</value></data>
+  <data name="Reports_DateRange_Last30" xml:space="preserve"><value>最近 30 天</value></data>
+  <data name="Reports_DateRange_Last60" xml:space="preserve"><value>最近 60 天</value></data>
+  <data name="Reports_DateRange_Last90" xml:space="preserve"><value>最近 90 天</value></data>
+  <data name="Reports_DateRange_Last6Months" xml:space="preserve"><value>最近 6 个月</value></data>
+  <data name="Reports_DateRange_LastYear" xml:space="preserve"><value>最近一年</value></data>
+  <data name="Reports_DateRange_AllTime" xml:space="preserve"><value>所有时间</value></data>
+  <data name="Reports_RefreshTooltip" xml:space="preserve"><value>刷新报告</value></data>
+  <data name="Reports_Loading" xml:space="preserve"><value>正在加载报告...</value></data>
+  <data name="Reports_Kpi_PipelineValue" xml:space="preserve"><value>管道价值</value></data>
+  <data name="Reports_Kpi_Weighted" xml:space="preserve"><value>加权：{0}</value></data>
+  <data name="Reports_Kpi_WinRate" xml:space="preserve"><value>胜率</value></data>
+  <data name="Reports_Kpi_AvgDeal" xml:space="preserve"><value>平均交易额：{0}</value></data>
+  <data name="Reports_Kpi_ActivePipeline" xml:space="preserve"><value>活跃管道</value></data>
+  <data name="Reports_Kpi_Opportunities" xml:space="preserve"><value>商机</value></data>
+  <data name="Reports_Kpi_LeadConversion" xml:space="preserve"><value>线索转化</value></data>
+  <data name="Reports_Kpi_TotalLeads" xml:space="preserve"><value>总线索数 {0}</value></data>
+  <data name="Reports_DetailedAnalytics" xml:space="preserve"><value>详细分析</value></data>
+  <data name="Reports_PipelineChart_Title" xml:space="preserve"><value>按阶段划分的销售管道</value></data>
+  <data name="Reports_PipelineChart_ApexTitle" xml:space="preserve"><value>按阶段划分的商机</value></data>
+  <data name="Reports_Series_Opportunities" xml:space="preserve"><value>商机</value></data>
+  <data name="Reports_PipelineChart_Summary" xml:space="preserve"><value>总计：{0} | 加权：{1}</value></data>
+  <data name="Reports_NoPipelineData" xml:space="preserve"><value>暂无管道数据</value></data>
+  <data name="Reports_LeadSourceChart_Title" xml:space="preserve"><value>线索来源</value></data>
+  <data name="Reports_LeadSourceChart_ApexTitle" xml:space="preserve"><value>按来源划分的线索</value></data>
+  <data name="Reports_Series_Leads" xml:space="preserve"><value>线索</value></data>
+  <data name="Reports_LeadSourceChart_Summary" xml:space="preserve"><value>总线索数：{0}</value></data>
+  <data name="Reports_NoLeadSourceData" xml:space="preserve"><value>暂无线索来源数据</value></data>
+  <data name="Reports_WinLossChart_Title" xml:space="preserve"><value>赢/丢分析</value></data>
+  <data name="Reports_WinLossChart_ApexTitle" xml:space="preserve"><value>已完成商机</value></data>
+  <data name="Reports_Series_Revenue" xml:space="preserve"><value>收入</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedWon" xml:space="preserve"><value>已完成赢单</value></data>
+  <data name="Reports_WinLossChart_Category_ClosedLost" xml:space="preserve"><value>已完成丢单</value></data>
+  <data name="Reports_WinLossChart_WinRateLabel" xml:space="preserve"><value>胜率：</value></data>
+  <data name="Reports_WinLossChart_AvgDealLabel" xml:space="preserve"><value>平均交易额：</value></data>
+  <data name="Reports_NoClosedOpportunities" xml:space="preserve"><value>暂无已完成商机</value></data>
+  <data name="Reports_ForecastChart_Title" xml:space="preserve"><value>收入预测（6 个月）</value></data>
+  <data name="Reports_ForecastChart_ApexTitle" xml:space="preserve"><value>收入预测</value></data>
+  <data name="Reports_Series_Forecast" xml:space="preserve"><value>预测</value></data>
+  <data name="Reports_Series_Actual" xml:space="preserve"><value>实际</value></data>
+  <data name="Reports_ForecastChart_Summary" xml:space="preserve"><value>预测总计：{0} | 实际：{1}</value></data>
+  <data name="Reports_NoForecastData" xml:space="preserve"><value>暂无预测数据</value></data>
+  <data name="Reports_TopCustomersChart_Title" xml:space="preserve"><value>按收入排名前 10 的客户</value></data>
+  <data name="Reports_TopCustomersChart_ApexTitle" xml:space="preserve"><value>客户终身价值</value></data>
+  <data name="Reports_Series_LifetimeValue" xml:space="preserve"><value>终身价值</value></data>
+  <data name="Reports_NoCustomerData" xml:space="preserve"><value>暂无客户数据</value></data>
+  <data name="Reports_ConversionFunnel_Title" xml:space="preserve"><value>转化漏斗</value></data>
+  <data name="Reports_Funnel_LeadToOpportunity" xml:space="preserve"><value>线索 → 商机</value></data>
+  <data name="Reports_Funnel_LeadsCount" xml:space="preserve"><value>{0} 个线索</value></data>
+  <data name="Reports_Funnel_OpportunityToCustomer" xml:space="preserve"><value>商机 → 客户</value></data>
+  <data name="Reports_Funnel_OpportunitiesCount" xml:space="preserve"><value>{0} 个商机</value></data>
+  <data name="Reports_Funnel_OverallConversion" xml:space="preserve"><value>总体转化率</value></data>
+  <data name="Reports_Funnel_AvgDaysToConvert" xml:space="preserve"><value>平均 {0} 天</value></data>
+  <data name="Reports_Message_LoadSuccess" xml:space="preserve"><value>报告加载成功</value></data>
+  <data name="Reports_Message_LoadFailed" xml:space="preserve"><value>报告加载出错：{0}</value></data>
+  <data name="Dashboard_Breadcrumb_Dashboard" xml:space="preserve"><value>仪表板</value></data>
+  <data name="Dashboard_Breadcrumb_Crm" xml:space="preserve"><value>CRM</value></data>
+  <data name="Dashboard_Title" xml:space="preserve"><value>客户关系管理</value></data>
+  <data name="Dashboard_Subtitle" xml:space="preserve"><value>管理线索、跟踪商机并培养客户关系</value></data>
+  <data name="Dashboard_Leads_Title" xml:space="preserve"><value>线索</value></data>
+  <data name="Dashboard_Leads_Description" xml:space="preserve"><value>获取并验证潜在客户，管理线索评分和培育</value></data>
+  <data name="Dashboard_Leads_ActiveChip" xml:space="preserve"><value>{0} 个进行中</value></data>
+  <data name="Dashboard_Leads_ManageButton" xml:space="preserve"><value>管理线索 →</value></data>
+  <data name="Dashboard_Opportunities_Title" xml:space="preserve"><value>商机</value></data>
+  <data name="Dashboard_Opportunities_Description" xml:space="preserve"><value>通过销售管道跟踪合格交易并预测收入</value></data>
+  <data name="Dashboard_Opportunities_ActiveChip" xml:space="preserve"><value>{0} 个进行中</value></data>
+  <data name="Dashboard_Opportunities_ManageButton" xml:space="preserve"><value>管理商机 →</value></data>
+  <data name="Dashboard_Customers_Title" xml:space="preserve"><value>客户</value></data>
+  <data name="Dashboard_Customers_Description" xml:space="preserve"><value>维护客户档案、联系人和账户历史</value></data>
+  <data name="Dashboard_Customers_TotalChip" xml:space="preserve"><value>共 {0} 个</value></data>
+  <data name="Dashboard_Customers_ViewButton" xml:space="preserve"><value>查看客户</value></data>
+  <data name="Dashboard_Activities_Title" xml:space="preserve"><value>活动</value></data>
+  <data name="Dashboard_Activities_Description" xml:space="preserve"><value>记录通话、会议、电子邮件和其他客户互动</value></data>
+  <data name="Dashboard_LiveChip" xml:space="preserve"><value>✓ 实时</value></data>
+  <data name="Dashboard_Activities_ViewButton" xml:space="preserve"><value>查看活动</value></data>
+  <data name="Dashboard_EmailTemplates_Title" xml:space="preserve"><value>电子邮件模板</value></data>
+  <data name="Dashboard_EmailTemplates_Description" xml:space="preserve"><value>带合并字段的可复用消息，实现快速个性化外联</value></data>
+  <data name="Dashboard_EmailTemplates_ManageButton" xml:space="preserve"><value>管理模板</value></data>
+  <data name="Dashboard_Reports_Title" xml:space="preserve"><value>报告与分析</value></data>
+  <data name="Dashboard_Reports_Description" xml:space="preserve"><value>销售预测、管道分析和绩效指标</value></data>
+  <data name="Dashboard_Reports_ViewButton" xml:space="preserve"><value>查看报告</value></data>
+  <data name="Dashboard_Settings_Title" xml:space="preserve"><value>设置</value></data>
+  <data name="Dashboard_Settings_Description" xml:space="preserve"><value>配置阶段、状态、字段和 CRM 首选项</value></data>
+  <data name="Dashboard_Settings_ComingSoonChip" xml:space="preserve"><value>即将推出</value></data>
+  <data name="Dashboard_Settings_ConfigureButton" xml:space="preserve"><value>配置</value></data>
+  <data name="Dashboard_QuickStats_Title" xml:space="preserve"><value>快速统计</value></data>
+  <data name="Dashboard_QuickStats_TotalLeads" xml:space="preserve"><value>线索总数</value></data>
+  <data name="Dashboard_QuickStats_ActiveOpportunities" xml:space="preserve"><value>活跃商机</value></data>
+  <data name="Dashboard_QuickStats_TotalCustomers" xml:space="preserve"><value>客户总数</value></data>
+  <data name="Dashboard_QuickStats_PipelineValue" xml:space="preserve"><value>管道价值</value></data>
+  <data name="Dashboard_About_Title" xml:space="preserve"><value>关于 CRM 模块</value></data>
+  <data name="Dashboard_About_Intro" xml:space="preserve"><value>客户关系管理模块提供全面的销售和客户管理功能，包括：</value></data>
+  <data name="Dashboard_About_LeadManagement_Title" xml:space="preserve"><value>线索管理</value></data>
+  <data name="Dashboard_About_LeadManagement_Description" xml:space="preserve"><value>从多个来源获取线索并跟踪验证进度</value></data>
+  <data name="Dashboard_About_SalesPipeline_Title" xml:space="preserve"><value>销售管道</value></data>
+  <data name="Dashboard_About_SalesPipeline_Description" xml:space="preserve"><value>通过概率跟踪管理各阶段的商机</value></data>
+  <data name="Dashboard_About_CustomerManagement_Title" xml:space="preserve"><value>客户管理</value></data>
+  <data name="Dashboard_About_CustomerManagement_Description" xml:space="preserve"><value>维护详细的客户档案和互动历史</value></data>
+  <data name="Dashboard_About_Reporting_Title" xml:space="preserve"><value>报告与分析</value></data>
+  <data name="Dashboard_About_Reporting_Description" xml:space="preserve"><value>包含销售管道、预测和关键绩效指标的交互式图表 ✓</value></data>
+  <data name="Dashboard_About_ActivityTracking_Title" xml:space="preserve"><value>活动跟踪</value></data>
+  <data name="Dashboard_About_ActivityTracking_Description" xml:space="preserve"><value>包含通话、会议、电子邮件和任务的时间线视图 ✓</value></data>
+  <data name="Dashboard_About_EmailTemplates_Title" xml:space="preserve"><value>电子邮件模板</value></data>
+  <data name="Dashboard_About_EmailTemplates_Description" xml:space="preserve"><value>营销活动和自动跟进（即将推出）</value></data>
+  <data name="Dashboard_About_Footer" xml:space="preserve"><value>该模块通过模块注册服务动态加载，并提供网页界面和移动 API 合约。</value></data>
+  <data name="Dashboard_ModuleInfo_Title" xml:space="preserve"><value>模块信息</value></data>
+  <data name="Dashboard_ModuleInfo_ModuleId" xml:space="preserve"><value>模块 ID</value></data>
+  <data name="Dashboard_ModuleInfo_Version" xml:space="preserve"><value>版本</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPages" xml:space="preserve"><value>总页数</value></data>
+  <data name="Dashboard_ModuleInfo_TotalPagesValue" xml:space="preserve"><value>10 个页面</value></data>
+  <data name="Dashboard_ModuleInfo_ApiPort" xml:space="preserve"><value>API 端口</value></data>
+  <data name="Dashboard_ModuleInfo_WebUiPort" xml:space="preserve"><value>Web UI 端口</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupport" xml:space="preserve"><value>移动端支持</value></data>
+  <data name="Dashboard_ModuleInfo_MobileSupportYes" xml:space="preserve"><value>是</value></data>
+  <data name="Dashboard_ModuleInfo_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Dashboard_ModuleInfo_StatusInDevelopment" xml:space="preserve"><value>开发中</value></data>
+  <data name="Activities_Breadcrumb_Activities" xml:space="preserve"><value>活动</value></data>
+  <data name="Activities_Title" xml:space="preserve"><value>活动与时间线</value></data>
+  <data name="Activities_AddButton" xml:space="preserve"><value>添加活动</value></data>
+  <data name="Activities_Filter_StatusLabel" xml:space="preserve"><value>状态</value></data>
+  <data name="Activities_Filter_StatusAll" xml:space="preserve"><value>所有活动</value></data>
+  <data name="Activities_Filter_StatusUpcoming" xml:space="preserve"><value>即将到来</value></data>
+  <data name="Activities_Filter_StatusOverdue" xml:space="preserve"><value>已逾期</value></data>
+  <data name="Activities_Filter_StatusCompleted" xml:space="preserve"><value>已完成</value></data>
+  <data name="Activities_Filter_StatusPending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Activities_Filter_TypeLabel" xml:space="preserve"><value>类型</value></data>
+  <data name="Activities_Filter_TypeAll" xml:space="preserve"><value>所有类型</value></data>
+  <data name="Activities_Filter_TypeCalls" xml:space="preserve"><value>通话</value></data>
+  <data name="Activities_Filter_TypeMeetings" xml:space="preserve"><value>会议</value></data>
+  <data name="Activities_Filter_TypeEmails" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="Activities_Filter_TypeTasks" xml:space="preserve"><value>任务</value></data>
+  <data name="Activities_Filter_PriorityLabel" xml:space="preserve"><value>优先级</value></data>
+  <data name="Activities_Filter_PriorityAll" xml:space="preserve"><value>所有优先级</value></data>
+  <data name="Activities_Filter_PriorityHigh" xml:space="preserve"><value>高</value></data>
+  <data name="Activities_Filter_PriorityMedium" xml:space="preserve"><value>中</value></data>
+  <data name="Activities_Filter_PriorityLow" xml:space="preserve"><value>低</value></data>
+  <data name="Activities_Filter_ApplyButton" xml:space="preserve"><value>应用筛选</value></data>
+  <data name="Activities_Stats_Overdue" xml:space="preserve"><value>已逾期</value></data>
+  <data name="Activities_Stats_ThisWeek" xml:space="preserve"><value>本周</value></data>
+  <data name="Activities_Stats_Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Activities_Stats_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Activities_Timeline_Title" xml:space="preserve"><value>活动时间线</value></data>
+  <data name="Activities_Timeline_NoResults" xml:space="preserve"><value>未找到符合所选筛选条件的活动。</value></data>
+  <data name="Activities_Chip_Completed" xml:space="preserve"><value>已完成</value></data>
+  <data name="Activities_Chip_Overdue" xml:space="preserve"><value>已逾期</value></data>
+  <data name="Activities_Chip_Pending" xml:space="preserve"><value>待处理</value></data>
+  <data name="Activities_Chip_PriorityFormat" xml:space="preserve"><value>{0} 优先级</value></data>
+  <data name="Activities_Chip_DurationMinutes" xml:space="preserve"><value>{0} 分钟</value></data>
+  <data name="Activities_Chip_DueFormat" xml:space="preserve"><value>截止 {0}</value></data>
+  <data name="Activities_Outcome_Label" xml:space="preserve"><value>结果：</value></data>
+  <data name="Activities_NextSteps_Label" xml:space="preserve"><value>后续步骤：</value></data>
+  <data name="Activities_Action_Complete" xml:space="preserve"><value>完成</value></data>
+  <data name="Activities_Action_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Activities_Action_Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="Activities_Message_LoadError" xml:space="preserve"><value>加载活动出错：{0}</value></data>
+  <data name="Activities_Message_CompletedSuccess" xml:space="preserve"><value>活动已标记为完成</value></data>
+  <data name="Activities_Message_CompleteError" xml:space="preserve"><value>完成活动时出错：{0}</value></data>
+  <data name="Activities_Message_EditComingSoon" xml:space="preserve"><value>活动编辑对话框即将推出</value></data>
+  <data name="Activities_Message_DeleteSuccess" xml:space="preserve"><value>活动删除成功</value></data>
+  <data name="Activities_Message_DeleteError" xml:space="preserve"><value>删除活动时出错：{0}</value></data>
+  <data name="Activities_Message_AddComingSoon" xml:space="preserve"><value>添加活动对话框即将推出</value></data>
+  <data name="CustomerDetail_Breadcrumb_Customers" xml:space="preserve"><value>客户</value></data>
+  <data name="CustomerDetail_Breadcrumb_Details" xml:space="preserve"><value>详情</value></data>
+  <data name="CustomerDetail_Breadcrumb_New" xml:space="preserve"><value>新建</value></data>
+  <data name="CustomerDetail_Title_Edit" xml:space="preserve"><value>客户详情</value></data>
+  <data name="CustomerDetail_Title_New" xml:space="preserve"><value>新建客户</value></data>
+  <data name="CustomerDetail_NotFound" xml:space="preserve"><value>未找到客户。</value></data>
+  <data name="CustomerDetail_BasicInformation" xml:space="preserve"><value>基本信息</value></data>
+  <data name="CustomerDetail_Field_Name" xml:space="preserve"><value>客户名称</value></data>
+  <data name="CustomerDetail_Field_CompanyName" xml:space="preserve"><value>公司名称</value></data>
+  <data name="CustomerDetail_Field_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="CustomerDetail_Field_Phone" xml:space="preserve"><value>电话</value></data>
+  <data name="CustomerDetail_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="CustomerDetail_Status_Active" xml:space="preserve"><value>活跃</value></data>
+  <data name="CustomerDetail_Status_Inactive" xml:space="preserve"><value>非活跃</value></data>
+  <data name="CustomerDetail_Status_Prospect" xml:space="preserve"><value>潜在客户</value></data>
+  <data name="CustomerDetail_Field_Segment" xml:space="preserve"><value>细分</value></data>
+  <data name="CustomerDetail_Field_SegmentPlaceholder" xml:space="preserve"><value>例如：大型企业、中小企业</value></data>
+  <data name="CustomerDetail_DescriptionHeading" xml:space="preserve"><value>描述</value></data>
+  <data name="CustomerDetail_Field_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="CustomerDetail_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="CustomerDetail_Button_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="CustomerDetail_Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="CustomerDetail_Message_UpdateSuccess" xml:space="preserve"><value>客户更新成功</value></data>
+  <data name="CustomerDetail_Message_UpdateFailed" xml:space="preserve"><value>客户更新失败</value></data>
+  <data name="CustomerDetail_Message_CreateSuccess" xml:space="preserve"><value>客户创建成功</value></data>
+  <data name="CustomerDetail_Message_CreateFailed" xml:space="preserve"><value>客户创建失败</value></data>
+  <data name="CustomerDetail_Message_Error" xml:space="preserve"><value>错误：{0}</value></data>
+  <data name="Customers_Breadcrumb_Customers" xml:space="preserve"><value>客户</value></data>
+  <data name="Customers_Title" xml:space="preserve"><value>客户</value></data>
+  <data name="Customers_AddButton" xml:space="preserve"><value>添加客户</value></data>
+  <data name="Customers_Summary_TotalCustomers" xml:space="preserve"><value>客户总数</value></data>
+  <data name="Customers_Summary_Active" xml:space="preserve"><value>活跃</value></data>
+  <data name="Customers_Summary_TotalLifetimeValue" xml:space="preserve"><value>总终身价值</value></data>
+  <data name="Customers_Summary_AvgLifetimeValue" xml:space="preserve"><value>平均终身价值</value></data>
+  <data name="Customers_Grid_Title" xml:space="preserve"><value>客户列表</value></data>
+  <data name="Customers_Grid_SearchPlaceholder" xml:space="preserve"><value>搜索客户...</value></data>
+  <data name="Customers_Filter_StatusLabel" xml:space="preserve"><value>状态</value></data>
+  <data name="Customers_Filter_StatusAll" xml:space="preserve"><value>所有状态</value></data>
+  <data name="Customers_Filter_StatusActive" xml:space="preserve"><value>活跃</value></data>
+  <data name="Customers_Filter_StatusInactive" xml:space="preserve"><value>非活跃</value></data>
+  <data name="Customers_Filter_StatusProspect" xml:space="preserve"><value>潜在客户</value></data>
+  <data name="Customers_Column_Company" xml:space="preserve"><value>公司</value></data>
+  <data name="Customers_Column_ContactPerson" xml:space="preserve"><value>联系人</value></data>
+  <data name="Customers_Column_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="Customers_Column_Phone" xml:space="preserve"><value>电话</value></data>
+  <data name="Customers_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="Customers_Column_Segment" xml:space="preserve"><value>细分</value></data>
+  <data name="Customers_Column_LifetimeValue" xml:space="preserve"><value>终身价值</value></data>
+  <data name="Customers_Column_Opportunities" xml:space="preserve"><value>商机</value></data>
+  <data name="Customers_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="Customers_Message_DeleteSuccess" xml:space="preserve"><value>客户删除成功</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Name" xml:space="preserve"><value>模板名称</value></data>
+  <data name="EmailTemplateEditorDialog_Field_NameRequired" xml:space="preserve"><value>名称为必填项</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Category" xml:space="preserve"><value>类别</value></data>
+  <data name="EmailTemplateEditorDialog_Field_CategoryRequired" xml:space="preserve"><value>类别为必填项</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Subject" xml:space="preserve"><value>主题</value></data>
+  <data name="EmailTemplateEditorDialog_Field_SubjectRequired" xml:space="preserve"><value>主题为必填项</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Body" xml:space="preserve"><value>正文</value></data>
+  <data name="EmailTemplateEditorDialog_Field_BodyRequired" xml:space="preserve"><value>正文为必填项</value></data>
+  <data name="EmailTemplateEditorDialog_MergeFieldLabel" xml:space="preserve"><value>插入合并字段：</value></data>
+  <data name="EmailTemplateEditorDialog_Field_Active" xml:space="preserve"><value>启用</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="EmailTemplateEditorDialog_Button_Save" xml:space="preserve"><value>保存</value></data>
+  <data name="EmailTemplateEditorDialog_Message_Saved" xml:space="preserve"><value>模板已保存</value></data>
+  <data name="EmailTemplates_Breadcrumb_EmailTemplates" xml:space="preserve"><value>电子邮件模板</value></data>
+  <data name="EmailTemplates_Title" xml:space="preserve"><value>电子邮件模板</value></data>
+  <data name="EmailTemplates_Subtitle" xml:space="preserve"><value>带合并字段的可复用消息，实现快速个性化外联。</value></data>
+  <data name="EmailTemplates_NewButton" xml:space="preserve"><value>新建模板</value></data>
+  <data name="EmailTemplates_SearchPlaceholder" xml:space="preserve"><value>搜索模板...</value></data>
+  <data name="EmailTemplates_CategoryLabel" xml:space="preserve"><value>类别</value></data>
+  <data name="EmailTemplates_CategoryAll" xml:space="preserve"><value>所有类别</value></data>
+  <data name="EmailTemplates_NoResults" xml:space="preserve"><value>没有符合您筛选条件的模板。</value></data>
+  <data name="EmailTemplates_InactiveChip" xml:space="preserve"><value>未启用</value></data>
+  <data name="EmailTemplates_EditButton" xml:space="preserve"><value>编辑</value></data>
+  <data name="EmailTemplates_DialogTitle_New" xml:space="preserve"><value>新建模板</value></data>
+  <data name="EmailTemplates_DialogTitle_Edit" xml:space="preserve"><value>编辑模板</value></data>
+  <data name="EmailTemplates_Message_Saved" xml:space="preserve"><value>模板已保存</value></data>
+  <data name="EmailTemplates_Message_Deleted" xml:space="preserve"><value>“{0}” 已删除</value></data>
+  <data name="LeadForm_Breadcrumb_Leads" xml:space="preserve"><value>线索</value></data>
+  <data name="LeadForm_Breadcrumb_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="LeadForm_Breadcrumb_New" xml:space="preserve"><value>新建</value></data>
+  <data name="LeadForm_Title_Edit" xml:space="preserve"><value>编辑线索</value></data>
+  <data name="LeadForm_Title_New" xml:space="preserve"><value>新建线索</value></data>
+  <data name="LeadForm_NotFound" xml:space="preserve"><value>未找到线索。</value></data>
+  <data name="LeadForm_PersonalInformation" xml:space="preserve"><value>个人信息</value></data>
+  <data name="LeadForm_Field_FirstName" xml:space="preserve"><value>名</value></data>
+  <data name="LeadForm_Field_LastName" xml:space="preserve"><value>姓</value></data>
+  <data name="LeadForm_Field_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="LeadForm_Field_Phone" xml:space="preserve"><value>电话</value></data>
+  <data name="LeadForm_CompanyInformation" xml:space="preserve"><value>公司信息</value></data>
+  <data name="LeadForm_Field_Company" xml:space="preserve"><value>公司</value></data>
+  <data name="LeadForm_Field_JobTitle" xml:space="preserve"><value>职位</value></data>
+  <data name="LeadForm_LeadDetails" xml:space="preserve"><value>线索详情</value></data>
+  <data name="LeadForm_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="LeadForm_Field_Source" xml:space="preserve"><value>来源</value></data>
+  <data name="LeadForm_Field_EstimatedValue" xml:space="preserve"><value>预估价值</value></data>
+  <data name="LeadForm_Address" xml:space="preserve"><value>地址</value></data>
+  <data name="LeadForm_Field_StreetAddress" xml:space="preserve"><value>街道地址</value></data>
+  <data name="LeadForm_Field_City" xml:space="preserve"><value>城市</value></data>
+  <data name="LeadForm_Field_State" xml:space="preserve"><value>省/州</value></data>
+  <data name="LeadForm_Field_PostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="LeadForm_Field_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="LeadForm_Button_Update" xml:space="preserve"><value>更新</value></data>
+  <data name="LeadForm_Button_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="LeadForm_Button_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="LeadForm_Message_UpdateSuccess" xml:space="preserve"><value>线索更新成功</value></data>
+  <data name="LeadForm_Message_UpdateFailed" xml:space="preserve"><value>线索更新失败</value></data>
+  <data name="LeadForm_Message_CreateSuccess" xml:space="preserve"><value>线索创建成功</value></data>
+  <data name="LeadForm_Message_CreateFailed" xml:space="preserve"><value>线索创建失败</value></data>
+  <data name="LeadForm_Message_Error" xml:space="preserve"><value>错误：{0}</value></data>
+</root>

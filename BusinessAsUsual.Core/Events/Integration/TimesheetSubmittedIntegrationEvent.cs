@@ -13,6 +13,14 @@ public sealed class TimesheetSubmittedIntegrationEvent : IntegrationEvent
 {
     public override string EventType => "hr.timesheet.submitted";
 
+    /// <summary>
+    /// Tenant the timesheet belongs to. Consumers (e.g. Finance) run in a
+    /// background/broker event-dispatch scope with no HTTP request, so
+    /// ITenantContext (populated by TenantResolutionMiddleware) is never
+    /// resolved there - the tenant must travel on the event payload instead.
+    /// </summary>
+    public Guid CompanyId { get; init; }
+
     public string TimesheetId { get; init; } = string.Empty;
     public string EmployeeId { get; init; } = string.Empty;
     public string EmployeeName { get; init; } = string.Empty;

@@ -276,8 +276,6 @@ namespace HR.Infrastructure.Migrations.SqlServer
 
                     b.HasKey("DepartmentId", "ManagerId");
 
-                    b.HasIndex("EndDate");
-
                     b.HasIndex("IsPrimary");
 
                     b.HasIndex("ManagerId");
@@ -547,6 +545,51 @@ namespace HR.Infrastructure.Migrations.SqlServer
                     b.ToTable("PerformanceReviews");
                 });
 
+            modelBuilder.Entity("HR.Domain.Entities.TimeEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("IsClockIn")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("PunchedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("TimesheetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("WorkDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PunchedAtUtc");
+
+                    b.HasIndex("TimesheetId");
+
+                    b.HasIndex("CompanyId", "EmployeeId", "WorkDate");
+
+                    b.ToTable("TimeEntries");
+                });
+
             modelBuilder.Entity("HR.Domain.Entities.TimeOffRequest", b =>
                 {
                     b.Property<Guid>("Id")
@@ -600,6 +643,50 @@ namespace HR.Infrastructure.Migrations.SqlServer
                     b.HasIndex("Status");
 
                     b.ToTable("TimeOffRequests");
+                });
+
+            modelBuilder.Entity("HR.Domain.Entities.Timesheet", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EmployeeName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime?>("SubmittedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal>("TotalWorkedHours")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("WorkDate")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Status");
+
+                    b.HasIndex("CompanyId", "EmployeeId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Timesheets_CompanyId_EmployeeId_OpenSession")
+                        .HasFilter("[Status] = N'Open'");
+
+                    b.HasIndex("CompanyId", "EmployeeId", "WorkDate");
+
+                    b.ToTable("Timesheets");
                 });
 
             modelBuilder.Entity("HR.Domain.Entities.TrainingCompletion", b =>
@@ -753,6 +840,14 @@ namespace HR.Infrastructure.Migrations.SqlServer
                     b.Navigation("Employee");
                 });
 
+            modelBuilder.Entity("HR.Domain.Entities.TimeEntry", b =>
+                {
+                    b.HasOne("HR.Domain.Entities.Timesheet", null)
+                        .WithMany("Entries")
+                        .HasForeignKey("TimesheetId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
             modelBuilder.Entity("HR.Domain.Entities.TimeOffRequest", b =>
                 {
                     b.HasOne("HR.Domain.Entities.Employee", "Employee")
@@ -793,6 +888,11 @@ namespace HR.Infrastructure.Migrations.SqlServer
                     b.Navigation("ManagedDepartments");
 
                     b.Navigation("TrainingCompletions");
+                });
+
+            modelBuilder.Entity("HR.Domain.Entities.Timesheet", b =>
+                {
+                    b.Navigation("Entries");
                 });
 #pragma warning restore 612, 618
         }

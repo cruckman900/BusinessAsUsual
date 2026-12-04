@@ -11,36 +11,37 @@
 @inject NavigationManager Navigation
 @inject IDialogService DialogService
 @inject ToastService Toast
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Departments - HR</PageTitle>
+<PageTitle>@Localizer["Departments_PageTitle"]</PageTitle>
 <KeyboardShortcutHandler OnShortcut="HandleKeyboardShortcut" />
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
     <PageBreadcrumb Items="_breadcrumbItems">
         <Actions>
             <MudMenu Icon="@Icons.Material.Filled.FileDownload" 
-                     Label="Export" 
+                     Label="@Localizer["Common_Export"]" 
                      Variant="Variant.Outlined" 
                      Color="Color.Default" 
                      Size="Size.Small"
                      EndIcon="@Icons.Material.Filled.ArrowDropDown">
                 <MudMenuItem Icon="@Icons.Material.Filled.TableView" OnClick="@(() => ExportToCsv())">
-                    Export to CSV
+                    @Localizer["Common_ExportToCsv"]
                 </MudMenuItem>
                 <MudMenuItem Icon="@Icons.Material.Filled.PictureAsPdf" OnClick="@(() => ExportToPdf())">
-                    Export to PDF
+                    @Localizer["Common_ExportToPdf"]
                 </MudMenuItem>
                 <MudMenuItem Icon="@Icons.Material.Filled.Description" OnClick="@(() => ExportToExcel())">
-                    Export to Excel
+                    @Localizer["Common_ExportToExcel"]
                 </MudMenuItem>
                 <MudDivider />
                 <MudMenuItem Icon="@Icons.Material.Filled.Print" OnClick="@(() => Print())">
-                    Print
+                    @Localizer["Common_Print"]
                 </MudMenuItem>
             </MudMenu>
-            <MudTooltip Text="Create a new department">
+            <MudTooltip Text="@Localizer["Departments_AddDepartmentTooltip"]">
                 <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
-                    Add Department
+                    @Localizer["Departments_AddDepartment"]
                 </MudButton>
             </MudTooltip>
         </Actions>
@@ -50,9 +51,9 @@
         <div>
             <MudText Typo="Typo.h4" GutterBottom="true">
                 <MudIcon Icon="@Icons.Material.Filled.Business" Class="mr-2" />
-                Departments
+                @Localizer["Departments_Title"]
             </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">Organize your company structure</MudText>
+            <MudText Typo="Typo.body1" Color="Color.Secondary">@Localizer["Departments_Subtitle"]</MudText>
         </div>
     </div>
 
@@ -68,13 +69,13 @@
             @errorMessage
         </MudAlert>
         <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-2">
-            Check the browser console for more details.
+            @Localizer["Departments_CheckConsole"]
         </MudText>
     }
     else if (departments == null || !departments.Any())
     {
         <MudAlert Severity="Severity.Info" Variant="Variant.Filled" Icon="@Icons.Material.Filled.Info">
-            No departments found. Click "Add Department" to create your first department.
+            @Localizer["Departments_NoDepartments"]
         </MudAlert>
     }
     else
@@ -95,11 +96,11 @@
                                 </div>
                                 @if (dept.IsActive)
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">Active</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Variant="Variant.Filled">@Localizer["Departments_Active"]</MudChip>
                                 }
                                 else
                                 {
-                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">Inactive</MudChip>
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Variant="Variant.Filled">@Localizer["Departments_Inactive"]</MudChip>
                                 }
                             </div>
 
@@ -129,7 +130,7 @@
                             {
                                 <div class="d-flex align-center mb-2">
                                     <MudIcon Icon="@Icons.Material.Filled.AccountTree" Size="Size.Small" Class="mr-1" Color="Color.Secondary" />
-                                    <MudText Typo="Typo.body2" Color="Color.Secondary">Part of @dept.ParentDepartmentName</MudText>
+                                    <MudText Typo="Typo.body2" Color="Color.Secondary">@string.Format(Localizer["Departments_PartOf"], dept.ParentDepartmentName)</MudText>
                                 </div>
                             }
 
@@ -139,7 +140,7 @@
                                 <div class="d-flex align-center">
                                     <MudIcon Icon="@Icons.Material.Filled.People" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
                                     <MudText Typo="Typo.body2">
-                                        <strong>@dept.EmployeeCount</strong> @(dept.EmployeeCount == 1 ? "Employee" : "Employees")
+                                        <strong>@dept.EmployeeCount</strong> @(dept.EmployeeCount == 1 ? Localizer["Departments_Employee_Singular"] : Localizer["Departments_Employee_Plural"])
                                     </MudText>
                                 </div>
 
@@ -148,7 +149,7 @@
                                     <div class="d-flex align-center">
                                         <MudIcon Icon="@Icons.Material.Filled.AccountTree" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
                                         <MudText Typo="Typo.body2">
-                                            <strong>@dept.SubDepartmentCount</strong> Sub-department@(dept.SubDepartmentCount == 1 ? "" : "s")
+                                            <strong>@dept.SubDepartmentCount</strong> @(dept.SubDepartmentCount == 1 ? Localizer["Departments_SubDepartment_Singular"] : Localizer["Departments_SubDepartment_Plural"])
                                         </MudText>
                                     </div>
                                 }
@@ -156,7 +157,7 @@
                                 @if (dept.Managers != null && dept.Managers.Any())
                                 {
                                     <div class="mt-2">
-                                        <MudText Typo="Typo.body2" Class="mb-1"><strong>Management:</strong></MudText>
+                                        <MudText Typo="Typo.body2" Class="mb-1"><strong>@Localizer["Departments_Management"]</strong></MudText>
                                         @foreach (var manager in dept.Managers.Take(2))
                                         {
                                             <div class="d-flex align-center ml-4 mb-1">
@@ -176,7 +177,7 @@
                                         @if (dept.Managers.Count > 2)
                                         {
                                             <MudText Typo="Typo.body2" Color="Color.Secondary" Class="ml-4">
-                                                +@(dept.Managers.Count - 2) more manager@(dept.Managers.Count - 2 == 1 ? "" : "s")
+                                                @string.Format(Localizer["Departments_MoreManagers"], dept.Managers.Count - 2, (dept.Managers.Count - 2) == 1 ? "" : "s")
                                             </MudText>
                                         }
                                     </div>
@@ -186,21 +187,21 @@
                                     <div class="d-flex align-center">
                                         <MudIcon Icon="@Icons.Material.Filled.Person" Size="Size.Small" Class="mr-2" Color="Color.Secondary" />
                                         <MudText Typo="Typo.body2" Color="Color.Secondary">
-                                            No managers assigned
+                                            @Localizer["Departments_NoManagers"]
                                         </MudText>
                                     </div>
                                 }
                             </MudStack>
                         </MudCardContent>
                         <MudCardActions>
-                            <MudTooltip Text="View department details">
+                            <MudTooltip Text="@Localizer["Departments_ViewTooltip"]">
                                 <MudButton Variant="Variant.Text" Color="Color.Primary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Visibility" OnClick="() => ViewDepartment(dept.Id)">
-                                    View
+                                    @Localizer["Departments_View"]
                                 </MudButton>
                             </MudTooltip>
-                            <MudTooltip Text="Edit department information">
+                            <MudTooltip Text="@Localizer["Departments_EditTooltip"]">
                                 <MudButton Variant="Variant.Text" Color="Color.Secondary" Size="Size.Small" StartIcon="@Icons.Material.Filled.Edit" OnClick="() => EditDepartment(dept.Id)">
-                                    Edit
+                                    @Localizer["Departments_Edit"]
                                 </MudButton>
                             </MudTooltip>
                         </MudCardActions>
@@ -210,7 +211,7 @@
         </MudGrid>
 
         <MudText Typo="Typo.caption" Color="Color.Secondary" Class="mt-3">
-            Showing @departments.Count() department(s)
+            @string.Format(Localizer["Departments_ShowingCount"], departments.Count())
         </MudText>
     }
 </MudContainer>
@@ -235,7 +236,7 @@
         }
         catch (Exception ex)
         {
-            errorMessage = $"Error loading departments: {ex.Message}";
+            errorMessage = string.Format(Localizer["Departments_Error_Loading"], ex.Message);
             Console.WriteLine(errorMessage);
             Console.WriteLine($"Stack trace: {ex.StackTrace}");
             departments = Array.Empty<DepartmentDto>();
@@ -261,17 +262,17 @@
         Navigation.NavigateTo($"/hr/departments/{id}/edit");
     }
 
-    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems = new()
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => new()
     {
-        new() { Text = "Dashboard", Href = "/dashboard" },
+        new() { Text = Localizer["Common_Dashboard"], Href = "/dashboard" },
         new() 
         { 
-            Text = "HR", 
+            Text = Localizer["Common_HR"], 
             Href = "/hr",
             Icon = Icons.Material.Filled.People,
             SubModules = ModuleBreadcrumbBuilder.BuildSubModules(HRModuleRegistry.Definition)
         },
-        new() { Text = "Departments", Href = "/hr/departments", Icon = Icons.Material.Filled.Business }
+        new() { Text = Localizer["Departments_Breadcrumb"], Href = "/hr/departments", Icon = Icons.Material.Filled.Business }
     };
 
     private async Task HandleKeyboardShortcut(string shortcut)
@@ -288,7 +289,7 @@
                 OpenCreateDialog();
                 break;
             case "question":
-                await DialogService.ShowAsync<KeyboardShortcutsDialog>("Keyboard Shortcuts");
+                await DialogService.ShowAsync<KeyboardShortcutsDialog>(Localizer["Departments_KeyboardShortcuts"]);
                 break;
         }
     }
@@ -310,22 +311,22 @@
         var fileName = $"departments-export-{DateTime.Now:yyyy-MM-dd}.csv";
 
         await JS.InvokeVoidAsync("downloadFile", fileName, base64, "text/csv");
-        Toast.Success($"Exported {departmentsToExport.Count()} department(s) to CSV");
+        Toast.Success(string.Format(Localizer["Departments_ExportedToCsv"], departmentsToExport.Count()));
     }
 
     private void ExportToPdf()
     {
-        Toast.Info("PDF export coming soon");
+        Toast.Info(Localizer["EmployeeList_PdfComingSoon"]);
     }
 
     private void ExportToExcel()
     {
-        Toast.Info("Excel export coming soon");
+        Toast.Info(Localizer["EmployeeList_ExcelComingSoon"]);
     }
 
     private void Print()
     {
-        Toast.Info("Print view coming soon");
+        Toast.Info(Localizer["EmployeeList_PrintComingSoon"]);
     }
 }
 

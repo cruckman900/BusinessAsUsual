@@ -1,0 +1,70 @@
+@using MudBlazor
+@using Mining.Application.DTOs
+
+<MudDialog>
+    <DialogContent>
+        <MudForm>
+            <MudSelect T="Guid" Label="Site" @bind-Value="_siteId" Required="true">
+                @foreach (var site in Sites)
+                {
+                    <MudSelectItem T="Guid" Value="@site.Id">@site.Name</MudSelectItem>
+                }
+            </MudSelect>
+            <MudTextField T="string" Label="Name" @bind-Value="_name" Class="mt-3" Required="true" />
+            <MudTextField T="string" Label="Permit Number" @bind-Value="_permitNumber" Class="mt-3" />
+            <MudSelect T="string" Label="Permit Type" @bind-Value="_permitType" Class="mt-3">
+                @foreach (var type in PermitTypes)
+                {
+                    <MudSelectItem T="string" Value="@type">@type</MudSelectItem>
+                }
+            </MudSelect>
+            <MudTextField T="string" Label="Issuing Authority" @bind-Value="_issuingAuthority" Class="mt-3" />
+            <MudDatePicker Label="Issued Date" @bind-Date="_issuedDate" Class="mt-3" />
+            <MudDatePicker Label="Expiration Date" @bind-Date="_expirationDate" Class="mt-3" />
+            <MudTextField T="string" Label="Notes" @bind-Value="_notes" Lines="2" Class="mt-3" />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" Variant="Variant.Filled" OnClick="Submit">Save</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter] private IMudDialogInstance MudDialog { get; set; } = default!;
+    [Parameter] public List<ExtractionSiteDto> Sites { get; set; } = new();
+    [Parameter] public List<string> PermitTypes { get; set; } = new();
+
+    private Guid _siteId;
+    private string _name = string.Empty;
+    private string? _permitNumber;
+    private string _permitType = "Operating";
+    private string? _issuingAuthority;
+    private DateTime? _issuedDate = DateTime.UtcNow;
+    private DateTime? _expirationDate = DateTime.UtcNow.AddYears(1);
+    private string? _notes;
+
+    protected override void OnInitialized()
+    {
+        _siteId = Sites.FirstOrDefault()?.Id ?? Guid.Empty;
+        _permitType = PermitTypes.FirstOrDefault() ?? "Operating";
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private void Submit()
+    {
+        var request = new CreatePermitRequest
+        {
+            ExtractionSiteId = _siteId,
+            Name = _name,
+            PermitNumber = _permitNumber,
+            PermitType = _permitType,
+            IssuingAuthority = _issuingAuthority,
+            IssuedDate = _issuedDate ?? DateTime.UtcNow,
+            ExpirationDate = _expirationDate ?? DateTime.UtcNow.AddYears(1),
+            Notes = _notes
+        };
+        MudDialog.Close(DialogResult.Ok(request));
+    }
+}

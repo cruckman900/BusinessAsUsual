@@ -27,6 +27,15 @@ public class ResxLocalizationService
     {
         ("Main Shell (BusinessAsUsual.Web) - Shared Resources", "frontend/BusinessAsUsual.Web/Resources", "SharedResources", "en-US"),
         ("CRM.Web - Shared Resources", "services/CRM/CRM.Web/Resources", "SharedResources", "en-US"),
+        ("Finance.Web - Shared Resources", "services/Finance/Finance.Web/Resources", "SharedResources", "en-US"),
+        ("HR.Web - Shared Resources", "services/HR/HR.Web/Resources", "SharedResources", "en-US"),
+        // HR.Web's ValidationMessages.resx has no culture suffix on its base file (it's the
+        // neutral/default resource compiled directly into the main assembly, per .resx/satellite
+        // assembly conventions - renaming it to ValidationMessages.en-US.resx would turn it into
+        // an en-US-only satellite and break the fallback for any other/neutral culture). The
+        // empty string BaseCultureCode below is a sentinel handled by GetCatalogs()/
+        // GetCultureFilePath() to mean "base file has no culture suffix".
+        ("HR.Web - Validation Messages", "services/HR/HR.Web/Resources", "ValidationMessages", ""),
         ("Shared UI (BusinessAsUsual.Shared.UI) - Shared Resources", "shared/BusinessAsUsual.Shared.UI/Resources", "SharedUIResources", "en-US"),
         ("Shared UI (BusinessAsUsual.Shared.UI) - MudBlazor Overrides", "shared/BusinessAsUsual.Shared.UI/Localization", "MudBlazorResources", "en-US"),
     };
@@ -70,7 +79,12 @@ public class ResxLocalizationService
         foreach (var known in KnownCatalogs)
         {
             var directory = Path.GetFullPath(Path.Combine(RepositoryRoot, known.RelativeDirectory));
-            var baseFilePath = Path.Combine(directory, $"{known.FileNamePrefix}.{known.BaseCultureCode}.resx");
+            // An empty BaseCultureCode means the base/neutral .resx has no culture suffix at all
+            // (e.g. "ValidationMessages.resx" rather than "ValidationMessages.en-US.resx").
+            var baseFileName = string.IsNullOrEmpty(known.BaseCultureCode)
+                ? $"{known.FileNamePrefix}.resx"
+                : $"{known.FileNamePrefix}.{known.BaseCultureCode}.resx";
+            var baseFilePath = Path.Combine(directory, baseFileName);
 
             if (!File.Exists(baseFilePath))
             {

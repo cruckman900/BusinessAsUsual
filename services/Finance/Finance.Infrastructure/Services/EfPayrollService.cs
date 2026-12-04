@@ -29,6 +29,7 @@ public sealed class EfPayrollService : IPayrollService
     private IQueryable<PayRun> ScopedPayRuns => _db.PayRuns.Include(r => r.Lines).Where(r => r.CompanyId == _tenant.CompanyId);
 
     public async Task IngestTimesheetAsync(
+        Guid companyId,
         string sourceTimesheetId,
         string employeeId,
         string employeeName,
@@ -36,7 +37,14 @@ public sealed class EfPayrollService : IPayrollService
         decimal totalWorkedHours,
         CancellationToken cancellationToken = default)
     {
-        var exists = await ScopedTimesheets.AnyAsync(t => t.SourceTimesheetId == sourceTimesheetId, cancellationToken);
+        // companyId comes from the event payload rather than ITenantContext:
+        // this runs inside a background/broker event-consumer DI scope, which
+        // has no HTTP request and therefore no TenantResolutionMiddleware to
+        // populate ITenantContext - reading _tenant.CompanyId here would throw
+        // "Tenant context has not been resolved".
+        var exists = await _db.ReceivedTimesheets
+            .Where(t => t.CompanyId == companyId)
+            .AnyAsync(t => t.SourceTimesheetId == sourceTimesheetId, cancellationToken);
         if (exists)
         {
             _logger.LogDebug("Duplicate timesheet {SourceTimesheetId} ignored", sourceTimesheetId);
@@ -45,7 +53,7 @@ public sealed class EfPayrollService : IPayrollService
 
         var received = new ReceivedTimesheet
         {
-            CompanyId = _tenant.CompanyId,
+            CompanyId = companyId,
             SourceTimesheetId = sourceTimesheetId,
             EmployeeId = employeeId,
             EmployeeName = employeeName,
@@ -65,6 +73,27 @@ public sealed class EfPayrollService : IPayrollService
     {
         var result = await ScopedTimesheets.OrderByDescending(t => t.WorkDate).ToListAsync();
         return result.Select(MapPending);
+    }
+
+    public async Task DeletePendingTimesheetAsync(string id)
+    {
+        var timesheet = await ScopedTimesheets.FirstOrDefaultAsync(t => t.Id == id);
+        if (timesheet is null)
+        {
+            return;
+        }
+
+        if (timesheet.IsProcessed)
+        {
+            throw new InvalidOperationException(
+                $"Timesheet {id} has already been processed into pay run {timesheet.PayRunId} and cannot be deleted.");
+        }
+
+        _db.ReceivedTimesheets.Remove(timesheet);
+        await _db.SaveChangesAsync();
+
+        _logger.LogInformation("Deleted stray pending timesheet {Id} ({Hours}h) for employee {EmployeeId}",
+            id, timesheet.TotalWorkedHours, timesheet.EmployeeId);
     }
 
     public async Task<IEnumerable<PayRunDto>> GetPayRunsAsync()

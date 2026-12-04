@@ -1,10 +1,15 @@
 @page "/courses"
+@page "/lms/courses"
 @using LMS.Domain.Repositories
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ICourseRepository CourseRepository
 
 <PageTitle>Course Catalog</PageTitle>
 
-<MudContainer MaxWidth="MaxWidth.Large" Class="mt-4">
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
     <MudText Typo="Typo.h3" Class="mb-4">📚 Course Catalog</MudText>
 
     @if (courses == null)
@@ -46,9 +51,13 @@
                             </MudText>
                         </MudCardContent>
                         <MudCardActions>
-                            <MudButton Variant="Variant.Text" Color="Color.Primary" 
-                                       Href="@($"/builder/{course.Id}")">
-                                View in Builder
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" 
+                                       Href="@($"/lms/courses/{course.Id}")">
+                                View Course
+                            </MudButton>
+                            <MudButton Variant="Variant.Text" Color="Color.Secondary" 
+                                       Href="@($"/lms/builder/{course.Id}")">
+                                Edit in Builder
                             </MudButton>
                         </MudCardActions>
                     </MudCard>
@@ -59,6 +68,9 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "Course Catalog");
+
     private List<LMS.Domain.Entities.Course>? courses;
 
     protected override async Task OnInitializedAsync()

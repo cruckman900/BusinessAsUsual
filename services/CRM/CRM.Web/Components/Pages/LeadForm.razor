@@ -1,6 +1,8 @@
 @page "/crm/leads/new"
 @page "/crm/leads/create"
 @page "/crm/leads/{Id}"
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject ILeadService LeadService
 @inject NavigationManager Navigation
 @inject ISnackbar Snackbar
@@ -9,15 +11,7 @@
 <PageTitle>@(IsEditMode ? Localizer["LeadForm_Title_Edit"] : Localizer["LeadForm_Title_New"])</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm/leads">@Localizer["LeadForm_Breadcrumb_Leads"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@(IsEditMode ? Localizer["LeadForm_Breadcrumb_Edit"] : Localizer["LeadForm_Breadcrumb_New"])</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" />
 
     <!-- Header -->
     <MudText Typo="Typo.h4" Class="mb-4">
@@ -190,6 +184,12 @@
     private LeadFormModel _model = new();
 
     private bool IsEditMode => !string.IsNullOrEmpty(Id) && Id != "new" && Id != "create";
+
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.BuildForDetail(
+        CrmModuleRegistry.Definition,
+        Localizer["LeadForm_Breadcrumb_Leads"].Value,
+        "/crm/leads",
+        (IsEditMode ? Localizer["LeadForm_Breadcrumb_Edit"] : Localizer["LeadForm_Breadcrumb_New"]).Value);
 
     protected override async Task OnInitializedAsync()
     {

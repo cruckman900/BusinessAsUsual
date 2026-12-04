@@ -1,0 +1,314 @@
+@page "/mining/reliability"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IInspectionRecordService InspectionService
+@inject IDowntimeEventService DowntimeService
+@inject IEquipmentUtilizationService UtilizationService
+@inject IEquipmentService EquipmentService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+
+<PageTitle>Equipment Reliability</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Speed" Class="mr-2" />
+            Equipment Reliability
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Inspection history, downtime tracking, MTBF/MTTR metrics, and utilization readings
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudTabs Elevation="2" Rounded="true" ApplyEffectsToContainer="true">
+            <MudTabPanel Text="Reliability Metrics">
+                <MudCard Class="mt-3">
+                    <MudCardContent>
+                        <MudSimpleTable Hover="true" Dense="true">
+                            <thead>
+                                <tr><th>Equipment</th><th>Failures</th><th>MTBF (hrs)</th><th>MTTR (hrs)</th></tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var m in _metrics)
+                                {
+                                    <tr>
+                                        <td>@m.EquipmentName</td>
+                                        <td>@m.FailureCount</td>
+                                        <td>@(m.MeanTimeBetweenFailuresHours?.ToString("F1") ?? "N/A")</td>
+                                        <td>@(m.MeanTimeToRepairHours?.ToString("F1") ?? "N/A")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </MudSimpleTable>
+                        @if (!_metrics.Any())
+                        {
+                            <MudAlert Severity="Severity.Info" Class="mt-4">No reliability data yet.</MudAlert>
+                        }
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Downtime Events">
+                <MudCard Class="mt-3">
+                    <MudCardHeader>
+                        <CardHeaderActions>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDowntimeDialog">
+                                Log Downtime
+                            </MudButton>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <CustomDataGrid TItem="DowntimeEventDto" Items="@_downtimeEvents" RowsPerPage="25" Striped="true" Filterable="true">
+                            <ChildContent>
+                                <PropertyColumn Property="x => x.EquipmentName" Title="Equipment" T="DowntimeEventDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.Reason" Title="Reason" T="DowntimeEventDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.StartedAtUtc" Title="Started" T="DowntimeEventDto" TProperty="DateTime" Format="g" />
+                                <PropertyColumn Property="x => x.EndedAtUtc" Title="Ended" T="DowntimeEventDto" TProperty="DateTime?" Format="g" />
+                                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="DowntimeEventDto">
+                                    <CellTemplate>
+                                        @if (context.Item.EndedAtUtc == null)
+                                        {
+                                            <MudIconButton Icon="@Icons.Material.Filled.CheckCircle" Size="Size.Small" Color="Color.Success" OnClick="@(() => ResolveDowntime(context.Item))" title="Resolve" />
+                                        }
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteDowntime(context.Item))" title="Delete" />
+                                    </CellTemplate>
+                                </TemplateColumn>
+                            </ChildContent>
+                        </CustomDataGrid>
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Inspection History">
+                <MudCard Class="mt-3">
+                    <MudCardHeader>
+                        <CardHeaderActions>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateInspectionDialog">
+                                Add Inspection
+                            </MudButton>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <CustomDataGrid TItem="InspectionRecordDto" Items="@_inspections" RowsPerPage="25" Striped="true" Filterable="true">
+                            <ChildContent>
+                                <PropertyColumn Property="x => x.EquipmentName" Title="Equipment" T="InspectionRecordDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.InspectorName" Title="Inspector" T="InspectionRecordDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.InspectionDate" Title="Date" T="InspectionRecordDto" TProperty="DateTime" Format="d" />
+                                <PropertyColumn Property="x => x.Result" Title="Result" T="InspectionRecordDto" TProperty="string" />
+                                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="InspectionRecordDto">
+                                    <CellTemplate>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteInspection(context.Item))" title="Delete" />
+                                    </CellTemplate>
+                                </TemplateColumn>
+                            </ChildContent>
+                        </CustomDataGrid>
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+
+            <MudTabPanel Text="Utilization">
+                <MudCard Class="mt-3">
+                    <MudCardHeader>
+                        <CardHeaderActions>
+                            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateUtilizationDialog">
+                                Add Reading
+                            </MudButton>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent>
+                        <CustomDataGrid TItem="EquipmentUtilizationReadingDto" Items="@_utilizationReadings" RowsPerPage="25" Striped="true" Filterable="true">
+                            <ChildContent>
+                                <PropertyColumn Property="x => x.EquipmentName" Title="Equipment" T="EquipmentUtilizationReadingDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.MetricType" Title="Metric" T="EquipmentUtilizationReadingDto" TProperty="string" />
+                                <PropertyColumn Property="x => x.Value" Title="Value" T="EquipmentUtilizationReadingDto" TProperty="double" />
+                                <PropertyColumn Property="x => x.RecordedAtUtc" Title="Recorded" T="EquipmentUtilizationReadingDto" TProperty="DateTime" Format="g" />
+                                <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="EquipmentUtilizationReadingDto">
+                                    <CellTemplate>
+                                        <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteUtilization(context.Item))" title="Delete" />
+                                    </CellTemplate>
+                                </TemplateColumn>
+                            </ChildContent>
+                        </CustomDataGrid>
+                    </MudCardContent>
+                </MudCard>
+            </MudTabPanel>
+        </MudTabs>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Equipment Reliability");
+
+    private bool _loading = true;
+    private List<EquipmentDto> _equipment = new();
+    private List<EquipmentReliabilityMetricsDto> _metrics = new();
+    private List<DowntimeEventDto> _downtimeEvents = new();
+    private List<InspectionRecordDto> _inspections = new();
+    private List<EquipmentUtilizationReadingDto> _utilizationReadings = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _loading = true;
+        try
+        {
+            _equipment = (await EquipmentService.GetAllAsync()).ToList();
+            _metrics = (await DowntimeService.GetReliabilityMetricsAsync()).ToList();
+            _downtimeEvents = (await DowntimeService.GetAllAsync()).ToList();
+            _inspections = (await InspectionService.GetAllAsync()).ToList();
+            _utilizationReadings = (await UtilizationService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading reliability data: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task RefreshAll()
+    {
+        _metrics = (await DowntimeService.GetReliabilityMetricsAsync()).ToList();
+        _downtimeEvents = (await DowntimeService.GetAllAsync()).ToList();
+        _inspections = (await InspectionService.GetAllAsync()).ToList();
+        _utilizationReadings = (await UtilizationService.GetAllAsync()).ToList();
+    }
+
+    private async Task OpenCreateDowntimeDialog()
+    {
+        var parameters = new DialogParameters<DowntimeEventForm> { { x => x.Equipment, _equipment } };
+        var dialog = await DialogService.ShowAsync<DowntimeEventForm>("Log Downtime", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreateDowntimeEventRequest request })
+        {
+            try
+            {
+                await DowntimeService.CreateAsync(request);
+                Snackbar.Add("Downtime event logged", Severity.Success);
+                await RefreshAll();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task ResolveDowntime(DowntimeEventDto item)
+    {
+        try
+        {
+            await DowntimeService.ResolveAsync(item.Id, new ResolveDowntimeEventRequest { EndedAtUtc = DateTime.UtcNow });
+            Snackbar.Add("Downtime resolved", Severity.Success);
+            await RefreshAll();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task DeleteDowntime(DowntimeEventDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync("Delete Downtime Event", "Delete this downtime event?", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed != true) return;
+        try
+        {
+            await DowntimeService.DeleteAsync(item.Id);
+            Snackbar.Add("Downtime event deleted", Severity.Success);
+            await RefreshAll();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task OpenCreateInspectionDialog()
+    {
+        var parameters = new DialogParameters<InspectionRecordForm> { { x => x.Equipment, _equipment } };
+        var dialog = await DialogService.ShowAsync<InspectionRecordForm>("Add Inspection", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreateInspectionRecordRequest request })
+        {
+            try
+            {
+                await InspectionService.CreateAsync(request);
+                Snackbar.Add("Inspection recorded", Severity.Success);
+                await RefreshAll();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteInspection(InspectionRecordDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync("Delete Inspection", "Delete this inspection record?", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed != true) return;
+        try
+        {
+            await InspectionService.DeleteAsync(item.Id);
+            Snackbar.Add("Inspection deleted", Severity.Success);
+            await RefreshAll();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task OpenCreateUtilizationDialog()
+    {
+        var parameters = new DialogParameters<UtilizationReadingForm> { { x => x.Equipment, _equipment } };
+        var dialog = await DialogService.ShowAsync<UtilizationReadingForm>("Add Utilization Reading", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreateEquipmentUtilizationReadingRequest request })
+        {
+            try
+            {
+                await UtilizationService.CreateAsync(request);
+                Snackbar.Add("Utilization reading recorded", Severity.Success);
+                await RefreshAll();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task DeleteUtilization(EquipmentUtilizationReadingDto item)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync("Delete Reading", "Delete this utilization reading?", yesText: "Delete", cancelText: "Cancel");
+        if (confirmed != true) return;
+        try
+        {
+            await UtilizationService.DeleteAsync(item.Id);
+            Snackbar.Add("Reading deleted", Severity.Success);
+            await RefreshAll();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+        }
+    }
+}

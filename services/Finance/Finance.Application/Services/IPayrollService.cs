@@ -12,6 +12,7 @@ public interface IPayrollService
 {
     /// <summary>Ingest a timesheet submitted by HR. Idempotent by source timesheet id.</summary>
     Task IngestTimesheetAsync(
+        Guid companyId,
         string sourceTimesheetId,
         string employeeId,
         string employeeName,
@@ -20,6 +21,12 @@ public interface IPayrollService
         CancellationToken cancellationToken = default);
 
     Task<IEnumerable<PendingTimesheetDto>> GetPendingTimesheetsAsync();
+
+    /// <summary>
+    /// One-off cleanup helper: removes a pending (unprocessed) ReceivedTimesheet
+    /// by its Id. Throws if the timesheet is already part of a pay run.
+    /// </summary>
+    Task DeletePendingTimesheetAsync(string id);
 
     Task<IEnumerable<PayRunDto>> GetPayRunsAsync();
 

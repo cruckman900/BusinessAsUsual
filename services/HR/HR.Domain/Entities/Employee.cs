@@ -84,6 +84,7 @@ public enum EmploymentStatus
 
 public enum EmploymentType
 {
+    Unspecified,
     FullTime,
     PartTime,
     Contract,

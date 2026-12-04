@@ -1,23 +1,22 @@
 @page "/finance/payroll"
 @rendermode InteractiveServer
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@using Finance.Web.Resources
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResources> Localizer
 
-<PageTitle>Payroll</PageTitle>
+<PageTitle>@Localizer["Payroll_PageTitle"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/finance">Finance</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Payroll</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems" Class="mb-3" />
 
     <MudText Typo="Typo.h4" GutterBottom="true">
         <MudIcon Icon="@Icons.Material.Filled.AccountBalanceWallet" Class="mr-2" />
-        Payroll
+        @Localizer["Payroll_Title"]
     </MudText>
     <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
-        Run pay cycles and manage deductions
+        @Localizer["Payroll_Subtitle"]
     </MudText>
 
     <MudGrid Spacing="3">
@@ -25,14 +24,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.PlaylistAddCheck" Size="Size.Large" Color="Color.Primary" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Pay Runs</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Payroll_PayRuns_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Process and review payroll cycles
+                        @Localizer["Payroll_PayRuns_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/payroll/pay-runs">
-                        View Pay Runs
+                        @Localizer["Payroll_PayRuns_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -42,14 +41,14 @@
             <MudCard Class="mud-card-hover d-flex flex-column" Style="height: 100%;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.RemoveCircleOutline" Size="Size.Large" Color="Color.Warning" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true">Deductions</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true">@Localizer["Payroll_Deductions_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Manage taxes, benefits, and withholdings
+                        @Localizer["Payroll_Deductions_Description"]
                     </MudText>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Href="/finance/payroll/deductions">
-                        View Deductions
+                        @Localizer["Payroll_Deductions_ViewButton"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -59,15 +58,15 @@
             <MudCard Class="d-flex flex-column" Style="height: 100%; opacity: 0.6;">
                 <MudCardContent Class="text-center pa-6 flex-grow-1">
                     <MudIcon Icon="@Icons.Material.Filled.Settings" Size="Size.Large" Color="Color.Default" Class="mb-4" />
-                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">Configuration</MudText>
+                    <MudText Typo="Typo.h6" GutterBottom="true" Color="Color.Secondary">@Localizer["Payroll_Configuration_Title"]</MudText>
                     <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
-                        Manage employee wages, tax rates, and deductions
+                        @Localizer["Payroll_Configuration_Description"]
                     </MudText>
-                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Class="mt-2">Coming Soon</MudChip>
+                    <MudChip T="string" Size="Size.Small" Color="Color.Default" Class="mt-2">@Localizer["Payroll_Configuration_ComingSoon"]</MudChip>
                 </MudCardContent>
                 <MudCardActions>
                     <MudButton Variant="Variant.Text" Color="Color.Primary" FullWidth="true" Disabled="true">
-                        Configure Payroll
+                        @Localizer["Payroll_Configuration_Button"]
                     </MudButton>
                 </MudCardActions>
             </MudCard>
@@ -85,3 +84,8 @@
         box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15) !important;
     }
 </style>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(FinanceModuleRegistry.Definition, "Payroll");
+}

@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Common -->
+  <data name="Common_Dashboard" xml:space="preserve"><value>仪表板</value></data>
+  <data name="Common_HR" xml:space="preserve"><value>人力资源</value></data>
+  <data name="Common_Employees" xml:space="preserve"><value>员工</value></data>
+  <data name="Common_NotAssigned" xml:space="preserve"><value>未分配</value></data>
+  <data name="Common_NotProvided" xml:space="preserve"><value>未提供</value></data>
+  <data name="Common_Active" xml:space="preserve"><value>在职</value></data>
+  <data name="Common_Export" xml:space="preserve"><value>导出</value></data>
+  <data name="Common_ExportToCsv" xml:space="preserve"><value>导出为CSV</value></data>
+  <data name="Common_ExportToPdf" xml:space="preserve"><value>导出为PDF</value></data>
+  <data name="Common_ExportToExcel" xml:space="preserve"><value>导出为Excel</value></data>
+  <data name="Common_Print" xml:space="preserve"><value>打印</value></data>
+  <data name="Common_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Common_EmploymentType_FullTime" xml:space="preserve"><value>全职</value></data>
+  <data name="Common_EmploymentType_PartTime" xml:space="preserve"><value>兼职</value></data>
+  <data name="Common_EmploymentType_Contract" xml:space="preserve"><value>合同工</value></data>
+  <data name="Common_EmploymentType_Temporary" xml:space="preserve"><value>临时工</value></data>
+  <data name="Common_EmploymentType_Intern" xml:space="preserve"><value>实习生</value></data>
+  <data name="Common_EmploymentType_Unspecified" xml:space="preserve"><value>未指定</value></data>
+  <data name="Common_Status_Active" xml:space="preserve"><value>在职</value></data>
+  <data name="Common_Status_OnLeave" xml:space="preserve"><value>休假中</value></data>
+  <data name="Common_Status_Terminated" xml:space="preserve"><value>已离职</value></data>
+
+  <!-- EmployeeList -->
+  <data name="EmployeeList_PageTitle" xml:space="preserve"><value>员工 - 人力资源</value></data>
+  <data name="EmployeeList_Title" xml:space="preserve"><value>员工</value></data>
+  <data name="EmployeeList_Subtitle" xml:space="preserve"><value>管理您组织的员工队伍</value></data>
+  <data name="EmployeeList_AddEmployee" xml:space="preserve"><value>添加员工</value></data>
+  <data name="EmployeeList_NoEmployees" xml:space="preserve"><value>未找到员工。点击“添加员工”创建您的第一条员工记录。</value></data>
+  <data name="EmployeeList_SearchPlaceholder" xml:space="preserve"><value>搜索员工...</value></data>
+  <data name="EmployeeList_Column_EmployeeId" xml:space="preserve"><value>员工编号</value></data>
+  <data name="EmployeeList_Column_Name" xml:space="preserve"><value>姓名</value></data>
+  <data name="EmployeeList_Column_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="EmployeeList_Column_Department" xml:space="preserve"><value>部门</value></data>
+  <data name="EmployeeList_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="EmployeeList_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="EmployeeList_ViewDetails" xml:space="preserve"><value>查看详情</value></data>
+  <data name="EmployeeList_EditEmployee" xml:space="preserve"><value>编辑员工</value></data>
+  <data name="EmployeeList_ExportedToCsv" xml:space="preserve"><value>已将{0}名员工导出为CSV</value></data>
+  <data name="EmployeeList_PdfComingSoon" xml:space="preserve"><value>PDF导出即将推出</value></data>
+  <data name="EmployeeList_ExcelComingSoon" xml:space="preserve"><value>Excel导出即将推出</value></data>
+  <data name="EmployeeList_PrintComingSoon" xml:space="preserve"><value>打印视图即将推出</value></data>
+
+  <!-- EmployeeForm -->
+  <data name="EmployeeForm_PageTitle_Edit" xml:space="preserve"><value>编辑员工 - 人力资源</value></data>
+  <data name="EmployeeForm_PageTitle_Create" xml:space="preserve"><value>创建员工 - 人力资源</value></data>
+  <data name="EmployeeForm_Header_Edit" xml:space="preserve"><value>编辑员工</value></data>
+  <data name="EmployeeForm_Header_Create" xml:space="preserve"><value>创建新员工</value></data>
+  <data name="EmployeeForm_Subtitle_Edit" xml:space="preserve"><value>请在下方更新员工信息</value></data>
+  <data name="EmployeeForm_Subtitle_Create" xml:space="preserve"><value>请输入员工详细信息以创建新记录</value></data>
+  <data name="EmployeeForm_Section_PersonalInformation" xml:space="preserve"><value>个人信息</value></data>
+  <data name="EmployeeForm_Field_FirstName" xml:space="preserve"><value>名</value></data>
+  <data name="EmployeeForm_Field_LastName" xml:space="preserve"><value>姓</value></data>
+  <data name="EmployeeForm_Field_WorkEmail" xml:space="preserve"><value>工作邮箱</value></data>
+  <data name="EmployeeForm_Field_PersonalEmail" xml:space="preserve"><value>个人邮箱</value></data>
+  <data name="EmployeeForm_Field_PhoneNumber" xml:space="preserve"><value>电话号码</value></data>
+  <data name="EmployeeForm_Field_DateOfBirth" xml:space="preserve"><value>出生日期</value></data>
+  <data name="EmployeeForm_Section_AddressInformation" xml:space="preserve"><value>地址信息</value></data>
+  <data name="EmployeeForm_Field_AddressLine1" xml:space="preserve"><value>地址行1</value></data>
+  <data name="EmployeeForm_Field_AddressLine2" xml:space="preserve"><value>地址行2</value></data>
+  <data name="EmployeeForm_Field_City" xml:space="preserve"><value>城市</value></data>
+  <data name="EmployeeForm_Field_State" xml:space="preserve"><value>省/州</value></data>
+  <data name="EmployeeForm_Field_PostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="EmployeeForm_Field_Country" xml:space="preserve"><value>国家</value></data>
+  <data name="EmployeeForm_Section_EmergencyContact" xml:space="preserve"><value>紧急联系人</value></data>
+  <data name="EmployeeForm_Field_ContactName" xml:space="preserve"><value>联系人姓名</value></data>
+  <data name="EmployeeForm_Field_ContactPhone" xml:space="preserve"><value>联系人电话</value></data>
+  <data name="EmployeeForm_Field_Relationship" xml:space="preserve"><value>关系</value></data>
+  <data name="EmployeeForm_Section_EmploymentDetails" xml:space="preserve"><value>雇佣详情</value></data>
+  <data name="EmployeeForm_Field_JobTitle" xml:space="preserve"><value>职位名称</value></data>
+  <data name="EmployeeForm_Field_EmploymentType" xml:space="preserve"><value>雇佣类型</value></data>
+  <data name="EmployeeForm_Field_PrimaryDepartment" xml:space="preserve"><value>主要部门</value></data>
+  <data name="EmployeeForm_SelectDepartment" xml:space="preserve"><value>-- 选择部门 --</value></data>
+  <data name="EmployeeForm_Field_WorkLocation" xml:space="preserve"><value>工作地点</value></data>
+  <data name="EmployeeForm_Field_HireDate" xml:space="preserve"><value>入职日期</value></data>
+  <data name="EmployeeForm_Field_EmploymentStatus" xml:space="preserve"><value>雇佣状态</value></data>
+  <data name="EmployeeForm_Field_SalaryGrade" xml:space="preserve"><value>薪资等级</value></data>
+  <data name="EmployeeForm_Field_ReportsTo" xml:space="preserve"><value>汇报对象（经理）</value></data>
+  <data name="EmployeeForm_NoManager" xml:space="preserve"><value>-- 无经理 --</value></data>
+  <data name="EmployeeForm_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="EmployeeForm_Save" xml:space="preserve"><value>保存员工</value></data>
+  <data name="EmployeeForm_Saving" xml:space="preserve"><value>正在保存...</value></data>
+  <data name="EmployeeForm_Validation_FirstNameRequired" xml:space="preserve"><value>名为必填项</value></data>
+  <data name="EmployeeForm_Validation_FirstNameLength" xml:space="preserve"><value>名不能超过50个字符</value></data>
+  <data name="EmployeeForm_Validation_LastNameRequired" xml:space="preserve"><value>姓为必填项</value></data>
+  <data name="EmployeeForm_Validation_LastNameLength" xml:space="preserve"><value>姓不能超过50个字符</value></data>
+  <data name="EmployeeForm_Validation_EmailRequired" xml:space="preserve"><value>电子邮件为必填项</value></data>
+  <data name="EmployeeForm_Validation_EmailInvalid" xml:space="preserve"><value>电子邮件地址无效</value></data>
+  <data name="EmployeeForm_Validation_PersonalEmailInvalid" xml:space="preserve"><value>个人电子邮件地址无效</value></data>
+  <data name="EmployeeForm_Validation_PhoneInvalid" xml:space="preserve"><value>电话号码无效</value></data>
+  <data name="EmployeeForm_Validation_JobTitleRequired" xml:space="preserve"><value>职位名称为必填项</value></data>
+  <data name="EmployeeForm_Validation_StatusRequired" xml:space="preserve"><value>状态为必填项</value></data>
+  <data name="EmployeeForm_Error_LoadingDepartments" xml:space="preserve"><value>加载部门时出错：{0}</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployees" xml:space="preserve"><value>加载员工时出错：{0}</value></data>
+  <data name="EmployeeForm_Error_EmployeeNotFound" xml:space="preserve"><value>未找到员工</value></data>
+  <data name="EmployeeForm_Error_LoadingEmployee" xml:space="preserve"><value>加载员工时出错：{0}</value></data>
+  <data name="EmployeeForm_Error_SavingEmployee" xml:space="preserve"><value>保存员工时出错：{0}</value></data>
+  <data name="EmployeeForm_Success_Updated" xml:space="preserve"><value>员工更新成功</value></data>
+  <data name="EmployeeForm_Success_Created" xml:space="preserve"><value>员工创建成功</value></data>
+  <data name="EmployeeForm_Breadcrumb_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="EmployeeForm_Breadcrumb_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="EmployeeForm_KeyboardShortcuts" xml:space="preserve"><value>键盘快捷键</value></data>
+
+  <!-- Departments -->
+  <data name="Departments_PageTitle" xml:space="preserve"><value>部门 - 人力资源</value></data>
+  <data name="Departments_Title" xml:space="preserve"><value>部门</value></data>
+  <data name="Departments_Subtitle" xml:space="preserve"><value>组织您公司的架构</value></data>
+  <data name="Departments_AddDepartment" xml:space="preserve"><value>添加部门</value></data>
+  <data name="Departments_AddDepartmentTooltip" xml:space="preserve"><value>创建新部门</value></data>
+  <data name="Departments_CheckConsole" xml:space="preserve"><value>请查看浏览器控制台以获取更多详情。</value></data>
+  <data name="Departments_NoDepartments" xml:space="preserve"><value>未找到部门。点击“添加部门”创建您的第一个部门。</value></data>
+  <data name="Departments_Active" xml:space="preserve"><value>启用</value></data>
+  <data name="Departments_Inactive" xml:space="preserve"><value>停用</value></data>
+  <data name="Departments_Employee_Singular" xml:space="preserve"><value>员工</value></data>
+  <data name="Departments_Employee_Plural" xml:space="preserve"><value>员工</value></data>
+  <data name="Departments_SubDepartment_Singular" xml:space="preserve"><value>子部门</value></data>
+  <data name="Departments_SubDepartment_Plural" xml:space="preserve"><value>子部门</value></data>
+  <data name="Departments_PartOf" xml:space="preserve"><value>隶属于{0}</value></data>
+  <data name="Departments_Management" xml:space="preserve"><value>管理层：</value></data>
+  <data name="Departments_MoreManagers" xml:space="preserve"><value>还有{0}位经理{1}</value></data>
+  <data name="Departments_NoManagers" xml:space="preserve"><value>未分配经理</value></data>
+  <data name="Departments_ViewTooltip" xml:space="preserve"><value>查看部门详情</value></data>
+  <data name="Departments_View" xml:space="preserve"><value>查看</value></data>
+  <data name="Departments_EditTooltip" xml:space="preserve"><value>编辑部门信息</value></data>
+  <data name="Departments_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="Departments_ShowingCount" xml:space="preserve"><value>正在显示{0}个部门</value></data>
+  <data name="Departments_Breadcrumb" xml:space="preserve"><value>部门</value></data>
+  <data name="Departments_Error_Loading" xml:space="preserve"><value>加载部门时出错：{0}</value></data>
+  <data name="Departments_KeyboardShortcuts" xml:space="preserve"><value>键盘快捷键</value></data>
+  <data name="Departments_ExportedToCsv" xml:space="preserve"><value>已将{0}个部门导出为CSV</value></data>
+
+  <!-- DepartmentDetail -->
+  <data name="DepartmentDetail_PageTitle" xml:space="preserve"><value>部门详情 - 人力资源</value></data>
+  <data name="DepartmentDetail_NotFound" xml:space="preserve"><value>未找到部门</value></data>
+  <data name="DepartmentDetail_EditDepartment" xml:space="preserve"><value>编辑部门</value></data>
+  <data name="DepartmentDetail_SubDepartmentOf" xml:space="preserve"><value>{0}的子部门</value></data>
+  <data name="DepartmentDetail_Overview" xml:space="preserve"><value>部门概览</value></data>
+  <data name="DepartmentDetail_DepartmentName" xml:space="preserve"><value>部门名称</value></data>
+  <data name="DepartmentDetail_DepartmentCode" xml:space="preserve"><value>部门代码</value></data>
+  <data name="DepartmentDetail_Location" xml:space="preserve"><value>位置</value></data>
+  <data name="DepartmentDetail_CostCenter" xml:space="preserve"><value>成本中心</value></data>
+  <data name="DepartmentDetail_EmployeeCount" xml:space="preserve"><value>员工人数</value></data>
+  <data name="DepartmentDetail_SubDepartments" xml:space="preserve"><value>子部门</value></data>
+  <data name="DepartmentDetail_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="DepartmentDetail_Active" xml:space="preserve"><value>启用</value></data>
+  <data name="DepartmentDetail_Inactive" xml:space="preserve"><value>停用</value></data>
+  <data name="DepartmentDetail_ManagementTeam" xml:space="preserve"><value>管理团队</value></data>
+  <data name="DepartmentDetail_SinceDate" xml:space="preserve"><value>自{0}起</value></data>
+  <data name="DepartmentDetail_NoManagers" xml:space="preserve"><value>未分配经理</value></data>
+  <data name="DepartmentDetail_AssignManager" xml:space="preserve"><value>分配经理</value></data>
+  <data name="DepartmentDetail_QuickStatistics" xml:space="preserve"><value>快速统计</value></data>
+  <data name="DepartmentDetail_TotalEmployees" xml:space="preserve"><value>员工总数</value></data>
+  <data name="DepartmentDetail_Active_Stat" xml:space="preserve"><value>在职</value></data>
+  <data name="DepartmentDetail_OnLeave" xml:space="preserve"><value>休假中</value></data>
+  <data name="DepartmentDetail_AvgTenure" xml:space="preserve"><value>平均任期</value></data>
+  <data name="DepartmentDetail_Managers" xml:space="preserve"><value>经理</value></data>
+  <data name="DepartmentDetail_DepartmentEmployees" xml:space="preserve"><value>部门员工</value></data>
+  <data name="DepartmentDetail_AddEmployee" xml:space="preserve"><value>添加员工</value></data>
+  <data name="DepartmentDetail_Column_Name" xml:space="preserve"><value>姓名</value></data>
+  <data name="DepartmentDetail_Column_JobTitle" xml:space="preserve"><value>职位名称</value></data>
+  <data name="DepartmentDetail_Column_Email" xml:space="preserve"><value>电子邮件</value></data>
+  <data name="DepartmentDetail_Column_HireDate" xml:space="preserve"><value>入职日期</value></data>
+  <data name="DepartmentDetail_Column_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="DepartmentDetail_Column_Actions" xml:space="preserve"><value>操作</value></data>
+  <data name="DepartmentDetail_NoEmployeesFound" xml:space="preserve"><value>此部门未找到员工</value></data>
+  <data name="DepartmentDetail_BackToDepartments" xml:space="preserve"><value>返回部门列表</value></data>
+  <data name="DepartmentDetail_Breadcrumb_Detail" xml:space="preserve"><value>详情</value></data>
+  <data name="DepartmentDetail_Tenure_NA" xml:space="preserve"><value>不适用</value></data>
+  <data name="DepartmentDetail_Tenure_YearsMonths" xml:space="preserve"><value>{0}年{1}个月</value></data>
+  <data name="DepartmentDetail_Tenure_Months" xml:space="preserve"><value>{0}个月</value></data>
+  <data name="DepartmentDetail_Tenure_Days" xml:space="preserve"><value>{0}天</value></data>
+  <data name="DepartmentDetail_KeyboardShortcuts" xml:space="preserve"><value>键盘快捷键</value></data>
+
+  <!-- DepartmentForm -->
+  <data name="DepartmentForm_PageTitle_Edit" xml:space="preserve"><value>编辑部门</value></data>
+  <data name="DepartmentForm_PageTitle_Create" xml:space="preserve"><value>创建部门</value></data>
+  <data name="DepartmentForm_Header_Edit" xml:space="preserve"><value>编辑部门</value></data>
+  <data name="DepartmentForm_Header_Create" xml:space="preserve"><value>创建新部门</value></data>
+  <data name="DepartmentForm_Subtitle_Edit" xml:space="preserve"><value>请在下方更新部门信息</value></data>
+  <data name="DepartmentForm_Subtitle_Create" xml:space="preserve"><value>请输入部门详细信息以创建新记录</value></data>
+  <data name="DepartmentForm_DepartmentInformation" xml:space="preserve"><value>部门信息</value></data>
+  <data name="DepartmentForm_Name" xml:space="preserve"><value>部门名称</value></data>
+  <data name="DepartmentForm_Name_Helper" xml:space="preserve"><value>请输入唯一的部门名称</value></data>
+  <data name="DepartmentForm_Code" xml:space="preserve"><value>部门代码</value></data>
+  <data name="DepartmentForm_Code_Helper" xml:space="preserve"><value>简短代码（例如：ENG、SALES）</value></data>
+  <data name="DepartmentForm_Description" xml:space="preserve"><value>描述</value></data>
+  <data name="DepartmentForm_Description_Helper" xml:space="preserve"><value>请提供部门的简要描述</value></data>
+  <data name="DepartmentForm_Location" xml:space="preserve"><value>位置</value></data>
+  <data name="DepartmentForm_Location_Helper" xml:space="preserve"><value>实际地点或办公室</value></data>
+  <data name="DepartmentForm_CostCenter" xml:space="preserve"><value>成本中心</value></data>
+  <data name="DepartmentForm_CostCenter_Helper" xml:space="preserve"><value>财务成本中心代码</value></data>
+  <data name="DepartmentForm_IsActive" xml:space="preserve"><value>部门已启用</value></data>
+  <data name="DepartmentForm_Hierarchy" xml:space="preserve"><value>层级结构</value></data>
+  <data name="DepartmentForm_ParentDepartment" xml:space="preserve"><value>上级部门</value></data>
+  <data name="DepartmentForm_ParentDepartment_Helper" xml:space="preserve"><value>选择上级部门以创建子部门</value></data>
+  <data name="DepartmentForm_NoParent" xml:space="preserve"><value>-- 无上级部门（顶级部门） --</value></data>
+  <data name="DepartmentForm_Management" xml:space="preserve"><value>管理层</value></data>
+  <data name="DepartmentForm_Managers" xml:space="preserve"><value>部门经理</value></data>
+  <data name="DepartmentForm_Managers_Helper" xml:space="preserve"><value>为此部门选择一位或多位经理</value></data>
+  <data name="DepartmentForm_PrimaryManagerNote" xml:space="preserve"><value>第一位选定的经理将被指定为主要经理</value></data>
+  <data name="DepartmentForm_Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="DepartmentForm_Save" xml:space="preserve"><value>保存部门</value></data>
+  <data name="DepartmentForm_Saving" xml:space="preserve"><value>正在保存...</value></data>
+  <data name="DepartmentForm_Error_LoadingEmployees" xml:space="preserve"><value>加载员工时出错：{0}</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartments" xml:space="preserve"><value>加载部门时出错：{0}</value></data>
+  <data name="DepartmentForm_Error_DepartmentNotFound" xml:space="preserve"><value>未找到部门</value></data>
+  <data name="DepartmentForm_Error_LoadingDepartment" xml:space="preserve"><value>加载部门时出错：{0}</value></data>
+  <data name="DepartmentForm_Success_Updated" xml:space="preserve"><value>部门更新成功</value></data>
+  <data name="DepartmentForm_Success_Created" xml:space="preserve"><value>部门创建成功</value></data>
+  <data name="DepartmentForm_Error_Saving" xml:space="preserve"><value>保存部门时出错：{0}</value></data>
+  <data name="DepartmentForm_Breadcrumb_Edit" xml:space="preserve"><value>编辑</value></data>
+  <data name="DepartmentForm_Breadcrumb_Create" xml:space="preserve"><value>创建</value></data>
+  <data name="DepartmentForm_Validation_NameRequired" xml:space="preserve"><value>部门名称为必填项</value></data>
+  <data name="DepartmentForm_Validation_NameLength" xml:space="preserve"><value>部门名称不能超过100个字符</value></data>
+  <data name="DepartmentForm_Validation_DescriptionLength" xml:space="preserve"><value>描述不能超过500个字符</value></data>
+  <data name="DepartmentForm_Validation_CodeLength" xml:space="preserve"><value>代码不能超过20个字符</value></data>
+  <data name="DepartmentForm_Validation_LocationLength" xml:space="preserve"><value>位置不能超过100个字符</value></data>
+  <data name="DepartmentForm_Validation_CostCenterLength" xml:space="preserve"><value>成本中心不能超过50个字符</value></data>
+
+  <!-- EmployeeDirectory -->
+  <data name="EmployeeDirectory_PageTitle" xml:space="preserve"><value>员工通讯录 - 人力资源</value></data>
+  <data name="EmployeeDirectory_Title" xml:space="preserve"><value>员工通讯录</value></data>
+  <data name="EmployeeDirectory_Subtitle" xml:space="preserve"><value>供您的组织快速查阅的联系信息</value></data>
+  <data name="EmployeeDirectory_SortByFirstName" xml:space="preserve"><value>按名排序</value></data>
+  <data name="EmployeeDirectory_SortByLastName" xml:space="preserve"><value>按姓排序</value></data>
+  <data name="EmployeeDirectory_NoEmployees" xml:space="preserve"><value>未找到员工。</value></data>
+  <data name="EmployeeDirectory_FullProfile" xml:space="preserve"><value>完整档案</value></data>
+  <data name="EmployeeDirectory_Breadcrumb" xml:space="preserve"><value>员工通讯录</value></data>
+
+  <!-- EmployeeDetail -->
+  <data name="EmployeeDetail_PageTitle" xml:space="preserve"><value>员工详情 - 人力资源</value></data>
+  <data name="EmployeeDetail_NotFound" xml:space="preserve"><value>未找到员工</value></data>
+  <data name="EmployeeDetail_EditEmployee" xml:space="preserve"><value>编辑员工</value></data>
+  <data name="EmployeeDetail_Card_PersonalInformation" xml:space="preserve"><value>个人信息</value></data>
+  <data name="EmployeeDetail_Card_EmploymentInformation" xml:space="preserve"><value>雇佣信息</value></data>
+  <data name="EmployeeDetail_Card_AddressInformation" xml:space="preserve"><value>地址信息</value></data>
+  <data name="EmployeeDetail_Card_EmergencyContact" xml:space="preserve"><value>紧急联系人</value></data>
+  <data name="EmployeeDetail_Card_DepartmentMemberships" xml:space="preserve"><value>部门归属</value></data>
+  <data name="EmployeeDetail_Card_ManagedDepartments" xml:space="preserve"><value>管理的部门</value></data>
+  <data name="EmployeeDetail_Card_TrainingHistory" xml:space="preserve"><value>培训记录</value></data>
+  <data name="EmployeeDetail_Card_AdditionalInformation" xml:space="preserve"><value>附加信息</value></data>
+  <data name="EmployeeDetail_Card_QuickActions" xml:space="preserve"><value>快速操作</value></data>
+  <data name="EmployeeDetail_Field_FullName" xml:space="preserve"><value>全名</value></data>
+  <data name="EmployeeDetail_Field_WorkEmail" xml:space="preserve"><value>工作邮箱</value></data>
+  <data name="EmployeeDetail_Field_PersonalEmail" xml:space="preserve"><value>个人邮箱</value></data>
+  <data name="EmployeeDetail_Field_PhoneNumber" xml:space="preserve"><value>电话号码</value></data>
+  <data name="EmployeeDetail_Field_DateOfBirth" xml:space="preserve"><value>出生日期</value></data>
+  <data name="EmployeeDetail_Field_EmployeeId" xml:space="preserve"><value>员工编号</value></data>
+  <data name="EmployeeDetail_Field_JobTitle" xml:space="preserve"><value>职位名称</value></data>
+  <data name="EmployeeDetail_Field_EmploymentType" xml:space="preserve"><value>雇佣类型</value></data>
+  <data name="EmployeeDetail_Field_PrimaryDepartment" xml:space="preserve"><value>主要部门</value></data>
+  <data name="EmployeeDetail_Field_WorkLocation" xml:space="preserve"><value>工作地点</value></data>
+  <data name="EmployeeDetail_Field_ReportsTo" xml:space="preserve"><value>汇报对象</value></data>
+  <data name="EmployeeDetail_Field_HireDate" xml:space="preserve"><value>入职日期</value></data>
+  <data name="EmployeeDetail_Field_Tenure" xml:space="preserve"><value>任期</value></data>
+  <data name="EmployeeDetail_Field_Status" xml:space="preserve"><value>状态</value></data>
+  <data name="EmployeeDetail_Field_SalaryGrade" xml:space="preserve"><value>薪资等级</value></data>
+  <data name="EmployeeDetail_Field_Address" xml:space="preserve"><value>地址</value></data>
+  <data name="EmployeeDetail_Field_City" xml:space="preserve"><value>城市</value></data>
+  <data name="EmployeeDetail_Field_State" xml:space="preserve"><value>省/州</value></data>
+  <data name="EmployeeDetail_Field_PostalCode" xml:space="preserve"><value>邮政编码</value></data>
+  <data name="EmployeeDetail_Field_Country" xml:space="preserve"><value>国家</value></data>
+  <data name="EmployeeDetail_Field_ContactName" xml:space="preserve"><value>联系人姓名</value></data>
+  <data name="EmployeeDetail_Field_ContactPhone" xml:space="preserve"><value>联系人电话</value></data>
+  <data name="EmployeeDetail_Field_Relationship" xml:space="preserve"><value>关系</value></data>
+  <data name="EmployeeDetail_Primary" xml:space="preserve"><value>主要</value></data>
+  <data name="EmployeeDetail_Allocation" xml:space="preserve"><value>分配比例：{0}%</value></data>
+  <data name="EmployeeDetail_Since" xml:space="preserve"><value>自：{0}</value></data>
+  <data name="EmployeeDetail_Table_Course" xml:space="preserve"><value>课程</value></data>
+  <data name="EmployeeDetail_Table_Completed" xml:space="preserve"><value>完成日期</value></data>
+  <data name="EmployeeDetail_Table_Score" xml:space="preserve"><value>分数</value></data>
+  <data name="EmployeeDetail_Table_TimeSpent" xml:space="preserve"><value>花费时间</value></data>
+  <data name="EmployeeDetail_Table_Certificate" xml:space="preserve"><value>证书</value></data>
+  <data name="EmployeeDetail_NotApplicable" xml:space="preserve"><value>不适用</value></data>
+  <data name="EmployeeDetail_DaysEmployed" xml:space="preserve"><value>在职天数</value></data>
+  <data name="EmployeeDetail_DaysCount" xml:space="preserve"><value>{0}天</value></data>
+  <data name="EmployeeDetail_Age" xml:space="preserve"><value>年龄</value></data>
+  <data name="EmployeeDetail_YearsCount" xml:space="preserve"><value>{0}岁</value></data>
+  <data name="EmployeeDetail_RecordStatus" xml:space="preserve"><value>记录状态</value></data>
+  <data name="EmployeeDetail_ActiveRecord" xml:space="preserve"><value>有效记录</value></data>
+  <data name="EmployeeDetail_SendEmail" xml:space="preserve"><value>发送邮件</value></data>
+  <data name="EmployeeDetail_CallEmployee" xml:space="preserve"><value>致电员工</value></data>
+  <data name="EmployeeDetail_ViewDocuments" xml:space="preserve"><value>查看文件</value></data>
+  <data name="EmployeeDetail_ViewSchedule" xml:space="preserve"><value>查看日程</value></data>
+  <data name="EmployeeDetail_PerformanceReviews" xml:space="preserve"><value>绩效评估</value></data>
+  <data name="EmployeeDetail_BackToEmployees" xml:space="preserve"><value>返回员工列表</value></data>
+  <data name="EmployeeDetail_Breadcrumb_Detail" xml:space="preserve"><value>详情</value></data>
+  <data name="EmployeeDetail_Tenure_Years" xml:space="preserve"><value>{0}年{1} {2}个月{3}</value></data>
+  <data name="EmployeeDetail_Tenure_Months" xml:space="preserve"><value>{0}个月{1}</value></data>
+  <data name="EmployeeDetail_Tenure_Days" xml:space="preserve"><value>{0}天{1}</value></data>
+  <data name="EmployeeDetail_TimeSpent_Minutes" xml:space="preserve"><value>{0}分钟</value></data>
+  <data name="EmployeeDetail_TimeSpent_Hours" xml:space="preserve"><value>{0}小时</value></data>
+  <data name="EmployeeDetail_TimeSpent_HoursMinutes" xml:space="preserve"><value>{0}小时{1}分钟</value></data>
+
+</root>

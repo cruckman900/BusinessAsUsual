@@ -31,6 +31,27 @@ public class PayrollController : ControllerBase
         return Ok(pending);
     }
 
+    /// <summary>
+    /// One-off cleanup helper: removes a stray pending (unprocessed) timesheet,
+    /// e.g. zero-hour rows left over from testing the time-clock punch flow.
+    /// Returns 409 if the timesheet has already been rolled into a pay run.
+    /// </summary>
+    [HttpDelete("pending/{id}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status409Conflict)]
+    public async Task<IActionResult> DeletePending(string id)
+    {
+        try
+        {
+            await _payrollService.DeletePendingTimesheetAsync(id);
+            return NoContent();
+        }
+        catch (InvalidOperationException ex)
+        {
+            return Conflict(new { message = ex.Message });
+        }
+    }
+
     /// <summary>All completed pay runs.</summary>
     [HttpGet("pay-runs")]
     [ProducesResponseType(typeof(IEnumerable<PayRunDto>), StatusCodes.Status200OK)]

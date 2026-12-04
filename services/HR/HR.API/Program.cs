@@ -1,5 +1,7 @@
 using BusinessAsUsual.Core.Events;
+using BusinessAsUsual.Core.Events.Integration;
 using BusinessAsUsual.Application.Services;
+using BusinessAsUsual.Infrastructure.Extensions;
 using BusinessAsUsual.Infrastructure.Middleware;
 using HR.API.Seeding;
 using HR.Application.Services;
@@ -38,16 +40,24 @@ builder.Services.AddSingleton<ITenantContextAccessor, TenantContextAccessor>();
 // Register services
 builder.Services.AddScoped<IEmployeeService, EmployeeService>();
 
-// Event bus (in-process by default, or a real broker when EventBus:Provider=Broker)
-// + HR timekeeping. Time-clock punches are recorded into an in-memory (EF-ready)
-// store and published as integration events; on an end-of-day punch HR closes the
-// timesheet and publishes TimesheetSubmitted so Finance can hold it as pending
-// payroll. HR also consumes CourseCompletedEvent from LMS to track employee training.
+// Event bus (in-process by default, or a real broker when EventBus:Provider=Broker,
+// which this service uses via RabbitMQ/MassTransit) + HR timekeeping. Time-clock
+// punches are persisted directly to HRDbContext (Timesheets/TimeEntries) by the
+// instance that receives the HTTP punch; all HR.API instances share a single
+// HRDbContext database (SQLite demo file or SQL Server), so that direct write is
+// already the single source of truth. TimeClockPunchedIntegrationEvent is still
+// published for any other consumers, but TimeClockPunchedProjectionHandler is a
+// no-op here - it used to redundantly re-write the same punch into the same
+// database, racing the original request and causing
+// DbUpdateConcurrencyException. On an end-of-day punch HR closes the timesheet
+// and publishes TimesheetSubmitted so Finance can hold it as pending payroll. HR
+// also consumes TrainingCompletedIntegrationEvent from LMS to track employee
+// training.
 builder.Services.AddEventBus(builder.Configuration, bus =>
 {
-    bus.AddHandler<HR.Application.EventHandlers.CourseCompletedEvent, HR.Application.EventHandlers.CourseCompletedEventHandler>();
+    bus.AddHandler<TrainingCompletedIntegrationEvent, HR.Application.EventHandlers.CourseCompletedEventHandler>();
+    bus.AddHandler<TimeClockPunchedIntegrationEvent, HR.Application.EventHandlers.TimeClockPunchedProjectionHandler>();
 });
-builder.Services.AddSingleton<TimekeepingDataStore>();
 builder.Services.AddScoped<ITimekeepingService, TimekeepingService>();
 
 // Register HTTP client for module registration
@@ -71,6 +81,10 @@ builder.Services.AddCors(options =>
 var healthChecks = builder.Services.AddHealthChecks();
 healthChecks.AddDbContextCheck<HRDbContext>();
 
+// JWT bearer authentication - validates tokens issued by Platform.Application's AuthService.
+// Shared Jwt:Issuer/Audience/Key configuration must match across every service API.
+builder.Services.AddSharedJwtAuthentication(builder.Configuration);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
@@ -78,41 +92,26 @@ if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI(c => c.SwaggerEndpoint("/swagger/v1/swagger.json", "HR Service API v1"));
-    // HTTPS redirection only in dev; in Production the ALB terminates TLS and forwards HTTP.
-    app.UseHttpsRedirection();
 }
 
 app.UseCors("AllowAll");
+
+// Authentication must run before tenant resolution so context.User claims (CompanyId,
+// TenantDb) are populated for TenantResolutionMiddleware to read.
+app.UseAuthentication();
 
 // Tenant resolution middleware - must come before authorization/controllers
 app.UseMiddleware<TenantResolutionMiddleware>();
 
 app.UseAuthorization();
 app.MapControllers();
-app.MapHealthChecks("/health").AllowAnonymousTenant();
+app.MapHealthChecks("/health").AllowAnonymousTenant().AllowAnonymous();
 
-// Dev/demo-only endpoint that clears and reseeds the HR database so a fresh, fully
-// populated "tenant" dataset (departments/employees) is available on demand. Mirrors
-// the Sales/Inventory tenant-reset endpoints.
-app.MapPost("/api/hr/tenant-reset", async (HRDbContext context) =>
-{
-    context.TrainingCompletions.RemoveRange(context.TrainingCompletions);
-    context.DepartmentManagers.RemoveRange(context.DepartmentManagers);
-    context.EmployeeDepartments.RemoveRange(context.EmployeeDepartments);
-    context.Applicants.RemoveRange(context.Applicants);
-    context.PerformanceReviews.RemoveRange(context.PerformanceReviews);
-    context.Courses.RemoveRange(context.Courses);
-    context.CompensationRecords.RemoveRange(context.CompensationRecords);
-    context.TimeOffRequests.RemoveRange(context.TimeOffRequests);
-    context.EmployeeDemographics.RemoveRange(context.EmployeeDemographics);
-    context.Employees.RemoveRange(context.Employees);
-    context.Departments.RemoveRange(context.Departments);
-    await context.SaveChangesAsync();
-
-    await new HRSeeder(context).SeedAsync();
-
-    return Results.Ok(new { message = "HR tenant database reset and reseeded." });
-}).AllowAnonymousTenant();
+// Note: the /api/hr/tenant-reset dev/demo endpoint is implemented by
+// TenantResetController, not as a minimal API here. A duplicate MapPost of the same
+// route previously caused Swashbuckle to throw "Conflicting method/path combination"
+// when generating swagger.json, surfacing as a 500 "Failed to load API definition"
+// error on the Swagger UI page.
 
 // Initialize database on startup. Runs in all environments so the active database
 // (SQLite demo or SQL Server production) is created/migrated on first deploy.

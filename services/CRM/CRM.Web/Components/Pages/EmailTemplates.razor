@@ -1,6 +1,8 @@
 @page "/crm/email-templates"
 @using CRM.Application.DTOs
 @using CRM.Application.Interfaces
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @inject IEmailTemplateService EmailTemplateService
 @inject ISnackbar Snackbar
 @inject IDialogService DialogService
@@ -9,13 +11,13 @@
 <PageTitle>@Localizer["EmailTemplates_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["EmailTemplates_Breadcrumb_EmailTemplates"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => OpenEditor(null))">
+                @Localizer["EmailTemplates_NewButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Class="mb-4">
         <div>
@@ -25,9 +27,6 @@
             </MudText>
             <MudText Typo="Typo.body2" Color="Color.Secondary">@Localizer["EmailTemplates_Subtitle"]</MudText>
         </div>
-        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="@(() => OpenEditor(null))">
-            @Localizer["EmailTemplates_NewButton"]
-        </MudButton>
     </MudStack>
 
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
@@ -109,6 +108,8 @@
 </style>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["EmailTemplates_Title"].Value);
+
     private bool _loading = true;
     private string _searchString = "";
     private string _categoryFilter = "All";

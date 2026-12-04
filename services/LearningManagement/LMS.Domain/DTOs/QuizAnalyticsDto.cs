@@ -186,5 +186,6 @@ public enum QuizAttemptStatus
 {
     InProgress,
     Completed,
-    Abandoned
+    Abandoned,
+    PendingManualGrading
 }

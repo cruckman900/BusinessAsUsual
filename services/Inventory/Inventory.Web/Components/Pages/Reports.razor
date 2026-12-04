@@ -1,28 +1,16 @@
 @page "/inventory/reports"
 @using MudBlazor
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 
 <PageTitle>Inventory Reports</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">Dashboard</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/inventory">Inventory</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">Reports</MudText>
-    </div>
-
-    <div class="d-flex justify-space-between align-center mb-4">
-        <div>
-            <MudText Typo="Typo.h4" GutterBottom="true">
-                <MudIcon Icon="@Icons.Material.Filled.Assessment" Class="mr-2" />
-                Inventory Reports
-            </MudText>
-            <MudText Typo="Typo.body1" Color="Color.Secondary">
-                Generate reports and analytics for inventory performance and valuation
-            </MudText>
-        </div>
-    </div>
+    <ModuleReportHeader Module="InventoryModuleRegistry.Definition"
+                        Title="Inventory Reports"
+                        Subtitle="Generate reports and analytics for inventory performance and valuation"
+                        Icon="@Icons.Material.Filled.Assessment"
+                        ShowActions="false" />
 
     <MudGrid>
         <MudItem xs="12" sm="6" md="4">

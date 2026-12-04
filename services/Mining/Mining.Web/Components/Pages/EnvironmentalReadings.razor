@@ -1,0 +1,194 @@
+@page "/mining/environmental-readings"
+@using BusinessAsUsual.Shared.UI.Components
+@using MudBlazor
+@using Mining.Web.Components.Shared
+@using Mining.Application.Services
+@using Mining.Application.DTOs
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IEnvironmentalReadingService ReadingService
+@inject IExtractionSiteService SiteService
+@inject IRegulatoryReportService ReportService
+@inject IDialogService DialogService
+@inject ISnackbar Snackbar
+@inject IJSRuntime JS
+
+<PageTitle>Environmental Readings</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Outlined" Color="Color.Default" StartIcon="@Icons.Material.Filled.Download" OnClick="ExportCsv" Class="mr-2">
+                Export CSV
+            </MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Add" OnClick="OpenCreateDialog">
+                Log Reading
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
+
+    <div class="mb-4">
+        <MudText Typo="Typo.h4" GutterBottom="true">
+            <MudIcon Icon="@Icons.Material.Filled.Science" Class="mr-2" />
+            Environmental Readings
+        </MudText>
+        <MudText Typo="Typo.body1" Color="Color.Secondary">
+            Log and monitor air quality, water discharge, tailings, noise, and vibration readings for regulatory compliance.
+        </MudText>
+    </div>
+
+    @if (_loading)
+    {
+        <MudProgressLinear Indeterminate="true" />
+    }
+    else
+    {
+        <MudCard>
+            <MudCardContent>
+                <CustomDataGrid TItem="EnvironmentalReadingDto"
+                                Items="@_readings"
+                                Loading="@_loading"
+                                SearchPlaceholder="Search by site or reading type..."
+                                RowsPerPage="25"
+                                Striped="true"
+                                Filterable="true">
+                    <ChildContent>
+                        <PropertyColumn Property="x => x.SiteName" Title="Site" T="EnvironmentalReadingDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.ReadingType" Title="Type" T="EnvironmentalReadingDto" TProperty="string" />
+                        <PropertyColumn Property="x => x.Value" Title="Value" T="EnvironmentalReadingDto" TProperty="double">
+                            <CellTemplate>@context.Item.Value @context.Item.Unit</CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.ThresholdValue" Title="Threshold" T="EnvironmentalReadingDto" TProperty="double?">
+                            <CellTemplate>@(context.Item.ThresholdValue is null ? "—" : $"{context.Item.ThresholdValue} {context.Item.Unit}")</CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.IsExceedance" Title="Compliance" Sortable="false" Filterable="false" T="EnvironmentalReadingDto" TProperty="bool">
+                            <CellTemplate>
+                                @if (context.Item.IsExceedance)
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Error" Icon="@Icons.Material.Filled.Warning">Exceedance</MudChip>
+                                }
+                                else
+                                {
+                                    <MudChip T="string" Size="Size.Small" Color="Color.Success" Icon="@Icons.Material.Filled.CheckCircle">OK</MudChip>
+                                }
+                            </CellTemplate>
+                        </PropertyColumn>
+                        <PropertyColumn Property="x => x.RecordedAtUtc" Title="Recorded" T="EnvironmentalReadingDto" TProperty="DateTime">
+                            <CellTemplate>@context.Item.RecordedAtUtc.ToString("g")</CellTemplate>
+                        </PropertyColumn>
+                        <TemplateColumn Title="Actions" Sortable="false" Filterable="false" T="EnvironmentalReadingDto">
+                            <CellTemplate>
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" Size="Size.Small" Color="Color.Error" OnClick="@(() => DeleteReading(context.Item))" title="Delete" />
+                            </CellTemplate>
+                        </TemplateColumn>
+                    </ChildContent>
+                </CustomDataGrid>
+
+                @if (!_readings.Any())
+                {
+                    <MudAlert Severity="Severity.Info" Class="mt-4">No environmental readings logged yet.</MudAlert>
+                }
+            </MudCardContent>
+        </MudCard>
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =>
+        ModuleBreadcrumbBuilder.Build(MiningModuleRegistry.Definition, "Environmental Readings");
+
+    private bool _loading = true;
+    private List<EnvironmentalReadingDto> _readings = new();
+    private List<ExtractionSiteDto> _sites = new();
+
+    private static readonly string[] ReadingTypes = { "AirQuality", "WaterDischarge", "TailingsPondLevel", "Noise", "Vibration", "Other" };
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _sites = (await SiteService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading sites: {ex.Message}", Severity.Error);
+        }
+        await LoadReadings();
+    }
+
+    private async Task LoadReadings()
+    {
+        _loading = true;
+        try
+        {
+            _readings = (await ReadingService.GetAllAsync()).ToList();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error loading readings: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _loading = false;
+        }
+    }
+
+    private async Task OpenCreateDialog()
+    {
+        var parameters = new DialogParameters
+        {
+            { "Sites", _sites },
+            { "ReadingTypes", ReadingTypes.ToList() }
+        };
+        var dialog = await DialogService.ShowAsync<EnvironmentalReadingDialog>("Log Environmental Reading", parameters);
+        var result = await dialog.Result;
+        if (result is { Canceled: false, Data: CreateEnvironmentalReadingRequest request })
+        {
+            try
+            {
+                await ReadingService.CreateAsync(request);
+                Snackbar.Add("Environmental reading logged", Severity.Success);
+                await LoadReadings();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+
+    private async Task ExportCsv()
+    {
+        try
+        {
+            var bytes = await ReportService.ExportEnvironmentalReadingsCsvAsync();
+            await JS.InvokeVoidAsync("eval", $"var a=document.createElement('a');a.href='data:text/csv;base64,{Convert.ToBase64String(bytes)}';a.download='environmental-readings.csv';a.click();");
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Error exporting: {ex.Message}", Severity.Error);
+        }
+    }
+
+    private async Task DeleteReading(EnvironmentalReadingDto reading)
+    {
+        var confirmed = await DialogService.ShowMessageBoxAsync(
+            "Delete Reading",
+            $"Delete this {reading.ReadingType} reading for {reading.SiteName}?",
+            yesText: "Delete", cancelText: "Cancel");
+
+        if (confirmed == true)
+        {
+            try
+            {
+                await ReadingService.DeleteAsync(reading.Id);
+                Snackbar.Add("Reading deleted", Severity.Success);
+                await LoadReadings();
+            }
+            catch (Exception ex)
+            {
+                Snackbar.Add($"Error: {ex.Message}", Severity.Error);
+            }
+        }
+    }
+}

@@ -1,5 +1,7 @@
 @using System.Net.Http.Json
 @using MudBlazor
+@using ProductDto = Inventory.Application.DTOs.ProductDto
+@using WarehouseDto = Inventory.Application.DTOs.WarehouseDto
 @inject IHttpClientFactory HttpClientFactory
 @inject ISnackbar Snackbar
 
@@ -54,8 +56,8 @@
 
 @code {
     [CascadingParameter] IMudDialogInstance MudDialog { get; set; } = null!;
-    [Parameter] public List<ProductOption> Products { get; set; } = new();
-    [Parameter] public List<WarehouseOption> Warehouses { get; set; } = new();
+    [Parameter] public List<ProductDto> Products { get; set; } = new();
+    [Parameter] public List<WarehouseDto> Warehouses { get; set; } = new();
 
     public class TransferModel
     {
@@ -65,9 +67,6 @@
         public int Quantity { get; set; }
         public string? Notes { get; set; }
     }
-
-    public class ProductOption { public Guid Id { get; set; } public string Name { get; set; } = ""; public string SKU { get; set; } = ""; }
-    public class WarehouseOption { public Guid Id { get; set; } public string Name { get; set; } = ""; }
 
     private TransferModel Transfer { get; set; } = new();
     private MudForm _form = null!;

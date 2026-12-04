@@ -39,6 +39,14 @@ namespace BusinessAsUsual.Core.Modules
         public string? Description { get; init; }
         public string? Icon { get; init; }
 
+        /// <summary>
+        /// Optional dashboard section header this feature's card should be grouped under (e.g. "My Learning",
+        /// "Administration"). Features sharing the same <see cref="DashboardGroup"/> are rendered together
+        /// beneath a single section heading, in the order the group is first encountered among
+        /// <see cref="ModuleRegistryEntry.Features"/>. Leave null to render the card in an ungrouped section.
+        /// </summary>
+        public string? DashboardGroup { get; init; }
+
         /// <summary>Whether this feature should render as a dashboard card.</summary>
         public bool ShowOnDashboard { get; init; } = true;
 

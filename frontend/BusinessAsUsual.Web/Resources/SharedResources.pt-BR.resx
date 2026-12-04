@@ -1,0 +1,1673 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <data name="MainLayout_SkipToMainContent" xml:space="preserve">
+    <value>Ir para o conteúdo principal</value>
+  </data>
+  <data name="Shell_BrandName" xml:space="preserve">
+    <value>Business As Usual</value>
+  </data>
+  <data name="Nav_Dashboard" xml:space="preserve">
+    <value>Painel</value>
+  </data>
+  <data name="MainTopBar_CloseMenuAriaLabel" xml:space="preserve">
+    <value>Fechar menu</value>
+  </data>
+  <data name="AppBottomBar_CopyrightText" xml:space="preserve">
+    <value>© {0} Business As Usual</value>
+  </data>
+  <data name="AppBottomBar_PoweredByText" xml:space="preserve">
+    <value>Desenvolvido por LinearDescent</value>
+  </data>
+  <data name="Sidebar_NoNavigationItems" xml:space="preserve">
+    <value>Nenhum item de navegação disponível</value>
+  </data>
+  <data name="UserMenu_UserMenuTitle" xml:space="preserve">
+    <value>Menu do usuário</value>
+  </data>
+  <data name="UserMenu_MyProfile" xml:space="preserve">
+    <value>Meu Perfil</value>
+  </data>
+  <data name="UserMenu_CustomThemes" xml:space="preserve">
+    <value>Temas Personalizados</value>
+  </data>
+  <data name="UserMenu_Notifications" xml:space="preserve">
+    <value>Notificações ({0})</value>
+  </data>
+  <data name="UserMenu_HelpAndSupport" xml:space="preserve">
+    <value>Ajuda e Suporte</value>
+  </data>
+  <data name="UserMenu_Logout" xml:space="preserve">
+    <value>Sair</value>
+  </data>
+  <data name="UserMenu_Login" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="TimeClock_PunchFailedTooltip" xml:space="preserve">
+    <value>Não foi possível salvar sua última marcação de ponto. Tente novamente ou entre em contato com o RH.</value>
+  </data>
+  <data name="ThemeChooser_ThemeLabel" xml:space="preserve">
+    <value>Tema</value>
+  </data>
+  <data name="ThemeChooser_DarkModeLabel" xml:space="preserve">
+    <value>Modo Escuro</value>
+  </data>
+  <data name="ThemeChooser_Theme_light" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="ThemeChooser_Theme_hazard" xml:space="preserve">
+    <value>Perigo</value>
+  </data>
+  <data name="ThemeChooser_Theme_midnight" xml:space="preserve">
+    <value>Meia-noite</value>
+  </data>
+  <data name="ThemeChooser_Theme_brownstone" xml:space="preserve">
+    <value>Arenito</value>
+  </data>
+  <data name="ThemeChooser_Theme_slate" xml:space="preserve">
+    <value>Ardósia</value>
+  </data>
+  <data name="ThemeChooser_Theme_purple" xml:space="preserve">
+    <value>Roxo</value>
+  </data>
+  <data name="ThemeChooser_Theme_pink" xml:space="preserve">
+    <value>Rosa</value>
+  </data>
+  <data name="ThemeChooser_Theme_emerald" xml:space="preserve">
+    <value>Esmeralda</value>
+  </data>
+  <data name="ThemeChooser_Theme_ocean" xml:space="preserve">
+    <value>Oceano</value>
+  </data>
+  <data name="ThemeChooser_Theme_sunset" xml:space="preserve">
+    <value>Pôr do Sol</value>
+  </data>
+  <data name="ThemeChooser_Theme_steel" xml:space="preserve">
+    <value>Aço</value>
+  </data>
+  <data name="ThemeChooser_Theme_forest" xml:space="preserve">
+    <value>Floresta</value>
+  </data>
+  <data name="ThemeChooser_Theme_ice" xml:space="preserve">
+    <value>Gelo</value>
+  </data>
+  <data name="ThemeChooser_Theme_crimson" xml:space="preserve">
+    <value>Carmesim</value>
+  </data>
+  <data name="ThemeChooser_Theme_gold" xml:space="preserve">
+    <value>Ouro</value>
+  </data>
+  <data name="ThemeChooser_Theme_teal" xml:space="preserve">
+    <value>Verde-azulado</value>
+  </data>
+  <data name="ThemeChooser_Theme_copper" xml:space="preserve">
+    <value>Cobre</value>
+  </data>
+  <data name="ThemeChooser_Theme_indigo" xml:space="preserve">
+    <value>Índigo</value>
+  </data>
+  <data name="ThemeChooser_Theme_ruby" xml:space="preserve">
+    <value>Rubi</value>
+  </data>
+  <data name="ThemeChooser_Theme_sky" xml:space="preserve">
+    <value>Céu</value>
+  </data>
+  <data name="ThemeChooser_Theme_amber" xml:space="preserve">
+    <value>Âmbar</value>
+  </data>
+  <data name="ThemeChooser_Theme_jade" xml:space="preserve">
+    <value>Jade</value>
+  </data>
+  <data name="TimeClock_TooltipClockIn" xml:space="preserve">
+    <value>Bater ponto de entrada</value>
+  </data>
+  <data name="TimeClock_TooltipClockOut" xml:space="preserve">
+    <value>Bater ponto de saída</value>
+  </data>
+  <data name="TimeClock_ButtonClockIn" xml:space="preserve">
+    <value>Bater Entrada</value>
+  </data>
+  <data name="TimeClock_ButtonClockOut" xml:space="preserve">
+    <value>Bater Saída</value>
+  </data>
+  <data name="TimeClock_CancelButton" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TimeClock_StatusNotStarted" xml:space="preserve">
+    <value>Não iniciado</value>
+  </data>
+  <data name="TimeClock_StatusClockedIn" xml:space="preserve">
+    <value>Entrada registrada</value>
+  </data>
+  <data name="TimeClock_StatusOnBreak" xml:space="preserve">
+    <value>Em pausa</value>
+  </data>
+  <data name="TimeClock_StatusAtLunch" xml:space="preserve">
+    <value>No almoço</value>
+  </data>
+  <data name="TimeClock_StatusDayEnded" xml:space="preserve">
+    <value>Dia encerrado</value>
+  </data>
+  <data name="TimeClock_StatusExtraHours" xml:space="preserve">
+    <value>Horas extras</value>
+  </data>
+  <data name="TimeClock_StatusClockedOut" xml:space="preserve">
+    <value>Saída registrada</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockIn" xml:space="preserve">
+    <value>Para que você está batendo a entrada?</value>
+  </data>
+  <data name="TimeClock_DialogPromptClockOut" xml:space="preserve">
+    <value>Para que você está batendo a saída?</value>
+  </data>
+  <data name="TimeClock_LimitReachedTooltip" xml:space="preserve">
+    <value>Você atingiu 8 horas hoje</value>
+  </data>
+  <data name="TimeClock_LimitApproachingTooltip" xml:space="preserve">
+    <value>Aproximando-se de 8 horas ({0} restantes)</value>
+  </data>
+  <data name="TimeClock_Action_StartOfDay" xml:space="preserve">
+    <value>Início do dia</value>
+  </data>
+  <data name="TimeClock_Action_BackFromBreak" xml:space="preserve">
+    <value>De volta da pausa</value>
+  </data>
+  <data name="TimeClock_Action_BackFromLunch" xml:space="preserve">
+    <value>De volta do almoço</value>
+  </data>
+  <data name="TimeClock_Action_StartExtraHours" xml:space="preserve">
+    <value>Iniciar horas extras</value>
+  </data>
+  <data name="TimeClock_Action_TakeABreak" xml:space="preserve">
+    <value>Fazer uma pausa</value>
+  </data>
+  <data name="TimeClock_Action_GoToLunch" xml:space="preserve">
+    <value>Ir almoçar</value>
+  </data>
+  <data name="TimeClock_Action_ClockOutForDay" xml:space="preserve">
+    <value>Bater saída do dia</value>
+  </data>
+  <data name="NotificationCard_ImportantChip" xml:space="preserve">
+    <value>Importante</value>
+  </data>
+  <data name="NotificationCard_NewChip" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="NotificationCard_MarkAsReadButton" xml:space="preserve">
+    <value>Marcar como Lida</value>
+  </data>
+  <data name="NotificationCard_DeleteButton" xml:space="preserve">
+    <value>Excluir</value>
+  </data>
+  <data name="NotificationCard_TimeAgoJustNow" xml:space="preserve">
+    <value>Agora mesmo</value>
+  </data>
+  <data name="NotificationCard_TimeAgoMinutes" xml:space="preserve">
+    <value>{0} min atrás</value>
+  </data>
+  <data name="NotificationCard_TimeAgoHours" xml:space="preserve">
+    <value>{0} h atrás</value>
+  </data>
+  <data name="NotificationCard_TimeAgoDays" xml:space="preserve">
+    <value>{0} dias atrás</value>
+  </data>
+  <data name="NotificationBell_Title" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="NotificationBell_MarkAllReadButton" xml:space="preserve">
+    <value>Marcar Todas como Lidas</value>
+  </data>
+  <data name="NotificationBell_NoNotifications" xml:space="preserve">
+    <value>Ainda não há notificações</value>
+  </data>
+  <data name="NotificationBell_TimeAgoJustNow" xml:space="preserve">
+    <value>Agora mesmo</value>
+  </data>
+  <data name="NotificationBell_TimeAgoMinutes" xml:space="preserve">
+    <value>{0}min atrás</value>
+  </data>
+  <data name="NotificationBell_TimeAgoHours" xml:space="preserve">
+    <value>{0}h atrás</value>
+  </data>
+  <data name="NotificationBell_TimeAgoDays" xml:space="preserve">
+    <value>{0}d atrás</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyTitle" xml:space="preserve">
+    <value>Trocar empresa</value>
+  </data>
+  <data name="TenantDisplay_SelectCompanyPlaceholder" xml:space="preserve">
+    <value>Selecionar empresa</value>
+  </data>
+  <data name="TenantDisplay_SwitchCompanyHeading" xml:space="preserve">
+    <value>Trocar Empresa</value>
+  </data>
+  <data name="TenantDisplay_CancelButton" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="TenantDisplay_SwitchButton" xml:space="preserve">
+    <value>Trocar</value>
+  </data>
+  <data name="TenantDisplay_SwitchedToMessage" xml:space="preserve">
+    <value>Alterado para {0}</value>
+  </data>
+  <data name="CompanyPicker_CompanyLabel" xml:space="preserve">
+    <value>Empresa</value>
+  </data>
+  <data name="CompanyPicker_SearchPlaceholder" xml:space="preserve">
+    <value>Procure sua empresa...</value>
+  </data>
+  <data name="CompanyPicker_NoMatchingCompanies" xml:space="preserve">
+    <value>Nenhuma empresa correspondente encontrada.</value>
+  </data>
+  <data name="AiAssistant_ToggleTitle" xml:space="preserve">
+    <value>Assistente de IA</value>
+  </data>
+  <data name="AiAssistant_ToggleAriaLabel" xml:space="preserve">
+    <value>Alternar Assistente de IA</value>
+  </data>
+  <data name="AiAssistant_Title" xml:space="preserve">
+    <value>Assistente de IA</value>
+  </data>
+  <data name="AiAssistant_Online" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="AiAssistant_CloseAriaLabel" xml:space="preserve">
+    <value>Fechar</value>
+  </data>
+  <data name="AiAssistant_HowCanIHelp" xml:space="preserve">
+    <value>Como posso ajudar?</value>
+  </data>
+  <data name="AiAssistant_EmptyHint" xml:space="preserve">
+    <value>Pergunte-me sobre leads, clientes ou qualquer coisa no aplicativo.</value>
+  </data>
+  <data name="CustomThemes_PageHeading" xml:space="preserve">
+    <value>Temas Personalizados</value>
+  </data>
+  <data name="CustomThemes_PageSubtitle" xml:space="preserve">
+    <value>Personalize a aparência do seu espaço de trabalho. Escolha um tema inicial e ajuste cada cor abaixo usando a roda de cores ou digitando um valor Hex/RGB/HSL. Verifique a legibilidade com a ferramenta de Auditoria de Contraste quando estiver satisfeito com sua paleta.</value>
+  </data>
+  <data name="CustomThemes_StartingPointHeading" xml:space="preserve">
+    <value>Ponto de Partida</value>
+  </data>
+  <data name="CustomThemes_BaseThemeLabel" xml:space="preserve">
+    <value>Tema Base</value>
+  </data>
+  <data name="CustomThemes_PreviewDarkModeLabel" xml:space="preserve">
+    <value>Pré-visualizar Modo Escuro</value>
+  </data>
+  <data name="CustomThemes_ThemeNameLabel" xml:space="preserve">
+    <value>Nome do Tema</value>
+  </data>
+  <data name="CustomThemes_PaletteColorsHeading" xml:space="preserve">
+    <value>Cores da Paleta</value>
+  </data>
+  <data name="CustomThemes_TextInputFormatLabel" xml:space="preserve">
+    <value>Formato de entrada de texto:</value>
+  </data>
+  <data name="CustomThemes_HexButton" xml:space="preserve">
+    <value>Hex</value>
+  </data>
+  <data name="CustomThemes_RgbButton" xml:space="preserve">
+    <value>RGB</value>
+  </data>
+  <data name="CustomThemes_HslButton" xml:space="preserve">
+    <value>HSL</value>
+  </data>
+  <data name="CustomThemes_SaveThemeButton" xml:space="preserve">
+    <value>Salvar Tema</value>
+  </data>
+  <data name="CustomThemes_PreviewButton" xml:space="preserve">
+    <value>Pré-visualizar</value>
+  </data>
+  <data name="CustomThemes_OpenContrastAuditButton" xml:space="preserve">
+    <value>Abrir Auditoria de Contraste</value>
+  </data>
+  <data name="CustomThemes_InvalidColorValueMessage" xml:space="preserve">
+    <value>Valor de cor {0} inválido para {1}.</value>
+  </data>
+  <data name="CustomThemes_PreviewAppliedMessage" xml:space="preserve">
+    <value>Pré-visualização aplicada.</value>
+  </data>
+  <data name="CustomThemes_ThemeSavedMessage" xml:space="preserve">
+    <value>Tema salvo.</value>
+  </data>
+  <data name="CustomThemes_FailedToSaveThemeMessage" xml:space="preserve">
+    <value>Falha ao salvar o tema: {0}</value>
+  </data>
+  <data name="ContrastAudit_BackButton" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="ContrastAudit_PageHeading" xml:space="preserve">
+    <value>Página de Auditoria de Contraste</value>
+  </data>
+  <data name="ContrastAudit_AppbarExampleHeading" xml:space="preserve">
+    <value>Exemplo de Barra de Aplicativo</value>
+  </data>
+  <data name="ContrastAudit_ActionButton" xml:space="preserve">
+    <value>Ação</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemA" xml:space="preserve">
+    <value>Item do Menu A</value>
+  </data>
+  <data name="ContrastAudit_DrawerItemB" xml:space="preserve">
+    <value>Item do Menu B</value>
+  </data>
+  <data name="ContrastAudit_ButtonsHeading" xml:space="preserve">
+    <value>Botões</value>
+  </data>
+  <data name="ContrastAudit_PrimaryButton" xml:space="preserve">
+    <value>Primário</value>
+  </data>
+  <data name="ContrastAudit_OutlinedButton" xml:space="preserve">
+    <value>Contornado</value>
+  </data>
+  <data name="ContrastAudit_TextButton" xml:space="preserve">
+    <value>Texto</value>
+  </data>
+  <data name="ContrastAudit_TabA" xml:space="preserve">
+    <value>Aba A</value>
+  </data>
+  <data name="ContrastAudit_TabB" xml:space="preserve">
+    <value>Aba B</value>
+  </data>
+  <data name="ContrastAudit_ContentA" xml:space="preserve">
+    <value>Conteúdo A</value>
+  </data>
+  <data name="ContrastAudit_ContentB" xml:space="preserve">
+    <value>Conteúdo B</value>
+  </data>
+  <data name="ContrastAudit_TenantLabel" xml:space="preserve">
+    <value>Inquilino</value>
+  </data>
+  <data name="ContrastAudit_TenantA" xml:space="preserve">
+    <value>Inquilino A</value>
+  </data>
+  <data name="ContrastAudit_TenantB" xml:space="preserve">
+    <value>Inquilino B</value>
+  </data>
+  <data name="ContrastAudit_ChipA" xml:space="preserve">
+    <value>Chip A</value>
+  </data>
+  <data name="ContrastAudit_ChipB" xml:space="preserve">
+    <value>Chip B</value>
+  </data>
+  <data name="ContrastAudit_CardHeaderHeading" xml:space="preserve">
+    <value>Cabeçalho do Cartão</value>
+  </data>
+  <data name="ContrastAudit_CardSubtitle" xml:space="preserve">
+    <value>Subtítulo</value>
+  </data>
+  <data name="ContrastAudit_CardBodyText" xml:space="preserve">
+    <value>O texto do corpo do cartão vai aqui.</value>
+  </data>
+  <data name="ContrastAudit_HeadingExample" xml:space="preserve">
+    <value>Exemplo de Título</value>
+  </data>
+  <data name="ContrastAudit_BodyTextExample" xml:space="preserve">
+    <value>Exemplo de texto do corpo</value>
+  </data>
+  <data name="ContrastAudit_CaptionExample" xml:space="preserve">
+    <value>Exemplo de legenda</value>
+  </data>
+  <data name="ContrastAudit_NameLabel" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="ContrastAudit_EmailLabel" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="ContrastAudit_ItemA" xml:space="preserve">
+    <value>Item A</value>
+  </data>
+  <data name="ContrastAudit_ItemB" xml:space="preserve">
+    <value>Item B</value>
+  </data>
+  <data name="Notifications_PageTitle" xml:space="preserve">
+    <value>Notificações - Business As Usual</value>
+  </data>
+  <data name="Notifications_BreadcrumbCurrent" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="Notifications_PageHeading" xml:space="preserve">
+    <value>Notificações</value>
+  </data>
+  <data name="Notifications_PageSubtitle" xml:space="preserve">
+    <value>Mantenha-se atualizado com suas atividades recentes</value>
+  </data>
+  <data name="Notifications_MarkAllAsReadButton" xml:space="preserve">
+    <value>Marcar Todas como Lidas</value>
+  </data>
+  <data name="Notifications_ClearAllButton" xml:space="preserve">
+    <value>Limpar Tudo</value>
+  </data>
+  <data name="Notifications_TabAll" xml:space="preserve">
+    <value>Todas</value>
+  </data>
+  <data name="Notifications_TabUnread" xml:space="preserve">
+    <value>Não lidas</value>
+  </data>
+  <data name="Notifications_TabImportant" xml:space="preserve">
+    <value>Importantes</value>
+  </data>
+  <data name="Notifications_NoUnreadNotifications" xml:space="preserve">
+    <value>Nenhuma notificação não lida</value>
+  </data>
+  <data name="Notifications_NoImportantNotifications" xml:space="preserve">
+    <value>Nenhuma notificação importante</value>
+  </data>
+  <data name="Notifications_NotLoggedInWarning" xml:space="preserve">
+    <value>Você precisa estar conectado para ver esta página.</value>
+  </data>
+  <data name="Notifications_GoToLoginButton" xml:space="preserve">
+    <value>Ir para Login</value>
+  </data>
+  <data name="Notifications_MarkedAsReadMessage" xml:space="preserve">
+    <value>Marcada como lida</value>
+  </data>
+  <data name="Notifications_NotificationDeletedMessage" xml:space="preserve">
+    <value>Notificação excluída</value>
+  </data>
+  <data name="Notifications_AllMarkedAsReadMessage" xml:space="preserve">
+    <value>Todas as notificações marcadas como lidas</value>
+  </data>
+  <data name="Notifications_AllClearedMessage" xml:space="preserve">
+    <value>Todas as notificações apagadas</value>
+  </data>
+  <data name="Notifications_TimeJustNow" xml:space="preserve">
+    <value>Agora mesmo</value>
+  </data>
+  <data name="Notifications_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} minutos atrás</value>
+  </data>
+  <data name="Notifications_TimeHoursAgo" xml:space="preserve">
+    <value>{0} horas atrás</value>
+  </data>
+  <data name="Notifications_TimeDaysAgo" xml:space="preserve">
+    <value>{0} dias atrás</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedTitle" xml:space="preserve">
+    <value>Nova fatura criada</value>
+  </data>
+  <data name="Notifications_MockInvoiceCreatedMessage" xml:space="preserve">
+    <value>A fatura #INV-2024-001 foi criada para a Acme Corp</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedTitle" xml:space="preserve">
+    <value>Pagamento recebido</value>
+  </data>
+  <data name="Notifications_MockPaymentReceivedMessage" xml:space="preserve">
+    <value>Pagamento de $5.000 recebido da Tech Solutions Inc.</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedTitle" xml:space="preserve">
+    <value>Folha de ponto aprovada</value>
+  </data>
+  <data name="Notifications_MockTimesheetApprovedMessage" xml:space="preserve">
+    <value>Sua folha de ponto da semana de 15 de janeiro foi aprovada</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledTitle" xml:space="preserve">
+    <value>Manutenção do sistema agendada</value>
+  </data>
+  <data name="Notifications_MockMaintenanceScheduledMessage" xml:space="preserve">
+    <value>O sistema ficará indisponível para manutenção no domingo das 2h às 4h</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedTitle" xml:space="preserve">
+    <value>Novo lead atribuído</value>
+  </data>
+  <data name="Notifications_MockLeadAssignedMessage" xml:space="preserve">
+    <value>O lead 'Enterprise Solutions Co.' foi atribuído a você</value>
+  </data>
+  <data name="Help_PageTitle" xml:space="preserve">
+    <value>Ajuda e Suporte - Business As Usual</value>
+  </data>
+  <data name="Help_BreadcrumbCurrent" xml:space="preserve">
+    <value>Ajuda e Suporte</value>
+  </data>
+  <data name="Help_PageHeading" xml:space="preserve">
+    <value>Ajuda e Suporte</value>
+  </data>
+  <data name="Help_PageSubtitle" xml:space="preserve">
+    <value>Encontre respostas, tutoriais e entre em contato com o suporte</value>
+  </data>
+  <data name="Help_DocumentationHeading" xml:space="preserve">
+    <value>Documentação</value>
+  </data>
+  <data name="Help_DocumentationDescription" xml:space="preserve">
+    <value>Navegue por nossos guias e tutoriais abrangentes</value>
+  </data>
+  <data name="Help_ViewDocsButton" xml:space="preserve">
+    <value>Ver Documentação</value>
+  </data>
+  <data name="Help_VideoTutorialsHeading" xml:space="preserve">
+    <value>Tutoriais em Vídeo</value>
+  </data>
+  <data name="Help_VideoTutorialsDescription" xml:space="preserve">
+    <value>Assista a guias em vídeo passo a passo</value>
+  </data>
+  <data name="Help_WatchVideosButton" xml:space="preserve">
+    <value>Assistir Vídeos</value>
+  </data>
+  <data name="Help_CommunityForumHeading" xml:space="preserve">
+    <value>Fórum da Comunidade</value>
+  </data>
+  <data name="Help_CommunityForumDescription" xml:space="preserve">
+    <value>Conecte-se com outros usuários e compartilhe dicas</value>
+  </data>
+  <data name="Help_JoinForumButton" xml:space="preserve">
+    <value>Participar do Fórum</value>
+  </data>
+  <data name="Help_FaqHeading" xml:space="preserve">
+    <value>Perguntas Frequentes</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceQuestion" xml:space="preserve">
+    <value>Como eu crio uma nova fatura?</value>
+  </data>
+  <data name="Help_FaqCreateInvoiceAnswer" xml:space="preserve">
+    <value>Navegue até Finanças &gt; Contas a Receber &gt; Faturas e clique no botão "Criar Fatura". Preencha os dados do cliente, itens e condições de pagamento, depois salve.</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsQuestion" xml:space="preserve">
+    <value>Como eu gerencio as folhas de ponto dos funcionários?</value>
+  </data>
+  <data name="Help_FaqManageTimesheetsAnswer" xml:space="preserve">
+    <value>Vá para RH &gt; Controle de Ponto para visualizar e aprovar as folhas de ponto dos funcionários. Você também pode processar a folha de pagamento na seção Folha de Pagamento após a aprovação das folhas de ponto.</value>
+  </data>
+  <data name="Help_FaqGenerateReportsQuestion" xml:space="preserve">
+    <value>Como eu gero relatórios financeiros?</value>
+  </data>
+  <data name="Help_FaqGenerateReportsAnswer" xml:space="preserve">
+    <value>Acesse Finanças &gt; Livro Razão &gt; Balancete ou Demonstrações Financeiras. Selecione o intervalo de datas e clique em "Gerar Relatório". Você pode exportar para Excel ou PDF.</value>
+  </data>
+  <data name="Help_FaqAddUsersQuestion" xml:space="preserve">
+    <value>Como eu adiciono novos usuários ao sistema?</value>
+  </data>
+  <data name="Help_FaqAddUsersAnswer" xml:space="preserve">
+    <value>Os administradores podem adicionar usuários em Configurações &gt; Gerenciamento de Usuários. Insira os dados do usuário, atribua funções e permissões e envie um e-mail de convite.</value>
+  </data>
+  <data name="Help_FaqChangePasswordQuestion" xml:space="preserve">
+    <value>Como eu altero minha senha?</value>
+  </data>
+  <data name="Help_FaqChangePasswordAnswer" xml:space="preserve">
+    <value>Clique no ícone do seu perfil no canto superior direito, vá até Meu Perfil e selecione a aba Segurança. Insira sua senha atual e a nova senha, depois clique em "Atualizar Senha".</value>
+  </data>
+  <data name="Help_ContactSupportHeading" xml:space="preserve">
+    <value>Contatar Suporte</value>
+  </data>
+  <data name="Help_ContactSupportSubtitle" xml:space="preserve">
+    <value>Não encontrou o que procurava? Nossa equipe de suporte está aqui para ajudar.</value>
+  </data>
+  <data name="Help_EmailSupportLabel" xml:space="preserve">
+    <value>Suporte por E-mail</value>
+  </data>
+  <data name="Help_PhoneSupportLabel" xml:space="preserve">
+    <value>Suporte por Telefone</value>
+  </data>
+  <data name="Help_StartLiveChatButton" xml:space="preserve">
+    <value>Iniciar Chat ao Vivo</value>
+  </data>
+  <data name="Help_SystemStatusHeading" xml:space="preserve">
+    <value>Status do Sistema</value>
+  </data>
+  <data name="Help_AllSystemsOperational" xml:space="preserve">
+    <value>Todos os Sistemas Operacionais</value>
+  </data>
+  <data name="Help_LastUpdatedLabel" xml:space="preserve">
+    <value>Última atualização: {0}</value>
+  </data>
+  <data name="Help_VersionInformationHeading" xml:space="preserve">
+    <value>Informações da Versão</value>
+  </data>
+  <data name="Help_VersionLabel" xml:space="preserve">
+    <value>Versão: {0}</value>
+  </data>
+  <data name="Help_BuildLabel" xml:space="preserve">
+    <value>Build: {0}</value>
+  </data>
+  <data name="Help_ReleasedLabel" xml:space="preserve">
+    <value>Lançado: {0}</value>
+  </data>
+  <data name="About_PageTitle" xml:space="preserve">
+    <value>Sobre o BusinessAsUsual</value>
+  </data>
+  <data name="About_MetaDescription" xml:space="preserve">
+    <value>Conheça o BusinessAsUsual, a solução completa de gestão empresarial com uma suíte de API voltada ao cliente.</value>
+  </data>
+  <data name="About_Heading" xml:space="preserve">
+    <value>Sobre o BusinessAsUsual</value>
+  </data>
+  <data name="About_Subtitle" xml:space="preserve">
+    <value>BusinessAsUsual é sua solução completa de gestão empresarial — modular, escalável e amigável para colaboradores.</value>
+  </data>
+  <data name="About_WhatMakesItDifferentHeading" xml:space="preserve">
+    <value>🚀 O que a Torna Diferente</value>
+  </data>
+  <data name="About_DashboardFeatureTitle" xml:space="preserve">
+    <value>Painel em Visão Geral:</value>
+  </data>
+  <data name="About_DashboardFeatureDescription" xml:space="preserve">
+    <value>Insights em tempo real sobre pedidos, funcionários, estoque e serviços.</value>
+  </data>
+  <data name="About_ModularSuiteFeatureTitle" xml:space="preserve">
+    <value>Suíte de Gestão Modular:</value>
+  </data>
+  <data name="About_ModularSuiteFeatureDescription" xml:space="preserve">
+    <value>Integração de funcionários, controle de estoque, catálogo de produtos e controle do ciclo de vida dos pedidos.</value>
+  </data>
+  <data name="About_ApiSuiteFeatureTitle" xml:space="preserve">
+    <value>Suíte de API Voltada ao Cliente:</value>
+  </data>
+  <data name="About_ApiSuiteFeatureDescription" xml:space="preserve">
+    <value>Permita que seus clientes se integrem diretamente ao seu backend — sem precisar criar o próprio.</value>
+  </data>
+  <data name="About_BuiltForContributorsHeading" xml:space="preserve">
+    <value>🧠 Construído para Colaboradores</value>
+  </data>
+  <data name="About_BuiltForContributorsIntro" xml:space="preserve">
+    <value>BusinessAsUsual é arquitetado com clareza de integração e documentação de alta qualidade:</value>
+  </data>
+  <data name="About_XmlDocumentedServices" xml:space="preserve">
+    <value>Serviços e entidades documentados em XML</value>
+  </data>
+  <data name="About_SmartCommitTagging" xml:space="preserve">
+    <value>Marcação Smart Commit para transparência do fluxo de trabalho</value>
+  </data>
+  <data name="About_ModularArchitecture" xml:space="preserve">
+    <value>Arquitetura modular para capacitação futura</value>
+  </data>
+  <data name="About_WhoItsForHeading" xml:space="preserve">
+    <value>🌐 Para Quem é Destinado</value>
+  </data>
+  <data name="About_WhoItsForIntro" xml:space="preserve">
+    <value>Esta plataforma foi construída para:</value>
+  </data>
+  <data name="About_SmallBusinesses" xml:space="preserve">
+    <value>Pequenas empresas que escalam operações sem aumentar a complexidade</value>
+  </data>
+  <data name="About_EnterpriseTeams" xml:space="preserve">
+    <value>Equipes empresariais que buscam clareza e controle</value>
+  </data>
+  <data name="About_Developers" xml:space="preserve">
+    <value>Desenvolvedores que querem construir sem reinventar o backend</value>
+  </data>
+  <data name="About_Visionaries" xml:space="preserve">
+    <value>Visionários que valorizam infraestrutura expressiva e vitórias educativas</value>
+  </data>
+  <data name="AppDownload_PlatformAppSuffix" xml:space="preserve">
+    <value>Aplicativo {0}</value>
+  </data>
+  <data name="AppDownload_VersionLabel" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="AppDownload_RequiresLabel" xml:space="preserve">
+    <value>Requer</value>
+  </data>
+  <data name="AppDownload_SizeLabel" xml:space="preserve">
+    <value>Tamanho</value>
+  </data>
+  <data name="AppDownload_DescriptionText" xml:space="preserve">
+    <value>Leve o Business As Usual com você. Gerencie RH, CRM e muito mais em seu dispositivo {0} com os mesmos módulos em tempo real que você usa na web.</value>
+  </data>
+  <data name="AppDownload_DownloadAndInstallButton" xml:space="preserve">
+    <value>Baixar e Instalar</value>
+  </data>
+  <data name="AppDownload_QrCaption" xml:space="preserve">
+    <value>Ou escaneie para instalar no seu dispositivo</value>
+  </data>
+  <data name="AppDownload_QrAltText" xml:space="preserve">
+    <value>Código QR para instalar o aplicativo</value>
+  </data>
+  <data name="AppDownload_ComingSoonMessage" xml:space="preserve">
+    <value>O aplicativo {0} está chegando em breve. Volte em breve para conferir!</value>
+  </data>
+  <data name="NotFound_PageTitle" xml:space="preserve">
+    <value>404 - Página Não Encontrada</value>
+  </data>
+  <data name="NotFound_Heading" xml:space="preserve">
+    <value>Ops! Página Não Encontrada</value>
+  </data>
+  <data name="NotFound_Description" xml:space="preserve">
+    <value>A página que você está procurando parece ter se perdido no vazio digital. Não se preocupe, vamos ajudá-lo a voltar ao caminho certo!</value>
+  </data>
+  <data name="NotFound_SuggestionsHeading" xml:space="preserve">
+    <value>Aqui estão algumas sugestões úteis:</value>
+  </data>
+  <data name="NotFound_GoToDashboardButton" xml:space="preserve">
+    <value>Ir para o Painel</value>
+  </data>
+  <data name="NotFound_GoBackButton" xml:space="preserve">
+    <value>Voltar</value>
+  </data>
+  <data name="NotFound_ExploreModulesHeading" xml:space="preserve">
+    <value>Ou explore nossos módulos populares:</value>
+  </data>
+  <data name="NotFound_PlatformModule" xml:space="preserve">
+    <value>Plataforma</value>
+  </data>
+  <data name="NotFound_HrModule" xml:space="preserve">
+    <value>RH</value>
+  </data>
+  <data name="NotFound_FinanceModule" xml:space="preserve">
+    <value>Finanças</value>
+  </data>
+  <data name="NotFound_InventoryModule" xml:space="preserve">
+    <value>Estoque</value>
+  </data>
+  <data name="AiAssistant_SuggestionSummarizeLeads" xml:space="preserve">
+    <value>Resumir meus leads em aberto</value>
+  </data>
+  <data name="AiAssistant_SuggestionTopCustomers" xml:space="preserve">
+    <value>Quem são meus principais clientes?</value>
+  </data>
+  <data name="AiAssistant_SuggestionWhatCanYouDo" xml:space="preserve">
+    <value>O que você pode fazer?</value>
+  </data>
+  <data name="AiAssistant_InputPlaceholder" xml:space="preserve">
+    <value>Pergunte-me qualquer coisa...</value>
+  </data>
+  <data name="AiAssistant_SendAriaLabel" xml:space="preserve">
+    <value>Enviar</value>
+  </data>
+  <data name="AiAssistant_RateLimited" xml:space="preserve">
+    <value>⏳ Você está enviando mensagens muito rápido. Aguarde um momento e tente novamente.</value>
+  </data>
+  <data name="AiAssistant_ServiceUnavailable" xml:space="preserve">
+    <value>⚠️ Serviço de IA indisponível ({0}). Tente novamente mais tarde.</value>
+  </data>
+  <data name="AiAssistant_NoAnswerReturned" xml:space="preserve">
+    <value>Nenhuma resposta retornada.</value>
+  </data>
+  <data name="AiAssistant_ServiceOffline" xml:space="preserve">
+    <value>⚠️ O serviço de IA está offline no momento. Inicie o AI.Api ou tente novamente mais tarde.</value>
+  </data>
+  <data name="AiAssistant_UnexpectedError" xml:space="preserve">
+    <value>⚠️ Algo deu errado ao contatar o serviço de IA.</value>
+  </data>
+  <data name="LanguageSelector_LanguageLabel" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Home_HeroTagline" xml:space="preserve">
+    <value>Gestão Empresarial, Simplificada</value>
+  </data>
+  <data name="Home_HeroDescription" xml:space="preserve">
+    <value>A plataforma tudo-em-um para negócios modernos. Gerencie RH, Finanças, CRM e muito mais com fluxos de trabalho inteligentes e insights em tempo real.</value>
+  </data>
+  <data name="Home_StartFreeTrial" xml:space="preserve">
+    <value>Iniciar Teste Gratuito</value>
+  </data>
+  <data name="Home_WatchDemo" xml:space="preserve">
+    <value>Assistir Demonstração</value>
+  </data>
+  <data name="Home_GetAndroidApp" xml:space="preserve">
+    <value>Baixar o Aplicativo Android</value>
+  </data>
+  <data name="Home_GetIosApp" xml:space="preserve">
+    <value>Baixar o Aplicativo iOS</value>
+  </data>
+  <data name="Home_StatCompanies" xml:space="preserve">
+    <value>Empresas</value>
+  </data>
+  <data name="Home_StatActiveUsers" xml:space="preserve">
+    <value>Usuários Ativos</value>
+  </data>
+  <data name="Home_StatUptime" xml:space="preserve">
+    <value>Disponibilidade</value>
+  </data>
+  <data name="Home_SignIn" xml:space="preserve">
+    <value>Entrar</value>
+  </data>
+  <data name="Home_UsernameLabel" xml:space="preserve">
+    <value>Usuário</value>
+  </data>
+  <data name="Home_PasswordLabel" xml:space="preserve">
+    <value>Senha</value>
+  </data>
+  <data name="Home_InvalidCredentials" xml:space="preserve">
+    <value>Usuário ou senha inválidos</value>
+  </data>
+  <data name="Home_SigningInText" xml:space="preserve">
+    <value>Entrando...</value>
+  </data>
+  <data name="Home_SignUpPrompt" xml:space="preserve">
+    <value>Não tem uma conta?</value>
+  </data>
+  <data name="Home_SignUpForFree" xml:space="preserve">
+    <value>Cadastre-se gratuitamente</value>
+  </data>
+  <data name="Home_FeaturesSectionTitle" xml:space="preserve">
+    <value>Tudo que Sua Empresa Precisa</value>
+  </data>
+  <data name="Home_FeaturesSectionSubtitle" xml:space="preserve">
+    <value>Módulos poderosos que funcionam juntos perfeitamente</value>
+  </data>
+  <data name="Home_FeatureHrTitle" xml:space="preserve">
+    <value>Recursos Humanos</value>
+  </data>
+  <data name="Home_FeatureHrDescription" xml:space="preserve">
+    <value>Gerencie funcionários, recrutamento, integração, avaliações de desempenho e benefícios em um só lugar.</value>
+  </data>
+  <data name="Home_FeatureFinanceTitle" xml:space="preserve">
+    <value>Finanças e Contabilidade</value>
+  </data>
+  <data name="Home_FeatureFinanceDescription" xml:space="preserve">
+    <value>Acompanhe despesas, gerencie faturas, reconcilie contas e gere relatórios financeiros sem esforço.</value>
+  </data>
+  <data name="Home_FeatureCrmTitle" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Home_FeatureCrmDescription" xml:space="preserve">
+    <value>Construa relacionamentos mais fortes com clientes com gerenciamento abrangente de contatos e acompanhamento de vendas.</value>
+  </data>
+  <data name="Home_FeatureOperationsTitle" xml:space="preserve">
+    <value>Operações</value>
+  </data>
+  <data name="Home_FeatureOperationsDescription" xml:space="preserve">
+    <value>Otimize fluxos de trabalho, gerencie projetos, acompanhe ativos e aprimore processos de negócios.</value>
+  </data>
+  <data name="Home_FeatureAnalyticsTitle" xml:space="preserve">
+    <value>Análises</value>
+  </data>
+  <data name="Home_FeatureAnalyticsDescription" xml:space="preserve">
+    <value>Tome decisões baseadas em dados com painéis em tempo real, relatórios personalizados e insights preditivos.</value>
+  </data>
+  <data name="Home_FeatureSecurityTitle" xml:space="preserve">
+    <value>Segurança e Conformidade</value>
+  </data>
+  <data name="Home_FeatureSecurityDescription" xml:space="preserve">
+    <value>Segurança de nível empresarial com acesso baseado em funções, trilhas de auditoria e gerenciamento de conformidade.</value>
+  </data>
+  <data name="Home_CtaTitle" xml:space="preserve">
+    <value>Pronto para Transformar Seu Negócio?</value>
+  </data>
+  <data name="Home_CtaSubtitle" xml:space="preserve">
+    <value>Junte-se a centenas de empresas que já estão otimizando suas operações</value>
+  </data>
+  <data name="Home_CtaButton" xml:space="preserve">
+    <value>Comece Gratuitamente</value>
+  </data>
+  <data name="Home_FooterCopyright" xml:space="preserve">
+    <value>© {0} Business As Usual. Desenvolvido por LinearDescent. Todos os direitos reservados.</value>
+  </data>
+  <data name="Signup_PageTitle" xml:space="preserve">
+    <value>Crie Sua Conta</value>
+  </data>
+  <data name="Signup_PageSubtitle" xml:space="preserve">
+    <value>Comece com o Business As Usual em poucos passos</value>
+  </data>
+  <data name="Signup_Step1Title" xml:space="preserve">
+    <value>Informações da Empresa</value>
+  </data>
+  <data name="Signup_Step1Heading" xml:space="preserve">
+    <value>Conte-nos sobre sua empresa</value>
+  </data>
+  <data name="Signup_CompanyNameLabel" xml:space="preserve">
+    <value>Nome da Empresa</value>
+  </data>
+  <data name="Signup_IndustryLabel" xml:space="preserve">
+    <value>Setor</value>
+  </data>
+  <data name="Signup_CompanySizeLabel" xml:space="preserve">
+    <value>Tamanho da Empresa</value>
+  </data>
+  <data name="Signup_CompanySize1To10" xml:space="preserve">
+    <value>1-10 funcionários</value>
+  </data>
+  <data name="Signup_CompanySize11To50" xml:space="preserve">
+    <value>11-50 funcionários</value>
+  </data>
+  <data name="Signup_CompanySize51To200" xml:space="preserve">
+    <value>51-200 funcionários</value>
+  </data>
+  <data name="Signup_CompanySize201To500" xml:space="preserve">
+    <value>201-500 funcionários</value>
+  </data>
+  <data name="Signup_CompanySize500Plus" xml:space="preserve">
+    <value>Mais de 500 funcionários</value>
+  </data>
+  <data name="Signup_WebsiteOptionalLabel" xml:space="preserve">
+    <value>Site (opcional)</value>
+  </data>
+  <data name="Signup_Step2Title" xml:space="preserve">
+    <value>Conta de Administrador</value>
+  </data>
+  <data name="Signup_Step2Heading" xml:space="preserve">
+    <value>Crie sua conta de administrador</value>
+  </data>
+  <data name="Signup_FirstNameLabel" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Signup_LastNameLabel" xml:space="preserve">
+    <value>Sobrenome</value>
+  </data>
+  <data name="Signup_EmailLabel" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="Signup_PasswordLabel" xml:space="preserve">
+    <value>Senha</value>
+  </data>
+  <data name="Signup_ConfirmPasswordLabel" xml:space="preserve">
+    <value>Confirmar Senha</value>
+  </data>
+  <data name="Signup_PasswordMismatch" xml:space="preserve">
+    <value>As senhas não coincidem</value>
+  </data>
+  <data name="Signup_Step3Title" xml:space="preserve">
+    <value>Escolher Módulos</value>
+  </data>
+  <data name="Signup_Step3Heading" xml:space="preserve">
+    <value>Selecione os módulos de que você precisa</value>
+  </data>
+  <data name="Signup_Step3Subtitle" xml:space="preserve">
+    <value>Escolha os recursos que melhor atendem às necessidades da sua empresa. Você pode sempre adicionar mais depois.</value>
+  </data>
+  <data name="Signup_SelectAtLeastOneModule" xml:space="preserve">
+    <value>Selecione pelo menos um módulo para continuar</value>
+  </data>
+  <data name="Signup_Step4Title" xml:space="preserve">
+    <value>Revisar e Confirmar</value>
+  </data>
+  <data name="Signup_Step4Heading" xml:space="preserve">
+    <value>Revise suas informações</value>
+  </data>
+  <data name="Signup_CompanyInformationHeading" xml:space="preserve">
+    <value>Informações da Empresa</value>
+  </data>
+  <data name="Signup_CompanyNameRowLabel" xml:space="preserve">
+    <value>Nome da Empresa:</value>
+  </data>
+  <data name="Signup_IndustryRowLabel" xml:space="preserve">
+    <value>Setor:</value>
+  </data>
+  <data name="Signup_CompanySizeRowLabel" xml:space="preserve">
+    <value>Tamanho da Empresa:</value>
+  </data>
+  <data name="Signup_WebsiteRowLabel" xml:space="preserve">
+    <value>Site:</value>
+  </data>
+  <data name="Signup_AdminAccountHeading" xml:space="preserve">
+    <value>Conta de Administrador</value>
+  </data>
+  <data name="Signup_NameRowLabel" xml:space="preserve">
+    <value>Nome:</value>
+  </data>
+  <data name="Signup_EmailRowLabel" xml:space="preserve">
+    <value>E-mail:</value>
+  </data>
+  <data name="Signup_SelectedModulesHeading" xml:space="preserve">
+    <value>Módulos Selecionados ({0})</value>
+  </data>
+  <data name="Signup_AgreeToTermsLabel" xml:space="preserve">
+    <value>Concordo com os Termos de Serviço e a Política de Privacidade</value>
+  </data>
+  <data name="Signup_CreateMyAccountButton" xml:space="preserve">
+    <value>Criar Minha Conta</value>
+  </data>
+  <data name="Signup_FallbackModuleHrName" xml:space="preserve">
+    <value>RH</value>
+  </data>
+  <data name="Signup_FallbackModuleHrDescription" xml:space="preserve">
+    <value>Gerencie funcionários, integração e benefícios</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceName" xml:space="preserve">
+    <value>Finanças</value>
+  </data>
+  <data name="Signup_FallbackModuleFinanceDescription" xml:space="preserve">
+    <value>Acompanhe despesas e gerencie faturas</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmName" xml:space="preserve">
+    <value>CRM</value>
+  </data>
+  <data name="Signup_FallbackModuleCrmDescription" xml:space="preserve">
+    <value>Construa relacionamentos com clientes</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsName" xml:space="preserve">
+    <value>Operações</value>
+  </data>
+  <data name="Signup_FallbackModuleOperationsDescription" xml:space="preserve">
+    <value>Otimize fluxos de trabalho e projetos</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsName" xml:space="preserve">
+    <value>Análises</value>
+  </data>
+  <data name="Signup_FallbackModuleAnalyticsDescription" xml:space="preserve">
+    <value>Insights baseados em dados</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityName" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Signup_FallbackModuleSecurityDescription" xml:space="preserve">
+    <value>Segurança de nível empresarial</value>
+  </data>
+  <data name="Dashboard_PageTitle" xml:space="preserve">
+    <value>Painel - BusinessAsUsual</value>
+  </data>
+  <data name="Dashboard_WelcomeHeading" xml:space="preserve">
+    <value>Bem-vindo ao Business As Usual</value>
+  </data>
+  <data name="Dashboard_WelcomeSubheading" xml:space="preserve">
+    <value>Sua plataforma de gestão empresarial</value>
+  </data>
+  <data name="Dashboard_ActiveModulesLabel" xml:space="preserve">
+    <value>Módulos Ativos</value>
+  </data>
+  <data name="Dashboard_AllSystemsOperational" xml:space="preserve">
+    <value>Todos os sistemas operacionais</value>
+  </data>
+  <data name="Dashboard_RecentActivityLabel" xml:space="preserve">
+    <value>Atividade Recente</value>
+  </data>
+  <data name="Dashboard_Last24Hours" xml:space="preserve">
+    <value>Últimas 24 horas</value>
+  </data>
+  <data name="Dashboard_SystemHealthLabel" xml:space="preserve">
+    <value>Integridade do Sistema</value>
+  </data>
+  <data name="Dashboard_Excellent" xml:space="preserve">
+    <value>Excelente</value>
+  </data>
+  <data name="Dashboard_QuickActionsLabel" xml:space="preserve">
+    <value>Ações Rápidas</value>
+  </data>
+  <data name="Dashboard_Available" xml:space="preserve">
+    <value>Disponível</value>
+  </data>
+  <data name="Dashboard_LoadingModules" xml:space="preserve">
+    <value>Carregando módulos...</value>
+  </data>
+  <data name="Dashboard_AvailableModulesHeading" xml:space="preserve">
+    <value>Módulos Disponíveis</value>
+  </data>
+  <data name="Dashboard_OpenModuleButton" xml:space="preserve">
+    <value>Abrir Módulo</value>
+  </data>
+  <data name="Dashboard_NoModulesAvailable" xml:space="preserve">
+    <value>Nenhum módulo disponível no momento.</value>
+  </data>
+  <data name="Dashboard_NoModulesHint" xml:space="preserve">
+    <value>Verifique se o serviço Module Registry está em execução ou confira sua configuração.</value>
+  </data>
+  <data name="Dashboard_SystemStatusHeading" xml:space="preserve">
+    <value>Status do Sistema</value>
+  </data>
+  <data name="Dashboard_PlatformInfoHeading" xml:space="preserve">
+    <value>Informações da Plataforma</value>
+  </data>
+  <data name="Dashboard_VersionLabel" xml:space="preserve">
+    <value>Versão</value>
+  </data>
+  <data name="Dashboard_EnvironmentLabel" xml:space="preserve">
+    <value>Ambiente</value>
+  </data>
+  <data name="Dashboard_EnvironmentDevelopment" xml:space="preserve">
+    <value>Desenvolvimento</value>
+  </data>
+  <data name="Dashboard_FrameworkLabel" xml:space="preserve">
+    <value>Framework</value>
+  </data>
+  <data name="Dashboard_LastUpdatedLabel" xml:space="preserve">
+    <value>Última Atualização</value>
+  </data>
+  <data name="Dashboard_GreetingMorning" xml:space="preserve">
+    <value>Bom dia</value>
+  </data>
+  <data name="Dashboard_GreetingAfternoon" xml:space="preserve">
+    <value>Boa tarde</value>
+  </data>
+  <data name="Dashboard_GreetingEvening" xml:space="preserve">
+    <value>Boa noite</value>
+  </data>
+  <data name="Dashboard_GreetingWelcome" xml:space="preserve">
+    <value>Bem-vindo</value>
+  </data>
+  <data name="Dashboard_GreetingSuffix" xml:space="preserve">
+    <value>{0}! Pronto para resolver as coisas?</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportTitle" xml:space="preserve">
+    <value>Importação SQL da Plataforma</value>
+  </data>
+  <data name="Dashboard_QuickActionPlatformSqlImportDescription" xml:space="preserve">
+    <value>Importar dados via script SQL</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeTitle" xml:space="preserve">
+    <value>Adicionar Funcionário</value>
+  </data>
+  <data name="Dashboard_QuickActionAddEmployeeDescription" xml:space="preserve">
+    <value>Adicione rapidamente um novo funcionário</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderTitle" xml:space="preserve">
+    <value>Novo Pedido de Venda</value>
+  </data>
+  <data name="Dashboard_QuickActionNewSalesOrderDescription" xml:space="preserve">
+    <value>Criar um novo pedido de cliente</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementTitle" xml:space="preserve">
+    <value>Gestão de Estoque</value>
+  </data>
+  <data name="Dashboard_QuickActionStockManagementDescription" xml:space="preserve">
+    <value>Visualizar e ajustar o estoque</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesTitle" xml:space="preserve">
+    <value>Orçamentos de Vendas</value>
+  </data>
+  <data name="Dashboard_QuickActionSalesQuotesDescription" xml:space="preserve">
+    <value>Criar e gerenciar orçamentos</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineTitle" xml:space="preserve">
+    <value>Pipeline de CRM</value>
+  </data>
+  <data name="Dashboard_QuickActionCrmPipelineDescription" xml:space="preserve">
+    <value>Acompanhe oportunidades de vendas</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsTitle" xml:space="preserve">
+    <value>Departamentos</value>
+  </data>
+  <data name="Dashboard_QuickActionDepartmentsDescription" xml:space="preserve">
+    <value>Gerenciar departamentos</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesTitle" xml:space="preserve">
+    <value>Cursos de Treinamento</value>
+  </data>
+  <data name="Dashboard_QuickActionLearningCoursesDescription" xml:space="preserve">
+    <value>Navegar pelos cursos de treinamento</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersTitle" xml:space="preserve">
+    <value>Pedidos de Compra</value>
+  </data>
+  <data name="Dashboard_QuickActionPurchaseOrdersDescription" xml:space="preserve">
+    <value>Gerenciar pedidos de compra de fornecedores</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesTitle" xml:space="preserve">
+    <value>Contas a Receber</value>
+  </data>
+  <data name="Dashboard_QuickActionReceivablesDescription" xml:space="preserve">
+    <value>Visualizar contas a receber</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersTitle" xml:space="preserve">
+    <value>Gerenciar Usuários</value>
+  </data>
+  <data name="Dashboard_QuickActionManageUsersDescription" xml:space="preserve">
+    <value>Administração de usuários da plataforma</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryTitle" xml:space="preserve">
+    <value>Histórico de Importações</value>
+  </data>
+  <data name="Dashboard_QuickActionImportHistoryDescription" xml:space="preserve">
+    <value>Revisar importações de dados anteriores</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedTitle" xml:space="preserve">
+    <value>Funcionário Adicionado</value>
+  </data>
+  <data name="Dashboard_ActivityEmployeeAddedDescription" xml:space="preserve">
+    <value>John Smith ingressou na Engenharia</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedTitle" xml:space="preserve">
+    <value>Relatório Gerado</value>
+  </data>
+  <data name="Dashboard_ActivityReportGeneratedDescription" xml:space="preserve">
+    <value>Análise mensal de RH concluída</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateTitle" xml:space="preserve">
+    <value>Atualização do Sistema</value>
+  </data>
+  <data name="Dashboard_ActivitySystemUpdateDescription" xml:space="preserve">
+    <value>Plataforma atualizada para v1.0.0</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedTitle" xml:space="preserve">
+    <value>Departamento Criado</value>
+  </data>
+  <data name="Dashboard_ActivityDepartmentCreatedDescription" xml:space="preserve">
+    <value>Novo departamento de Marketing</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledTitle" xml:space="preserve">
+    <value>Benefícios Inscritos</value>
+  </data>
+  <data name="Dashboard_ActivityBenefitsEnrolledDescription" xml:space="preserve">
+    <value>3 funcionários inscritos no plano de saúde</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedTitle" xml:space="preserve">
+    <value>Avaliação Concluída</value>
+  </data>
+  <data name="Dashboard_ActivityReviewCompletedDescription" xml:space="preserve">
+    <value>Avaliações de desempenho do Q4 finalizadas</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledTitle" xml:space="preserve">
+    <value>Treinamento Agendado</value>
+  </data>
+  <data name="Dashboard_ActivityTrainingScheduledDescription" xml:space="preserve">
+    <value>Workshop de liderança agendado</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedTitle" xml:space="preserve">
+    <value>Módulo Implantado</value>
+  </data>
+  <data name="Dashboard_ActivityModuleDeployedDescription" xml:space="preserve">
+    <value>Módulo de RH v2.0 implantado</value>
+  </data>
+  <data name="Dashboard_TimeMinutesAgo" xml:space="preserve">
+    <value>{0} min atrás</value>
+  </data>
+  <data name="Dashboard_TimeHourAgo" xml:space="preserve">
+    <value>1 hora atrás</value>
+  </data>
+  <data name="Dashboard_TimeHoursAgo" xml:space="preserve">
+    <value>{0} horas atrás</value>
+  </data>
+  <data name="Dashboard_TimeYesterday" xml:space="preserve">
+    <value>Ontem</value>
+  </data>
+  <data name="Dashboard_ServiceHrName" xml:space="preserve">
+    <value>Serviço de RH</value>
+  </data>
+  <data name="Dashboard_ServiceModuleRegistryName" xml:space="preserve">
+    <value>Registro de Módulos</value>
+  </data>
+  <data name="Dashboard_ServiceAuthenticationName" xml:space="preserve">
+    <value>Autenticação</value>
+  </data>
+  <data name="Dashboard_ServiceDatabaseName" xml:space="preserve">
+    <value>Banco de Dados</value>
+  </data>
+  <data name="Dashboard_ServiceApiGatewayName" xml:space="preserve">
+    <value>Gateway de API</value>
+  </data>
+  <data name="Dashboard_ServiceStatusOnline" xml:space="preserve">
+    <value>Online</value>
+  </data>
+  <data name="Breadcrumb_Dashboard" xml:space="preserve">
+    <value>Painel</value>
+  </data>
+  <data name="Settings_PageTitle" xml:space="preserve">
+    <value>Configurações - Business As Usual</value>
+  </data>
+  <data name="Settings_BreadcrumbCurrent" xml:space="preserve">
+    <value>Configurações</value>
+  </data>
+  <data name="Settings_PageHeading" xml:space="preserve">
+    <value>Configurações do Aplicativo</value>
+  </data>
+  <data name="Settings_PageSubtitle" xml:space="preserve">
+    <value>Configure sua experiência no aplicativo</value>
+  </data>
+  <data name="Settings_DisplaySettingsHeading" xml:space="preserve">
+    <value>Configurações de Exibição</value>
+  </data>
+  <data name="Settings_CompactModeLabel" xml:space="preserve">
+    <value>Modo Compacto</value>
+  </data>
+  <data name="Settings_EnableAnimationsLabel" xml:space="preserve">
+    <value>Habilitar Animações</value>
+  </data>
+  <data name="Settings_HighContrastModeLabel" xml:space="preserve">
+    <value>Modo de Alto Contraste</value>
+  </data>
+  <data name="Settings_FontSizeLabel" xml:space="preserve">
+    <value>Tamanho da Fonte: {0} px</value>
+  </data>
+  <data name="Settings_DashboardSettingsHeading" xml:space="preserve">
+    <value>Configurações do Painel</value>
+  </data>
+  <data name="Settings_ShowDashboardWidgetsLabel" xml:space="preserve">
+    <value>Mostrar Widgets do Painel</value>
+  </data>
+  <data name="Settings_AutoRefreshDataLabel" xml:space="preserve">
+    <value>Atualizar Dados Automaticamente</value>
+  </data>
+  <data name="Settings_RefreshIntervalLabel" xml:space="preserve">
+    <value>Intervalo de Atualização (segundos)</value>
+  </data>
+  <data name="Settings_PrivacySettingsHeading" xml:space="preserve">
+    <value>Configurações de Privacidade</value>
+  </data>
+  <data name="Settings_ShareAnalyticsLabel" xml:space="preserve">
+    <value>Compartilhar Análises Anônimas</value>
+  </data>
+  <data name="Settings_AllowTrackingLabel" xml:space="preserve">
+    <value>Permitir Rastreamento de Atividades</value>
+  </data>
+  <data name="Settings_ShowOnlineStatusLabel" xml:space="preserve">
+    <value>Mostrar Status Online</value>
+  </data>
+  <data name="Settings_CommunicationSettingsHeading" xml:space="preserve">
+    <value>Configurações de Comunicação</value>
+  </data>
+  <data name="Settings_DailyEmailDigestLabel" xml:space="preserve">
+    <value>Resumo Diário por E-mail</value>
+  </data>
+  <data name="Settings_WeeklySummaryReportLabel" xml:space="preserve">
+    <value>Relatório Resumido Semanal</value>
+  </data>
+  <data name="Settings_InstantAlertsLabel" xml:space="preserve">
+    <value>Alertas Instantâneos para Itens Críticos</value>
+  </data>
+  <data name="Settings_IntegrationsHeading" xml:space="preserve">
+    <value>Integrações</value>
+  </data>
+  <data name="Settings_IntegrationsSubtitle" xml:space="preserve">
+    <value>Conecte serviços e aplicativos externos</value>
+  </data>
+  <data name="Settings_Microsoft365Label" xml:space="preserve">
+    <value>Microsoft 365</value>
+  </data>
+  <data name="Settings_NotConnectedLabel" xml:space="preserve">
+    <value>Não Conectado</value>
+  </data>
+  <data name="Settings_ConnectButton" xml:space="preserve">
+    <value>Conectar</value>
+  </data>
+  <data name="Settings_GoogleWorkspaceLabel" xml:space="preserve">
+    <value>Google Workspace</value>
+  </data>
+  <data name="Settings_CalendarSyncLabel" xml:space="preserve">
+    <value>Sincronização de Calendário</value>
+  </data>
+  <data name="Settings_ConnectedLabel" xml:space="preserve">
+    <value>Conectado</value>
+  </data>
+  <data name="Settings_DisconnectButton" xml:space="preserve">
+    <value>Desconectar</value>
+  </data>
+  <data name="Settings_AdvancedSettingsHeading" xml:space="preserve">
+    <value>Configurações Avançadas</value>
+  </data>
+  <data name="Settings_DeveloperModeLabel" xml:space="preserve">
+    <value>Modo Desenvolvedor</value>
+  </data>
+  <data name="Settings_DebugLoggingLabel" xml:space="preserve">
+    <value>Habilitar Registro de Depuração</value>
+  </data>
+  <data name="Settings_DataManagementLabel" xml:space="preserve">
+    <value>Gerenciamento de Dados</value>
+  </data>
+  <data name="Settings_ExportMyDataButton" xml:space="preserve">
+    <value>Exportar Meus Dados</value>
+  </data>
+  <data name="Settings_ClearCacheButton" xml:space="preserve">
+    <value>Limpar Cache</value>
+  </data>
+  <data name="Settings_SaveChangesPrompt" xml:space="preserve">
+    <value>Salve as alterações de suas configurações</value>
+  </data>
+  <data name="Settings_LastSavedLabel" xml:space="preserve">
+    <value>Último salvamento: {0}</value>
+  </data>
+  <data name="Settings_ResetToDefaultsButton" xml:space="preserve">
+    <value>Restaurar Padrões</value>
+  </data>
+  <data name="Settings_SaveAllSettingsButton" xml:space="preserve">
+    <value>Salvar Todas as Configurações</value>
+  </data>
+  <data name="Settings_NotLoggedInWarning" xml:space="preserve">
+    <value>Você precisa estar conectado para ver esta página.</value>
+  </data>
+  <data name="Settings_GoToLoginButton" xml:space="preserve">
+    <value>Ir para Login</value>
+  </data>
+  <data name="Settings_SavedSuccessMessage" xml:space="preserve">
+    <value>Todas as configurações salvas com sucesso</value>
+  </data>
+  <data name="Settings_ResetToDefaultsMessage" xml:space="preserve">
+    <value>Configurações restauradas para os padrões</value>
+  </data>
+  <data name="Settings_ExportDataMessage" xml:space="preserve">
+    <value>A exportação de dados começará em breve</value>
+  </data>
+  <data name="Settings_ClearCacheMessage" xml:space="preserve">
+    <value>Cache limpo com sucesso</value>
+  </data>
+  <data name="Profile_PageTitle" xml:space="preserve">
+    <value>Perfil do Usuário - Business As Usual</value>
+  </data>
+  <data name="Profile_BreadcrumbCurrent" xml:space="preserve">
+    <value>Perfil do Usuário</value>
+  </data>
+  <data name="Profile_PageHeading" xml:space="preserve">
+    <value>Perfil do Usuário</value>
+  </data>
+  <data name="Profile_PageSubtitle" xml:space="preserve">
+    <value>Gerencie as configurações e preferências da sua conta</value>
+  </data>
+  <data name="Profile_TabPersonalInformation" xml:space="preserve">
+    <value>Informações Pessoais</value>
+  </data>
+  <data name="Profile_ActiveStatus" xml:space="preserve">
+    <value>● Ativo</value>
+  </data>
+  <data name="Profile_PersonalDetailsHeading" xml:space="preserve">
+    <value>Dados Pessoais</value>
+  </data>
+  <data name="Profile_FullNameLabel" xml:space="preserve">
+    <value>Nome Completo</value>
+  </data>
+  <data name="Profile_EmailAddressLabel" xml:space="preserve">
+    <value>Endereço de E-mail</value>
+  </data>
+  <data name="Profile_PhoneNumberLabel" xml:space="preserve">
+    <value>Número de Telefone</value>
+  </data>
+  <data name="Profile_UsernameLabel" xml:space="preserve">
+    <value>Usuário</value>
+  </data>
+  <data name="Profile_JobTitleLabel" xml:space="preserve">
+    <value>Cargo</value>
+  </data>
+  <data name="Profile_DepartmentLabel" xml:space="preserve">
+    <value>Departamento</value>
+  </data>
+  <data name="Profile_SaveChangesButton" xml:space="preserve">
+    <value>Salvar Alterações</value>
+  </data>
+  <data name="Profile_TabPreferences" xml:space="preserve">
+    <value>Preferências</value>
+  </data>
+  <data name="Profile_UserPreferencesHeading" xml:space="preserve">
+    <value>Preferências do Usuário</value>
+  </data>
+  <data name="Profile_LanguageLabel" xml:space="preserve">
+    <value>Idioma</value>
+  </data>
+  <data name="Profile_TimeZoneLabel" xml:space="preserve">
+    <value>Fuso Horário</value>
+  </data>
+  <data name="Profile_TimeZoneUtc" xml:space="preserve">
+    <value>UTC</value>
+  </data>
+  <data name="Profile_TimeZoneEastern" xml:space="preserve">
+    <value>Horário do Leste (EUA)</value>
+  </data>
+  <data name="Profile_TimeZoneCentral" xml:space="preserve">
+    <value>Horário Central (EUA)</value>
+  </data>
+  <data name="Profile_TimeZoneMountain" xml:space="preserve">
+    <value>Horário das Montanhas (EUA)</value>
+  </data>
+  <data name="Profile_TimeZonePacific" xml:space="preserve">
+    <value>Horário do Pacífico (EUA)</value>
+  </data>
+  <data name="Profile_TimeZoneLondon" xml:space="preserve">
+    <value>Londres</value>
+  </data>
+  <data name="Profile_TimeZoneParis" xml:space="preserve">
+    <value>Paris</value>
+  </data>
+  <data name="Profile_TimeZoneTokyo" xml:space="preserve">
+    <value>Tóquio</value>
+  </data>
+  <data name="Profile_DateFormatLabel" xml:space="preserve">
+    <value>Formato de Data</value>
+  </data>
+  <data name="Profile_TimeFormatLabel" xml:space="preserve">
+    <value>Formato de Hora</value>
+  </data>
+  <data name="Profile_TimeFormat12Hour" xml:space="preserve">
+    <value>12 Horas (AM/PM)</value>
+  </data>
+  <data name="Profile_TimeFormat24Hour" xml:space="preserve">
+    <value>24 Horas</value>
+  </data>
+  <data name="Profile_ItemsPerPageLabel" xml:space="preserve">
+    <value>Itens por Página</value>
+  </data>
+  <data name="Profile_NotificationSettingsHeading" xml:space="preserve">
+    <value>Configurações de Notificação</value>
+  </data>
+  <data name="Profile_EmailNotificationsLabel" xml:space="preserve">
+    <value>Notificações por E-mail</value>
+  </data>
+  <data name="Profile_PushNotificationsLabel" xml:space="preserve">
+    <value>Notificações Push</value>
+  </data>
+  <data name="Profile_SavePreferencesButton" xml:space="preserve">
+    <value>Salvar Preferências</value>
+  </data>
+  <data name="Profile_TabSecurity" xml:space="preserve">
+    <value>Segurança</value>
+  </data>
+  <data name="Profile_SecuritySettingsHeading" xml:space="preserve">
+    <value>Configurações de Segurança</value>
+  </data>
+  <data name="Profile_ChangePasswordHeading" xml:space="preserve">
+    <value>Alterar Senha</value>
+  </data>
+  <data name="Profile_ChangePasswordSubtitle" xml:space="preserve">
+    <value>Atualize sua senha para manter sua conta segura</value>
+  </data>
+  <data name="Profile_CurrentPasswordLabel" xml:space="preserve">
+    <value>Senha Atual</value>
+  </data>
+  <data name="Profile_NewPasswordLabel" xml:space="preserve">
+    <value>Nova Senha</value>
+  </data>
+  <data name="Profile_ConfirmNewPasswordLabel" xml:space="preserve">
+    <value>Confirmar Nova Senha</value>
+  </data>
+  <data name="Profile_UpdatePasswordButton" xml:space="preserve">
+    <value>Atualizar Senha</value>
+  </data>
+  <data name="Profile_TwoFactorAuthHeading" xml:space="preserve">
+    <value>Autenticação de Dois Fatores</value>
+  </data>
+  <data name="Profile_TwoFactorAuthSubtitle" xml:space="preserve">
+    <value>Adicione uma camada extra de segurança à sua conta</value>
+  </data>
+  <data name="Profile_EnableTwoFactorAuthLabel" xml:space="preserve">
+    <value>Habilitar Autenticação de Dois Fatores</value>
+  </data>
+  <data name="Profile_ActiveSessionsHeading" xml:space="preserve">
+    <value>Sessões Ativas</value>
+  </data>
+  <data name="Profile_LoggedInSinceLabel" xml:space="preserve">
+    <value>Conectado desde: {0}</value>
+  </data>
+  <data name="Profile_LogoutAllOtherSessionsButton" xml:space="preserve">
+    <value>Sair de Todas as Outras Sessões</value>
+  </data>
+  <data name="Profile_TabActivity" xml:space="preserve">
+    <value>Atividade</value>
+  </data>
+  <data name="Profile_RecentActivityHeading" xml:space="preserve">
+    <value>Atividade Recente</value>
+  </data>
+  <data name="Profile_ActivityLoggedInChrome" xml:space="preserve">
+    <value>Conectado via Chrome no Windows</value>
+  </data>
+  <data name="Profile_ActivityIpAddressLabel" xml:space="preserve">
+    <value>IP: {0}</value>
+  </data>
+  <data name="Profile_ActivityUpdatedProfile" xml:space="preserve">
+    <value>Informações do perfil atualizadas</value>
+  </data>
+  <data name="Profile_ActivityPasswordChanged" xml:space="preserve">
+    <value>Senha alterada com sucesso</value>
+  </data>
+  <data name="Profile_ActivityLoggedInMobile" xml:space="preserve">
+    <value>Conectado via Aplicativo Móvel</value>
+  </data>
+  <data name="Profile_TimeHoursAgo" xml:space="preserve">
+    <value>{0} horas atrás</value>
+  </data>
+  <data name="Profile_TimeDayAgo" xml:space="preserve">
+    <value>1 dia atrás</value>
+  </data>
+  <data name="Profile_TimeDaysAgo" xml:space="preserve">
+    <value>{0} dias atrás</value>
+  </data>
+  <data name="Profile_NotLoggedInWarning" xml:space="preserve">
+    <value>Você precisa estar conectado para ver esta página.</value>
+  </data>
+  <data name="Profile_GoToLoginButton" xml:space="preserve">
+    <value>Ir para Login</value>
+  </data>
+  <data name="Profile_PersonalInfoUpdatedMessage" xml:space="preserve">
+    <value>Informações pessoais atualizadas com sucesso</value>
+  </data>
+  <data name="Profile_PreferencesSavedMessage" xml:space="preserve">
+    <value>Preferências salvas com sucesso</value>
+  </data>
+  <data name="Profile_FillAllPasswordFieldsMessage" xml:space="preserve">
+    <value>Preencha todos os campos de senha</value>
+  </data>
+  <data name="Profile_PasswordsDoNotMatchMessage" xml:space="preserve">
+    <value>As novas senhas não coincidem</value>
+  </data>
+  <data name="Profile_PasswordTooShortMessage" xml:space="preserve">
+    <value>A senha deve ter pelo menos 8 caracteres</value>
+  </data>
+  <data name="Profile_PasswordChangedMessage" xml:space="preserve">
+    <value>Senha alterada com sucesso</value>
+  </data>
+  <data name="Profile_AllOtherSessionsLoggedOutMessage" xml:space="preserve">
+    <value>Todas as outras sessões foram desconectadas</value>
+  </data>
+</root>

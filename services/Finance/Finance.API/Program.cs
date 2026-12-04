@@ -3,11 +3,17 @@ using Finance.Application.Services;
 using Finance.Infrastructure.Persistence;
 using Finance.Infrastructure.Services;
 using BusinessAsUsual.Application.Services;
+using BusinessAsUsual.Infrastructure;
+using BusinessAsUsual.Infrastructure.Extensions;
 using BusinessAsUsual.Infrastructure.Middleware;
 using BusinessAsUsual.Core.Events;
 using BusinessAsUsual.Core.Events.Integration;
 using Finance.Application.Events;
 using Microsoft.EntityFrameworkCore;
+
+// Load environment variables (.env.local/.env.ci or AWS Secrets Manager in Production) so
+// secrets such as JWT_SIGNING_KEY are populated before configuration/services are built.
+await ConfigLoader.LoadEnvironmentVariables();
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container
@@ -69,6 +75,9 @@ builder.Services.AddHostedService<Finance.API.Services.ModuleRegistrationHostedS
 var healthChecks = builder.Services.AddHealthChecks();
 healthChecks.AddDbContextCheck<FinanceDbContext>();
 
+// JWT bearer authentication - validates tokens issued by Platform.Application's AuthService.
+builder.Services.AddSharedJwtAuthentication(builder.Configuration);
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline
@@ -80,12 +89,16 @@ if (app.Environment.IsDevelopment())
 
 app.UseCors("AllowAll");
 
+// Authentication must run before tenant resolution so context.User claims (CompanyId,
+// TenantDb) are populated for TenantResolutionMiddleware to read.
+app.UseAuthentication();
+
 // Tenant resolution middleware - must come before authorization/controllers
 app.UseMiddleware<TenantResolutionMiddleware>();
 
 app.UseAuthorization();
 app.MapControllers();
-app.MapHealthChecks("/health").AllowAnonymousTenant();
+app.MapHealthChecks("/health").AllowAnonymousTenant().AllowAnonymous();
 
 // Dev/demo-only endpoint that clears and reseeds the Finance database so a fresh, fully
 // populated "tenant" dataset (invoices/bills/GL/banking/payroll) is available on demand.
@@ -113,7 +126,7 @@ app.MapPost("/api/finance/tenant-reset", async (FinanceDbContext context) =>
     await new FinanceSeeder(context).SeedAsync();
 
     return Results.Ok(new { message = "Finance tenant database reset and reseeded." });
-}).AllowAnonymousTenant();
+}).AllowAnonymousTenant().AllowAnonymous();
 
 // Initialize database on startup. Runs in all environments so the active database
 // (SQLite demo or SQL Server production) is created/migrated on first deploy.

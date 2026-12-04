@@ -12,7 +12,6 @@ public class ReportTemplate : BaseEntity
     public string Columns { get; set; } = "[]"; // JSON array
     public string Filters { get; set; } = "[]"; // JSON array
     public bool IsActive { get; set; } = true;
-    public string CreatedBy { get; set; } = string.Empty;
 }
 
 public enum ReportType

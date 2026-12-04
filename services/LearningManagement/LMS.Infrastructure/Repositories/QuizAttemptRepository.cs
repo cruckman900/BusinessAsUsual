@@ -68,4 +68,16 @@ public class QuizAttemptRepository : IQuizAttemptRepository
         _context.QuizAttempts.Update(attempt);
         await _context.SaveChangesAsync(cancellationToken);
     }
+
+    public async Task<IEnumerable<QuizAttempt>> GetPendingManualGradingAsync(CancellationToken cancellationToken = default)
+    {
+        return await _context.QuizAttempts
+            .Include(a => a.Quiz)
+            .Include(a => a.Answers)
+                .ThenInclude(a => a.Question)
+                    .ThenInclude(q => q.Options)
+            .Where(a => a.Status == QuizAttemptStatus.PendingManualGrading && !a.IsDeleted)
+            .OrderBy(a => a.CompletedAt)
+            .ToListAsync(cancellationToken);
+    }
 }

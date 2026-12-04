@@ -1,0 +1,148 @@
+@page "/my-certificates"
+@page "/lms/my-certificates"
+@rendermode InteractiveServer
+@using LMS.Application.Common
+@using LMS.Application.Features.Learning.Queries
+@using LMS.Domain.Entities
+@using Microsoft.AspNetCore.Components.Authorization
+@using BusinessAsUsual.Shared.Auth
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
+@inject IQueryHandler<GetMyCertificatesQuery, List<Certificate>> CertificatesQueryHandler
+@inject AuthenticationStateProvider AuthStateProvider
+
+<PageTitle>My Certificates - Learning</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="mt-4">
+    <PageBreadcrumb Items="_breadcrumbItems" />
+
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        <MudIcon Icon="@Icons.Material.Filled.CardMembership" Class="mr-2" />
+        My Certificates
+    </MudText>
+    <MudText Typo="Typo.body1" Color="Color.Secondary" Class="mb-4">
+        View and download your earned certificates
+    </MudText>
+
+    @if (_isLoading)
+    {
+        <MudProgressLinear Color="Color.Primary" Indeterminate="true" Class="mb-4" />
+    }
+    else
+    {
+        @if (_certificates.Any())
+        {
+            <MudGrid>
+                @foreach (var cert in _certificates)
+                {
+                    <MudItem xs="12" md="6">
+                        <MudCard Class="mb-3" Elevation="3">
+                            <MudCardContent>
+                                <div class="d-flex justify-space-between align-center mb-3">
+                                    <MudIcon Icon="@Icons.Material.Filled.CardMembership" Size="Size.Large" Color="Color.Primary" />
+                                    <MudChip T="string" Size="Size.Small" Color="@GetCertificateStatusColor(cert.Status)">
+                                        @cert.Status
+                                    </MudChip>
+                                </div>
+
+                                <MudText Typo="Typo.h6" Class="mb-2">
+                                    @cert.Course?.Title
+                                </MudText>
+
+                                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                    <strong>Certificate #:</strong> @cert.CertificateNumber
+                                </MudText>
+
+                                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mb-2">
+                                    <strong>Issued:</strong> @cert.IssuedDate.ToString("MMMM dd, yyyy")
+                                </MudText>
+
+                                @if (cert.ExpirationDate.HasValue)
+                                {
+                                    var isExpired = cert.ExpirationDate.Value < DateTime.UtcNow;
+                                    <MudText Typo="Typo.body2" Color="@(isExpired ? Color.Error : Color.Success)" Class="mb-2">
+                                        <strong>@(isExpired ? "Expired:" : "Valid Until:")</strong> @cert.ExpirationDate.Value.ToString("MMMM dd, yyyy")
+                                    </MudText>
+                                }
+
+                                @if (cert.Score.HasValue)
+                                {
+                                    <MudText Typo="Typo.body2" Color="Color.Secondary">
+                                        <strong>Score:</strong> @cert.Score.Value.ToString("F0")%
+                                    </MudText>
+                                }
+                            </MudCardContent>
+                            <MudCardActions>
+                                @if (!string.IsNullOrEmpty(cert.CertificateUrl))
+                                {
+                                    <MudButton
+                                        Variant="Variant.Text"
+                                        Color="Color.Primary"
+                                        StartIcon="@Icons.Material.Filled.Download"
+                                        Href="@cert.CertificateUrl"
+                                        Target="_blank">
+                                        Download
+                                    </MudButton>
+                                }
+                            </MudCardActions>
+                        </MudCard>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+        else
+        {
+            <MudPaper Class="pa-6 text-center" Elevation="2">
+                <MudIcon Icon="@Icons.Material.Filled.CardMembership" Size="Size.Large" Color="Color.Secondary" Class="mb-3" />
+                <MudText Typo="Typo.h6" Color="Color.Secondary">No Certificates Yet</MudText>
+                <MudText Typo="Typo.body2" Color="Color.Secondary" Class="mt-2">
+                    Complete courses to earn certificates that demonstrate your skills and knowledge.
+                </MudText>
+                <MudButton
+                    Variant="Variant.Filled"
+                    Color="Color.Primary"
+                    StartIcon="@Icons.Material.Filled.School"
+                    Href="/lms/my-courses"
+                    Class="mt-4">
+                    View My Courses
+                </MudButton>
+            </MudPaper>
+        }
+    }
+</MudContainer>
+
+@code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems =
+        ModuleBreadcrumbBuilder.Build(LMSModuleRegistry.Definition, "My Certificates");
+
+    private bool _isLoading = true;
+    private List<Certificate> _certificates = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+            var employeeId = authState.User.GetEmployeeId();
+            var employeeIdString = employeeId?.ToString() ?? string.Empty;
+
+            if (!string.IsNullOrEmpty(employeeIdString))
+            {
+                var query = new GetMyCertificatesQuery { EmployeeId = employeeIdString };
+                _certificates = await CertificatesQueryHandler.HandleAsync(query);
+            }
+        }
+        finally
+        {
+            _isLoading = false;
+        }
+    }
+
+    private Color GetCertificateStatusColor(CertificateStatus status) => status switch
+    {
+        CertificateStatus.Active => Color.Success,
+        CertificateStatus.Expired => Color.Warning,
+        CertificateStatus.Revoked => Color.Error,
+        _ => Color.Default
+    };
+}

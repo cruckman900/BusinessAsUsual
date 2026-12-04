@@ -1,5 +1,7 @@
 @page "/crm/opportunities"
 @using BusinessAsUsual.Shared.UI.Components
+@using BusinessAsUsual.Core.Modules.Registries
+@using Platform.Web.Components.Shared
 @using CRM.Application.DTOs
 @inject IOpportunityService OpportunityService
 @inject NavigationManager Navigation
@@ -9,13 +11,16 @@
 <PageTitle>@Localizer["Opportunities_Title"]</PageTitle>
 
 <MudContainer MaxWidth="MaxWidth.ExtraExtraLarge" Class="mt-2 pa-0">
-    <div class="mb-3">
-        <MudLink Href="/dashboard">@Localizer["Dashboard_Breadcrumb_Dashboard"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudLink Href="/crm">@Localizer["Dashboard_Breadcrumb_Crm"]</MudLink>
-        <span class="mx-2">/</span>
-        <MudText Typo="Typo.body2" Inline="true" Color="Color.Primary">@Localizer["Opportunities_Breadcrumb_Opportunities"]</MudText>
-    </div>
+    <PageBreadcrumb Items="_breadcrumbItems">
+        <Actions>
+            <MudButton Variant="Variant.Filled"
+                       Color="Color.Primary"
+                       StartIcon="@Icons.Material.Filled.Add"
+                       OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/create"))">
+                @Localizer["Opportunities_AddButton"]
+            </MudButton>
+        </Actions>
+    </PageBreadcrumb>
 
     <!-- Header -->
     <MudStack Row="true" AlignItems="AlignItems.Center" Class="mb-4">
@@ -23,12 +28,6 @@
             <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Class="mr-2" />
             @Localizer["Opportunities_Title"]
         </MudText>
-        <MudButton Variant="Variant.Filled" 
-                   Color="Color.Primary" 
-                   StartIcon="@Icons.Material.Filled.Add"
-                   OnClick="@(() => Navigation.NavigateTo("/crm/opportunities/new"))">
-            @Localizer["Opportunities_AddButton"]
-        </MudButton>
     </MudStack>
 
     @if (_loading)
@@ -145,6 +144,8 @@
 </MudContainer>
 
 @code {
+    private List<PageBreadcrumb.BreadcrumbItem> _breadcrumbItems => ModuleBreadcrumbBuilder.Build(CrmModuleRegistry.Definition, Localizer["Opportunities_Title"].Value);
+
     private bool _loading = true;
     private List<OpportunityDto> _opportunities = new();
     private string _searchString = "";
