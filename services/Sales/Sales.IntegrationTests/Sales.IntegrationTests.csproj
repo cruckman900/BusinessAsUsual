@@ -21,13 +21,6 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
-  <!-- TEMPORARY: All tests in this project are disabled (excluded from compilation) to
-       confirm whether Sales.IntegrationTests is the CI pipeline hang culprit.
-       Remove this ItemGroup to re-enable the tests once confirmed/resolved. -->
-  <ItemGroup>
-    <Compile Remove="**\*.cs" />
-  </ItemGroup>
-
   <ItemGroup>
     <ProjectReference Include="..\Sales.API\Sales.API.csproj" />
   </ItemGroup>

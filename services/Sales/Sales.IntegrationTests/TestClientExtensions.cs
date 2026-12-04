@@ -49,6 +49,13 @@ internal static class TestClientExtensions
         // own isolated SQLite file so test classes never share database state or concurrency.
         var testFactory = factory.WithWebHostBuilder(builder =>
         {
+            // Sales.API/appsettings.json sets EventBus:Provider=Broker, which registers a
+            // real MassTransit/RabbitMQ bus (AddMassTransit + UsingRabbitMq) pointed at
+            // localhost:5672. Nothing listens there in CI/tests. Force the in-process event
+            // bus instead so the test host never attempts to start/connect a RabbitMQ bus
+            // connection, which could otherwise block host startup or process shutdown.
+            builder.UseSetting("EventBus:Provider", "InProcess");
+
             builder.ConfigureTestServices(services =>
             {
                 var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<SalesSqliteDbContext>));
