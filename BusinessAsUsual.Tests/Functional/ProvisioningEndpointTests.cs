@@ -41,6 +41,15 @@ namespace BusinessAsUsual.Tests.Functional
             // reachable at "localhost".
             Environment.SetEnvironmentVariable("AWS_SQL_CONNECTION_STRING", null);
 
+            // Program.Main's ConfigLoader.LoadEnvironmentVariables() treats a missing
+            // ASPNETCORE_ENVIRONMENT as "Production", which skips .env loading and instead
+            // calls AWS Secrets Manager (new AmazonSecretsManagerClient().GetSecretValueAsync).
+            // In CI there are no AWS credentials/network route, so the SDK's default
+            // credential-resolution + retry/backoff can block for a long time before failing.
+            // Force "Development" so that branch (and its .env.local lookup, which simply logs
+            // "not found" and continues) is used instead.
+            Environment.SetEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development");
+
             builder.ConfigureServices(services =>
             {
                 // Remove the real ProvisioningDb registration
