@@ -33,11 +33,14 @@ namespace BusinessAsUsual.Tests.E2E
         /// <param name="builder">The <see cref="IWebHostBuilder"/> instance used to configure the application's web host and services.</param>
         protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            // 1. Fake connection string so ProvisioningDb doesn't explode
-            Environment.SetEnvironmentVariable(
-                "AWS_SQL_CONNECTION_STRING",
-                "Server=localhost;Database=TestDb;User Id=test;Password=test;TrustServerCertificate=True;"
-            );
+            // Deliberately clear (not set) AWS_SQL_CONNECTION_STRING so Program.Main takes its
+            // SQLite-fallback branch and skips the blocking SQL Server readiness retry loop
+            // (up to 10 retries x Thread.Sleep(2000) plus connection-timeout per attempt).
+            // Since IProvisioningDb is replaced with a mock below, no real SQL Server access is
+            // needed by these tests, and forcing that code path only serves to make the test
+            // host take a long time to start (or appear to hang) in CI where no SQL Server is
+            // reachable at "localhost".
+            Environment.SetEnvironmentVariable("AWS_SQL_CONNECTION_STRING", null);
 
             builder.ConfigureServices(services =>
             {

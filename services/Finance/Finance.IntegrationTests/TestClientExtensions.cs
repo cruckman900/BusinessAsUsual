@@ -61,6 +61,20 @@ internal static class TestClientExtensions
 
                 var dbPath = Path.Combine(Path.GetTempPath(), $"finance-tests-{Guid.NewGuid():N}.db");
                 services.AddDbContext<FinanceSqliteDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+
+                // Finance.API's ModuleRegistrationHostedService runs a background retry/
+                // heartbeat loop that repeatedly POSTs to an (in CI, unreachable) module
+                // registry at http://localhost:5100. It doesn't block startup, but it keeps
+                // retrying for the lifetime of the host and can delay clean shutdown across
+                // many parallel WebApplicationFactory instances. Remove it entirely for tests.
+                var hostedServiceDescriptors = services
+                    .Where(d => d.ServiceType == typeof(Microsoft.Extensions.Hosting.IHostedService)
+                        && d.ImplementationType?.Name == "ModuleRegistrationHostedService")
+                    .ToList();
+                foreach (var hostedServiceDescriptor in hostedServiceDescriptors)
+                {
+                    services.Remove(hostedServiceDescriptor);
+                }
             });
         });
 

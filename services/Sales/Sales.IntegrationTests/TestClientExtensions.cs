@@ -41,6 +41,20 @@ internal static class TestClientExtensions
 
                 var dbPath = Path.Combine(Path.GetTempPath(), $"sales-tests-{Guid.NewGuid():N}.db");
                 services.AddDbContext<SalesSqliteDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+
+                // Sales.API's ModuleRegistrationHostedService blocks in StartAsync() while it
+                // POSTs to an (in CI, unreachable) module registry at http://localhost:5100.
+                // Since IHostedService.StartAsync must complete before the test server is
+                // considered started, this blocks every WebApplicationFactory instance for up
+                // to the HttpClient's default 100s timeout. Remove it entirely for tests.
+                var hostedServiceDescriptors = services
+                    .Where(d => d.ServiceType == typeof(Microsoft.Extensions.Hosting.IHostedService)
+                        && d.ImplementationType?.Name == "ModuleRegistrationHostedService")
+                    .ToList();
+                foreach (var hostedServiceDescriptor in hostedServiceDescriptors)
+                {
+                    services.Remove(hostedServiceDescriptor);
+                }
             });
         });
 
