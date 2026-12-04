@@ -1,8 +1,10 @@
 using BusinessAsUsual.Infrastructure.Testing;
+using Finance.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.AspNetCore.TestHost;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Finance.IntegrationTests;
@@ -43,6 +45,22 @@ internal static class TestClientExtensions
                     options.DefaultChallengeScheme = TestAuthHandler.SchemeName;
                     options.DefaultScheme = TestAuthHandler.SchemeName;
                 });
+
+                // Finance.API/Program.cs points its SQLite demo provider at a shared file under
+                // the solution-wide App_Data folder. Every WebApplicationFactory instance (one
+                // per test class, run in parallel by xUnit) runs its own Migrate()+Seed()
+                // against that same physical file, causing concurrent writers to corrupt the
+                // file or double-insert identical seed rows (UNIQUE constraint violations).
+                // Give each factory instance its own isolated SQLite file so test classes never
+                // share database state or concurrency.
+                var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<FinanceSqliteDbContext>));
+                if (descriptor is not null)
+                {
+                    services.Remove(descriptor);
+                }
+
+                var dbPath = Path.Combine(Path.GetTempPath(), $"finance-tests-{Guid.NewGuid():N}.db");
+                services.AddDbContext<FinanceSqliteDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
             });
         });
 
@@ -56,4 +74,5 @@ internal static class TestClientExtensions
         return client;
     }
 }
+
 

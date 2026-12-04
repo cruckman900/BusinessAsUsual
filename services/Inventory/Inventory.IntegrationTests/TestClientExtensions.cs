@@ -1,4 +1,9 @@
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Inventory.Infrastructure.Persistence;
+using Microsoft.AspNetCore.TestHost;
 
 namespace Inventory.IntegrationTests;
 
@@ -17,10 +22,32 @@ internal static class TestClientExtensions
     public static HttpClient CreateTenantClient<TEntryPoint>(this WebApplicationFactory<TEntryPoint> factory)
         where TEntryPoint : class
     {
-        var client = factory.CreateClient();
+        // Inventory.API/Program.cs points its SQLite demo provider at a shared file under the
+        // solution-wide App_Data folder. Every WebApplicationFactory instance (one per test
+        // class, run in parallel by xUnit) runs its own Migrate()+Seed() against that same
+        // physical file, causing concurrent writers to corrupt the file or double-insert
+        // identical seed rows (UNIQUE constraint violations). Give each factory instance its
+        // own isolated SQLite file so test classes never share database state or concurrency.
+        var testFactory = factory.WithWebHostBuilder(builder =>
+        {
+            builder.ConfigureTestServices(services =>
+            {
+                var descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(DbContextOptions<InventorySqliteDbContext>));
+                if (descriptor is not null)
+                {
+                    services.Remove(descriptor);
+                }
+
+                var dbPath = Path.Combine(Path.GetTempPath(), $"inventory-tests-{Guid.NewGuid():N}.db");
+                services.AddDbContext<InventorySqliteDbContext>(options => options.UseSqlite($"Data Source={dbPath}"));
+            });
+        });
+
+        var client = testFactory.CreateClient();
         client.DefaultRequestHeaders.Add("X-Company-Id", TestCompanyId);
         client.DefaultRequestHeaders.Add("X-Tenant-Db", TestTenantDb);
         client.DefaultRequestHeaders.Add("X-User-Id", TestUserId);
         return client;
     }
 }
+
